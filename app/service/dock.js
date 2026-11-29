@@ -73,6 +73,19 @@ var RETRY_MAX_MS = 300000;
 var CUSTOM_MAX_FAILURES = 6;
 var APP_CHECK_MS = 60000;                              // the chosen app is looked up about once a minute (by time: the supervision slows down)
 var APP_GONE_ROUNDS = 2;                               // and given up on when two lookups in a row say it is gone
+// Open at power-on (off by default): after a wake from standby the launcher is opened once, at the first round with the agent
+// and the launcher both up, tried for at most this long (the picture and the app in front settle in the first seconds).
+var WAKE_OPEN_WINDOW_MS = 120000;
+// A wake counts only when the TV was really away: the agent was gone at least this long (standby stops sdbd for as long as the TV is
+// off; an agent relaunch while the TV is on takes 2-8 s, SM-1), or the supervision itself missed WAKE_GAP_MS (the TV was suspended).
+var WAKE_MIN_DOWN_MS = 20000;
+var BOOT_ID_FILE = '/proc/sys/kernel/random/boot_id';
+var BOOT_ID_RE = /^[0-9a-f-]{8,64}$/;
+// Another tool that sets the TV's own Home or first app (Arn0 Launcher's optional Home helper writes db/appfw/home_appid and the
+// app-control "main" operation; it reads startup_appid and booting_appid_backup into its baseline). Vetro only reads these keys.
+var HOME_KEYS = ['db/appfw/home_appid', 'db/appfw/startup_appid', 'db/appfw/booting_appid_backup'];
+var SAMSUNG_HOME_ID_RE = /^(?:com\.samsung\.|org\.tizen\.)/;
+var HOME_HELPER_TTL_MS = 60000;
 
 function wrap(s) { return 'echo ' + Buffer.from(s).toString('base64') + ' | base64 -d | sh'; }
 function q(s) { return "'" + String(s).replace(QUOTE_RE, "'\\''") + "'"; }
@@ -137,6 +150,7 @@ function Dock(options) {
     this.rowRetryMs = options.rowRetryMs || 1000;
     this.now = options.now || Date.now;
     this.uptime = options.uptime || function () { return os.uptime(); };
+    this.bootId = options.bootId || function () { try { var b = fs.readFileSync(BOOT_ID_FILE, 'utf8').trim(); return BOOT_ID_RE.test(b) ? b : null; } catch (e) { return null; } };
     this.busy = false;
     this.failures = 0;
     this.nextTry = 0;
@@ -164,6 +178,13 @@ function Dock(options) {
     this.idleHomeClosed = false;
     this.idleHomeClears = 0;
     this.idleHomeAt = null;
+    // Open at power-on: the wake cycle that may still open the launcher ({at}), when the agent was last seen going away, and the
+    // last attempt ({kind: 'boot'|'wake', result, at}) for the page and the diagnostic report.
+    this.wakeOpen = null;
+    this.agentDownAt = null;
+    this.powerOnLast = null;
+    this.bootOpenDone = false;
+    this.homeHelperCache = null;
 }
 
 Dock.prototype.installed = function () {
@@ -251,9 +272,13 @@ Dock.prototype.readState = function () {
             // Sources leaves out TV (Samsung reports it connected with or without an antenna); the input itself stays usable.
             hideTvSource: s && s.hideTvSource === true,
             // The store pill of All apps: TV-Store when it is installed (the default), or Samsung's store.
-            appStore: s && s.appStore === 'samsung' ? 'samsung' : 'tvstore'};
+            appStore: s && s.appStore === 'samsung' ? 'samsung' : 'tvstore',
+            // Open at power-on (off unless it is exactly true) and the boot it last opened at, so a service restart in the same boot
+            // does not open again.
+            openAtPowerOn: s && s.openAtPowerOn === true,
+            powerOnBoot: s && typeof s.powerOnBoot === 'string' && BOOT_ID_RE.test(s.powerOnBoot) ? s.powerOnBoot : null};
     } catch (e) { return {enabled: false, since: null, fixTizenTube: false, noMotion: false, volumePill: false, volumeEdge: 'left', numberPad: false, taskManager: false, cards: [], closeIdleHome: true, shownCards: null, row: null, autorunWas: null, customApp: null, customSince: null, customHomeDisabled: false,
-        showHomeSources: this.legacy('home'), useSourceImages: this.legacy('images'), connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore'}; }
+        showHomeSources: this.legacy('home'), useSourceImages: this.legacy('images'), connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, powerOnBoot: null}; }
 };
 
 // Source-option migration must never overwrite an unreadable or malformed existing state.
@@ -386,7 +411,7 @@ Dock.prototype.status = function (options) {
     var self = this;
     if (!(options && options.preview)) return Promise.resolve().then(function () { return self.statusNow(); });
     // The dashboard's read also says where the TV's sound goes, for its note on what Vetro's volume bar can do there.
-    return Promise.all([this.previewList(), this.audioOutput()]).then(function (r) { return Promise.resolve(self.statusNow()).then(function (s) { return Object.assign(s, {audioOutput: r[1]}); }); });
+    return Promise.all([this.previewList(), this.audioOutput(), this.homeHelper()]).then(function (r) { return Promise.resolve(self.statusNow()).then(function (s) { return Object.assign(s, {audioOutput: r[1], homeHelper: r[2]}); }); });
 };
 
 // Where the TV's sound goes: Samsung's speaker selection (SoundTvOutputRoute: 0 TV speakers, 1 optical, 2 receiver on HDMI...),
@@ -448,6 +473,8 @@ Dock.prototype.statusNow = function () {
     var base = {installed: this.installed(), enabled: state.enabled, since: state.since, busy: this.busy,
         error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, volumePill: state.volumePill, volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
         mode: state.customApp ? 'custom' : state.enabled ? 'vetro' : 'off', customApp: state.customApp, customSince: state.customSince,
+        openAtPowerOn: state.openAtPowerOn, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
+        homeHelper: this.homeHelperCache ? this.homeHelperCache.value : null,
         customHomeDisabled: state.customHomeDisabled,
         entries: this.entries(), inputs: this.inputEntries(), lastShardLaunch: this.lastShardLaunch, bootTimeline: this.timeline,
         runningCheck: this.cheapBroken ? 'full' : 'cheap'};   // which check the supervision uses (see runningNow)
@@ -794,8 +821,9 @@ Dock.prototype.disable = function () {
     var self = this;
     if (this.busy) return Promise.reject(new Error('Another dock change is in progress'));
     this.busy = true; this.lastError = null;
-    try { this.patchState({enabled: false}); }
+    try { this.patchState({enabled: false, powerOnBoot: null}); }
     catch (e) { this.busy = false; return Promise.reject(e); }
+    this.wakeOpen = null;
     return this.stopDock().then(function () {
         return self.restoreAutorun().catch(function (e) { self.lastError = 'The launcher is off, but Autorun Smart Hub was not put back: ' + e.message; });
     }).then(function () { return self.status(); })
@@ -938,8 +966,9 @@ Dock.prototype.leaveCustom = function (options) {
     var self = this, state = this.readState();
     var home = state.customHomeDisabled && !(options && options.keepHome) ? (this.home ? this.home.restore() : Promise.reject(new Error('Samsung Home cannot be put back from here'))) : Promise.resolve();
     return home.then(function () {
-        self.patchState({customApp: null, customSince: null, customHomeDisabled: false});
+        self.patchState({customApp: null, customSince: null, customHomeDisabled: false, powerOnBoot: null});
         self.failures = 0; self.nextTry = 0; self.goneRounds = 0;
+        self.wakeOpen = null;            // Open at power-on: nothing is left waiting for a launcher that is gone
         return self.stopDock();
     }).then(function () {
         return self.restoreAutorun().catch(function (e) { self.lastError = 'The custom launcher is off, but Autorun Smart Hub was not put back: ' + e.message; });
@@ -1333,9 +1362,20 @@ function idleHomeScript(allowKill) {
     ].join('\n');
 }
 
-Dock.prototype.noteWake = function () {
+// how: 'gap' when the supervision itself missed WAKE_GAP_MS (the TV was suspended); otherwise the agent came back (plugin-launcher.js).
+Dock.prototype.noteWake = function (how) {
+    var now = this.now();
     this.wakeHomePending = true;
-    this.wakeSeenAt = this.now();
+    this.wakeSeenAt = now;
+    // Open at power-on: a new wake cycle only when the TV was really away (see WAKE_MIN_DOWN_MS), never for an agent that was
+    // relaunched while the TV stayed on. The choice itself is read when it is used, so the cycle is noted with it off too.
+    var away = how === 'gap' || (this.agentDownAt !== null && now - this.agentDownAt >= WAKE_MIN_DOWN_MS);
+    this.agentDownAt = null;
+    if (away) this.wakeOpen = {at: now};
+};
+// The root agent went away (standby stops sdbd): the start of a possible wake cycle.
+Dock.prototype.noteAgentDown = function () {
+    if (this.agentDownAt === null) this.agentDownAt = this.now();
 };
 
 Dock.prototype.maintainIdleHome = function (state) {
@@ -1419,6 +1459,125 @@ Dock.prototype.showAtPowerOn = function (state) {
     return this.execute(wrap(line), 6000).then(function (r) { if (r && /shown/.test(r.stdout || '')) self.mark('shownAtPowerOn'); }).catch(function () {});
 };
 
+// ---- Open at power-on (off by default) ----------------------------------------------------------------------------------------
+//
+// With the switch on, the launcher is opened once when the TV comes on, so Home does not have to be pressed first:
+//   boot   custom launcher mode only (the Vetro launcher keeps #206 above, unchanged): once per boot_id, inside the same window as
+//          #206 (the run of the service that came up with the TV, uptime <= POWER_ON_WINDOW_S); the boot_id is saved as soon as it
+//          opened, so a service restart inside the window does not open it a second time (and the app it opened is then in front);
+//   wake   both modes: once per wake cycle (noteWake), tried for WAKE_OPEN_WINDOW_MS at the supervision's rounds.
+// The launcher is told "open" on its fifo (Program.cs OpenAtPowerOn): the Vetro launcher shows; in custom launcher mode the chosen
+// app opens with the Home press's own command (HomeLaunch.Command: app_launcher -e resumes an app the TV prelaunched) and the Home
+// press's guard closes Samsung's Home behind it. A launcher binary older than this build drops the unknown word: nothing opens.
+// The script on the TV decides, and only says what it saw:
+//   skip:firmware     no /usr/bin/get_root_app (2021 firmware): untested power-on path, never opened there (as #206)
+//   skip:screensaver  the screensaver is on
+//   skip:app          an app other than tv-viewer or Samsung's Home is in front: the user (or a device) chose something
+//   skip:input        tv-viewer shows an HDMI or other external input: a console or set-top box may have switched the TV on through
+//                     HDMI-CEC (Anynet+), which Vetro cannot tell from the last input coming back, so it does not open
+//   wait:screen       memory/pm/state is not 1 or 2 (picture on): asked again at the next round, inside the window
+//   wait:front        no app in front yet: asked again
+//   wait:launcher     the launcher's fifo is not there yet: asked again
+//   opened            "open" was written to the launcher's fifo
+// skip:* ends the attempt for this boot or this wake; Samsung's Home is never disabled or touched beyond the Home press's guard.
+var POWER_ON_SCREEN_ON = 'case "$(vconftool get memory/pm/state 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p")" in 1|2) ;; *) echo wait:screen; exit 0;; esac';
+function powerOnScript() {
+    return [
+        '[ -e /usr/bin/get_root_app ] || { echo skip:firmware; exit 0; }',
+        'case "$(vconftool get memory/window_system/screensaver_on_off 2>/dev/null)" in *"value = True"*|*"value = TRUE"*|*"value = 1 "*) echo skip:screensaver; exit 0;; esac',
+        POWER_ON_SCREEN_ON,
+        'f=$(vconftool get memory/appfw/current_fullscreen_appid 2>/dev/null | sed -n "s/.*value = \\([^ (]*\\).*/\\1/p")',
+        'case "$f" in',
+        '  org.tizen.tv-viewer) t=$(vconftool get memory/system/source_type 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p"); [ "$t" = 0 ] || { echo skip:input; exit 0; } ;;',
+        '  com.samsung.tv.csfs|com.samsung.tv.home.*) ;;',
+        '  "") echo wait:front; exit 0 ;;',
+        '  *) echo skip:app; exit 0 ;;',
+        'esac',
+        'p=$(cat ' + PID_FILE + ' 2>/dev/null); if [ -n "$p" ] && [ -d /proc/$p ] && [ -p ' + FIFO + ' ]; then ( exec 3<>' + FIFO + ' && echo open >&3 ) && echo opened || echo wait:launcher; else echo wait:launcher; fi'
+    ].join('\n');
+}
+var POWER_ON_RESULT_RE = /^(opened|skip:(?:firmware|screensaver|app|input)|wait:(?:screen|front|launcher))$/m;
+
+Dock.prototype.openAtPowerOn = function (state) {
+    if (!state || state.openAtPowerOn !== true || (!state.customApp && state.enabled !== true)) return Promise.resolve();
+    var self = this, now = this.now(), kind = null;
+    if (this.wakeOpen && now - this.wakeOpen.at > WAKE_OPEN_WINDOW_MS) { this.note('wake', 'expired'); this.wakeOpen = null; }
+    if (this.wakeOpen) kind = 'wake';
+    else if (state.customApp && !this.bootOpenDone && this.serviceStart < BOOT_WINDOW_S && this.uptime() <= POWER_ON_WINDOW_S) kind = 'boot';
+    if (!kind) return Promise.resolve();
+    var boot = null;
+    if (kind === 'boot') {
+        boot = this.bootId();
+        // No boot id to remember: when in doubt, nothing opens (a later restart could not know it had opened already).
+        if (!boot) { this.bootOpenDone = true; this.note('boot', 'skip:bootid'); return Promise.resolve(); }
+        if (state.powerOnBoot === boot) { this.bootOpenDone = true; return Promise.resolve(); }
+    }
+    return this.execute(wrap(powerOnScript()), 6000).then(function (r) {
+        var m = r && !r.exit_code && !r.timed_out ? POWER_ON_RESULT_RE.exec(String(r.stdout || '')) : null;
+        var result = m ? m[1] : 'wait:error';
+        // Still the same cycle (a mode change or a new wake while the command ran starts again from what is there now).
+        if (kind === 'wake' && !self.wakeOpen) return;
+        if (/^wait:/.test(result)) { self.note(kind, result); return; }
+        if (kind === 'wake') self.wakeOpen = null;
+        else {
+            self.bootOpenDone = true;
+            if (result === 'opened') { try { self.patchState({powerOnBoot: boot}); } catch (e) { /* in memory it is done for this run */ } }
+        }
+        self.note(kind, result);
+        if (result === 'opened') self.mark(kind === 'boot' ? 'openedAtPowerOn' : 'openedAtWake');
+    }).catch(function () { self.note(kind, 'wait:error'); });
+};
+Dock.prototype.note = function (kind, result) { this.powerOnLast = {kind: kind, result: result, at: this.now()}; };
+
+// Switch Open at power-on on or off. Only the saved choice changes; nothing is opened or restarted now.
+Dock.prototype.setOpenAtPowerOn = function (on) {
+    if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
+    if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
+    try { this.validateSourcePreferenceState(); this.patchState(on ? {openAtPowerOn: true} : {openAtPowerOn: false, powerOnBoot: null}); }
+    catch (e) { return Promise.reject(e); }
+    if (this.readState().openAtPowerOn !== on) return Promise.reject(new Error('Open at power-on could not be saved'));
+    if (!on) this.wakeOpen = null;
+    return this.status();
+};
+
+// Restore the TV: back to the default (off), with nothing left waiting. Throws when the file cannot be written.
+Dock.prototype.resetPowerOn = function () {
+    this.wakeOpen = null;
+    this.bootOpenDone = true;
+    var st = this.readState();
+    if (st.openAtPowerOn || st.powerOnBoot) this.patchState({openAtPowerOn: false, powerOnBoot: null});
+};
+
+// Read only: which apps the TV's own Home and first-app keys name (HOME_KEYS). {foreign: [{key, appId}], arn0: bool} or null when
+// they cannot be read. A key that names an app outside Samsung's and Tizen's own is another tool steering Home or the boot (Arn0's
+// Home helper); together with a Vetro launcher mode the two fight over the Home key and the first screen. Nothing is written.
+Dock.prototype.homeHelper = function () {
+    var self = this, now = this.now();
+    if (this.homeHelperCache && now - this.homeHelperCache.at < HOME_HELPER_TTL_MS) return Promise.resolve(this.homeHelperCache.value);
+    if (typeof this.execute !== 'function') return Promise.resolve(null);
+    if (!this.homeHelperRead) {
+        this.homeHelperRead = this.execute(HOME_KEYS.map(function (k) { return 'echo "' + k + '|$(vconftool get ' + k + ' 2>/dev/null | sed -n "s/.*value = \\([^ (]*\\).*/\\1/p" | head -n 1)"'; }).join('; '), 5000)
+            .then(function (r) { return r && !r.exit_code && !r.timed_out ? parseHomeKeys(r.stdout) : null; }, function () { return null; })
+            .then(function (value) { self.homeHelperRead = null; if (value) self.homeHelperCache = {at: self.now(), value: value}; return value; });
+    }
+    var read = this.homeHelperRead;
+    return new Promise(function (resolve) {
+        var t = setTimeout(function () { resolve(null); }, AUDIO_WAIT_MS);
+        read.then(function (v) { clearTimeout(t); resolve(v); });
+    });
+};
+function parseHomeKeys(text) {
+    var seen = 0, foreign = [];
+    String(text || '').split('\n').forEach(function (line) {
+        var i = line.indexOf('|'), key = line.slice(0, i), id = line.slice(i + 1).trim();
+        if (i < 0 || HOME_KEYS.indexOf(key) < 0) return;
+        seen++;
+        if (id && APP_ID_RE.test(id) && !SAMSUNG_HOME_ID_RE.test(id)) foreign.push({key: key, appId: id});
+    });
+    if (!seen) return null;
+    return {foreign: foreign, arn0: foreign.some(function (f) { return /^Arn0Lnchr0\./.test(f.appId); })};
+}
+
 // Called every few seconds by the service, and at once when the root agent connects. Starts the
 // dock after a boot or a crash while it is switched on. It never switches the setting off: a slow
 // boot must not cost the user the launcher for good, so after repeated failures it keeps trying
@@ -1440,7 +1599,7 @@ Dock.prototype.supervise = function (agentConnected) {
     if ((!state.enabled && !custom) || this.busy || !agentConnected || this.now() < this.nextTry) return Promise.resolve(null);
     if (!this.installed()) return Promise.resolve(null);
     var supNow = this.now();
-    if (this.lastSuperviseAt !== null && supNow - this.lastSuperviseAt >= WAKE_GAP_MS) this.noteWake();
+    if (this.lastSuperviseAt !== null && supNow - this.lastSuperviseAt >= WAKE_GAP_MS) this.noteWake('gap');
     this.lastSuperviseAt = supNow;
     this.busy = true;
     if (this.agentSeenAt === null) { this.agentSeenAt = supNow; this.mark('agentSeen'); }
@@ -1465,7 +1624,7 @@ Dock.prototype.supervise = function (agentConnected) {
             self.relisted = true; self.refreshPending = false;
             return self.launch(false).then(function () { self.failures = 0; self.superviseFailed = false; self.lastError = null; self.up(); return 'started'; });
         }
-        if (p.running) { self.failures = 0; if (self.superviseFailed) { self.superviseFailed = false; self.lastError = null; } self.up(); self.refreshCatalogLater(); return self.closeHomeOnce(p.samsungHome).then(function () { return self.maintainIdleHome(state); }).then(function () { return self.showAtPowerOn(state); }).then(function () { return 'running'; }); }
+        if (p.running) { self.failures = 0; if (self.superviseFailed) { self.superviseFailed = false; self.lastError = null; } self.up(); self.refreshCatalogLater(); return self.closeHomeOnce(p.samsungHome).then(function () { return self.maintainIdleHome(state); }).then(function () { return self.showAtPowerOn(state); }).then(function () { return self.openAtPowerOn(state); }).then(function () { return 'running'; }); }
         return self.launch(true).then(function () { self.failures = 0; self.superviseFailed = false; self.lastError = null; self.up(); self.refreshCatalogLater(); return 'started'; });
     }).then(function (result) {
         return custom ? self.checkCustomApp(state.customApp).then(function (gone) { return gone || result; }) : result;
@@ -1508,4 +1667,5 @@ Dock.prototype.checkCustomApp = function (appId) {
 };
 
 module.exports = {HOME_PICTURE_SCRIPT: HOME_PICTURE_SCRIPT, HOME_ON_SCREEN_AWK: HOME_ON_SCREEN_AWK, idleHomeScript: idleHomeScript, parseAudio: parseAudio, rowAfter: rowAfter, cleanRow: cleanRow, Dock: Dock, runningCheck: runningCheck, parseCheck: parseCheck, STATE_FILE: STATE_FILE, APPS_FILE: APPS_FILE, CUSTOM_APPS_FILE: CUSTOM_APPS_FILE,
-    customCandidate: customCandidate, customAppCheck: customAppCheck, hexLabel: hexLabel, LOG_FILE: LOG_FILE, shardCardText: shardCardText, cleanCards: cleanCards};
+    customCandidate: customCandidate, customAppCheck: customAppCheck, hexLabel: hexLabel, LOG_FILE: LOG_FILE, shardCardText: shardCardText, cleanCards: cleanCards,
+    powerOnScript: powerOnScript, parseHomeKeys: parseHomeKeys, WAKE_OPEN_WINDOW_MS: WAKE_OPEN_WINDOW_MS, WAKE_MIN_DOWN_MS: WAKE_MIN_DOWN_MS, POWER_ON_WINDOW_S: POWER_ON_WINDOW_S};

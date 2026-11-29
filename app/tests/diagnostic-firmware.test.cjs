@@ -108,7 +108,7 @@ function request() {
         assert.deepEqual(lv.events, ['launch com.samsung.tv.csfs rc=0', 'screen: off ok', 'launch via HbbTV request 42 ms', 'launch via HbbTV failed',
             'home: claim granted', 'home: window keys on', 'home: claimed press from the window'], 'the Home claim (#184) in fixed words; its exception text stays out');
         assert.ok(JSON.stringify(lv).indexOf('svtplay') < 0, 'the HbbTV launches keep no app id');
-        assert.equal(JSON.stringify(lv.bootTimeline), JSON.stringify({serviceStart: 95.2, agentSeen: null, shownAtPowerOn: 140.1}));
+        assert.equal(JSON.stringify(lv.bootTimeline), JSON.stringify({serviceStart: 95.2, agentSeen: null, shownAtPowerOn: 140.1, openedAtPowerOn: null, openedAtWake: null}));   // Open at power-on adds its two steps (absent: null)
         // The Audio card's switches by output name; a Bluetooth address or a free error text never passes.
         const out = report.projectors.launcher({keyLog: ['10:00:00.000 outputs: UseTv TV speakers ok', '10:00:01.000 outputs: UseExternal Optical ok',
             '10:00:02.000 outputs: UseExternal Optical refused (rc -22)', '10:00:03.000 outputs: Connect AA:BB:CC:DD:EE:FF ok',

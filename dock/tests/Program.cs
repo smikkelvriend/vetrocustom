@@ -705,6 +705,9 @@ namespace Launcher.Tests
                 var b = new CommandBuffer(); var bytes = Encoding.ASCII.GetBytes("pad\n"); T.Eq(b.Feed(bytes, bytes.Length)[0], Command.Pad, "pad command");
                 var rb = Encoding.ASCII.GetBytes("rescan\n"); T.Eq(new CommandBuffer().Feed(rb, rb.Length)[0], Command.Rescan, "rescan command (the remote bridge made a new forwarding node)");
                 var rl = Encoding.ASCII.GetBytes("reload\n"); T.Eq(new CommandBuffer().Feed(rl, rl.Length)[0], Command.Reload, "reload command (Vetro wrote the app lists again)");
+                var op = Encoding.ASCII.GetBytes("open\n"); var opened = new CommandBuffer().Feed(op, op.Length);
+                T.Eq(opened.Count, 1, "open is one command"); T.Eq(opened[0], Command.Open, "open command (Open at power-on: the launcher, or the custom launcher's app)");
+                var near = Encoding.ASCII.GetBytes("opens\nopen now\n"); T.Eq(new CommandBuffer().Feed(near, near.Length).Count, 0, "only the exact word opens: near misses are dropped");
                 // ListWatch: ask Vetro for the lists only when the package database is newer than them, once per change of the database.
                 var t0 = new DateTime(2026, 11, 18, 10, 0, 0, DateTimeKind.Utc);
                 T.True(!ListWatch.ShouldAsk(t0, t0.AddSeconds(5), DateTime.MinValue, 1e9), "lists newer than the database: nothing to ask");

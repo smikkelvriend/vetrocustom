@@ -16,6 +16,10 @@ from the TV at start-up (then the user's own order: hold OK on a tile to move it
 outline pills, All apps and Samsung Home. All apps lists every app, with Settings and the store at its end (TV-Store when Vetro finds it installed, Samsung's App store otherwise).
 The fifo's `reload` reads the three lists again and makes the pages again when they changed (`ListWatch`): the launcher asks Vetro for
 it when the package database is newer than its All apps list, i.e. after an app was installed or removed.
+The fifo's `open` is Vetro's "Open at power-on" (sent once per boot and once per wake, only while Live TV on the TV input or
+Samsung's Home is in front): the dock shows as for `show`, and in custom launcher mode (`--home-launch`) the chosen app opens with
+the Home press's own command (`HomeLaunch.Command`, `app_launcher -e` first, which resumes an app the TV prelaunched) and the same
+guard closes Samsung's Home behind it. An older launcher drops the word, so nothing opens there.
 Up opens Sources. A complete HDMI + DisplayPort + USB-C inventory uses the G8's three-port layout. Other devices retain TV and HDMI 1-4, plus DisplayPort when present as before. On All apps and on Sources, holding OK adds the entry to the end of the row or takes it
 out (`RowEdit.Toggle`, sent to Vetro with `RowEdit.Command`), and a tick marks what the row holds; a short OK opens it or
 switches to the input when the key comes up. A Sources list without row keys (written by an older Vetro) keeps OK on the

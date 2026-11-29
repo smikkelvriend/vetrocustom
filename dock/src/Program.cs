@@ -2197,6 +2197,7 @@ namespace Launcher
                             case Command.Pad: TogglePad(); break;
                             case Command.Rescan: if (_inputFds.Count > 0 || _homeCode > 0 || _learn) WatchNewNodes(); break;
                             case Command.Reload: ReloadLists(); break;
+                            case Command.Open: OpenAtPowerOn(); break;
                         }
                     }
                 }
@@ -2308,6 +2309,28 @@ namespace Launcher
             if (DockActive) HideDock(); else { ProbeBegin("home"); ShowDock(); }
             ArmGuard();
             ProbeHandlerDone();
+        }
+
+        /// <summary>
+        /// The fifo's "open": Vetro's "Open at power-on" (the service sends it once per boot and once per wake, only while tv-viewer or
+        /// Samsung's Home is the app in front). The Vetro launcher shows as for "show"; in custom launcher mode the chosen app opens the
+        /// way a Home press opens it (<see cref="HomeLaunch.Command"/>, so an app the TV already prelaunched is resumed, not started a
+        /// second time) and the same guard closes Samsung's Home behind it. Nothing else of a Home press: no claim, no debounce stamp.
+        /// </summary>
+        private static void OpenAtPowerOn()
+        {
+            _perfWhy = "fifo-open";
+            if (_homeLaunch == null)
+            {
+                ClosePad();
+                if (!DockActive) ProbeBegin("fifo open");
+                ShowDock();
+                ProbeHandlerDone();
+                return;
+            }
+            try { Log("power-on open " + _homeLaunch.AppId + " rc=" + Libc.system(HomeLaunch.Command(_homeLaunch.AppId))); }
+            catch (Exception ex) { Log("power-on open failed: " + ex.Message); LaunchApp(_homeLaunch); }
+            ArmGuard();
         }
 
         /// <summary>

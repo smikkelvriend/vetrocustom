@@ -1,0 +1,276 @@
+'use strict';
+// SM-8 Dock supervisor: Open at power-on. Off by default; with it on the launcher (the Vetro launcher, or the custom launcher's
+// app) is opened once per boot_id and once per wake cycle, only while tv-viewer on the TV input or Samsung's Home is in front.
+// The script that decides on the TV is also run here in a real shell, against fake vconftool answers.
+const assert = require('assert').strict, fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
+const dockMod = require('../service/dock.js');
+const {Dock} = dockMod;
+
+const BOOT_A = '0d5f2c1e-1111-4222-8333-944455556666', BOOT_B = '7a7a7a7a-2222-4333-8444-955566667777';
+
+// A TV that answers the launcher's commands. `answer` is what the power-on script says (opened, skip:..., wait:...).
+function fixture(extra) {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-poweron-'));
+    const dir = path.join(tmp, 'dock');
+    fs.mkdirSync(path.join(dir, 'res'), {recursive: true});
+    fs.writeFileSync(path.join(dir, 'tvlauncher-dotnet.dll'), 'x');
+    fs.writeFileSync(path.join(dir, 'res', 'glass_tile.png'), 'x');
+    const tv = {clock: 1000000, uptime: 100, answer: 'opened', powerOn: 0, opened: 0, showScripts: 0, boot: BOOT_A, homeKeys: 'db/appfw/home_appid|com.samsung.tv.csfs'};
+    const execute = async cmd => {
+        if (cmd.startsWith('p=; [ -r ')) return {exit_code: 0, stdout: 'dock=4242\n'};
+        if (/^echo "db\/appfw\/home_appid\|/.test(cmd)) return {exit_code: 0, stdout: tv.homeKeys + '\n'};
+        const script = /^echo \S+ \| base64 -d \| sh$/.test(cmd) ? Buffer.from(cmd.split(' ')[1], 'base64').toString() : cmd;
+        if (script.includes('echo "dock=')) return {exit_code: 0, stdout: 'dock=4242\nhome=0\nlog:\n'};
+        if (script.includes('get_root_app') && script.includes('echo open >&3')) { tv.powerOn++; if (tv.answer === 'opened') tv.opened++; return {exit_code: 0, stdout: tv.answer + '\n'}; }
+        if (script.includes('get_root_app') && script.includes('echo show >&3')) { tv.showScripts++; return {exit_code: 0, stdout: ''}; }
+        return {exit_code: 0, stdout: ''};
+    };
+    const stateFile = path.join(tmp, 'state.json');
+    const make = more => new Dock(Object.assign({execute, dir, stateFile, appsFile: path.join(tmp, 'apps.tsv'), customAppsFile: path.join(tmp, 'custom.tsv'),
+        appCheck: async id => ({ok: true, label: id}), home: {restore: async () => {}},
+        sleep: async ms => { tv.clock += ms; }, now: () => tv.clock, uptime: () => tv.uptime, bootId: () => tv.boot, serviceStart: 20}, extra, more));
+    return {tv, tmp, stateFile, make, dock: make()};
+}
+const write = (f, state) => fs.writeFileSync(f.stateFile, JSON.stringify(state));
+
+// The decision script in a real shell: fake vconftool / get_root_app, a real fifo and a live pid.
+function runScript(answers, opts) {
+    opts = opts || {};
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-poweron-sh-'));
+    const bin = path.join(tmp, 'bin'); fs.mkdirSync(bin);
+    const lines = Object.keys(answers).map(k => '  ' + k + ') echo "' + k + ', value = ' + answers[k] + '" ;;').join('\n');
+    fs.writeFileSync(path.join(bin, 'vconftool'), '#!/bin/sh\n[ "$1" = get ] || exit 1\ncase "$2" in\n' + lines + '\n  *) exit 1 ;;\nesac\n', {mode: 0o755});
+    const rootApp = path.join(tmp, 'get_root_app'), pidFile = path.join(tmp, 'tvlauncher.pid'), fifo = path.join(tmp, 'tvlauncher.fifo');
+    if (opts.rootApp !== false) fs.writeFileSync(rootApp, '');
+    let fd = null;
+    if (opts.launcher !== false) {
+        fs.writeFileSync(pidFile, String(process.pid));
+        cp.execFileSync('mkfifo', [fifo]);
+        fd = fs.openSync(fifo, fs.constants.O_RDWR | fs.constants.O_NONBLOCK);   // holds the fifo open, so what the script writes stays readable
+    }
+    const script = dockMod.powerOnScript().split('/usr/bin/get_root_app').join(rootApp).split('/home/owner/tvlauncher.pid').join(pidFile).split('/home/owner/tvlauncher.fifo').join(fifo);
+    const out = cp.execFileSync('sh', ['-c', script], {env: {PATH: bin + ':/usr/bin:/bin'}}).toString().trim();
+    let sent = '';
+    if (fd !== null) { const buf = Buffer.alloc(64); try { sent = buf.slice(0, fs.readSync(fd, buf, 0, 64, null)).toString(); } catch (e) { sent = ''; } fs.closeSync(fd); }
+    return {out, sent};
+}
+
+(async function () {
+    // 1. the script on the TV: what it opens over, and what it leaves alone
+    const tvInput = {'memory/window_system/screensaver_on_off': 'False (bool)', 'memory/pm/state': '1 (int)',
+        'memory/appfw/current_fullscreen_appid': 'org.tizen.tv-viewer (string)', 'memory/system/source_type': '0 (int)'};
+    let r = runScript(tvInput);
+    assert.equal(r.out, 'opened', 'Live TV on the TV input: opened');
+    assert.equal(r.sent, 'open\n', 'exactly one "open" line reaches the launcher');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'com.samsung.tv.csfs (string)'})).out, 'opened', 'Samsung Home in front: opened');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'com.samsung.tv.home.media (string)'})).out, 'opened', "Samsung Home's media hub in front: opened");
+    r = runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'org.tizen.netflix-app (string)'}));
+    assert.deepEqual(r, {out: 'skip:app', sent: ''}, 'another app in front: nothing is sent');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'Arn0Lnchr0.Launcher (string)'})).out, 'skip:app', 'the launcher app already in front: not again');
+    r = runScript(Object.assign({}, tvInput, {'memory/window_system/screensaver_on_off': 'True (bool)'}));
+    assert.deepEqual(r, {out: 'skip:screensaver', sent: ''}, 'never over the screensaver');
+    r = runScript(Object.assign({}, tvInput, {'memory/system/source_type': '13 (int)'}));
+    assert.deepEqual(r, {out: 'skip:input', sent: ''}, 'HDMI 1 in front (maybe switched on by HDMI-CEC): not opened');
+    const noSource = Object.assign({}, tvInput); delete noSource['memory/system/source_type'];
+    assert.equal(runScript(noSource).out, 'skip:input', 'an input that cannot be read counts as not the TV input');
+    assert.equal(runScript(tvInput, {rootApp: false}).out, 'skip:firmware', 'no get_root_app (2021 firmware): not opened');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/pm/state': '3 (int)'})).out, 'wait:screen', 'picture still off: asked again later');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': ' (string)'})).out, 'wait:front', 'nothing in front yet: asked again later');
+    assert.equal(runScript(tvInput, {launcher: false}).out, 'wait:launcher', 'no launcher fifo yet: asked again later');
+
+    // 1b. Arn0 Launcher (and the Arn0+ fork, same id) can be the custom launcher: a user-installed app with a launcher entry
+    const arn0Row = {appId: 'Arn0Lnchr0.Launcher', name: 'Arn0 Launcher', system: false, removable: true, show: true, disabled: false};
+    assert.equal(dockMod.customCandidate(arn0Row), true, 'Arn0Lnchr0.Launcher passes customCandidate');
+    assert.deepEqual(dockMod.customAppCheck([arn0Row], 'Arn0Lnchr0.Launcher', true), {ok: true, label: 'Arn0 Launcher'});
+
+    // 2. the setting: off by default, bounded, read back, survives a restart, corrupt and stale files read as off
+    let f = fixture();
+    assert.equal(f.dock.readState().openAtPowerOn, false, 'no state file: off');
+    await assert.rejects(f.dock.setOpenAtPowerOn('yes'), /Invalid value/);
+    await assert.rejects(f.dock.setOpenAtPowerOn(1), /Invalid value/);
+    assert.equal(fs.existsSync(f.stateFile), false, 'a refused value writes nothing');
+    assert.equal((await f.dock.setOpenAtPowerOn(true)).openAtPowerOn, true, 'status reads it back');
+    assert.equal(f.make().readState().openAtPowerOn, true, 'survives a service restart');
+    fs.writeFileSync(f.stateFile, '{"openAtPowerOn": tru');
+    assert.equal(f.make().readState().openAtPowerOn, false, 'a corrupt file reads as off');
+    await assert.rejects(f.make().setOpenAtPowerOn(true), /Cannot read launcher preferences/, 'a corrupt file is never overwritten by the switch');
+    for (const stale of ['true', 1, null, {}]) { write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: stale}); assert.equal(f.make().readState().openAtPowerOn, false, 'stale value ' + JSON.stringify(stale) + ' reads as off'); }
+    write(f, {openAtPowerOn: true, powerOnBoot: 'x; reboot'});
+    assert.equal(f.make().readState().powerOnBoot, null, 'a stale boot id is dropped');
+    write(f, {enabled: true, fixTizenTube: true});
+    await f.make().setOpenAtPowerOn(true);
+    assert.equal(JSON.parse(fs.readFileSync(f.stateFile, 'utf8')).fixTizenTube, true, 'the other choices are kept');
+    assert.ok(!fs.readdirSync(f.tmp).some(n => n.endsWith('.tmp')), 'written atomically, no temp file left');
+
+    // 3. option off: nothing changes (no command at boot or at wake, in either mode)
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher'});
+    let d = f.make();
+    await d.supervise(true); await d.supervise(true);
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake(); await d.supervise(true);
+    assert.equal(f.tv.powerOn, 0, 'custom mode, option off: never asked');
+    write(f, {enabled: true});
+    d = f.make({serviceStart: 30, uptime: () => 180});
+    await d.supervise(true);
+    assert.equal(f.tv.powerOn, 0, 'Vetro mode, option off: the new script never runs');
+    assert.equal(f.tv.showScripts, 1, 'Vetro mode, option off: #206 runs as before, once');
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake(); await d.supervise(true);
+    assert.equal(f.tv.powerOn, 0, 'Vetro mode, option off: no open after standby');
+
+    // 4. cold boot, custom mode: once per boot_id, also across a service restart in the same boot
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true});
+    d = f.make();
+    assert.equal(await d.supervise(true), 'running');
+    assert.equal(f.tv.opened, 1, 'cold boot: opened once');
+    await d.supervise(true); await d.supervise(true);
+    assert.equal(f.tv.powerOn, 1, 'not asked again in this run');
+    assert.equal(d.readState().powerOnBoot, BOOT_A, 'the boot is remembered');
+    await f.make({serviceStart: 120}).supervise(true);
+    assert.equal(f.tv.powerOn, 1, 'a service restart in the same boot does not open again');
+    f.tv.boot = BOOT_B; f.tv.uptime = 90;
+    await f.make().supervise(true);
+    assert.equal(f.tv.opened, 2, 'the next boot opens again');
+    assert.equal((await d.status()).powerOnLast.result, 'opened');
+    assert.equal(f.tv.showScripts, 0, 'custom mode never sends #206 "show"');
+
+    // 5. cold boot: outside the window, after a later service start, without a boot id, and when the TV says no
+    f = fixture({uptime: () => dockMod.POWER_ON_WINDOW_S + 1});
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true});
+    await f.make().supervise(true);
+    await f.make({serviceStart: 400, uptime: () => 410}).supervise(true);
+    await f.make({bootId: () => null}).supervise(true);
+    assert.equal(f.tv.powerOn, 0, 'outside the window, a later service start, no boot id: never asked');
+    for (const answer of ['skip:app', 'skip:screensaver', 'skip:input', 'skip:firmware']) {
+        f = fixture(); f.tv.answer = answer;
+        write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true});
+        d = f.make();
+        await d.supervise(true); await d.supervise(true); await d.supervise(true);
+        assert.equal(f.tv.powerOn, 1, answer + ': asked once, never again this boot');
+        assert.equal(f.tv.opened, 0);
+        assert.equal(d.status && (await d.status()).powerOnLast.result, answer);
+    }
+    f = fixture(); f.tv.answer = 'wait:screen';
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true});
+    d = f.make();
+    await d.supervise(true); await d.supervise(true);
+    f.tv.answer = 'opened'; await d.supervise(true); await d.supervise(true);
+    assert.equal(f.tv.powerOn, 3, 'wait:* is asked again at the next round, until it opened');
+    assert.equal(f.tv.opened, 1, 'and opens once');
+
+    // 6. wake from standby: once per cycle, in both modes; an agent relaunch while the TV is on is not a wake
+    for (const mode of [{customApp: 'Arn0Lnchr0.Launcher'}, {enabled: true}]) {
+        f = fixture();
+        write(f, Object.assign({openAtPowerOn: true, powerOnBoot: BOOT_A}, mode));
+        d = f.make({serviceStart: 20, uptime: () => 5000});
+        await d.supervise(true);
+        assert.equal(f.tv.powerOn, 0, 'no wake yet: nothing');
+        d.noteAgentDown(); f.tv.clock += 5000; d.noteWake(); await d.supervise(true);
+        assert.equal(f.tv.powerOn, 0, 'agent back after 5 s (a relaunch, the TV stayed on): not a wake');
+        d.noteAgentDown(); f.tv.clock += dockMod.WAKE_MIN_DOWN_MS + 1000; d.noteWake(); await d.supervise(true);
+        assert.equal(f.tv.opened, 1, 'wake after standby: opened (' + Object.keys(mode)[0] + ')');
+        await d.supervise(true); await d.supervise(true);
+        assert.equal(f.tv.powerOn, 1, 'once per wake cycle');
+        f.tv.clock += 3 * 3600000; await d.supervise(true);
+        assert.equal(f.tv.opened, 2, 'the next wake (a missed supervision gap: the TV was suspended) opens again');
+        await d.supervise(true);
+        assert.equal(f.tv.powerOn, 2, 'and only once');
+    }
+    // the window after a wake: tries while the TV settles, then gives up
+    f = fixture(); f.tv.answer = 'wait:front';
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake();
+    for (let t = 0; t <= dockMod.WAKE_OPEN_WINDOW_MS; t += 30000) { await d.supervise(true); f.tv.clock += 30000; }   // rounds as the supervision makes them
+    const asked = f.tv.powerOn;
+    assert.ok(asked >= 4, 'asked at each round while the TV settles');
+    f.tv.answer = 'opened'; await d.supervise(true);
+    assert.equal(f.tv.powerOn, asked, 'not asked after the window');
+    assert.equal(f.tv.opened, 0, 'past the window after the wake: not opened any more');
+    assert.equal((await d.status()).powerOnLast.result, 'expired');
+    // a wake decided against (an app in front) is not tried again
+    f = fixture(); f.tv.answer = 'skip:app';
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake();
+    await d.supervise(true); f.tv.answer = 'opened'; await d.supervise(true);
+    assert.deepEqual([f.tv.powerOn, f.tv.opened], [1, 0], 'skip:app ends the wake cycle');
+
+    // 7. after giveUpCustom, disableCustom, disable and Restore the option does nothing and leaves nothing behind
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake();
+    await d.giveUpCustom('test');
+    assert.equal(d.wakeOpen, null, 'giveUpCustom: no wake cycle left');
+    assert.equal(d.readState().powerOnBoot, null, 'giveUpCustom: no boot id left');
+    assert.equal(d.readState().customApp, null);
+    await d.openAtPowerOn(d.readState()); await d.supervise(true);
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake(); await d.openAtPowerOn(d.readState());
+    assert.equal(f.tv.powerOn, 0, 'with no launcher mode the option does nothing');
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake();
+    await d.disableCustom();
+    assert.deepEqual([d.wakeOpen, d.readState().powerOnBoot], [null, null], 'disableCustom: nothing left');
+    write(f, {enabled: true, openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    d.noteAgentDown(); f.tv.clock += 60000; d.noteWake();
+    await d.disable();
+    assert.deepEqual([d.wakeOpen, d.readState().powerOnBoot], [null, null], 'disable: nothing left');
+    write(f, {openAtPowerOn: true, powerOnBoot: BOOT_A, fixTizenTube: true});
+    d = f.make();
+    d.resetPowerOn();
+    assert.deepEqual([d.readState().openAtPowerOn, d.readState().powerOnBoot, d.readState().fixTizenTube], [false, null, true], 'Restore: back to off, the rest untouched');
+    assert.equal(f.make().readState().openAtPowerOn, false, 'Restore survives a restart');
+
+    // 8. Restore the TV: the launcher item is flagged by the option alone, and its step turns the option off
+    const restoreSrc = fs.readFileSync(path.join(__dirname, '..', 'service', 'restore.js'), 'utf8');
+    assert.ok(/dock\.value\.openAtPowerOn === true/.test(restoreSrc), 'Restore lists the launcher while Open at power-on is on');
+    assert.ok(/resetPowerOn\(\)/.test(restoreSrc), 'Restore turns Open at power-on off');
+
+    // 9. the other Home helper (Arn0's): read, never written, and reported
+    assert.deepEqual(dockMod.parseHomeKeys('db/appfw/home_appid|com.samsung.tv.csfs\ndb/appfw/startup_appid|com.samsung.tv.csfs\ndb/appfw/booting_appid_backup|'), {foreign: [], arn0: false});
+    assert.deepEqual(dockMod.parseHomeKeys('db/appfw/home_appid|Arn0Lnchr0.Launcher\ndb/appfw/startup_appid|com.samsung.tv.csfs'), {foreign: [{key: 'db/appfw/home_appid', appId: 'Arn0Lnchr0.Launcher'}], arn0: true});
+    assert.equal(dockMod.parseHomeKeys(''), null, 'nothing read: unknown, not "no helper"');
+    assert.deepEqual(dockMod.parseHomeKeys('db/appfw/home_appid|$(reboot)').foreign, [], 'a value that is not an app id is ignored');
+    f = fixture(); f.tv.homeKeys = 'db/appfw/home_appid|Arn0Lnchr0.Launcher';
+    const seen = [];
+    d = f.make({execute: async cmd => { seen.push(cmd); return {exit_code: 0, stdout: f.tv.homeKeys + '\n'}; }});
+    assert.equal((await d.homeHelper()).arn0, true);
+    await d.homeHelper();
+    assert.equal(seen.length, 1, 'read once a minute at most');
+    assert.ok(!/vconftool set|buxton2ctl set|vconf_set/.test(seen.join('\n')), 'never writes a key');
+    assert.ok(/vconftool get db\/appfw\/home_appid/.test(seen[0]) && /startup_appid/.test(seen[0]) && /booting_appid_backup/.test(seen[0]), 'reads the three keys');
+
+    // 10. the launcher plugin: the action, and the agent going away starts a wake cycle
+    const plMod = require('../service/plugin-launcher.js');
+    let agentUp = true, tickFn = null; const calls = [];
+    const stub = {changes: 0, installed: () => true, readState: () => ({enabled: true}), noteWake(how) { calls.push('wake'); }, noteAgentDown() { calls.push('down'); },
+        supervise: async () => 'running', setOpenAtPowerOn: async on => ({openAtPowerOn: on})};
+    const pl = plMod.definition(stub, {timers: {setInterval: fn => { tickFn = fn; return {}; }, clearInterval() {}}}).create({vetro: {agentConnected: () => agentUp,
+        json: (res, b, c) => { res.code = c || 200; res.body = b; }, readJson: (req, res, cb) => cb(req.body)}});
+    pl.start();
+    tickFn(); agentUp = false; tickFn(); tickFn(); agentUp = true; tickFn();
+    assert.deepEqual(calls, ['down', 'wake'], 'one down, then one wake');
+    const res = {};
+    pl.route({method: 'POST', url: '/plugins/launcher/api/action', body: {action: 'openAtPowerOn', on: true}}, res, 'action');
+    await new Promise(r => setImmediate(r));
+    assert.deepEqual(res, {code: 200, body: {openAtPowerOn: true}});
+
+    // 11. diagnostic report and settings file
+    const report = require('../service/diagnostic-report.js');
+    const backup = require('../service/settings-backup.js');
+    const backupSrc = fs.readFileSync(path.join(__dirname, '..', 'service', 'settings-backup.js'), 'utf8');
+    assert.ok(/'openAtPowerOn'\]/.test(backupSrc), 'settings file carries the switch');
+    const reportSrc = fs.readFileSync(path.join(__dirname, '..', 'service', 'diagnostic-report.js'), 'utf8');
+    assert.ok(/'customHomeDisabled','openAtPowerOn'\]/.test(reportSrc) && /powerOnLast/.test(reportSrc), 'diagnostic flags carry the switch and the last result');
+    void report; void backup;
+
+    // 12. the dashboard: one switch, on the tab of the mode that is on
+    const html = require('../service/dashboard.js')();
+    assert.ok(html.includes('data-dock-power-on') && html.includes('Open at power-on'), 'dashboard has the switch');
+    assert.ok(html.includes("setDock('openAtPowerOn'"), 'the switch posts the action');
+
+    console.log('PASS dock power-on: off by default, once per boot and per wake, never over an app, the screensaver or HDMI, nothing left after the mode ends');
+})().catch(e => { console.log('FAIL ' + (e.stack || e)); process.exitCode = 1; });

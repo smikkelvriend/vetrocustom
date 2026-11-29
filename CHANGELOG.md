@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Launcher
+
+- **Open at power-on** (Launcher page, off by default). With it on, the launcher opens by itself once when the TV comes on, so you don't have to press Home first: in custom launcher mode after a restart (once per boot) and in both modes after standby (once per wake). It uses the Home press's own way to open the app (`app_launcher -e`, which brings an app the TV already prelaunched to the front) and the same guard that closes Samsung's Home. It opens only while Live TV on the TV input or Samsung's Home is on screen: never over an app or the screensaver, and not on an HDMI input, where a console or set-top box may have switched the TV on through HDMI-CEC. Not on 2021 firmware (no `get_root_app`), as for the Vetro launcher at power-on (#206), which is unchanged. Turning the launcher off, the custom launcher giving up, and Restore the TV leave nothing of it behind; Restore turns it off. This covers the request for an app on screen at power-on ([#127](https://github.com/andrearicci93/vetro/issues/127)) for the custom launcher. The launcher DLL is rebuilt for its new fifo word `open`. Unit tests and the decision script in a shell only, not yet tried on a TV.
+- **A warning when another tool steers Home.** When the TV's own Home or first-app keys (`db/appfw/home_appid`, `startup_appid`, `booting_appid_backup`) name an app that is not Samsung's, such as Arn0 Launcher's optional Home helper, the Launcher page says so: with a Vetro launcher on as well, both steer the Home key and the first screen. Vetro only reads these keys. Not yet tried on a TV.
+
 ## 0.7.3 — 2026-11-28
 
 ### Launcher

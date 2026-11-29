@@ -133,6 +133,14 @@ namespace Launcher.Tests
                 T.True(refused, "an id with shell characters never reaches the command line");
             });
 
+            T.Run("custom launcher mode: Arn0 Launcher's id is a Home target, and open at power-on uses the Home press's command", () =>
+            {
+                AppEntry arn0 = HomeLaunch.Parse("Arn0Lnchr0.Launcher");
+                T.True(arn0 != null, "Arn0Lnchr0.Launcher accepted");
+                // app_launcher -e resumes an app the TV prelaunched (config.xml prelaunch.support) instead of starting a second one.
+                T.Eq(HomeLaunch.Command(arn0.AppId), "( /usr/bin/app_launcher -e Arn0Lnchr0.Launcher || /usr/bin/app_launcher -s Arn0Lnchr0.Launcher ) >/dev/null 2>&1 &", "the same detached -e / -s command as a Home press");
+            });
+
             T.Run("Samsung Home: csfs, with Samsung's Home-key bundle on root-app firmware; the component package is never launched", () =>
             {
                 string dir = Path.Combine(Path.GetTempPath(), "vetro-launch-" + Guid.NewGuid().ToString("N"));

@@ -70,6 +70,7 @@ function definition(dock, options) {
                     if (hadAgent && typeof dock.noteWake === 'function') dock.noteWake();
                     hadAgent = true;
                 }
+                if (!up && agentWas && typeof dock.noteAgentDown === 'function') dock.noteAgentDown();
                 agentWas = up;
                 if (edge || dock.changes !== seenChanges) { seenChanges = dock.changes; streak = 0; }
                 if (edge || ++ticks >= roundTicks(streak)) {
@@ -98,6 +99,7 @@ function definition(dock, options) {
                 if (p.action === 'fixTizenTube') return dock.setFixTizenTube(p.on);
                 if (p.action === 'noMotion') return dock.setNoMotion(p.on);
                 if (p.action === 'closeIdleHome') return dock.setCloseIdleHome(p.on);
+                if (p.action === 'openAtPowerOn') return dock.setOpenAtPowerOn(p.on);
                 if (p.action === 'volumePill') return dock.setVolumePill(p.on);
                 if (p.action === 'volumeEdge') return dock.setVolumeEdge(p.edge);
                 if (p.action === 'numberPad') return dock.setNumberPad(p.on);

@@ -58,6 +58,8 @@ function searchDays(date, now) {
 }
 // Which Home stores the TV has (see dock-catalog.js), yes/no only: the row's source on Tizen 10 was not known from the first exports.
 function homeStores(o) { return o && typeof o === 'object' ? flags(o, ['csfsCache', 'mediaCache', 'mainhub', 'mainhubCache', 'mainhubDb']) : null; }
+// Open at power-on: what the last attempt saw (dock.js powerOnScript); anything else is reported as unknown.
+var POWER_ON_RESULTS = ['opened', 'skip:firmware', 'skip:screensaver', 'skip:app', 'skip:input', 'skip:bootid', 'wait:screen', 'wait:front', 'wait:launcher', 'wait:error', 'expired'];
 function flags(o, keys) { var out={}; keys.forEach(function(k){out[k]=boolean((o||{})[k]);});return out; }
 function hash(v) { return typeof v === 'string' && HASH_RE.test(v) ? v : null; }
 // Samsung's own description of a component: plain words only; anything that looks like an address, URL or path is refused.
@@ -205,10 +207,12 @@ var projectors = {
     launcher:function(d){return Object.assign({entryCount:Array.isArray(d.entries)?d.entries.length:null,inputCount:Array.isArray(d.inputs)?d.inputs.length:null,inputTypes:inputTypes(d.inputs),monitorInputLayout:Array.isArray(d.inputs)?inputTypes(d.inputs).indexOf(41)>=0:null,
         appCount:numeric((d.apps||{}).count),rowFrom:choice((d.apps||{}).rowFrom,['csfs','media']),homeStores:homeStores((d.apps||{}).homeStores),skippedCount:Array.isArray((d.apps||{}).skipped)?d.apps.skipped.length:null,failures:numeric(d.failures),hasError:boolean(d.hasError),
         tizenTubeTile:Array.isArray(d.entries)?d.entries.some(function(e){return LAUNCHER_RE.test(String(e.appId));}):null},
-        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','autorunSwitchedOff','customHomeDisabled']),
+        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','autorunSwitchedOff','customHomeDisabled','openAtPowerOn']),
+        {powerOnLast:d.powerOnLast&&typeof d.powerOnLast==='object'?{kind:choice(d.powerOnLast.kind,['boot','wake']),result:choice(d.powerOnLast.result,POWER_ON_RESULTS),agoSeconds:numeric(d.powerOnLast.agoSeconds)}:null,
+         homeHelper:d.homeHelper&&typeof d.homeHelper==='object'?{foreignCount:Array.isArray(d.homeHelper.foreign)?d.homeHelper.foreign.length:null,arn0:boolean(d.homeHelper.arn0)}:null},
         {mode:['off','vetro','custom'].indexOf(d.mode)>=0?d.mode:null,customApp:boolean(!!d.customApp),volumeBar:boolean(d.volumePill),numberPad:boolean(d.numberPad),
          cardCount:Array.isArray(d.cards)?d.cards.length:null,homePictureClears:numeric(d.homePictureClears),homePictureAgoSeconds:numeric(d.homePictureAgoSeconds),appStore:choice(d.appStore,['samsung','tvstore']),events:dockEvents(d.keyLog),
-         bootTimeline:d.bootTimeline&&typeof d.bootTimeline==='object'?numbers(d.bootTimeline,['serviceStart','agentSeen','shownAtPowerOn']):null,
+         bootTimeline:d.bootTimeline&&typeof d.bootTimeline==='object'?numbers(d.bootTimeline,['serviceStart','agentSeen','shownAtPowerOn','openedAtPowerOn','openedAtWake']):null,
          openings:dockOpenings(d.openLog)});},
     // Vetro TV Tuner: states and counts only. The error text and the log tail stay out. `prerequisites` says which of the four things
     // the tuner needs exist on this TV (the firmware's dotnet, Samsung's TV client, tvs-daemon, Samsung's live TV app) and `clientVersions`

@@ -133,7 +133,7 @@ Restore.prototype.plan = function () {
         function flag(item, on, count) { if (item.state === 'clean' && on) item.state = 'changed'; if (count != null) item.count = count; }
 
         var it = add('launcher', 'Launcher', 'Switches the Vetro launcher or the custom launcher off, so Samsung’s Home is back, and puts Autorun Smart Hub back as it was.', dock);
-        if (!dock.error) flag(it, dock.value.enabled === true || dock.value.autorunWas != null || !!dock.value.customApp);
+        if (!dock.error) flag(it, dock.value.enabled === true || dock.value.autorunWas != null || !!dock.value.customApp || dock.value.openAtPowerOn === true);
 
         if (d.tuner) {
             it = add('tuner', 'Vetro TV Tuner', 'Switches Vetro TV Tuner off, so Samsung\u2019s own tuner is on screen again. Samsung\u2019s tuner app was never changed.', x[15]);
@@ -251,8 +251,10 @@ Restore.prototype.run = function () {
         var order = [
             ['launcher', function () {
                 // The custom launcher leaves Samsung's Home to the Quick settings groups step below: this run owns the app change lock.
-                if (d.dock.readState().customApp) return d.dock.disableCustom({keepHome: true}).then(function () { return 'Custom launcher off; Samsung’s Home comes back with the groups below.'; });
-                return d.dock.disable().then(function () { return 'Launcher off; Samsung’s Home is back.'; });
+                // Open at power-on goes back to off (its default) after the launcher itself, so nothing of it is left.
+                function powerOnOff(message) { if (typeof d.dock.resetPowerOn === 'function') d.dock.resetPowerOn(); return message; }
+                if (d.dock.readState().customApp) return d.dock.disableCustom({keepHome: true}).then(function () { return powerOnOff('Custom launcher off; Samsung’s Home comes back with the groups below.'); });
+                return d.dock.disable().then(function () { return powerOnOff('Launcher off; Samsung’s Home is back.'); });
             }],
             ['tuner', function () { return d.tuner.disable().then(function () { return 'Tuner off; Samsung\u2019s tuner is on screen again.'; }); }],
             ['plugins', function () {
