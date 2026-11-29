@@ -1,6 +1,6 @@
 # Dashboard and API sign-in
 
-**Pairing is automatic by default.** It switches on by itself the first time the Vetro app on the TV is seen (a request from the TV with the page's opaque `Origin`), because that proves the TV can show the code. Until then, and on a TV whose page is never recognised (Q8F, Tizen 9, firmware 1300.9, where the first 0.5.0 release locked everyone out because the code could never appear), the service behaves like Vetro 0.3.5: any device on your home network can use the dashboard and API, including root commands, without a code. The dashboard says so while it waits. You can also choose yourself in Quick settings → Developer settings → Pairing (see [Require pairing](#require-pairing)). The first 0.5.0 release had pairing always on; 0.5.0 was republished with the automatic mode.
+**Pairing is automatic by default.** It switches on by itself the first time the Vetro app on the TV is seen (a request from the TV with the page's opaque `Origin`), because that proves the TV can show the code. Until then, and on a TV whose page is never recognised (Q8F, Tizen 9, firmware 1300.9, where the first 0.5.0 release locked everyone out because the code could never appear), the service behaves like Vetro 0.3.5: any device on your home network can use the dashboard and API, including root commands, without a code. The dashboard says so while it waits. You can also choose yourself in System & maintenance → Pairing (see [Require pairing](#require-pairing)). The first 0.5.0 release had pairing always on; 0.5.0 was republished with the automatic mode.
 
 With pairing on, Vetro's routes can run commands as root, so the service only answers devices that have paired with the TV. Apps on the TV itself (requests from loopback, any `127.x` address or the TV's own address, with an opaque or missing `Origin`, such as the Vetro widget) need no setup. App-only mode (`npm start` on a computer, no TV adapter) has no device operations and stays open.
 
@@ -50,8 +50,8 @@ Traffic is still plain HTTP: a device that can watch your LAN traffic could copy
 
 ## Require pairing
 
-Quick settings → Developer settings → Pairing has a **Require pairing** switch. By default the mode is **automatic**: off until the Vetro app
-on the TV has been seen, then on. While pairing is not on, a warning in Developer settings says that anyone on the home
+System & maintenance → Pairing has a **Require pairing** switch. By default the mode is **automatic**: off until the Vetro app
+on the TV has been seen, then on. While pairing is not on, a warning in System & maintenance says that anyone on the home
 network can use the dashboard and API, including root commands, without a code. Choosing On or Off replaces
 the automatic mode.
 

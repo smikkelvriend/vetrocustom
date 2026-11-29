@@ -39,12 +39,12 @@ vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sandbox);
  sandbox.sdbData={available:true,enabled:false,active:false,port:26201};sandbox.sdbError=null;sandbox.renderSdbAccess();
  assert.match(el('quickSdb').innerHTML,/Allow SDB from the local network/);
  const toggles=[];sandbox.setSdbAccess=on=>toggles.push(on);
- const checkbox={dataset:{sdbAccess:''},checked:true};el('quick').onchange({target:checkbox});
+ const checkbox={dataset:{sdbAccess:''},checked:true};el('q-system').onchange({target:checkbox});
  assert.equal(checkbox.checked,false);assert.equal(toggles.length,0,'enable requires in-page confirmation');
  assert.match(el('quickSdb').innerHTML,/data-sdb-confirm/);
- el('quick').onclick({target:{dataset:{sdbConfirm:''}}});assert.equal(toggles[0],true);
- el('quick').onclick({target:{dataset:{sdbCancel:''}}});assert.equal(sandbox.sdbConfirm,false);
- el('quick').onchange({target:{dataset:{sdbAccess:''},checked:false}});assert.equal(toggles[1],false,'off is immediate');
+ el('q-system').onclick({target:{dataset:{sdbConfirm:''}}});assert.equal(toggles[0],true);
+ el('q-system').onclick({target:{dataset:{sdbCancel:''}}});assert.equal(sandbox.sdbConfirm,false);
+ el('q-system').onchange({target:{dataset:{sdbAccess:''},checked:false}});assert.equal(toggles[1],false,'off is immediate');
  // Pairing is off by default: the page says plainly that anyone on the home network can use the commands.
  sandbox.pairingData={enabled:false,disabled:true,paired:false};sandbox.pairingError=null;sandbox.renderPairingMode();
  assert.match(el('quickPairing').innerHTML,/Pairing is off\. Anyone on your home network can use the dashboard and API, including root commands/);
@@ -58,22 +58,22 @@ vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sandbox);
  sandbox.pairingData={enabled:false,disabled:true,paired:false};sandbox.renderPairingMode();
  const modes=[];sandbox.setPairingMode=on=>modes.push(on);
  // Turning it on from an unpaired browser: pair this browser first, with a code on the TV.
- const pairingCheckbox={dataset:{pairingEnabled:''},checked:true};el('quick').onchange({target:pairingCheckbox});
+ const pairingCheckbox={dataset:{pairingEnabled:''},checked:true};el('q-system').onchange({target:pairingCheckbox});
  assert.equal(pairingCheckbox.checked,false);assert.equal(modes.length,0);
  assert.match(el('quickPairing').innerHTML,/Enter the 6-digit code shown on the TV/);assert.match(el('quickPairing').innerHTML,/data-pairing-start/);
  assert.doesNotMatch(el('quickPairing').innerHTML,/data-pairing-confirm/,'an unpaired browser cannot switch it on directly');
  sandbox.pairingStep={id:'x'};sandbox.renderPairingMode();assert.match(el('quickPairing').innerHTML,/id="pairingCode"[\s\S]*data-pairing-code/);
- el('quick').onclick({target:{dataset:{pairingCancel:''}}});assert.equal(sandbox.pairingConfirm,false);assert.equal(sandbox.pairingStep,null);
+ el('q-system').onclick({target:{dataset:{pairingCancel:''}}});assert.equal(sandbox.pairingConfirm,false);assert.equal(sandbox.pairingStep,null);
  // A paired browser confirms and switches it on.
- sandbox.pairingData={enabled:false,disabled:true,paired:true};el('quick').onchange({target:{dataset:{pairingEnabled:''},checked:true}});
+ sandbox.pairingData={enabled:false,disabled:true,paired:true};el('q-system').onchange({target:{dataset:{pairingEnabled:''},checked:true}});
  assert.match(el('quickPairing').innerHTML,/This browser is already paired/);
- el('quick').onclick({target:{dataset:{pairingConfirm:''}}});assert.equal(modes[0],true);
+ el('q-system').onclick({target:{dataset:{pairingConfirm:''}}});assert.equal(modes[0],true);
  // Turning it off asks first, with the warning.
  sandbox.pairingData={enabled:true,disabled:false,paired:true};sandbox.renderPairingMode();
  assert.match(el('quickPairing').innerHTML,/data-pairing-enabled checked/);assert.doesNotMatch(el('quickPairing').innerHTML,/Pairing is off\./);
- el('quick').onchange({target:{dataset:{pairingEnabled:''},checked:false}});assert.equal(modes.length,1);
+ el('q-system').onchange({target:{dataset:{pairingEnabled:''},checked:false}});assert.equal(modes.length,1);
  assert.match(el('quickPairing').innerHTML,/Turn pairing off\?[\s\S]*root commands/);
- el('quick').onclick({target:{dataset:{pairingConfirm:''}}});assert.equal(modes[1],false);
+ el('q-system').onclick({target:{dataset:{pairingConfirm:''}}});assert.equal(modes[1],false);
  sandbox.inventory=[{appId:'com.samsung.tv.csfs',packageId:'com.samsung.tv.csfs',disabled:false}];
  // Samsung Home lives in the Custom launcher tab of the Launcher page, locked while any launcher is on
  sandbox.dockData={installed:true,mode:'off',enabled:false,entries:[],inputs:[]};
@@ -82,11 +82,15 @@ vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sandbox);
  sandbox.launcherEnabled=false;sandbox.renderQuick();assert.doesNotMatch(el('dockCustom').innerHTML,/data-quick-toggle="samsung-home" disabled/);
  sandbox.inventory=[{appId:'hotel.app',packageId:'hotel',role:'unused',area:'commercial'}];sandbox.render();
  assert.doesNotMatch(el('roleFilters').innerHTML,/data-role="unused"/);assert.doesNotMatch(el('appGrid').innerHTML,/Not used at home|role-unused/);
- assert.equal(sandbox.quickTab,'general');
- const general=html.slice(html.indexOf('id="quickPanel-general"'),html.indexOf('id="quickPanel-privacy"'));
- const developer=html.slice(html.indexOf('id="quickPanel-developer"'),html.indexOf('<section id="dashboard"'));
- assert.match(general,/id="updateVersion"/);assert.match(general,/id="quickRestore"/);assert.match(general,/id="quickControl"><p class="section-note">Reading the TV…<\/p><\/div><div id="quickSdb">/,'SDB access sits in Essential settings');assert.doesNotMatch(general,/id="quickPairing"/);
- assert.match(developer,/id="quickPairing"/);assert.doesNotMatch(developer,/id="quickSdb"/);assert.doesNotMatch(developer,/id="quickStorage"|id="updateVersion"/);
+ // Part C (new layout): the old General and Developer tabs are split over System & maintenance (Updates and backup, Advanced) and
+ // Network & integrations (Advanced). This block checked the old tabs; it now checks the same containers at their new place.
+ assert.equal(sandbox.quickTab,'','nothing of Quick settings is read before one of its parts is opened');
+ const sec=id=>{const a=html.indexOf('<section id="'+id+'"');return html.slice(a,html.indexOf('\n',a))};
+ const system=sec('q-system'),advanced=sec('q-system-advanced'),network=sec('q-network');
+ assert.match(system,/id="updateVersion"/);assert.match(system,/id="quickBackup"/);assert.match(system,/id="quickPairing"/);assert.match(system,/id="downloadDiagnostics"/);assert.match(system,/id="autoUpdateCheck"/);
+ assert.doesNotMatch(system,/id="quickSdb"|id="quickRestore"|id="quickControl"|id="quickStorage"/);
+ assert.match(advanced,/id="quickControl"/);assert.match(advanced,/id="quickRestore"/);assert.match(advanced,/id="quickRemove"/);
+ assert.match(network,/id="quickSdb"/,'SDB access sits in Network & integrations, Advanced');
  assert.doesNotMatch(html.slice(html.indexOf('<section id="diagnostics"'),html.indexOf('<section id="plugins"')),/id="updateVersion"/);
  assert.match(sandbox.previewMarkup({entries:[]}),/slug=allapps/);assert.match(sandbox.previewMarkup({entries:[]}),/slug=samsunghome/);
  assert.match(sandbox.previewMarkup({entries:[],noMotion:true}),/lp-reduced/);

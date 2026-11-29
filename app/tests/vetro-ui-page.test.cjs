@@ -40,17 +40,20 @@ const tick = async (n) => { for (let i = 0; i < (n || 4); i++) await new Promise
 
 (async () => {
     await tick();
-    // One entry, four tabs; the old entries open their tab.
-    assert.match(html, /<button data-tab="vetroui"[^>]*>[\s\S]*?Vetro UI<span class="chip nav-count">Preview<\/span><\/button>/);
+    // Part C: Vetro UI's four views are parts of two groups (Launcher & Home: Launcher, Overview; Picture & sound: Live TV, On-screen
+    // displays); its own tab bar is hidden. The old entries still open their view. (The old check: one sidebar entry, Vetro UI.)
+    assert.match(html, /<div id="uiTabs" class="tabs" role="tablist" aria-label="Vetro UI" hidden>/);
     ['overview', 'launcher', 'tuner', 'osd'].forEach(t => assert.match(html, new RegExp('data-ui-tab="' + t + '"')));
     sandbox.switchPanel('osd'); await tick();
-    assert.equal(sandbox.currentPanel, 'vetroui'); assert.equal(sandbox.uiTab, 'osd');
+    assert.equal(sandbox.currentPanel, 'vetroui'); assert.equal(sandbox.uiTab, 'osd'); assert.equal(sandbox.currentGroup, 'picture-sound');
     assert.equal(el('uiPanel-osd').hidden, false); assert.equal(el('uiPanel-launcher').hidden, true);
 
-    // The overview: one switch per part, and how they work together.
+    // The overview: each part's state and the way to it, and how they work together. Part C: no switches here any more (each switch
+    // has one place: its own page); this checked that the overview had them.
     sandbox.showUiTab('overview'); sandbox.renderUi();
     let over = el('uiOverview').innerHTML;
-    ['data-ui-launcher', 'data-ui-tuner', 'data-ui-osd="volumePill"', 'data-ui-osd="numberPad"'].forEach(a => assert.ok(over.includes(a), 'overview switch: ' + a));
+    ['data-ui-launcher', 'data-ui-tuner', 'data-ui-osd=', 'data-ui-tasks', 'role="switch"'].forEach(a => assert.ok(!over.includes(a), 'no overview switch: ' + a));
+    ['data-ui-open="launcher"', 'data-ui-open="tuner"', 'data-ui-open="osd"'].forEach(a => assert.ok(over.includes(a), 'the way to the part: ' + a));
     assert.match(over, /The Home key opens the Vetro launcher/);
     assert.match(over, /drawn by the launcher/); assert.match(over, /which Vetro UI turns on for you/); assert.match(over, /Vetro UI comes first/);
     // The slideshow beside the switches: the launcher rising, the guide scrolling, the bar, the pad, the task manager.
@@ -180,10 +183,11 @@ const tick = async (n) => { for (let i = 0; i < (n || 4); i++) await new Promise
     assert.match(el('dockCards').innerHTML, /A shortcut of yours uses Key Down \(108\) opens org\.example\.down\. While the remote interception is on, the launcher never gets that key/);
     sandbox.dockData = Object.assign({}, sandbox.dockData, {enabled: false, mode: 'custom', customApp: 'org.example.app'}); sandbox.renderDock();
     assert.match(el('dockCards').innerHTML, /Only in the Vetro launcher/);
-    sandbox.uiRules = []; sandbox.dockData = Object.assign({}, dock, {taskManager: false, cards: []}); sandbox.renderUi();
-    assert.match(el('uiOverview').innerHTML, /data-ui-tasks/);
+    // Part C: the Control center's own on/off moved from the Overview to the head of its tab (it was checked on the Overview).
+    sandbox.uiRules = []; sandbox.dockData = Object.assign({}, dock, {taskManager: false, cards: []}); sandbox.renderDock();
+    assert.match(el('dockCards').innerHTML, /data-ui-tasks/);
     const sent = calls.length;
-    await el('uiOverview').onchange({target: {dataset: {uiTasks: ''}, checked: true}}); await tick(8);
+    await el('dock').onchange({target: {dataset: {uiTasks: ''}, checked: true}}); await tick(8);
     assert.deepEqual(calls.slice(sent).find(c => c.url === '/dock' && c.body).body, {action: 'cards', cards: Array.from(sandbox.rememberedCards())}, 'on brings back the cards that were chosen');
     sandbox.dockCards({cards: ['audio', 'tasks']});
     assert.deepEqual(Array.from(sandbox.rememberedCards()), ['audio', 'tasks'], 'the last choice is remembered, in its order');

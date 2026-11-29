@@ -40,7 +40,7 @@ const apps = [{appId: 'com.samsung.tv.acr-service-app', packageId: 'com.samsung.
   assert.match(tracking(t), /App list not read · Service unreachable/);
   assert.match(tracking(t), /data-apps-retry/);
   assert.doesNotMatch(tracking(t), /Reading apps…/);
-  t.el('quick').onclick({target: {closest: () => ({dataset: {appsRetry: ''}})}});
+  t.el('q-system').onclick({target: {closest: () => ({dataset: {appsRetry: ''}})}});
   await tick();
   assert.equal(t.calls.filter(u => u.startsWith('/apps')).length, 2, 'Retry reads the list again');
   assert.equal(t.calls.filter(u => u.startsWith('/apps'))[1], '/apps?refresh=1');

@@ -9,11 +9,10 @@ apps.push({appId:'com.samsung.tv.acr-service-app',packageId:'com.samsung.tv.acr-
  {appId:'org.tizen.pisa-control-service',packageId:'com.samsung.tv.pisa-service',name:'pisa control',disabled:false,area:'tracking',role:'tracking'},
  {appId:'com.samsung.tv.coba.adagent',packageId:'com.samsung.tv.coba.adagent',name:'coba-adagent',disabled:false,area:'tracking',role:'keep'},
  {appId:'org.tizen.multi-assistant-service',packageId:'org.tizen.multi-assistant-service',name:'hub',disabled:false,area:'voice',role:'optional'});
-// Quick settings are split in horizontal tabs, one panel each, with the usual tab semantics
-assert.match(html,/<div id="quickTabs" class="tabs" role="tablist" aria-label="Quick settings">/);
-const qtabs=[...html.matchAll(/data-quick-tab="(\w+)" aria-controls="quickPanel-(\w+)" aria-selected="(true|false)" tabindex="(0|-1)"/g)];
-assert.deepEqual(qtabs.map(m=>m[1]),['general','privacy','voice','memory','uninstall','experimental','developer'],'Uninstall comes right after Disable; Experimental before Developer settings');assert.ok(qtabs.every(m=>m[1]===m[2]),'each tab controls its own panel');
-assert.deepEqual(qtabs.map(m=>m[3]),['true'].concat(Array(qtabs.length-1).fill('false')),'one tab selected at a time');assert.deepEqual(qtabs.map(m=>m[4]),['0'].concat(Array(qtabs.length-1).fill('-1')),'roving tabindex');
+// Part C: the Quick settings tabs are gone; their cards sit in q-* sections, each one part of a group (dashboard-layout.js), and the
+// group's parts are the tabs (#groupTabs, drawn by renderGroupTabs). This checked the old tab bar.
+assert.doesNotMatch(html,/id="quickTabs"|data-quick-tab=|id="quickPanel-/,'no Quick settings tab bar any more');
+assert.match(html,/<div id="groupTabs" class="tabs" role="tablist" aria-label="Sections" hidden><\/div>/);
 ['quickTracking','quickVoice','quickMemory','quickKeep','quickStorage','quickControl','quickExperimental'].forEach(id=>assert.ok(html.includes('id="'+id+'"'),id+' is still rendered'));
 assert.ok(!html.includes('qtab-home')&&!html.includes('quickPanel-home')&&!html.includes('id="quickHome"'),'Quick settings has no Home tab any more');
 let restoreDone=false;
@@ -48,15 +47,18 @@ const sandbox={document:{getElementById:el,querySelectorAll:()=>[],querySelector
 vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sandbox);
 const tick=()=>new Promise(r=>setImmediate(r));
 (async()=>{await tick();await tick();
- assert.equal(sandbox.currentPanel,'quick','Quick settings is the first panel');
- // Each tab reads what it shows when it opens (General at start); the checks below look at every tab, so they are opened first
- for(const t of ['privacy','memory','developer','general']){sandbox.showQuickTab(t);await tick();await tick();}
+ // Part C: the page opens on Launcher & Home (it opened on Quick settings); the Quick settings cards are in the q-* parts of their groups.
+ assert.equal(sandbox.currentPanel,'vetroui','Launcher & Home is the first page');
+ // Each part reads what it shows when it opens; the checks below look at every part, so they are opened first
+ for(const t of ['privacy-ads/tracking','privacy-ads/voice','performance','apps/manage','network/advanced','system/advanced','remote/remapper','system/general']){sandbox.navigate(t);await tick();await tick();}
  assert.ok(!calls.some(c=>c.url.startsWith('/monitor')),'no live sampling at start');
  assert.equal(el('appVersion').textContent,'Vetro 9.9.9','the sidebar footer shows the version the service reports');assert.ok(!html.includes('id="count"')&&!html.includes('>TV manager<'),'no app count in the footer and no TV manager tagline');assert.equal(el('connection').textContent,'Connected','the corner under the logo says Connected or Not connected');
  const voice=el('quickVoice').innerHTML;
  assert.match(voice,/Disable Alexa/);assert.match(voice,/Partly done · 3 of 4 components still enabled/);assert.doesNotMatch(voice,/data-quick-toggle="alexa" checked/,'partly done: the switch is not on yet');
  const memory=el('quickMemory').innerHTML;
- assert.match(memory,/Disable HbbTV/);assert.match(memory,/data-hbbtv-disable[^>]*checked[^>]*aria-label="Disable HbbTV"/,'HbbTV off: the win switch is on');assert.match(memory,/Done · HbbTV and its service are stopped/);
+ // Part C: HbbTV moved from Disable to Privacy & ads, Tracking (it was checked in the Disable tab).
+ const tracking0=el('quickTracking').innerHTML;assert.doesNotMatch(memory,/Disable HbbTV/);
+ assert.match(tracking0,/Disable HbbTV/);assert.match(tracking0,/data-hbbtv-disable[^>]*checked[^>]*aria-label="Disable HbbTV"/,'HbbTV off: the win switch is on');assert.match(tracking0,/Done · HbbTV and its service are stopped/);
  assert.match(memory,/Disable Multi View autostart/);assert.match(memory,/data-win-switch="multiscreen" checked/);assert.match(memory,/Done · Multi View starts when you open it/);assert.match(memory,/chip[^>]*\bon\b[^>]*>Done · Multi View starts when you open it/,'a finished win is green, not yellow');
  assert.match(memory,/<h3>Stop Ambient<\/h3>/);assert.doesNotMatch(memory,/partial block/,'Ambient is no longer sold as a partial block');assert.match(memory,/Stops Ambient now and after every restart/,'the detail says what it does');
  assert.match(memory,/Partly done · Samsung started it again/,'chosen but running again is shown as partly done');assert.doesNotMatch(memory,/data-win-switch="ambient" checked/);
@@ -67,30 +69,35 @@ const tick=()=>new Promise(r=>setImmediate(r));
  assert.doesNotMatch(tracking,/coba\.adagent/);
  assert.match(voice,/Disable all voice assistants/);assert.match(voice,/Partly done · 4 of 5 components still enabled/,'the assistant hub is a member of the all-in switch');
  assert.match(el('quickControl').innerHTML,/Block firmware and software updates/);assert.doesNotMatch(el('quickControl').innerHTML,/data-win-switch="firmware" checked/);
- assert.match(html,/Essential settings/);assert.doesNotMatch(html,/Firmware updates<\/h2>/,'the section is now Essential settings');
+ // Part C: the update lock is alone in System & maintenance, Advanced, under "Samsung updates" (it was "Essential settings").
+ assert.match(html,/Samsung updates<\/h2>/);assert.doesNotMatch(html,/Firmware updates<\/h2>|Essential settings<\/h2>/);
  assert.match(el('quickExperimental').innerHTML,/<h3>Quick boot<\/h3>/);assert.doesNotMatch(el('quickExperimental').innerHTML,/Experimental · may not work on this TV/,'the tab says it once, not each card');assert.match(el('quickExperimental').innerHTML,/data-win-switch="quickboot"/);
- assert.match(el('quickExperimental').innerHTML,/<h3>Hide remote key guides<\/h3>/,'the key guides switch sits in Experimental');
- assert.doesNotMatch(el('quickControl').innerHTML,/Quick boot|Hide remote key guides/,'Essential settings keeps only the update lock and app delivery');
+ // Part C: the key guides switch moved from Experimental to Remote (with the Remapper), marked Experimental on its card.
+ assert.match(el('quickRemote').innerHTML,/<h3>Hide remote key guides<\/h3>/,'the key guides switch sits in Remote');assert.match(el('quickRemote').innerHTML,/>Experimental</);
+ assert.doesNotMatch(el('quickExperimental').innerHTML,/Hide remote key guides/);
+ assert.doesNotMatch(el('quickControl').innerHTML,/Quick boot|Hide remote key guides|data-win-switch="delivery"/,'the update lock is alone; app delivery moved to Apps');
  assert.doesNotMatch(html,/quick wins applied|quickScore/,'no progress counter');
  assert.doesNotMatch(html,/quickPrivacy|Disable viewing-data tracking/,'one Advertising and tracking section: the ACR switch is covered by the all-in switch');
  assert.equal((tracking.match(/data-quick-toggle=/g)||[]).length,1,'a single tracking group switch');
- assert.match(tracking,/No domains saved/);assert.match(tracking,/data-quick-open="dns"/,'the domain filter sits with the tracking switch');
+ // Part C: DNS blocking has its one switch in Network & integrations; Tracking says its state and leads there (it had a second switch).
+ assert.match(tracking,/no domains saved/);assert.match(tracking,/data-quick-open="dns"/,'the way to the domain filter sits with the tracking switches');assert.doesNotMatch(tracking,/data-dns-switch/,'no second DNS switch');
  assert.match(el('quickStorage').innerHTML,/3 items · 1 MiB can be cleared/,'packages, logs and caches are one count');
  assert.match(el('quickStorage').innerHTML,/Install packages · 1 · 2 KiB/);assert.match(el('quickStorage').innerHTML,/Old network logs · 1/);assert.match(el('quickStorage').innerHTML,/AAAAAAAAAA\/data\/Code Cache/,'the list shows where each item is');
- const sw={dataset:{quickToggle:'alexa'},checked:true};el('quick').onchange({target:sw});
+ const sw={dataset:{quickToggle:'alexa'},checked:true};el('q-system').onchange({target:sw});
  assert.equal(sw.checked,false,'switch stays off until confirmed');assert.ok(!calls.some(c=>c.url==='/quick'),'microphone groups need confirmation');
  assert.match(el('quickVoice').innerHTML,/microphone button on the remote/);
- const confirm={dataset:{quickConfirm:'alexa'}};await el('quick').onclick({target:{closest:()=>confirm}});await tick();await tick();
+ const confirm={dataset:{quickConfirm:'alexa'}};await el('q-system').onclick({target:{closest:()=>confirm}});await tick();await tick();
  assert.deepEqual(calls.find(c=>c.url==='/quick').body,{id:'alexa',off:true});
  assert.ok(sandbox.inventory.filter(a=>alexa.includes(a.appId)).every(a=>a.disabled),'Debloater inventory reflects the change');
  assert.match(el('quickVoice').innerHTML,/data-quick-toggle="alexa" checked/,'every component is disabled: the win is on');assert.match(el('quickVoice').innerHTML,/Done · 4 components disabled/);
  assert.match(sandbox.operationEntries[0].message,/3 components disabled; the TV registry confirms it. 1 running component stopped/);
  // The new wins go through their own route, one at a time, and read the state back
- const fw={dataset:{winSwitch:'firmware'},checked:true};await el('quick').onchange({target:fw});await tick();await tick();
+ const fw={dataset:{winSwitch:'firmware'},checked:true};await el('q-system').onchange({target:fw});await tick();await tick();
  assert.deepEqual(calls.find(c=>c.url==='/wins'&&c.body).body,{id:'firmware',on:true});
  assert.match(sandbox.operationEntries[0].message,/Updates blocked: the firmware, app, app-binary and system updaters are stopped and masked/);assert.equal(sandbox.operationEntries[0].resultLabel,'State read back');
  // The Disable tab: AirPlay is a win like the others. Keep removed apps removed is one global switch with its list, in General
- assert.match(html,/id="qtab-memory"[^>]*>Disable</);assert.doesNotMatch(html,/>Free memory</);assert.match(html,/Disable what you don’t use/);
+ // Part C: the Disable tab is Performance, "Background services you don’t use" (this checked the tab's name and title).
+ assert.match(html,/<section id="q-performance"[^\n]*Background services you don’t use/);assert.doesNotMatch(html,/>Free memory</);
  assert.match(el('quickMemory').innerHTML,/<h3>Disable AirPlay<\/h3>/);assert.match(el('quickMemory').innerHTML,/data-win-switch="airplay"(?! checked)/,'AirPlay running: its switch is off');
  assert.match(el('quickMemory').innerHTML,/Casting from an Apple device to this TV does not work while this is on/);
  // Apps you don't use: an app on the TV is drawn with its switch; one that is not on the TV is left out, and with none the group goes
@@ -102,14 +109,14 @@ const tick=()=>new Promise(r=>setImmediate(r));
  await sandbox.loadKeep();   // read by the Uninstall tab, which the checks further down open on their own
  assert.doesNotMatch(el('quickMemory').innerHTML,/Keep removed apps removed/,'it sits in the Uninstall tab, not in the Disable tab');assert.match(el('quickKeep').innerHTML,/<h3>Keep removed apps removed<\/h3>/);assert.match(el('quickKeep').innerHTML,/data-keep-switch[^>]*checked/);assert.match(el('quickKeep').innerHTML,/On · 2 apps on the list/);
  assert.match(el('quickKeep').innerHTML,/data-keep-allow="MCmYXNxgcu"/);assert.match(el('quickKeep').innerHTML,/Select Allow again before reinstalling/);
- const kp={dataset:{keepSwitch:''},checked:false};await el('quick').onchange({target:kp});await tick();await tick();
+ const kp={dataset:{keepSwitch:''},checked:false};await el('q-system').onchange({target:kp});await tick();await tick();
  assert.deepEqual(keepPost,{action:'disable'},'the global switch posts enable or disable');
  assert.match(sandbox.operationEntries[0].message,/Off: the ids Vetro added are taken out of Samsung’s list/);
- const allow={dataset:{keepAllow:'MCmYXNxgcu'}};await el('quick').onclick({target:{closest:()=>allow}});await tick();await tick();
+ const allow={dataset:{keepAllow:'MCmYXNxgcu'}};await el('q-system').onclick({target:{closest:()=>allow}});await tick();await tick();
  assert.deepEqual(keepPost,{action:'allow',packages:['MCmYXNxgcu']});assert.match(sandbox.operationEntries[0].message,/Samsung may install MCmYXNxgcu again/);
- const hb={dataset:{hbbtvDisable:''},checked:false};await el('quick').onchange({target:hb});await tick();await tick();
+ const hb={dataset:{hbbtvDisable:''},checked:false};await el('q-system').onchange({target:hb});await tick();await tick();
  assert.deepEqual(calls.filter(c=>c.url==='/hbbtv'&&c.body).at(-1).body,{off:false,expected:19},'switching the win off turns HbbTV back on');
- const clear={dataset:{leftoversClear:''}};el('quick').onclick({target:{closest:()=>clear}});assert.match(el('quickStorage').innerHTML,/Delete 3 items \(1 MiB\)\?/);assert.ok(!calls.some(c=>c.url==='/leftovers'&&c.body),'cleanup needs confirmation');
+ const clear={dataset:{leftoversClear:''}};el('q-system').onclick({target:{closest:()=>clear}});assert.match(el('quickStorage').innerHTML,/Delete 3 items \(1 MiB\)\?/);assert.ok(!calls.some(c=>c.url==='/leftovers'&&c.body),'cleanup needs confirmation');
  // A disabled member that still starts at boot keeps the group "partly done"; the Task manager and Quick settings read the same inventory
  apps=apps.map(a=>alexa.includes(a.appId)?{...a,disabled:true,onboot:a.appId===alexa[1],autorestart:false}:a);
  await sandbox.loadApps(true);
@@ -125,46 +132,47 @@ const tick=()=>new Promise(r=>setImmediate(r));
  assert.match(el('quickRestore').innerHTML,/Review what will change/);assert.doesNotMatch(el('quickRestore').innerHTML,/Restore everything/);
  const remove0=el('quickRemove').innerHTML;
  assert.match(remove0,/Restore the TV first/);assert.match(remove0,/Apps2Samsung/);assert.match(remove0,/Delete<\/em>/);assert.match(remove0,/data-erase-ask disabled/,'saved data cannot be removed before a review shows nothing is left');
- await el('quick').onclick({target:{closest:()=>({dataset:{restoreReview:''}})}});await tick();await tick();
+ await el('q-system').onclick({target:{closest:()=>({dataset:{restoreReview:''}})}});await tick();await tick();
  let rs=el('quickRestore').innerHTML;
  assert.match(rs,/Launcher/);assert.match(rs,/Quick settings groups · 3/);assert.match(rs,/Will be put back/);assert.match(rs,/1 item already as before/);assert.match(rs,/What Vetro cannot put back/);
  assert.match(rs,/data-restore-ask/);assert.ok(!calls.some(c=>c.url==='/restore'&&c.body),'reviewing changes nothing');
- el('quick').onclick({target:{closest:()=>({dataset:{restoreAsk:''}})}});
+ el('q-system').onclick({target:{closest:()=>({dataset:{restoreAsk:''}})}});
  assert.match(el('quickRestore').innerHTML,/Restore 2 items\?/);assert.match(el('quickRestore').innerHTML,/data-restore-confirm/);assert.ok(!calls.some(c=>c.url==='/restore'&&c.body),'restoring needs confirmation');
- el('quick').onclick({target:{closest:()=>({dataset:{restoreCancel:''}})}});assert.doesNotMatch(el('quickRestore').innerHTML,/data-restore-confirm/);
- el('quick').onclick({target:{closest:()=>({dataset:{restoreAsk:''}})}});
- await el('quick').onclick({target:{closest:()=>({dataset:{restoreConfirm:''}})}});await tick();await tick();await tick();
+ el('q-system').onclick({target:{closest:()=>({dataset:{restoreCancel:''}})}});assert.doesNotMatch(el('quickRestore').innerHTML,/data-restore-confirm/);
+ el('q-system').onclick({target:{closest:()=>({dataset:{restoreAsk:''}})}});
+ await el('q-system').onclick({target:{closest:()=>({dataset:{restoreConfirm:''}})}});await tick();await tick();await tick();
  assert.deepEqual(calls.find(c=>c.url==='/restore'&&c.body).body,{action:'run'});
  assert.match(el('quickRestore').innerHTML,/Last restore/);assert.match(el('quickRestore').innerHTML,/Samsung’s Home is back/);assert.doesNotMatch(el('quickRestore').innerHTML,/DNS blocking/,'a skipped step is not listed');
  assert.match(el('quickRestore').innerHTML,/No recorded changes are left to put back/);
  assert.match(sandbox.operationEntries[0].message,/1 step done/);
  assert.doesNotMatch(el('quickRemove').innerHTML,/data-erase-ask disabled/,'with nothing left to put back the data can be removed');
- el('quick').onclick({target:{closest:()=>({dataset:{eraseAsk:''}})}});
+ el('q-system').onclick({target:{closest:()=>({dataset:{eraseAsk:''}})}});
  assert.match(el('quickRemove').innerHTML,/Delete Vetro’s saved data on the TV\?/);assert.ok(!calls.some(c=>c.url==='/restore'&&c.body&&c.body.action==='erase'),'erasing needs confirmation');
- await el('quick').onclick({target:{closest:()=>({dataset:{eraseConfirm:''}})}});await tick();await tick();
+ await el('q-system').onclick({target:{closest:()=>({dataset:{eraseConfirm:''}})}});await tick();await tick();
  assert.ok(calls.some(c=>c.url==='/restore'&&c.body&&c.body.action==='erase'));assert.match(el('quickRemove').innerHTML,/saved data was removed/);
- // Uninstall: its own tab after Disable, read when it opens; the rows are the items the service sends and nothing else
- assert.match(html,/data-quick-tab="memory"[^>]*>Disable<\/button><button[^>]*data-quick-tab="uninstall"[^>]*>Uninstall<\/button>/,'Uninstall sits right after Disable');
- for(const [id,other] of [['quickPanel-memory','uninstall'],['quickPanel-uninstall','memory']]){const panel=new RegExp('id="'+id+'"[\\s\\S]*?</div>\\n').exec(html)[0];
+ // Uninstall: Part C makes it the Advanced part of Apps, right after "Disable and keep removed" (it was a Quick settings tab after
+ // Disable). Both parts still say what Disable and Uninstall do and link to each other; Keep removed apps removed sits with Disable now.
+ const parts=sandbox.GROUPS.find(g=>g.id==='apps').parts.map(p=>p.id).join();assert.equal(parts,'list,manage,uninstall','Uninstall sits right after Disable and keep removed');
+ for(const [id,other] of [['q-apps','uninstall'],['q-uninstall','memory']]){const panel=new RegExp('<section id="'+id+'"[^\\n]*').exec(html)[0];
   assert.match(panel,/Disable<\/(strong|button)>: switched off, still on the TV\./,id+' says what Disable does');assert.match(panel,/Uninstall<\/(strong|button)>: deleted from the TV, to free space\./,id+' says what Uninstall does');
-  assert.match(panel,new RegExp('data-quick-goto="'+other+'"'),'the other tab is a link');}
- assert.match(html,/id="quickPanel-uninstall"[\s\S]*?id="quickKeep"/,'Keep removed apps removed sits with Uninstall');
- assert.ok(!calls.some(c=>c.url==='/quick/uninstall'),'nothing is read before the tab opens');
+  assert.match(panel,new RegExp('data-quick-goto="'+other+'"'),'the other part is a link');}
+ assert.match(html,/<section id="q-apps"[^\n]*id="quickKeep"/,'Keep removed apps removed sits with Disable and keep removed');
+ assert.ok(!calls.some(c=>c.url==='/quick/uninstall'),'nothing is read before the part opens');
  uninstallItems=[{id:'netflix',label:'Netflix',appId:'org.tizen.netflix-app',size:87031808,disabled:true,packages:[{packageId:'org.tizen.netflix-app'}]},
   {id:'tvplus',label:'Samsung TV Plus',appId:'com.samsung.tv.tvplus',size:null,disabled:false,note:'Its background services stay.',packages:[{packageId:'a'},{packageId:'b'},{packageId:'c'}]}];
- el('quickTabs').onclick({target:{closest:()=>({dataset:{quickTab:'uninstall'}})}});await tick();await tick();
+ el('q-system').onclick({target:{closest:()=>({dataset:{quickGoto:'uninstall'}})}});await tick();await tick();   // the link from Disable and keep removed
  let un=el('quickUninstall').innerHTML;
  assert.equal((un.match(/data-uninstall-ask=/g)||[]).length,2,'one row per item the service sends');assert.doesNotMatch(un,/Prime Video|Gallery/,'the page adds nothing');
  assert.match(un,/<h3>Netflix <small>83 MB<\/small><\/h3>/);assert.match(un,/class="chip">Disabled</);assert.match(un,/<h3>Samsung TV Plus<\/h3>/,'no size when the service has none');assert.match(un,/Its background services stay\./);
- el('quick').onclick({target:{closest:()=>({dataset:{uninstallAsk:'netflix'}})}});
+ el('q-system').onclick({target:{closest:()=>({dataset:{uninstallAsk:'netflix'}})}});
  assert.ok(!calls.some(c=>c.url==='/quick/uninstall'&&c.body),'the first press sends nothing');
  assert.match(el('quickUninstall').innerHTML,/Uninstall Netflix\?<\/strong> It is deleted from the TV, freeing 83 MB\. To have it again, install it from Samsung’s Apps\./);assert.match(el('quickUninstall').innerHTML,/data-uninstall-confirm="netflix">Uninstall Netflix</);
- await el('quick').onclick({target:{closest:()=>({dataset:{uninstallConfirm:'netflix'}})}});await tick();await tick();await tick();
+ await el('q-system').onclick({target:{closest:()=>({dataset:{uninstallConfirm:'netflix'}})}});await tick();await tick();await tick();
  assert.deepEqual(calls.find(c=>c.url==='/quick/uninstall'&&c.body).body,{id:'netflix'},'the confirmation sends the id');
  assert.doesNotMatch(el('quickUninstall').innerHTML,/data-uninstall-ask="netflix"/,'drawn from the answer: the row is gone');assert.match(el('quickUninstall').innerHTML,/Netflix uninstalled\./);
  assert.equal(sandbox.operationEntries[0].label,'Uninstall Netflix');
- uninstallFail=true;el('quick').onclick({target:{closest:()=>({dataset:{uninstallAsk:'tvplus'}})}});
- await el('quick').onclick({target:{closest:()=>({dataset:{uninstallConfirm:'tvplus'}})}});await tick();await tick();await tick();
+ uninstallFail=true;el('q-system').onclick({target:{closest:()=>({dataset:{uninstallAsk:'tvplus'}})}});
+ await el('q-system').onclick({target:{closest:()=>({dataset:{uninstallConfirm:'tvplus'}})}});await tick();await tick();await tick();
  un=el('quickUninstall').innerHTML;
  assert.match(un,/data-uninstall-ask="tvplus"/,'a failed answer keeps the row');assert.match(un,/row-error[^>]*>Could not remove w2VwCK465D\.OTApp\. Part of it was removed \(1 of 3\)\./,'with the error and what was removed');
  uninstallItems=[];await sandbox.loadUninstall();

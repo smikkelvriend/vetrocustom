@@ -34,9 +34,12 @@ const tick = () => new Promise(r => setImmediate(r));
 
 (async () => {
     await tick(); await tick();
-    assert.match(html, /<nav aria-label="Main">[\s\S]*?Quick settings<\/button><button data-tab="vetroui"[^>]*>[\s\S]*?Vetro UI<span class="chip nav-count">Preview<\/span><\/button><button data-tab="plugins"[^>]*>[\s\S]*?Vetro Shards<\/button><button data-tab="remote"[^>]*>[\s\S]*?Remapper<\/button><\/nav>/, 'Quick settings, Vetro UI (launcher, live TV, on-screen displays), Vetro Shards and Remapper');
-    assert.doesNotMatch(html, /data-tab="dock"|data-tab="tuner"/, 'the launcher and the tuner are tabs of Vetro UI, not sidebar entries');
-    assert.ok(!calls.some(c => c.url === '/dock'), 'the dock is not read until its tab is opened');
+    // Part C: the menu has groups; Launcher & Home is the first and the page opens on its Launcher part, so the launcher's state is
+    // read at start (and only it: no tuner, no remote state). This block checked the old menu and the old first page (Quick settings).
+    assert.match(html, /<nav aria-label="Main"><button type="button" data-nav-group="launcher-home" aria-current="page"[^>]*>[\s\S]*?Launcher &amp; Home<\/button>/, 'Launcher & Home is the first group');
+    assert.doesNotMatch(html, /data-tab="dock"|data-tab="tuner"|data-nav-group="dock"/, 'the launcher and the tuner are parts of their groups, not sidebar entries');
+    assert.ok(calls.some(c => c.url === '/dock'), 'the first page, the launcher, reads its state');
+    assert.ok(!calls.some(c => c.url === '/tuner' || c.url === '/input' || c.url === '/remap'), 'and nothing the launcher does not show');
     sandbox.switchPanel('dock'); await tick(); await tick();
     assert.equal(sandbox.currentPanel, 'vetroui', 'the old Launcher entry opens Vetro UI');
     assert.equal(sandbox.uiTab, 'launcher', 'on its Launcher tab');

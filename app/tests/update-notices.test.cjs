@@ -17,7 +17,7 @@ function run(stored) {
         'https://plugins.test/index.json': {format: 'vetro-plugin-index', plugins: [{id: 'hello', name: 'Hello', url: 'hello.vplugin', version: '1.1.0', sha256: SHA}]}
     };
     const sandbox = {
-        document: {getElementById: el, querySelectorAll: () => [], querySelector: s => { const m = /data-tab="(\w+)"/.exec(s); return m ? tab(m[1]) : el('q:' + s); },
+        document: {getElementById: el, querySelectorAll: () => [], querySelector: s => { const m = /data-nav-group="([\w-]+)"/.exec(s); return m ? tab(m[1]) : el('q:' + s); },
             createElement: () => ({setAttribute() {}, remove() {}}), body: {classList: {contains: () => false, add() {}, remove() {}}}, hidden: false, addEventListener() {}},
         localStorage: {getItem: k => (k in storage ? storage[k] : null), setItem(k, v) { storage[k] = String(v); }},
         setInterval(fn, ms) { intervals.push({fn, ms}); return intervals.length; }, setTimeout() { return 1; }, clearTimeout() {}, clearInterval() {},
@@ -45,7 +45,8 @@ const asked = (calls, url) => calls.filter(c => c === url).length;
     await tick();
     assert.equal(asked(t.calls, 'https://updates.test/update-index.json'), 0);
     assert.equal(asked(t.calls, 'https://plugins.test/index.json'), 0);
-    assert.ok(!(t.tabs.quick && t.tabs.quick.dot) && !(t.tabs.plugins && t.tabs.plugins.dot), 'no dots');
+    // Part C: the dots sit on the groups that now hold the update (System & maintenance) and the Shards, no longer on Quick settings and Vetro Shards.
+    assert.ok(!(t.tabs.system && t.tabs.system.dot) && !(t.tabs.shards && t.tabs.shards.dot), 'no dots');
     assert.equal(t.nodes.autoUpdateCheck.checked, false);
     console.log('PASS update notices are off by default and ask GitHub for nothing');
 
@@ -54,10 +55,10 @@ const asked = (calls, url) => calls.filter(c => c === url).length;
     await tick();
     assert.equal(asked(t.calls, 'https://updates.test/update-index.json'), 1);
     assert.equal(asked(t.calls, 'https://plugins.test/index.json'), 1);
-    assert.ok(t.tabs.quick.dot, 'Quick settings has a dot');
-    assert.match(t.tabs.quick.dot.title, /Vetro update is available/);
-    assert.ok(t.tabs.plugins.dot, 'Vetro Shards has a dot');
-    assert.match(t.tabs.plugins.dot.title, /Shard update is available/);
+    assert.ok(t.tabs.system.dot, 'System & maintenance has a dot');
+    assert.match(t.tabs.system.dot.title, /Vetro update is available/);
+    assert.ok(t.tabs.shards.dot, 'Shards has a dot');
+    assert.match(t.tabs.shards.dot.title, /Shard update is available/);
     assert.equal(t.nodes.applyUpdate.hidden, false, 'the Update button is offered');
     assert.equal(t.nodes.applyUpdate.textContent, 'Update to 0.5.1');
     assert.equal(t.calls.filter(c => c === '/update/apply').length, 0, 'nothing is installed');
@@ -73,7 +74,7 @@ const asked = (calls, url) => calls.filter(c => c === url).length;
     await tick();
     assert.equal(t.storage['vetro.autoUpdateCheck'], '1');
     assert.equal(asked(t.calls, 'https://updates.test/update-index.json'), 1);
-    assert.ok(t.tabs.quick.dot);
+    assert.ok(t.tabs.system.dot);
     t.nodes.autoUpdateCheck.checked = false;
     t.nodes.autoUpdateCheck.onchange.call(t.nodes.autoUpdateCheck);
     assert.equal(t.storage['vetro.autoUpdateCheck'], '0');

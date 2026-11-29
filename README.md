@@ -17,7 +17,7 @@
 Vetro runs on your Samsung TV and gives you a dashboard, open from any computer or phone on your network. Root access enables the launcher, privacy switches and remapper. It has been reported working on selected TVs running **Tizen 6 through 10**, depending on the model and firmware. The dashboard, app list and diagnostics can work without root on supported models. See [Compatibility](#compatibility).
 
 > [!IMPORTANT]
-> **A Samsung firmware update can remove root access.** Vetro's **Block firmware and software updates** switch (Quick settings → General → Essential settings) requires root, is off by default and reapplies the block after a restart. Vetro 0.7.1 extends the block to Samsung's separate update mode. The original block was tested on a Q80A. An update reached a QE65S85F with blocking enabled before the 0.7.1 changes, which still need testing on a TV. [Update report](https://github.com/andrearicci93/vetro/issues/308) · [0.7.1 changes](CHANGELOG.md#update-lock) · [Blocking updates without root](app/docs/UPDATES-WITHOUT-ROOT.md)
+> **A Samsung firmware update can remove root access.** Vetro's **Block firmware and software updates** switch (System & maintenance → Advanced) requires root, is off by default and reapplies the block after a restart. Vetro 0.7.1 extends the block to Samsung's separate update mode. The original block was tested on a Q80A. An update reached a QE65S85F with blocking enabled before the 0.7.1 changes, which still need testing on a TV. [Update report](https://github.com/andrearicci93/vetro/issues/308) · [0.7.1 changes](CHANGELOG.md#update-lock) · [Blocking updates without root](app/docs/UPDATES-WITHOUT-ROOT.md)
 
 <p align="center">
   <img src="app/docs/images/launcher-0.7.jpg" alt="The Vetro launcher on the TV: a row of app tiles, All apps and Samsung Home buttons, Source above and Control center below" width="1000">
@@ -48,7 +48,7 @@ Everything is in the [changelog](CHANGELOG.md).
 Vetro UI is everything Vetro draws on the TV. You switch each part on in the dashboard's **Vetro UI** page, and each one can be turned off again: Samsung's own screens come back.
 
 > [!NOTE]
-> **Vetro UI is in preview.** It is new in 0.7.0 and is still taking shape with your reports. It is developed on a Q80A, and testers have tried parts of it on other models; some parts may not work on your TV yet. If something does not work, download a diagnostic report (Quick settings → Developer settings → Diagnostic report → Download report) and attach it to a [log report issue](https://github.com/andrearicci93/vetro/issues/new?template=log_report.yml), with your TV model and what you pressed. See [Report a problem](#report-a-problem).
+> **Vetro UI is in preview.** It is new in 0.7.0 and is still taking shape with your reports. It is developed on a Q80A, and testers have tried parts of it on other models; some parts may not work on your TV yet. If something does not work, download a diagnostic report (System & maintenance → Diagnostic report → Download report) and attach it to a [log report issue](https://github.com/andrearicci93/vetro/issues/new?template=log_report.yml), with your TV model and what you pressed. See [Report a problem](#report-a-problem).
 
 - **Launcher.** A fast launcher on the Home key. It starts from Samsung's Home row, and then the row is yours: hold OK on a tile to move it or take it out. **All apps** lists the apps of Samsung's Apps screen, plus Samsung TV Plus and Live TV, and the Sources page (Up) can add a TV or HDMI input to the row. After the first Home press, Samsung's Home no longer flashes before the launcher (tried on a Q80A with simulated presses). **Samsung Home** is one press away, and nothing is removed. Prefer another app on Home? **Custom launcher** opens an app you installed instead.
 - **Control center.** Down on the apps row opens up to three cards side by side: **Task manager** (running apps by memory; hold OK to close one), **Audio output** (TV speakers, optical, a receiver or a Bluetooth device, and a row that turns the screen off while the sound plays on), **Picture mode** and **Sleep timer**. A Shard can add a card of its own, for example for Home Assistant.
@@ -71,20 +71,21 @@ Vetro UI is everything Vetro draws on the TV. You switch each part on in the das
 
 Samsung TVs ship with advertising, viewing-data collection, voice assistants and background services you never asked for. Vetro lets you see them and switch them off, and every switch can be turned back on.
 
-**Quick settings** groups them in tabs:
+The dashboard's menu has nine groups; each group's parts are tabs under its title, its risky switches sit in an **Advanced** part at the end, and **Find a setting** at the top of the menu finds any switch by name. The debloat switches are in:
 
-- **General**: Software update, Storage (*Clear leftovers*), and **Essential settings**: *Block firmware and software updates*, *Disable background app delivery* and *Allow SDB from the local network* (helps Apps2Samsung and TV-Store reach the TV). *Settings file* (save your Vetro choices to a file and load them again after a firmware update, a reset or on another TV), *Restore the TV* and *Remove Vetro* are here too.
-- **Privacy and ads**: *Stop viewing-data collection* (screen recognition, key-press logging and usage logs, now and after every restart), *Disable advertising and tracking services* and *Enable DNS blocking*, a filter on the TV itself that keeps your DNS servers.
-- **Voice**: turn off all voice assistants, or Alexa, Google Assistant, Bixby and the other voice services one by one.
-- **Disable**: HbbTV, Multi View autostart, Ambient, AirPlay, Samsung TV Plus, Vision AI (the AI screens that a long Home press opens on newer TVs), Gaming Hub, SmartThings, SmartThings Find, Sound Sensor and Pet Care, and apps you don't use, with their background services.
-- **Experimental**: *Extra performance mode* (closes apps left in the background for 15 minutes, sooner when memory runs low, and changes no other setting), *Quick boot* (starts Vetro and the launcher earlier after power-on; measured on a Q80A only) and *Hide remote key guides*: new settings, or settings that may not work on every TV.
-- **Uninstall**: delete some of the apps that came with the TV (Netflix, Prime Video, Disney+ and others, Samsung TV Plus) and the e-Manual, where the TV allows it. YouTube is not on this list: switch it off under Disable. **Keep removed apps removed** keeps them off the TV.
+- **Privacy & ads**: *Stop viewing-data collection* (screen recognition, key-press logging and usage logs, now and after every restart), *Disable advertising and tracking services*, *Disable HbbTV*, Samsung remote support and Wi-Fi presence, and the **Voice assistants** (all at once, or Alexa, Google Assistant, Bixby and the other voice services one by one).
+- **Performance**: Multi View autostart, Ambient, AirPlay, Samsung TV Plus, Vision AI (the AI screens that a long Home press opens on newer TVs), Gaming Hub, SmartThings, SmartThings Find, Sound Sensor and Pet Care, *Clear leftovers*, and two experimental ones: *Extra performance mode* (closes apps left in the background for 15 minutes, sooner when memory runs low, and changes no other setting) and *Quick boot* (starts Vetro and the launcher earlier after power-on; measured on a Q80A only).
+- **Apps**: *Apps and processes*; **Disable and keep removed** (apps you don't use, *Keep removed apps removed*, *Disable background app delivery*, *Keep TV-Store running with the TV*); and **Uninstall** (Advanced): delete some of the apps that came with the TV (Netflix, Prime Video, Disney+ and others, Samsung TV Plus) and the e-Manual, where the TV allows it. YouTube is not on this list: switch it off under Disable and keep removed.
+- **Network & integrations**: *DNS blocking*, a filter on the TV itself that keeps your DNS servers, Home Assistant, and (Advanced) *Allow SDB from the local network* (helps Apps2Samsung and TV-Store reach the TV).
+- **System & maintenance**: software update, *Settings file* (save your Vetro choices to a file and load them again after a firmware update, a reset or on another TV), the diagnostic report and pairing; and (Advanced) *Block firmware and software updates*, *Restore the TV* and *Remove Vetro*.
+
+Experimental switches say so on their card. Addresses such as `#privacy-ads/voice` open a part directly; the old page names (`#quick`, `#vetroui`, `#dns` …) lead to the new place.
 
 Each switch shows what it did (*Done*, *Partly done*) or why it is not available on your TV. Turning voice off also turns off the remote's microphone button; Vetro asks you to confirm. Domain filtering does not guarantee that every app's ads or telemetry are blocked.
 
 <p align="center">
-  <img src="app/docs/images/quick-settings-0.5.jpg" alt="Vetro dashboard, Quick settings, Privacy and ads: viewing-data collection, advertising and tracking services and DNS blocking switches" width="1000">
-  <br><em>Quick settings, Privacy and ads.</em>
+  <img src="app/docs/images/quick-settings-0.5.jpg" alt="Vetro dashboard before the menu had groups, Quick settings, Privacy and ads: viewing-data collection, advertising and tracking services and DNS blocking switches" width="1000">
+  <br><em>Privacy and ads (picture from before the menu had groups).</em>
 </p>
 
 **Apps and processes** (the Task manager page of earlier versions) lists every app and service on the TV with a plain description and a role: **Tracking**, **Optional** or **Keep**. Search by name, package or purpose, then disable, stop or uninstall with an in-page confirmation. Protected system components cannot be touched. Hotel, shop and factory apps open only after a warning, and never from a remapper, MQTT or HTTP rule; the factory colour test (AgingApp) and the service menu are never opened.
@@ -96,13 +97,13 @@ Each switch shows what it did (*Done*, *Partly done*) or why it is not available
 
 Disabling a component keeps it installed and can be reversed; stopping ends the running process; uninstalling needs an installer to recover. Descriptions cover the common Samsung packages.
 
-**Restore or remove:** *Quick settings → General → Restore the TV* shows the changes Vetro recorded and puts them back after one confirmation. Uninstalled apps, settings without a saved previous value and changes made by Shards need manual recovery. *Remove Vetro* can then delete Vetro's saved data and explains how to delete the app. [Steps →](app/docs/INSTALLATION.md#uninstalling)
+**Restore or remove:** *System & maintenance → Advanced → Restore the TV* shows the changes Vetro recorded and puts them back after one confirmation. Uninstalled apps, settings without a saved previous value and changes made by Shards need manual recovery. *Remove Vetro* can then delete Vetro's saved data and explains how to delete the app. [Steps →](app/docs/INSTALLATION.md#uninstalling)
 
 ## Remapper
 
 Do what you want with the remote. Press a button, then choose what it does: open an app, press another key (an HDMI input, the TV input, Play/Pause, Home, Back, the arrows or the volume keys), or turn the screen off while the sound plays on (press any key but Volume and Power to bring it back). Shortcuts survive restarts, and the Home Assistant page can also turn a key press into an MQTT message.
 
-The Odyssey OLED G8 and monitors with the same HDMI + DisplayPort + USB-C configuration offer those three input choices. Other devices keep Vetro's default input options. The **Settings and controls → Network and inputs → Inputs** tab detects the same layout. [Input compatibility and validation](app/docs/INPUTS.md).
+The Odyssey OLED G8 and monitors with the same HDMI + DisplayPort + USB-C configuration offer those three input choices. Other devices keep Vetro's default input options. The **Picture & sound → Inputs** part detects the same layout. [Input compatibility and validation](app/docs/INPUTS.md).
 
 <p align="center">
   <img src="app/docs/images/remapper-0.5.jpg" alt="The Remapper: listen to a remote key, choose what it does and save the shortcut" width="1000">
@@ -111,7 +112,7 @@ The Odyssey OLED G8 and monitors with the same HDMI + DisplayPort + USB-C config
 ## Also included
 
 - **Vetro Shards (plugins):** add-ons written by other people, installed from a [public list](https://github.com/andrearicci93/vetro-plugins) or a file, off until you switch them on. A Shard can add a page to the dashboard, a card to the Control center or take over an app's tile in the launcher. They are third-party code, not sandboxed (a Shard can do what Vetro can, including running commands as root) and only spot-checked: read the warning in [the Shard guide](app/docs/plugins.md), which also explains how to write and publish one.
-- **Settings and controls:** change supported picture and advanced settings, check the value the TV saved, restore saved values and send remote keys to the TV.
+- **The TV's own settings:** change supported picture and advanced settings and check the value the TV saved (*Picture & sound*), and send remote keys to the TV (*Remote → Send keys*).
 - **MQTT and Home Assistant:** the TV's sensors and controls in Home Assistant, and actions triggered by MQTT topics. [Setup guide](app/docs/mqtt/README.md).
 - **Resource monitor:** CPU, RAM, swap, storage and processes. Live sampling starts when you ask and stops after two minutes.
 - **Updates.** From Vetro 0.7.0 onward, the dashboard can install signed updates without a reinstall while root is connected. If the new version fails to start, the updater restores the previous version. The **Update Vetro** tile on the TV offers the same update and still needs testing on a TV. [How it works](app/docs/UPDATING.md)
@@ -127,17 +128,17 @@ Vetro needs root for the launcher, privacy switches and remapper. You can instal
 
 Whichever way you choose, finish with the same two steps: **open Vetro once** on the TV, then set **Host PC IP** to `127.0.0.1` in Developer Mode and restart the TV. Then open the dashboard from a phone or computer on the same network, at the address the Vetro app shows on the TV (port 8099 by default). [Full guide for all three ways →](app/docs/INSTALLATION.md)
 
-**Already on Vetro 0.7.0?** With root connected, open *Quick settings → General → Software update*, press **Check for update**, then **Update**. Your settings stay. On a Tizen 6.5 or later TV, 0.7.0 still restarts its old service, so restart the whole TV within 3 minutes once it says *Updating…* (hold the remote's power button until it restarts, or unplug it for 30 seconds; standby is not enough), or install with Apps2Samsung instead. If you are on **0.5.0 or earlier**, install the current version with Apps2Samsung or follow the installation guide. [Supported update paths](app/docs/UPDATING.md#which-versions-can-update)
+**Already on Vetro 0.7.0?** With root connected, open *System & maintenance → Software update*, press **Check for update**, then **Update**. Your settings stay. On a Tizen 6.5 or later TV, 0.7.0 still restarts its old service, so restart the whole TV within 3 minutes once it says *Updating…* (hold the remote's power button until it restarts, or unplug it for 30 seconds; standby is not enough), or install with Apps2Samsung instead. If you are on **0.5.0 or earlier**, install the current version with Apps2Samsung or follow the installation guide. [Supported update paths](app/docs/UPDATING.md#which-versions-can-update)
 
 The root comes from [Chris Ritsen's Samsung TV root research](https://github.com/chris-ritsen/samsung-tv-root) and works through TV-local SDB, so no computer needs to stay connected. Startup time varies by TV; wait for the status shown in the Vetro app. This is experimental software: privileged changes can disrupt TV features, so read what a switch does before turning it on.
 
-**Pairing is automatic by default:** once the Vetro app on the TV has been seen, every browser or script pairs once with a 6-digit code shown on the TV; until then (and on a TV whose app is never recognised) the dashboard is open and says so. **Require pairing** (Developer settings → Pairing) lets you force it on or off ([sign-in](app/docs/SIGN-IN.md)). Traffic is plain HTTP, so keep the TV on a trusted LAN and never expose it to the Internet. [Integration details](rooting/README.md) · [Validation record](app/docs/RELEASE-AUDIT.md)
+**Pairing is automatic by default:** once the Vetro app on the TV has been seen, every browser or script pairs once with a 6-digit code shown on the TV; until then (and on a TV whose app is never recognised) the dashboard is open and says so. **Require pairing** (System & maintenance → Pairing) lets you force it on or off ([sign-in](app/docs/SIGN-IN.md)). Traffic is plain HTTP, so keep the TV on a trusted LAN and never expose it to the Internet. [Integration details](rooting/README.md) · [Validation record](app/docs/RELEASE-AUDIT.md)
 
 ## Report a problem
 
 The fastest way to get a problem fixed is a diagnostic report from your TV:
 
-1. Open the dashboard: **Quick settings → Developer settings → Diagnostic report → Download report**.
+1. Open the dashboard: **System & maintenance → Diagnostic report → Download report**.
 2. Read the file. It has no passwords, network addresses, device ids, MQTT messages, raw logs or viewing history, but it does list app names.
 3. Open a [log report issue](https://github.com/andrearicci93/vetro/issues/new?template=log_report.yml) with your exact TV model and firmware, what you did and what happened, and attach the report.
 
@@ -217,7 +218,7 @@ Vetro is developed on a **Samsung Q80A**. The table also draws on community repo
 
 </details>
 
-**Add your TV.** Open a [diagnostic report issue](https://github.com/andrearicci93/vetro/issues/new?template=log_report.yml) with your exact model and firmware, what worked or failed, and the report from **Quick settings → Developer settings → Diagnostic report**. The report has no passwords, network addresses, device ids or viewing history, but it lists app names: read it before you upload it. Failed attempts help too.
+**Add your TV.** Open a [diagnostic report issue](https://github.com/andrearicci93/vetro/issues/new?template=log_report.yml) with your exact model and firmware, what worked or failed, and the report from **System & maintenance → Diagnostic report**. The report has no passwords, network addresses, device ids or viewing history, but it lists app names: read it before you upload it. Failed attempts help too.
 
 ## Community
 

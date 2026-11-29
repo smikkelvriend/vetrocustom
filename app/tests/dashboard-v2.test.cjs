@@ -16,24 +16,22 @@ assert.ok(pairs.length > 40, 'the token block was read');
 pairs.forEach(p => assert.ok(squash(html).includes(squash(p)), 'token missing from the dashboard: ' + p.slice(0, 50)));
 assert.ok(squash(html).includes(squash('--vetro-duration-fast:0ms')), 'reduced motion is honoured');
 
-// Navigation: the three entries at the top, then the rest
+// Navigation (Part C): nine groups of dashboard-layout.js, in its order, in one menu; each part of a group is a tab under the title.
+// This block checked the old menu (Quick settings, Vetro UI, Shards, Remapper, then TV and Connections); it now checks the groups.
 const nav = /<nav aria-label="Main">([\s\S]*?)<\/nav>/.exec(html)[1];
-assert.deepEqual([...nav.matchAll(/data-tab="(\w+)"/g)].map(m => m[1]), ['quick', 'vetroui', 'plugins', 'remote']);
-assert.match(nav, /Vetro UI<span class="chip nav-count">Preview<\/span><\/button>/);
+assert.deepEqual([...nav.matchAll(/data-nav-group="([\w-]+)"/g)].map(m => m[1]), ['launcher-home', 'picture-sound', 'privacy-ads', 'performance', 'remote', 'apps', 'shards', 'network', 'system']);
+assert.match(nav, />Launcher &amp; Home<\/button>/);
 assert.doesNotMatch(nav, /chip beta/);
-assert.match(nav, /Remapper<\/button>/);
-assert.match(html, /<nav aria-label="TV"><button data-tab="apps"[^>]*>[\s\S]*?Apps and processes<\/button>/);
+assert.doesNotMatch(html, /<nav aria-label="TV">|<nav aria-label="Connections">|data-tab="/, 'the old menus are gone');
 const visible = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<script>[\s\S]*?<\/script>/, '');
 assert.doesNotMatch(visible, /Debloater/, 'no panel is still called Debloater');
 assert.match(html, /remote:\['Remapper'/);
-// Settings and controls is one page with two levels; the old pages and the Monitor group are gone
-assert.deepEqual([...html.matchAll(/<nav aria-label="TV">([\s\S]*?)<\/nav>/g)].map(m => [...m[1].matchAll(/data-tab="(\w+)"/g)].map(x => x[1])), [['apps', 'dashboard', 'tvsettings']]);
 assert.match(html, /tvsettings:\['Settings and controls'/);
-assert.doesNotMatch(html, /data-tab="(control|diagnostics)"|id="control"|id="diagnostics"|TV controls|aria-label="Monitor"/);
+assert.doesNotMatch(html, /id="control"|id="diagnostics"|TV controls|aria-label="Monitor"/);
 assert.match(html, /data-settings-group="keys"/);
-assert.match(html, /id="quickPanel-developer"[\s\S]*id="downloadDiagnostics"/, 'the diagnostic report sits in Developer settings');
-// Session history is at the bottom of the menu, quiet, with About Vetro under it
-assert.match(html, /<div class="side-low"><button type="button" data-tab="actions" class="quiet"[\s\S]*?<button type="button" id="aboutBtn"/);
+assert.match(html, /<section id="q-system"[^\n]*id="downloadDiagnostics"/, 'the diagnostic report sits in System & maintenance, Updates and backup');
+// Session history is a part of System & maintenance; the quiet button at the bottom of the menu leads there, with About Vetro under it
+assert.match(html, /<div class="side-low"><button type="button" data-goto="system\/history" class="quiet"[\s\S]*?<button type="button" id="aboutBtn"/);
 assert.match(html, /<dialog id="aboutDialog"[\s\S]*https:\/\/discord\.gg\/Pe9BmthUar[\s\S]*https:\/\/github\.com\/andrearicci93\/vetro"/);
 // The photo is set when About opens (an inline JPEG decoded with every page load otherwise), with its size fixed beforehand.
 assert.match(html, /<img class="about-photo" alt="Andrea Ricci" width="88" height="88">/);assert.doesNotMatch(html, /<img[^>]*src="data:image\/jpeg/, 'no inline photo in the markup');
@@ -71,7 +69,8 @@ res.then(r => {
   const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]), dup = ids.filter((id, i) => ids.indexOf(id) !== i);
   assert.deepEqual(dup, [], 'no id appears twice');
   // Every panel is a direct child of <main>'s page: a panel must never sit outside its own section
-  const quick = /<section id="quick">([\s\S]*?)<section id="dashboard"/.exec(body)[1];
+  // Part C: Quick settings is split into the q-* sections (System, Privacy, Performance, Apps, Network); they sit before the monitor.
+  const quick = /(<section id="q-system"[\s\S]*?)<section id="dashboard"/.exec(body)[1];
   assert.ok(!/quick-layout|quick-column|Keep the TV as it is/.test(quick), 'no leftover of the old two-column Quick settings');
 }
   console.log('PASS dashboard v2: design tokens, nav order, names, beta tag, Vetro icon');

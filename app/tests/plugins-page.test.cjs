@@ -1,7 +1,8 @@
 'use strict';
 const assert = require('assert').strict;
 const html = require('../service/dashboard.js')({});
-assert.match(html, /Vetro UI<span class="chip nav-count">Preview<\/span><\/button><button data-tab="plugins"/, 'Vetro Shards sits right under Vetro UI, above the Remapper (Vetro UI holds the launcher and the tuner)');
+// Part C: Shards is a group of its own in the menu, after Apps (the old check: right under Vetro UI, above the Remapper).
+assert.match(html, />Apps<\/button><button type="button" data-nav-group="shards"/, 'Shards sits after Apps in the menu');
 assert.doesNotMatch(html, /aria-label="Vetro"|id="pluginNav"|data-plugin-page/, 'no Vetro group and no plugin entries in the sidebar');
 assert.match(html, /id="pluginTabs"[^>]*role="tablist"/, 'running plugins become horizontal tabs inside the Plugins page');
 assert.match(html, /function showPluginTab/);
@@ -57,8 +58,8 @@ assert.doesNotMatch(html,/class="plugin-steps"|Plugins for your TV|Third-party c
 assert.match(html,/Install from a file or develop a Shard/);
 assert.doesNotMatch(html,/copy a plugin folder into/,'setup guidance does not expose installation internals');
 
-const shardsNav=/<button data-tab="plugins"[^>]*>([\s\S]*?)<\/button>/.exec(html)[1];
-assert.match(shardsNav,/>Vetro Shards$/);
+const shardsNav=/<button type="button" data-nav-group="shards"[^>]*>([\s\S]*?)<\/button>/.exec(html)[1];
+assert.match(shardsNav,/>Shards$/);
 assert.match(shardsNav,/M4 3h9l-4 7-6-2 1-5Z/,'approved three-fragment icon');
 assert.doesNotMatch(shardsNav,/M9 3v4M15 3v4/,'plug icon replaced');
 assert.match(html,/plugins:\['Vetro Shards','Plugins written by other people/);

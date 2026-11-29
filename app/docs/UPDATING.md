@@ -2,7 +2,7 @@
 
 [Back to Vetro](../../README.md)
 
-Vetro can update itself from **Quick settings → General → Software update**. You press **Check for update**; the dashboard (in your browser) asks GitHub for the newest signed update, and **Update** sends it to the TV.
+Vetro can update itself from **System & maintenance → Software update**. You press **Check for update**; the dashboard (in your browser) asks GitHub for the newest signed update, and **Update** sends it to the TV.
 
 The **Update Vetro** tile on the TV screen does the same without a browser. The TV page cannot reach GitHub (its package only allows the service's own address), so there the service itself downloads `update-index.json` and the bundle over HTTPS and passes them to the same updater: the signature and file hashes are checked exactly as for an update sent from the dashboard, and the bundle is limited to 8 MiB. This path has not been tried on a TV yet; if the TV's certificates do not let the service reach GitHub, the tile says so and the dashboard keeps working. No computer has to be connected to the TV, and **Host PC IP** stays at `127.0.0.1`.
 
@@ -29,7 +29,7 @@ The launcher is a separate program that keeps running the old version when the s
 - **Limited.** Only `service/*.js`, `native/`, `payload/`, `index.html` and `icon.png` can be replaced. Paths with `..` are refused.
 - **Reversible.** The files being replaced are saved first. If the new version has not confirmed itself within 4 minutes (it does so once the root agent has connected), a watchdog started by the update puts the old files back and restarts. **Go back to the previous version** does the same by hand.
 - **Your settings stay.** The dashboard port chosen at install time is kept; rules, DNS and plugin settings live outside the package.
-- **Nothing runs by itself, unless you ask for notices.** By default nothing contacts GitHub unless you press the button. **Quick settings → Developer settings → Update notices** is a switch (off by default, saved in that browser) that makes the dashboard look for a new Vetro update and for newer plugin versions as the page opens, and every six hours while it stays open. A dot then appears on Quick settings or Vetro Shards. Nothing is downloaded to the TV or installed: you still press **Update** yourself. The check is made by the browser, so it only happens while the dashboard is open.
+- **Nothing runs by itself, unless you ask for notices.** By default nothing contacts GitHub unless you press the button. **System & maintenance → Update notices** is a switch (off by default, saved in that browser) that makes the dashboard look for a new Vetro update and for newer plugin versions as the page opens, and every six hours while it stays open. A dot then appears on System & maintenance or Shards in the menu. Nothing is downloaded to the TV or installed: you still press **Update** yourself. The check is made by the browser, so it only happens while the dashboard is open.
 
 ## Publishing a release (maintainer)
 

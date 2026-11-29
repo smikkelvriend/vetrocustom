@@ -1,6 +1,6 @@
 # Input compatibility
 
-The launcher, Remapper, Home Assistant rule editor and **Settings and controls → Network and inputs → Inputs** use the device's source inventory to choose between two layouts.
+The launcher, Remapper, Home Assistant rule editor and **Picture & sound → Inputs** use the device's source inventory to choose between two layouts.
 
 | Detected configuration | Launcher and Inputs tab | Remapper and MQTT input choices |
 | --- | --- | --- |

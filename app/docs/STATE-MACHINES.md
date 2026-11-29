@@ -251,7 +251,9 @@ The page is one inline script. Four module-level timers exist and each is create
 
 ### SM-12 Navigation and live monitor
 
-`currentPanel` selects what is shown; entering a tab triggers its loader. Live monitor: `liveUntil` (120 s window), `monitorBusy`, `monitorLastAt[scope]` (5 s summary, 10 s full). Invariant: at most one poll at a time. Calls from `runComponentAction` and `refreshDetail` bypass `monitorBusy`; since they can land out of order, `drawMonitor` drops a sample older than the one on screen (B31, fixed).
+`currentPanel` selects what is shown; entering a tab triggers its loader.
+
+Layout (Part C, `service/dashboard-layout.js`, not yet looked at on a TV's dashboard by its owner): the menu has nine groups; `currentGroup` and `currentPart` say where the page is. `navigate(address)` resolves an address (`group`, `group/part`, `group/part/setting`, or an old name from `REDIRECTS`: the old menu tabs, the Quick settings and Settings and controls sub-tabs, and the names the page used inside, `dock`, `tuner`, `osd`) to a part, sets the part's view first (`uiTab`, `showSettingsView`, `quickTab`), then shows its panel (`showPanel`, the old `switchPanel` body), draws the group's parts as tabs (`renderGroupTabs`) and writes the canonical address with `history.replaceState`, so an old link ends on the new address. `switchPanel(name)` stays for every old caller and goes through `navigate` (the Apps and processes views keep their own three buttons). An unknown address opens Launcher & Home. A setting in the address (or picked in **Find a setting**, `searchSettings` over `SETTINGS`) is brought into view once drawn (`revealSetting`, at most 20 tries of 250 ms). Each Vetro UI part reads only what it shows (`loadVetroUi`: Launcher `/dock`; On-screen displays `/dock`, `/input`, `/remap`; Live TV and Overview all four). Each Quick settings part reads its `QUICK_READS` (the same 30 s reuse of `quickRead`). Tests: `dashboard-layout.test.cjs` (each setting drawn exactly once in the part the layout names, no switch twice, every old address, the search). Live monitor: `liveUntil` (120 s window), `monitorBusy`, `monitorLastAt[scope]` (5 s summary, 10 s full). Invariant: at most one poll at a time. Calls from `runComponentAction` and `refreshDetail` bypass `monitorBusy`; since they can land out of order, `drawMonitor` drops a sample older than the one on screen (B31, fixed).
 
 ### SM-13 Remapper
 
@@ -265,6 +267,8 @@ Invariants: a save is built from a list that has just been compared with the TV;
 Every request goes through `api()`, which cancels it after `API_TIMEOUT_MS` (2 min) and reports "The TV did not answer in time". Before, a half-open connection left `monitorBusy`, `polling`, the MQTT save or a quick-win flag set until the page was reloaded (B35, fixed). Loaders that can be overtaken (`loadDock`, `loadWins`) carry a sequence number, and a write bumps it, so an older GET cannot replace newer data (B34, fixed).
 
 ### SM-14 Quick tab
+
+Since Part C the Quick settings cards are drawn into the q-* sections of their groups (`q-tracking`, `q-voice`, `q-performance`, `q-apps`, `q-uninstall`, `q-network`, `q-system`, `q-system-advanced`, and `#quickRemote` in the Remapper); `quickChange`/`quickClick` handle all of them. The machine below is unchanged.
 
 Flags `quickBusy` (groups and leftovers), `winsBusy`, `settingBusy`, confirm flags. Each switch is: native toggle → POST → re-render from the model. Invariant: only one of group, win and leftovers runs at a time (the server has one `debloatBusy`).
 
