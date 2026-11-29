@@ -1,6 +1,6 @@
 # Deel C – Vetro-dashboard: inventaris en voorstel voor een nieuwe indeling
 
-Status: **voorstel, nog niet gebouwd.** Er is niets aan het dashboard veranderd voor deel C. Ik wacht op je akkoord.
+Status: **gebouwd** (commit `d1cd21c`). Je liet de keuzes aan mij; zie `deel-c-voor-na.md` voor wat er precies is gebouwd en het voor/na-overzicht.
 
 Basis: Vetro `58970ce` (v0.7.3) plus deel A (de nieuwe switch *Open at power-on*). Gelezen uit `app/service/dashboard.js`
 (alle schermtekst staat daar; `app/index.html` is de tv-app zelf, niet het dashboard) en nagelopen in de lokale preview

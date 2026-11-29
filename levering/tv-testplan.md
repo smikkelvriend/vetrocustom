@@ -47,3 +47,15 @@ Niets hiervan is op een tv geprobeerd. Wat al in tests of in de preview is gecon
 | B9 | *All apps*. | Toont de originele namen (bewust). |
 | B10 | *Advanced → Reset all settings*. | Eigen namen weg, Home-rij zoals `config.js`. |
 | B11 | Consoles → Rename werkt nog als voorheen (28 tekens, leeg = niet opslaan). | Ongewijzigd. |
+
+## Deel C – het dashboard (telefoon en computer, met de tv verbonden)
+
+| # | Stap | Verwacht |
+|---|---|---|
+| C1 | Open het dashboard. | Het opent op *Launcher & Home → Launcher*; *Open at power-on* staat boven de tabs Vetro launcher / Control center / Custom launcher. |
+| C2 | Open elke groep in het menu en elke tab eronder. | Elke kaart laadt; geen lege of dubbele kaarten. |
+| C3 | Zet in elke groep één gewone switch om en terug (bijv. Stop Ambient, Alexa, Reduce motion). | Werkt als voorheen, met dezelfde bevestigingen. |
+| C4 | Open een *Advanced*-tab (Apps → Uninstall, System → Advanced). | De bevestigingen zijn gelijk aan vroeger. |
+| C5 | Typ in *Find a setting* "hbbtv", "dns", "power". | Resultaten met hun plek; een klik opent de juiste tab en markeert de kaart. |
+| C6 | Open een oude bladwijzer `http://<tv>:8099/#dns` en `#quick`. | Je komt op *Network & integrations → DNS blocking* en *System & maintenance → Updates and backup*; het adres verandert mee. |
+| C7 | Op de telefoon: menu openen, zoeken, met Tab/pijltjes door de tabs (computer). | Menu en zoeken werken; pijltjes wisselen van tab. |
