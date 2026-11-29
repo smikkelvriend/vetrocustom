@@ -1,0 +1,27 @@
+name: Release
+# Publishes the packages in release/ as a GitHub release when a tag custom-* is pushed. Nothing is built or signed here: the
+# packages were built from this branch, and their checksums are checked before they are published.
+on:
+  push:
+    tags: ['custom-*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check the packages
+        working-directory: release
+        run: sha256sum -c SHA256SUMS
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: >
+          gh release create "$TAG" release/*.wgt release/SHA256SUMS
+          --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
+          --title "Vetro 0.7.3 custom + Arn0 rename ($TAG)" --notes-file release/NOTES.md
