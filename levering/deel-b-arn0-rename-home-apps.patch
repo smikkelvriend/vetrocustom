@@ -1,0 +1,289 @@
+From 423d384ba062b546c8656c6d0a0ece3ef4bae7ac Mon Sep 17 00:00:00 2001
+From: smikkelvriend <floydooms@gmail.com>
+Date: Sun, 29 Nov 2026 19:04:47 +0000
+Subject: [PATCH] Apps on Home: rename an app, and go back to its original name
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Settings → Apps on Home → OK on an app now offers Rename (the console
+rename dialog with Samsung's on-screen keyboard, 18 characters, what fits
+under a tile) and, once a tile has its own name, Original name. An empty
+name or only spaces also goes back to the original.
+
+The own name is stored apart from the label ({ id, label, name, brand } in
+Prefs.home), so the original (config.js label or the store name) is always
+kept; lists saved before read as before, and anything that is not a usable
+string reads as no name. The brand keeps matching the app, never the typed
+name, so TizenTube keeps its YouTube mark under any name. A tile without a
+brand keeps its colour (from the original name); its letters follow the
+name shown. Names are set as text. They survive Refresh app list and a
+restart; Reset all settings clears them. All apps keeps the original names.
+
+npm test runs a small check of the data model (scripts/test-names.mjs).
+Checked in the browser preview; not yet tried on a TV. AI-assisted change.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VEpfgtrZaBbco6KJPWnnqg
+---
+ README.md              | 12 +++++++-
+ package.json           |  1 +
+ scripts/test-names.mjs | 62 ++++++++++++++++++++++++++++++++++++++++++
+ src/js/apps.js         | 22 ++++++++++++++-
+ src/js/home.js         |  7 +++--
+ src/js/settings.js     | 43 +++++++++++++++++++++++++----
+ 6 files changed, 138 insertions(+), 9 deletions(-)
+ create mode 100644 scripts/test-names.mjs
+
+diff --git a/README.md b/README.md
+index a414ba4..5a275e7 100644
+--- a/README.md
++++ b/README.md
+@@ -157,7 +157,17 @@ Saved on the TV in `localStorage`. They survive restarts and in-place updates, n
+ 
+ - **Background** — Off (plain gradient), one photo, or rotate: on each Home, 30 s, 5 min, 15 min,
+   1 hour, daily.
+-- **Apps on Home** — OK on an app opens Move / Remove; OK on the right-hand slot adds one.
++- **Apps on Home** — OK on an app opens Rename / Move / Remove; OK on the right-hand slot adds one.
++  **Rename** gives the tile your own name (on-screen keyboard, at most 18 characters, which is what
++  fits under a tile), for example "YouTube" for TizenTube. An empty name, or only spaces, goes back
++  to the original name, and so does **Original name**, which the menu shows once a tile has its own
++  name. The original name (the `label` from `config.js`, else the store name) is kept beside yours
++  (`name` in the saved Home list), so it can always come back; lists saved before this read as
++  before. The logo still comes from the app, never from the name you type: a tile renamed
++  "Netflix" gets no Netflix logo, and TizenTube keeps its YouTube logo under any name. A tile
++  without a logo keeps its colour (it follows the original name), while its letters follow the
++  name shown. Your names apply on Home and in this list; All apps shows the original names. They
++  survive Refresh app list and a restart; Reset all settings clears them.
+ - **Consoles** — per console: rename (on-screen keyboard), HDMI port, logo, how it opens, hide,
+   reorder, remove; plus add a console.
+ - **Appearance** — 24/12-hour clock, date shown/hidden, date language (English, Español, Français),
+diff --git a/package.json b/package.json
+index 7a6fa28..fdd0e84 100644
+--- a/package.json
++++ b/package.json
+@@ -4,6 +4,7 @@
+   "private": true,
+   "description": "Minimal remote-friendly launcher for a Samsung Tizen TV",
+   "scripts": {
++    "test": "node scripts/test-names.mjs",
+     "preview": "node scripts/serve.mjs",
+     "build": "sh scripts/build.sh",
+     "devlog": "node scripts/devlog-server.mjs",
+diff --git a/scripts/test-names.mjs b/scripts/test-names.mjs
+new file mode 100644
+index 0000000..3fee30b
+--- /dev/null
++++ b/scripts/test-names.mjs
+@@ -0,0 +1,62 @@
++// Checks the own names of Home apps (Settings → Apps on Home → Rename) without a TV or a browser:
++// loads js/brands.js and js/apps.js as the TV does and looks at the items they make.
++// Run: npm test
++import { readFileSync } from 'node:fs';
++import { resolve } from 'node:path';
++import vm from 'node:vm';
++import assert from 'node:assert/strict';
++
++const js = resolve(import.meta.dirname, '..', 'src', 'js');
++const window = {};
++window.window = window;
++const context = vm.createContext(window);
++for (const file of ['brands.js', 'apps.js']) vm.runInContext(readFileSync(resolve(js, file), 'utf8'), context, { filename: file });
++const { Apps } = window;
++
++const TUBE = { id: 'xvvl3S1TT1.TizenTubeStandalone', name: 'TizenTube', show: true };
++const TUBE2 = { id: 'tUb3Xq7Lm9.Tube', name: 'Tube - Video Player', show: true };
++const NOTES = { id: 'AbCdEfGhIj.Notes', name: 'Notes : write things down', show: true };
++const one = (app, entry) => Apps.curated([app], { apps: [Object.assign({ id: app.id }, entry)] })[0];
++
++// Saved before this change ({ id, label, brand }): read as before, no own name.
++let item = one(TUBE, { label: 'YouTube', brand: 'youtube' });
++assert.equal(item.label, 'YouTube');
++assert.equal(item.originalLabel, 'YouTube');
++assert.equal(item.customName, null);
++
++// An own name: shown, the original kept beside it, the brand still the app's.
++item = one(TUBE2, { label: 'Tube', name: 'YouTube' });
++assert.equal(item.label, 'YouTube', 'the own name is shown');
++assert.equal(item.originalLabel, 'Tube', 'the original name stays');
++assert.equal(item.customName, 'YouTube');
++// Brands match the app's id and store name (brands.js), so a variant whose id and name do not say youtube/tizentube gets no
++// YouTube mark, before or after a rename: the new name never decides the logo.
++assert.equal(item.brand, null, 'no YouTube mark from the name alone');
++assert.equal(one({ id: 'AbCdEfGhIj.TizenTube', name: 'TizenTube', show: true }, { name: 'YT' }).brand.key, 'youtube', 'another TizenTube id still gets the mark');
++
++// The brand never follows the name: a plain app renamed "Netflix" gets no Netflix logo.
++item = one(NOTES, { name: 'Netflix' });
++assert.equal(item.brand, null, 'brand matching is on the app, not on the new name');
++assert.equal(item.originalLabel, 'Notes', 'no label saved: the store name, shortened');
++
++// TizenTube renamed to something unrelated keeps its YouTube mark.
++item = one(TUBE, { label: 'YouTube', brand: 'youtube', name: 'Kids' });
++assert.equal(item.brand.key, 'youtube');
++assert.equal(item.label, 'Kids');
++
++// Empty, spaces, non-strings and junk read as no name; control characters go; 18 characters at most.
++for (const bad of ['', '   ', null, 42, {}, ['x'], undefined]) assert.equal(one(NOTES, { name: bad }).customName, null, JSON.stringify(bad));
++assert.equal(Apps.cleanName('  You\u0000Tube\n '), 'YouTube');
++assert.equal(Apps.cleanName('A very long name for a tile'), 'A very long name f');
++assert.equal(Array.from(Apps.cleanName('😀'.repeat(30))).length, Apps.MAX_NAME, 'counts characters, never cuts an emoji in half');
++assert.equal(Apps.MAX_NAME, 18);
++
++// Markup in a name stays text: the item carries it as a plain string (the DOM gets it through textContent).
++item = one(NOTES, { name: '<img src=x onerror=1>' });
++assert.equal(item.label, '<img src=x onerror', 'kept as text, cut at 18');
++assert.equal(typeof item.label, 'string');
++
++// All apps keeps the original names.
++assert.deepEqual(Apps.allSorted([TUBE2, NOTES], true).map(i => i.label), ['Notes', 'Tube']);
++
++console.log('PASS own names for Home apps: tolerant read, original kept, brand from the app, bounded, plain text');
+diff --git a/src/js/apps.js b/src/js/apps.js
+index b878898..f0e005a 100644
+--- a/src/js/apps.js
++++ b/src/js/apps.js
+@@ -96,11 +96,29 @@
+         return name.split(/\s+[-:|–]\s+/)[0].trim() || name;
+     }
+ 
++    /*
++     * Your own name for a Home app (Settings → Apps on Home → Rename). It is kept apart from the label, which stays the
++     * original name (config.js label, else the store name), so "Original name" can always bring it back. 18 characters
++     * fit under a tile at the app-name size; control characters are dropped. Anything else in storage reads as no name.
++     */
++    var MAX_NAME = 18;
++
++    function cleanName(value) {
++        if (typeof value !== 'string') return '';
++        var chars = Array.from(value.replace(/[\u0000-\u001f\u007f]/g, '').trim());
++        return chars.slice(0, MAX_NAME).join('').trim();
++    }
++
+     function toItem(app, entry) {
++        var original = entry.label || shortName(app.name);
++        var custom = cleanName(entry.name);
+         return {
+             kind: 'app',
+             id: app.id,
+-            label: entry.label || shortName(app.name),
++            label: custom || original,
++            originalLabel: original,
++            customName: custom || null,
++            // Matched on the app (its id and store name) or the saved brand key, never on the name shown.
+             brand: entry.brand ? findBrand(entry.brand) : findBrand(app),
+             iconPath: app.iconPath || ''
+         };
+@@ -120,6 +138,8 @@
+         curated: curated,
+         allSorted: allSorted,
+         describe: describe,
++        cleanName: cleanName,
++        MAX_NAME: MAX_NAME,
+         launch: launch,
+         withTimeout: withTimeout
+     };
+diff --git a/src/js/home.js b/src/js/home.js
+index dd3fca2..98893a8 100644
+--- a/src/js/home.js
++++ b/src/js/home.js
+@@ -71,7 +71,8 @@
+                 tile.appendChild(markEl(item.brand));
+             }
+         } else {
+-            tile.style.background = 'hsl(' + hue(item.label) + ',32%,24%)';
++            // The colour follows the original name, so a renamed tile keeps its colour; the letters follow the name shown.
++            tile.style.background = 'hsl(' + hue(item.originalLabel || item.label) + ',32%,24%)';
+             var mono = el('div', 'mono', initials(item.label).toUpperCase());
+             tile.appendChild(mono);
+             if (item.iconPath) tryIcon(tile, mono, item.iconPath);
+@@ -156,7 +157,9 @@
+ 
+     function setHomeItems(items) {
+         Prefs.get().home = items.map(function (i) {
+-            var entry = { id: i.id, label: i.label };
++            // label is always the original name; your own name is a separate field, so it can be cleared again.
++            var entry = { id: i.id, label: i.originalLabel || i.label };
++            if (i.customName) entry.name = i.customName;
+             if (i.brand) entry.brand = i.brand.key;
+             return entry;
+         });
+diff --git a/src/js/settings.js b/src/js/settings.js
+index 3a4017c..34e06d9 100644
+--- a/src/js/settings.js
++++ b/src/js/settings.js
+@@ -459,7 +459,20 @@
+         var i = ed.idx[0];
+         var item = ed.items[i];
+         if (!item) return;
+-        UI.menu(item.label, [
++        var options = [
++            {
++                label: 'Rename', run: function () {
++                    rename(item.label, function (name) { edRename(i, name); },
++                        { maxLength: Apps.MAX_NAME, allowEmpty: true });
++                }
++            }
++        ];
++        if (item.customName) {
++            options.push({
++                label: 'Original name · ' + item.originalLabel, run: function () { edRename(i, ''); }
++            });
++        }
++        UI.menu(item.label, options.concat([
+             {
+                 label: 'Move', run: function () {
+                     ed.moving = i;
+@@ -481,7 +494,20 @@
+                 }
+             },
+             { label: 'Cancel' }
+-        ]);
++        ]));
++    }
++
++    // Empty (or only spaces) goes back to the original name.
++    function edRename(i, value) {
++        var item = ed.items[i];
++        if (!item) return;
++        var name = Apps.cleanName(value);
++        if (name === item.originalLabel) name = '';
++        ed.items[i] = Object.assign({}, item, { label: name || item.originalLabel, customName: name || null });
++        edSave();
++        edRender();
++        UI.refresh();
++        UI.toast(name ? 'Renamed to ' + name : 'Back to ' + item.originalLabel);
+     }
+ 
+     function edBack() {
+@@ -606,10 +632,17 @@
+     // ---------- Rename dialog (uses Samsung's on-screen keyboard)
+ 
+     var renameDone = null;
++    var renameAllowEmpty = false;
++    var RENAME_MAX = 28;    // consoles; an app on Home takes Apps.MAX_NAME
+ 
+-    function rename(current, done) {
++    // opts: maxLength (default 28), allowEmpty (an empty name is passed on, e.g. to go back to the original).
++    function rename(current, done, opts) {
++        opts = opts || {};
+         renameDone = done;
+-        $('rename-input').value = current;
++        renameAllowEmpty = !!opts.allowEmpty;
++        var input = $('rename-input');
++        input.maxLength = opts.maxLength || RENAME_MAX;
++        input.value = current;
+         UI.show('rename');
+     }
+ 
+@@ -620,7 +653,7 @@
+         renameDone = null;
+         input.blur();
+         UI.back();
+-        if (save && value && done) done(value);
++        if (save && done && (value || renameAllowEmpty)) done(value);
+     }
+ 
+     // ---------- Advanced
+-- 
+2.43.0
+
