@@ -1,6 +1,8 @@
 name: Release
-# Publishes the packages in release/ as a GitHub release: on a pushed tag custom-*, or started by hand with the tag to create.
-# Nothing is built or signed here: the packages were built from this branch, and their checksums are checked before they are published.
+# Builds the two packages and publishes them as a GitHub release: on a pushed tag custom-*, or started by hand with the tag to create.
+# - Vetro: the full package with the root integration, from this commit, unsigned (Apps2Samsung signs it on install).
+# - Arn0 Launcher: NelsonEU/arn0-tv at b35c292 with levering/deel-b-arn0-rename-home-apps.patch, built with its own npm run build.
+# Nothing is signed here and no secret is used.
 on:
   push:
     tags: ['custom-*']
@@ -14,20 +16,41 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
+      - name: Tag name
+        run: case "$TAG" in custom-*) ;; *) echo "the tag must start with custom-"; exit 1 ;; esac
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Check the packages
-        working-directory: release
-        run: sha256sum -c SHA256SUMS
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: NelsonEU/arn0-tv
+          ref: b35c292e5bc63648cb8fef576bf5eacd9ea488d1
+          path: arn0
+          persist-credentials: false
+      - name: Application tests
+        run: node app/tests/run.cjs
+      - name: Build Vetro (unsigned, with the root integration)
+        run: |
+          mkdir -p out
+          node -e "require('fs').writeFileSync('out/vetro-custom-0.7.3-unsigned.wgt', require('./app/build.cjs').zip(require('./rooting/build.cjs').collectIntegration()))"
+      - name: Build Arn0 Launcher with Rename
+        run: |
+          cd arn0
+          git -c user.name=release -c user.email=release@localhost am ../levering/deel-b-arn0-rename-home-apps.patch
+          npm test
+          npm run build
+          cp dist/arn0-launcher.wgt ../out/arn0-launcher-rename-0.6.12-unsigned.wgt
+      - name: Checksums
+        working-directory: out
+        run: sha256sum *.wgt | tee SHA256SUMS
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag || github.ref_name }}
         run: >
-          case "$TAG" in custom-*) ;; *) echo "the tag must start with custom-"; exit 1 ;; esac;
-          gh release create "$TAG" release/*.wgt release/SHA256SUMS
+          gh release create "$TAG" out/*.wgt out/SHA256SUMS
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
           --title "Vetro 0.7.3 custom + Arn0 rename ($TAG)" --notes-file release/NOTES.md

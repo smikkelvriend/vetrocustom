@@ -6,8 +6,8 @@ Vetro 0.7.3 met drie aanpassingen, en Arn0 Launcher 0.6.12 met eigen app-namen. 
 
 | Bestand | Wat |
 |---|---|
-| `vetro-custom-0.7.3-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, gebouwd uit deze branch (commit in `service/build-info.js`) |
-| `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher (origineel, `Arn0Lnchr0.Launcher`) met Rename en Original name |
+| `vetro-custom-0.7.3-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze branch na de app-tests (commit in `service/build-info.js`) |
+| `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher (origineel, `Arn0Lnchr0.Launcher`, commit `b35c292`) met de patch uit `levering/` voor Rename en Original name, gebouwd met `npm run build` |
 | `SHA256SUMS` | Controlesommen |
 
 ## Wat er nieuw is
