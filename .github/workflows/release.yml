@@ -1,9 +1,14 @@
 name: Release
-# Publishes the packages in release/ as a GitHub release when a tag custom-* is pushed. Nothing is built or signed here: the
-# packages were built from this branch, and their checksums are checked before they are published.
+# Publishes the packages in release/ as a GitHub release: on a pushed tag custom-*, or started by hand with the tag to create.
+# Nothing is built or signed here: the packages were built from this branch, and their checksums are checked before they are published.
 on:
   push:
     tags: ['custom-*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag of the release (created on this commit), e.g. custom-0.7.3-1'
+        required: true
 permissions:
   contents: write
 jobs:
@@ -20,8 +25,9 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: >
+          case "$TAG" in custom-*) ;; *) echo "the tag must start with custom-"; exit 1 ;; esac;
           gh release create "$TAG" release/*.wgt release/SHA256SUMS
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
           --title "Vetro 0.7.3 custom + Arn0 rename ($TAG)" --notes-file release/NOTES.md
