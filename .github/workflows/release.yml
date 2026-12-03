@@ -1,22 +1,25 @@
 name: Release
-# Builds the two packages and publishes them as a GitHub release: on a pushed tag custom-*, or started by hand with the tag to create.
+# Builds the packages, publishes them as a GitHub release, and publishes the signed self-update on the `updates` branch, which an
+# installed Vetro reads (app/service/main.js: raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/). Runs on a pushed tag
+# custom-*, or by hand with the tag to create.
 # - Vetro: the full package with the root integration, from this commit, unsigned (Apps2Samsung signs it on install).
 # - Arn0 Launcher: NelsonEU/arn0-tv at b35c292 with levering/deel-b-arn0-rename-home-apps.patch, built with its own npm run build.
-# Nothing is signed here and no secret is used.
+# - The self-update is signed with the repository secret VETRO_UPDATE_KEY (the private half of app/service/update-key.js). Without
+#   the secret, the bundle signed beforehand in release/update/ is used, and only when it is for this version.
 on:
   push:
     tags: ['custom-*']
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag of the release (created on this commit), e.g. custom-0.7.3-1'
+        description: 'Tag of the release (created on this commit), e.g. custom-0.7.4'
         required: true
 permissions:
   contents: write
 jobs:
   release:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       TAG: ${{ inputs.tag || github.ref_name }}
     steps:
@@ -33,10 +36,14 @@ jobs:
           persist-credentials: false
       - name: Application tests
         run: node app/tests/run.cjs
+      - name: Integration fixtures
+        run: node rooting/tests/run.cjs
       - name: Build Vetro (unsigned, with the root integration)
         run: |
           mkdir -p out
-          node -e "require('fs').writeFileSync('out/vetro-custom-0.7.3-unsigned.wgt', require('./app/build.cjs').zip(require('./rooting/build.cjs').collectIntegration()))"
+          VERSION=$(node -p "require('./app/service/build-info.js').version")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          node -e "require('fs').writeFileSync('out/vetro-custom-$VERSION-unsigned.wgt', require('./app/build.cjs').zip(require('./rooting/build.cjs').collectIntegration()))"
       - name: Build Arn0 Launcher with Rename
         run: |
           cd arn0
@@ -44,6 +51,30 @@ jobs:
           npm test
           npm run build
           cp dist/arn0-launcher.wgt ../out/arn0-launcher-rename-0.6.12-unsigned.wgt
+      - name: Signed self-update
+        env:
+          UPDATE_KEY: ${{ secrets.VETRO_UPDATE_KEY }}
+        run: |
+          mkdir -p update
+          if [ -n "$UPDATE_KEY" ]; then
+            umask 077; printf '%s\n' "$UPDATE_KEY" > "$RUNNER_TEMP/update-private.pem"
+            VETRO_UPDATE_KEY="$RUNNER_TEMP/update-private.pem" node rooting/release.cjs build update
+            rm -f "$RUNNER_TEMP/update-private.pem"
+          elif [ "$(node -p "require('./release/update/update-index.json').version")" = "$VERSION" ]; then
+            echo "No VETRO_UPDATE_KEY secret: publishing the bundle signed beforehand for $VERSION"
+            cp release/update/update-index.json "release/update/vetro-update-$VERSION.json" update/
+          else
+            echo "::error::Set the repository secret VETRO_UPDATE_KEY (see app/docs/UPDATING.md): there is no signed update for $VERSION"; exit 1
+          fi
+          # The bundle must be accepted by the key in this very package, as a TV will check it.
+          node -e "
+            const fs = require('fs'), u = require('./app/service/updater.js');
+            const index = JSON.parse(fs.readFileSync('update/update-index.json', 'utf8'));
+            const raw = fs.readFileSync('update/' + index.file, 'utf8');
+            if (u.sha256(Buffer.from(raw)) !== index.sha256) throw new Error('index and bundle differ');
+            const m = u.verifyBundle(raw, require('./app/service/update-key.js'));
+            if (m.manifest.version !== process.env.VERSION) throw new Error('bundle is for ' + m.manifest.version);
+            console.log('update ' + m.manifest.version + ': signature and files verified');"
       - name: Checksums
         working-directory: out
         run: sha256sum *.wgt | tee SHA256SUMS
@@ -53,4 +84,13 @@ jobs:
         run: >
           gh release create "$TAG" out/*.wgt out/SHA256SUMS
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
-          --title "Vetro 0.7.3 custom + Arn0 rename ($TAG)" --notes-file release/NOTES.md
+          --title "Vetro $VERSION custom + Arn0 rename ($TAG)" --notes-file release/NOTES.md
+      - name: Publish the self-update on the updates branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd update
+          git init -q -b updates
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Vetro update $VERSION ($TAG)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" updates

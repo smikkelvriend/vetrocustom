@@ -1,10 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.7.4 (custom, smikkelvriend/vetrocustom) — 2026-12-03
+
+### Updates
+
+- **Updates come from this repository.** *Software update* and the *Update Vetro* tile read the signed updates on the `updates` branch of smikkelvriend/vetrocustom, signed with this fork's own key (`app/service/update-key.js`); the release workflow builds and publishes them. A TV on an earlier build (also the official 0.7.3) has the other key: install 0.7.4 once with Apps2Samsung, then it updates from here. Not yet tried on a TV.
 
 ### Launcher
 
 - **Open at power-on** (Launcher page, off by default). With it on, the launcher opens by itself once when the TV comes on, so you don't have to press Home first: in custom launcher mode after a restart (once per boot) and in both modes after standby (once per wake). It uses the Home press's own way to open the app (`app_launcher -e`, which brings an app the TV already prelaunched to the front) and the same guard that closes Samsung's Home. It opens only while Live TV on the TV input or Samsung's Home is on screen: never over an app or the screensaver, and not on an HDMI input, where a console or set-top box may have switched the TV on through HDMI-CEC. Not on 2021 firmware (no `get_root_app`), as for the Vetro launcher at power-on (#206), which is unchanged. Turning the launcher off, the custom launcher giving up, and Restore the TV leave nothing of it behind; Restore turns it off. This covers the request for an app on screen at power-on ([#127](https://github.com/andrearicci93/vetro/issues/127)) for the custom launcher. The launcher DLL is rebuilt for its new fifo word `open`. Unit tests and the decision script in a shell only, not yet tried on a TV.
+- **Open at power-on, after the first TV test** (owner's report, 2026-12-03: it did not open, and should also open when the TV comes back in TizenTube). It now opens over the app the TV comes back in (only the launcher app itself, the screensaver and an HDMI input stop it), also on 2021 firmware, and for the Vetro launcher also after a restart. A wake is now also seen from the TV's power state (standby or sleep, then picture on), for TVs whose root agent stays connected through standby; Picture Off and back is not a wake. The window after a wake is 60 s, and the card says when the last wake was seen and by what. Unit tests and the decision script in a shell only, not yet tried on a TV.
 - **A warning when another tool steers Home.** When the TV's own Home or first-app keys (`db/appfw/home_appid`, `startup_appid`, `booting_appid_backup`) name an app that is not Samsung's, such as Arn0 Launcher's optional Home helper, the Launcher page says so: with a Vetro launcher on as well, both steer the Home key and the first screen. Vetro only reads these keys. Not yet tried on a TV.
 
 ### Dashboard

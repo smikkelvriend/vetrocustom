@@ -75,7 +75,7 @@ var APP_CHECK_MS = 60000;                              // the chosen app is look
 var APP_GONE_ROUNDS = 2;                               // and given up on when two lookups in a row say it is gone
 // Open at power-on (off by default): after a wake from standby the launcher is opened once, at the first round with the agent
 // and the launcher both up, tried for at most this long (the picture and the app in front settle in the first seconds).
-var WAKE_OPEN_WINDOW_MS = 120000;
+var WAKE_OPEN_WINDOW_MS = 60000;
 // A wake counts only when the TV was really away: the agent was gone at least this long (standby stops sdbd for as long as the TV is
 // off; an agent relaunch while the TV is on takes 2-8 s, SM-1), or the supervision itself missed WAKE_GAP_MS (the TV was suspended).
 var WAKE_MIN_DOWN_MS = 20000;
@@ -366,9 +366,10 @@ Dock.prototype.probe = function () {
 // Only "is it running": {running, pid, other, cheap: true}. See runningCheck().
 Dock.prototype.check = function () {
     var self = this;
-    return this.execute(runningCheck(PID_FILE, DLL, 'dock') + '; (' + HOME_PICTURE_SCRIPT + ') 2>/dev/null | sed -n "s/^cleared$/homepicture=cleared/p"; true', 6000).then(function (r) {
+    return this.execute(runningCheck(PID_FILE, DLL, 'dock') + '; (' + HOME_PICTURE_SCRIPT + ') 2>/dev/null | sed -n "s/^cleared$/homepicture=cleared/p"; ' + POWER_STATE_LINE + '; true', 6000).then(function (r) {
         var out = check(r, 'Status');
         if (/^homepicture=cleared$/m.test(out)) { self.homePictureClears = (self.homePictureClears || 0) + 1; self.homePictureAt = self.now(); }
+        self.notePowerState(PM_STATE_RE.exec(out));
         return parseCheck(out, PROBE_DOCK_RE);
     });
 };
@@ -475,6 +476,7 @@ Dock.prototype.statusNow = function () {
         mode: state.customApp ? 'custom' : state.enabled ? 'vetro' : 'off', customApp: state.customApp, customSince: state.customSince,
         openAtPowerOn: state.openAtPowerOn, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
         homeHelper: this.homeHelperCache ? this.homeHelperCache.value : null,
+        lastWake: this.lastWake ? {how: this.lastWake.how, agoSeconds: Math.round((this.now() - this.lastWake.at) / 1000)} : null,
         customHomeDisabled: state.customHomeDisabled,
         entries: this.entries(), inputs: this.inputEntries(), lastShardLaunch: this.lastShardLaunch, bootTimeline: this.timeline,
         runningCheck: this.cheapBroken ? 'full' : 'cheap'};   // which check the supervision uses (see runningNow)
@@ -1362,16 +1364,32 @@ function idleHomeScript(allowKill) {
     ].join('\n');
 }
 
-// how: 'gap' when the supervision itself missed WAKE_GAP_MS (the TV was suspended); otherwise the agent came back (plugin-launcher.js).
+// The TV's power state (deviced's memory/pm/state), read with each cheap check: 1 picture on, 2 dimmed, 3 Picture Off (sound on),
+// 4 standby, 5 sleep (tv-state.js). Standby or sleep followed by picture on is a wake, also on TVs where the agent stays connected
+// through standby (then neither the agent's return nor a gap in the supervision says so). Picture Off (3) is not a wake: bringing
+// the picture back while listening must not open the launcher. While the TV is in standby the supervision goes back to its short
+// rounds (`changes`), so the wake is seen within about 10 s.
+var POWER_STATE_LINE = 'echo "pm=$(vconftool get memory/pm/state 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p")"';
+var PM_STATE_RE = /^pm=(-?\d+)$/m;
+Dock.prototype.notePowerState = function (m) {
+    var v = m ? +m[1] : null;
+    if (v === 4 || v === 5) { if (!this.standbySeen) this.changes++; this.standbySeen = true; return; }
+    if ((v === 1 || v === 2) && this.standbySeen) { this.standbySeen = false; this.noteWake('screen'); }
+};
+// how: 'screen' when the power state went from standby to on (notePowerState), 'gap' when the supervision itself missed WAKE_GAP_MS (the TV was suspended); otherwise the agent came back (plugin-launcher.js).
 Dock.prototype.noteWake = function (how) {
     var now = this.now();
     this.wakeHomePending = true;
     this.wakeSeenAt = now;
     // Open at power-on: a new wake cycle only when the TV was really away (see WAKE_MIN_DOWN_MS), never for an agent that was
     // relaunched while the TV stayed on. The choice itself is read when it is used, so the cycle is noted with it off too.
-    var away = how === 'gap' || (this.agentDownAt !== null && now - this.agentDownAt >= WAKE_MIN_DOWN_MS);
+    var away = how === 'gap' || how === 'screen' || (this.agentDownAt !== null && now - this.agentDownAt >= WAKE_MIN_DOWN_MS);
     this.agentDownAt = null;
-    if (away) this.wakeOpen = {at: now};
+    // One cycle for one wake: the agent coming back and the power state seen on can both report the same wake.
+    if (away && !(this.wakeOpen && now - this.wakeOpen.at < WAKE_OPEN_WINDOW_MS) && !(this.lastWake && now - this.lastWake.at < WAKE_OPEN_WINDOW_MS)) {
+        this.wakeOpen = {at: now};
+        this.lastWake = {how: how || 'agent', at: now};
+    }
 };
 // The root agent went away (standby stops sdbd): the start of a possible wake cycle.
 Dock.prototype.noteAgentDown = function () {
@@ -1470,9 +1488,10 @@ Dock.prototype.showAtPowerOn = function (state) {
 // app opens with the Home press's own command (HomeLaunch.Command: app_launcher -e resumes an app the TV prelaunched) and the Home
 // press's guard closes Samsung's Home behind it. A launcher binary older than this build drops the unknown word: nothing opens.
 // The script on the TV decides, and only says what it saw:
-//   skip:firmware     no /usr/bin/get_root_app (2021 firmware): untested power-on path, never opened there (as #206)
 //   skip:screensaver  the screensaver is on
-//   skip:app          an app other than tv-viewer or Samsung's Home is in front: the user (or a device) chose something
+//   skip:already      the launcher's own app is already in front (custom mode)
+//                     any other app in front (TizenTube the TV came back to, for one) is opened over: that is what the owner asked
+//                     for (2026-12-03); the short window after a wake (WAKE_OPEN_WINDOW_MS) keeps it to the app the TV came back with
 //   skip:input        tv-viewer shows an HDMI or other external input: a console or set-top box may have switched the TV on through
 //                     HDMI-CEC (Anynet+), which Vetro cannot tell from the last input coming back, so it does not open
 //   wait:screen       memory/pm/state is not 1 or 2 (picture on): asked again at the next round, inside the window
@@ -1481,9 +1500,8 @@ Dock.prototype.showAtPowerOn = function (state) {
 //   opened            "open" was written to the launcher's fifo
 // skip:* ends the attempt for this boot or this wake; Samsung's Home is never disabled or touched beyond the Home press's guard.
 var POWER_ON_SCREEN_ON = 'case "$(vconftool get memory/pm/state 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p")" in 1|2) ;; *) echo wait:screen; exit 0;; esac';
-function powerOnScript() {
+function powerOnScript(ownApp) {
     return [
-        '[ -e /usr/bin/get_root_app ] || { echo skip:firmware; exit 0; }',
         'case "$(vconftool get memory/window_system/screensaver_on_off 2>/dev/null)" in *"value = True"*|*"value = TRUE"*|*"value = 1 "*) echo skip:screensaver; exit 0;; esac',
         POWER_ON_SCREEN_ON,
         'f=$(vconftool get memory/appfw/current_fullscreen_appid 2>/dev/null | sed -n "s/.*value = \\([^ (]*\\).*/\\1/p")',
@@ -1491,19 +1509,19 @@ function powerOnScript() {
         '  org.tizen.tv-viewer) t=$(vconftool get memory/system/source_type 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p"); [ "$t" = 0 ] || { echo skip:input; exit 0; } ;;',
         '  com.samsung.tv.csfs|com.samsung.tv.home.*) ;;',
         '  "") echo wait:front; exit 0 ;;',
-        '  *) echo skip:app; exit 0 ;;',
+        (ownApp && APP_ID_RE.test(ownApp) ? '  ' + ownApp + ') echo skip:already; exit 0 ;;\n' : '') + '  *) ;;',
         'esac',
         'p=$(cat ' + PID_FILE + ' 2>/dev/null); if [ -n "$p" ] && [ -d /proc/$p ] && [ -p ' + FIFO + ' ]; then ( exec 3<>' + FIFO + ' && echo open >&3 ) && echo opened || echo wait:launcher; else echo wait:launcher; fi'
     ].join('\n');
 }
-var POWER_ON_RESULT_RE = /^(opened|skip:(?:firmware|screensaver|app|input)|wait:(?:screen|front|launcher))$/m;
+var POWER_ON_RESULT_RE = /^(opened|skip:(?:already|screensaver|input)|wait:(?:screen|front|launcher))$/m;
 
 Dock.prototype.openAtPowerOn = function (state) {
     if (!state || state.openAtPowerOn !== true || (!state.customApp && state.enabled !== true)) return Promise.resolve();
     var self = this, now = this.now(), kind = null;
     if (this.wakeOpen && now - this.wakeOpen.at > WAKE_OPEN_WINDOW_MS) { this.note('wake', 'expired'); this.wakeOpen = null; }
     if (this.wakeOpen) kind = 'wake';
-    else if (state.customApp && !this.bootOpenDone && this.serviceStart < BOOT_WINDOW_S && this.uptime() <= POWER_ON_WINDOW_S) kind = 'boot';
+    else if (!this.bootOpenDone && this.serviceStart < BOOT_WINDOW_S && this.uptime() <= POWER_ON_WINDOW_S) kind = 'boot';
     if (!kind) return Promise.resolve();
     var boot = null;
     if (kind === 'boot') {
@@ -1512,7 +1530,7 @@ Dock.prototype.openAtPowerOn = function (state) {
         if (!boot) { this.bootOpenDone = true; this.note('boot', 'skip:bootid'); return Promise.resolve(); }
         if (state.powerOnBoot === boot) { this.bootOpenDone = true; return Promise.resolve(); }
     }
-    return this.execute(wrap(powerOnScript()), 6000).then(function (r) {
+    return this.execute(wrap(powerOnScript(state.customApp)), 6000).then(function (r) {
         var m = r && !r.exit_code && !r.timed_out ? POWER_ON_RESULT_RE.exec(String(r.stdout || '')) : null;
         var result = m ? m[1] : 'wait:error';
         // Still the same cycle (a mode change or a new wake while the command ran starts again from what is there now).

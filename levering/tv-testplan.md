@@ -18,13 +18,13 @@ Niets hiervan is op een tv geprobeerd. Wat al in tests of in de preview is gecon
 | A3 | Druk in A2 direct na het openen op Back / kies een andere app. Wacht 5 minuten. | Arn0 komt niet terug. |
 | A4 | Uit/aan met de afstandsbediening (stand-by, minstens 30 s uit). | Arn0 opent één keer na het ontwaken ("Opened after standby"). |
 | A5 | Herhaal A4 drie keer achter elkaar. | Elke keer precies één keer open. Nooit twee keer, nooit een lus. |
-| A6 | Zet vóór het uitzetten een app op het scherm (bijv. Netflix) en zet de tv uit/aan. Als de tv in die app terugkomt: | Arn0 opent **niet** ("an app was already on screen"). |
+| A6 | Zet vóór het uitzetten een app op het scherm (bijv. TizenTube) en zet de tv uit/aan. Komt de tv terug in die app: | Arn0 opent er toch overheen (op jouw verzoek, sinds 0.7.4). Zie je niets: kijk op de kaart *Open at power-on* wat er staat ("Last wake … seen" en de chip). |
 | A7 | Laatste bron = **HDMI** (console of settopbox), tv uit/aan met de afstandsbediening. | Arn0 opent **niet** ("an HDMI input was on screen"). Dit is bewust: Vetro kan het niet onderscheiden van HDMI-CEC. |
 | A8 | **HDMI-CEC/Anynet+**: zet de tv in stand-by, zet de console of settopbox aan zodat die de tv aanzet. | De tv springt naar die HDMI-ingang; Arn0 opent **niet**. |
 | A9 | Screensaver: laat de tv bij het aanzetten in de screensaver lopen (als dat lukt). | Arn0 opent niet over de screensaver. |
 | A10 | Druk tijdens A2/A4 zelf meteen op Home. | Eén Arn0, geen tweede start of geflits van Samsungs Home. |
 | A11 | **Prelaunch:** na A2 en A4, open Arn0 en kijk of de app zijn staat behoudt (focus/scroll) en of er geen dubbele start is (geen twee keer splash). | Eén instantie, naar voren gehaald. |
-| A12 | 2021-tv (geen `get_root_app`, bijv. Q80A): zet de optie aan en herhaal A2/A4. | Er opent niets; status "Not available on this TV's firmware (2021)". |
+| A12 | 2021-tv (geen `get_root_app`, bijv. Q80A): zet de optie aan en herhaal A2/A4. | Ook hier opent Arn0 (sinds 0.7.4). |
 | A13 | Vetro launcher (niet custom): Open at power-on aan, A2 en A4. | Koude start: zoals nu (#206). Stand-by: Vetro's dock opent één keer. |
 | A14 | Zet *Custom launcher* uit (of laat het verwijderen van Arn0 de modus beëindigen). Uit/aan, herstart. | Er opent niets meer; Samsungs Home werkt als vanouds. |
 | A15 | *Restore the TV*. Daarna kijken bij Launcher. | Open at power-on staat **uit**. |
@@ -59,3 +59,10 @@ Niets hiervan is op een tv geprobeerd. Wat al in tests of in de preview is gecon
 | C5 | Typ in *Find a setting* "hbbtv", "dns", "power". | Resultaten met hun plek; een klik opent de juiste tab en markeert de kaart. |
 | C6 | Open een oude bladwijzer `http://<tv>:8099/#dns` en `#quick`. | Je komt op *Network & integrations → DNS blocking* en *System & maintenance → Updates and backup*; het adres verandert mee. |
 | C7 | Op de telefoon: menu openen, zoeken, met Tab/pijltjes door de tabs (computer). | Menu en zoeken werken; pijltjes wisselen van tab. |
+
+## Updates via je eigen repo (0.7.4)
+
+| # | Stap | Verwacht |
+|---|---|---|
+| U1 | Na de installatie van 0.7.4: *System & maintenance → Software update → Check for update*. | "Vetro 0.7.4 is up to date" (of iets vergelijkbaars), geen fout over de sleutel. |
+| U2 | Later, na een nieuwe release (workflow *Release* met tag `custom-0.7.5`): *Check for update* → *Update*. | De update komt binnen, Vetro start opnieuw en bevestigt zichzelf. |

@@ -31,6 +31,12 @@ The launcher is a separate program that keeps running the old version when the s
 - **Your settings stay.** The dashboard port chosen at install time is kept; rules, DNS and plugin settings live outside the package.
 - **Nothing runs by itself, unless you ask for notices.** By default nothing contacts GitHub unless you press the button. **System & maintenance → Update notices** is a switch (off by default, saved in that browser) that makes the dashboard look for a new Vetro update and for newer plugin versions as the page opens, and every six hours while it stays open. A dot then appears on System & maintenance or Shards in the menu. Nothing is downloaded to the TV or installed: you still press **Update** yourself. The check is made by the browser, so it only happens while the dashboard is open.
 
+## This fork (smikkelvriend/vetrocustom)
+
+Updates come from the `updates` branch of this repository (`https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/`), signed with this fork's own key: the public half is `app/service/update-key.js`, the private half is the repository secret **VETRO_UPDATE_KEY** (Settings → Secrets and variables → Actions). A TV that runs the official Vetro, or a build of this fork before 0.7.4, has another key and refuses these updates: install 0.7.4 once with Apps2Samsung.
+
+To publish a version: raise the version in `app/config.xml`, `app/package.json` and `app/service/build-info.js`, push, then run the **Release** workflow (Actions → Release → Run workflow) with a tag `custom-<version>`. It runs the tests, builds the two packages for the release page, signs the update with the secret and puts it on the `updates` branch. Then *Check for update* on the TV finds it. Without the secret the workflow only publishes an update that was signed beforehand in `release/update/` for that very version, and otherwise stops with an error.
+
 ## Publishing a release (maintainer)
 
 ```sh
