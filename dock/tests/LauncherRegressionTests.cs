@@ -133,6 +133,20 @@ namespace Launcher.Tests
                 T.True(refused, "an id with shell characters never reaches the command line");
             });
 
+            T.Run("park on standby: once per step from on to standby or sleep, never for Picture Off", () =>
+            {
+                var p = new StandbyPark();
+                T.True(!p.Step(4), "standby seen first (the launcher started while the TV was off): nothing");
+                T.True(!p.Step(1), "picture on");
+                T.True(!p.Step(3), "Picture Off is not a power-off");
+                T.True(!p.Step(1), "picture back");
+                T.True(p.Step(4), "standby: park the app");
+                T.True(!p.Step(4), "still standby: once");
+                T.True(!p.Step(-1), "unreadable: nothing");
+                T.True(!p.Step(2), "dimmed counts as on");
+                T.True(p.Step(5), "sleep after dimmed: park again");
+            });
+
             T.Run("custom launcher mode: Arn0 Launcher's id is a Home target, and open at power-on uses the Home press's command", () =>
             {
                 AppEntry arn0 = HomeLaunch.Parse("Arn0Lnchr0.Launcher");

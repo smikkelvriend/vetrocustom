@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.7 (custom, smikkelvriend/vetrocustom) — 2026-12-03
+
+### Launcher
+
+- **Open at power-on without the channel first** (owner's report: the TV showed channel 4001 for about 4 s before Arn0). Two parts:
+  - **Faster:** while the TV is in standby, the supervision looks every 2 s instead of every 10, so a wake is seen sooner.
+  - **Arn0 in front when the TV goes off** (new switch under Open at power-on, off by default, experimental, custom launcher only): the launcher process reads the TV's power state itself twice a second (a library call in the running process, no new process) and brings the custom app to the front the moment the TV goes to standby, so the TV comes back in it. Picture Off is not a power-off. It is a start argument of the launcher (`--park-on-standby`), so changing it restarts the custom launcher once. The launcher DLL is rebuilt for it.
+  - Unit tests only; whether a TV lets an app come to the front while it goes to standby is not known yet.
+
 ## 0.7.6 (custom, smikkelvriend/vetrocustom) — 2026-12-03
 
 - **The Arn0 Launcher card shows the installed version** (Arn0's config.xml has its `<widget>` tag over several lines, which the read did not allow for), and the release names the Arn0 package with its version again. Updates are now signed by the release workflow with the repository secret.

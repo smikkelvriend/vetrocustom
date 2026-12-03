@@ -227,6 +227,29 @@ function runScript(answers, opts) {
     await d.supervise(true); await d.supervise(true);
     assert.equal(f.tv.opened, 1, 'Vetro launcher, cold boot, option on: opened once');
 
+    // 6d. Arn0 in front when the TV goes off: a start argument of the custom launcher (--park-on-standby), only with Open at power-on
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true});
+    d = f.make({uptime: () => 5000});
+    assert.equal(d.readState().parkAtStandby, false, 'off by default');
+    assert.ok(!/--park-on-standby/.test(d.startScript()), 'off: not passed to the launcher');
+    let refreshed = 0; d.refreshOr = async () => { refreshed++; return d.status(); };
+    await assert.rejects(d.setParkAtStandby('yes'), /Invalid value/);
+    assert.equal((await d.setParkAtStandby(true)).parkAtStandby, true, 'read back');
+    assert.match(d.startScript(), /--home-launch Arn0Lnchr0\.Launcher --park-on-standby/, 'passed to the custom launcher');
+    assert.equal(refreshed, 1, 'the running custom launcher is started again with it');
+    await d.setOpenAtPowerOn(false);
+    assert.ok(!/--park-on-standby/.test(d.startScript()), 'without Open at power-on it is not passed');
+    assert.equal(refreshed, 2, 'and the launcher is started again without it');
+    await d.setOpenAtPowerOn(true); refreshed = 0;
+    write(f, Object.assign(JSON.parse(fs.readFileSync(f.stateFile, 'utf8')), {customApp: null, enabled: true}));
+    d = f.make(); d.refreshOr = async () => { refreshed++; };
+    await d.setParkAtStandby(false); await d.setParkAtStandby(true);
+    assert.equal(refreshed, 0, 'the Vetro launcher is not restarted for it');
+    assert.ok(!/--park-on-standby/.test(d.startScript()), 'and never gets it');
+    d.resetPowerOn();
+    assert.equal(d.readState().parkAtStandby, false, 'Restore turns it off with Open at power-on');
+
     // 7. after giveUpCustom, disableCustom, disable and Restore the option does nothing and leaves nothing behind
     f = fixture();
     write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
@@ -284,6 +307,17 @@ function runScript(answers, opts) {
     pl.start();
     tickFn(); agentUp = false; tickFn(); tickFn(); agentUp = true; tickFn();
     assert.deepEqual(calls, ['down', 'wake'], 'one down, then one wake');
+    // In standby every tick (2 s) is a round, so a wake is seen within about 2 s; awake, the rounds keep their pace.
+    let rounds = 0, standby = false;
+    const stub2 = {changes: 0, installed: () => true, readState: () => ({enabled: true}), inStandby: () => standby, supervise: async () => { rounds++; return 'running'; }};
+    let tick2 = null;
+    plMod.definition(stub2, {timers: {setInterval: fn => { tick2 = fn; return {}; }, clearInterval() {}}}).create({vetro: {agentConnected: () => true, json() {}, readJson() {}}}).start();
+    tick2(); rounds = 0;
+    for (let i = 0; i < 4; i++) tick2();
+    assert.ok(rounds <= 1, 'awake: not every tick (' + rounds + ')');
+    standby = true; rounds = 0;
+    for (let i = 0; i < 4; i++) tick2();
+    assert.equal(rounds, 4, 'in standby: every tick');
     const res = {};
     pl.route({method: 'POST', url: '/plugins/launcher/api/action', body: {action: 'openAtPowerOn', on: true}}, res, 'action');
     await new Promise(r => setImmediate(r));
@@ -293,9 +327,9 @@ function runScript(answers, opts) {
     const report = require('../service/diagnostic-report.js');
     const backup = require('../service/settings-backup.js');
     const backupSrc = fs.readFileSync(path.join(__dirname, '..', 'service', 'settings-backup.js'), 'utf8');
-    assert.ok(/'openAtPowerOn'\]/.test(backupSrc), 'settings file carries the switch');
+    assert.ok(/'openAtPowerOn', 'parkAtStandby'\]/.test(backupSrc), 'settings file carries the switch');
     const reportSrc = fs.readFileSync(path.join(__dirname, '..', 'service', 'diagnostic-report.js'), 'utf8');
-    assert.ok(/'customHomeDisabled','openAtPowerOn'\]/.test(reportSrc) && /powerOnLast/.test(reportSrc), 'diagnostic flags carry the switch and the last result');
+    assert.ok(/'customHomeDisabled','openAtPowerOn','parkAtStandby'\]/.test(reportSrc) && /powerOnLast/.test(reportSrc), 'diagnostic flags carry the switch and the last result');
     void report; void backup;
 
     // 12. the dashboard: one switch, on the tab of the mode that is on

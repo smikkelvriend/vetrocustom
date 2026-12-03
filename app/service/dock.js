@@ -276,9 +276,11 @@ Dock.prototype.readState = function () {
             // Open at power-on (off unless it is exactly true) and the boot it last opened at, so a service restart in the same boot
             // does not open again.
             openAtPowerOn: s && s.openAtPowerOn === true,
+            // Put the custom launcher's app in front when the TV goes to standby (the launcher's --park-on-standby): experimental.
+            parkAtStandby: s && s.parkAtStandby === true,
             powerOnBoot: s && typeof s.powerOnBoot === 'string' && BOOT_ID_RE.test(s.powerOnBoot) ? s.powerOnBoot : null};
     } catch (e) { return {enabled: false, since: null, fixTizenTube: false, noMotion: false, volumePill: false, volumeEdge: 'left', numberPad: false, taskManager: false, cards: [], closeIdleHome: true, shownCards: null, row: null, autorunWas: null, customApp: null, customSince: null, customHomeDisabled: false,
-        showHomeSources: this.legacy('home'), useSourceImages: this.legacy('images'), connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, powerOnBoot: null}; }
+        showHomeSources: this.legacy('home'), useSourceImages: this.legacy('images'), connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, parkAtStandby: false, powerOnBoot: null}; }
 };
 
 // Source-option migration must never overwrite an unreadable or malformed existing state.
@@ -474,7 +476,7 @@ Dock.prototype.statusNow = function () {
     var base = {installed: this.installed(), enabled: state.enabled, since: state.since, busy: this.busy,
         error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, volumePill: state.volumePill, volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
         mode: state.customApp ? 'custom' : state.enabled ? 'vetro' : 'off', customApp: state.customApp, customSince: state.customSince,
-        openAtPowerOn: state.openAtPowerOn, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
+        openAtPowerOn: state.openAtPowerOn, parkAtStandby: state.parkAtStandby, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
         homeHelper: this.homeHelperCache ? this.homeHelperCache.value : null,
         lastWake: this.lastWake ? {how: this.lastWake.how, agoSeconds: Math.round((this.now() - this.lastWake.at) / 1000)} : null,
         customHomeDisabled: state.customHomeDisabled,
@@ -547,7 +549,7 @@ Dock.prototype.startScript = function () {
         (!state.customApp && fs.existsSync(this.allAppsFile) ? ' --all-apps ' + q(this.allAppsFile) : '') +
         // Claim the Home key at the compositor in both Vetro and custom launcher modes (#184), so Samsung's Home no longer
         // flashes or triggers its transition before the dock or custom Home app appears; the guard stays armed as fallback.
-        ' --hidden --claim-home' + (state.customApp ? ' --no-premap --no-warmup --home-launch ' + state.customApp : '') +
+        ' --hidden --claim-home' + (state.customApp ? ' --no-premap --no-warmup --home-launch ' + state.customApp + (parkOn(state) ? ' --park-on-standby' : '') : '') +
         // The launcher calls Vetro for a tile a plugin took over and to save the row: on the port this build answers on.
         (servicePort(this.port) ? ' --service-port ' + servicePort(this.port) : '') +
         ' --home-code ' + HOME_CODE + ' --kill-on-home ' + HOME_KILL.join(',') + (state.noMotion && !state.customApp ? ' --no-motion' : '') + ' --volume-edge ' + state.volumeEdge +
@@ -1371,6 +1373,8 @@ function idleHomeScript(allowKill) {
 // rounds (`changes`), so the wake is seen within about 10 s.
 var POWER_STATE_LINE = 'echo "pm=$(vconftool get memory/pm/state 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p")"';
 var PM_STATE_RE = /^pm=(-?\d+)$/m;
+// While the TV is in standby the supervision looks every tick (plugin-launcher.js), so the wake is seen within about 2 s.
+Dock.prototype.inStandby = function () { return !!this.standbySeen; };
 Dock.prototype.notePowerState = function (m) {
     var v = m ? +m[1] : null;
     if (v === 4 || v === 5) { if (!this.standbySeen) this.changes++; this.standbySeen = true; return; }
@@ -1551,19 +1555,39 @@ Dock.prototype.note = function (kind, result) { this.powerOnLast = {kind: kind, 
 Dock.prototype.setOpenAtPowerOn = function (on) {
     if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
     if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
-    try { this.validateSourcePreferenceState(); this.patchState(on ? {openAtPowerOn: true} : {openAtPowerOn: false, powerOnBoot: null}); }
+    var before;
+    try { this.validateSourcePreferenceState(); before = this.readState(); this.patchState(on ? {openAtPowerOn: true} : {openAtPowerOn: false, powerOnBoot: null}); }
     catch (e) { return Promise.reject(e); }
     if (this.readState().openAtPowerOn !== on) return Promise.reject(new Error('Open at power-on could not be saved'));
     if (!on) this.wakeOpen = null;
-    return this.status();
+    return this.restartForPark(before, function () { this.patchState({openAtPowerOn: before.openAtPowerOn}); });
 };
+// The custom launcher's app to the front when the TV goes to standby, so that the TV comes back in it (no channel first). Experimental:
+// whether a TV lets an app come to the front while it goes to standby is not known. It is a start argument of the launcher process
+// (--park-on-standby, which reads the power state itself twice a second), so a running custom launcher is started again.
+Dock.prototype.setParkAtStandby = function (on) {
+    if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
+    if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
+    var before;
+    try { this.validateSourcePreferenceState(); before = this.readState(); this.patchState({parkAtStandby: on}); }
+    catch (e) { return Promise.reject(e); }
+    if (this.readState().parkAtStandby !== on) return Promise.reject(new Error('The setting could not be saved'));
+    return this.restartForPark(before, function () { this.patchState({parkAtStandby: before.parkAtStandby}); });
+};
+// When the launcher's start argument changed and it runs in custom mode, it is started again; otherwise only the status.
+Dock.prototype.restartForPark = function (before, undo) {
+    var self = this, after = this.readState();
+    if (!after.customApp || parkOn(before) === parkOn(after)) return this.status();
+    return this.refreshOr(function () { undo.call(self); });
+};
+function parkOn(state) { return !!(state && state.customApp && state.openAtPowerOn === true && state.parkAtStandby === true); }
 
 // Restore the TV: back to the default (off), with nothing left waiting. Throws when the file cannot be written.
 Dock.prototype.resetPowerOn = function () {
     this.wakeOpen = null;
     this.bootOpenDone = true;
     var st = this.readState();
-    if (st.openAtPowerOn || st.powerOnBoot) this.patchState({openAtPowerOn: false, powerOnBoot: null});
+    if (st.openAtPowerOn || st.powerOnBoot || st.parkAtStandby) this.patchState({openAtPowerOn: false, parkAtStandby: false, powerOnBoot: null});
 };
 
 // Read only: which apps the TV's own Home and first-app keys name (HOME_KEYS). {foreign: [{key, appId}], arn0: bool} or null when

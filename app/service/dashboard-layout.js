@@ -79,6 +79,7 @@ function s(group, part, title, find, keywords, extra) {
 var SETTINGS = [
     s('launcher-home', 'launcher', 'Vetro launcher', 'launcher', 'home key dock rebuild app list', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'Open at power-on', 'open-at-power-on', 'startup boot standby wake turn on arn0 autostart'),
+    s('launcher-home', 'launcher', 'Arn0 in front when the TV goes off', 'park-at-standby', 'standby channel tv plus first front power off experimental'),
     s('launcher-home', 'launcher', 'App row', 'app-row', 'order tiles samsung row', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'TV-Store in All apps', 'app-store', 'store apps2samsung', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'HDMI sources on Home', 'showHomeSources', 'hdmi inputs tiles', {dock: 'vetro'}),

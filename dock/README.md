@@ -20,6 +20,9 @@ The fifo's `open` is Vetro's "Open at power-on" (sent once per boot and once per
 Samsung's Home is in front): the dock shows as for `show`, and in custom launcher mode (`--home-launch`) the chosen app opens with
 the Home press's own command (`HomeLaunch.Command`, `app_launcher -e` first, which resumes an app the TV prelaunched) and the same
 guard closes Samsung's Home behind it. An older launcher drops the word, so nothing opens there.
+`--park-on-standby` (custom launcher mode, Vetro's "Arn0 in front when the TV goes off"): the launcher reads `memory/pm/state` twice a
+second in its own process and, when the TV goes from picture on to standby or sleep, opens the chosen app with the Home press's command,
+so the TV comes back from standby in that app (`StandbyPark`). Picture Off is not a power-off.
 Up opens Sources. A complete HDMI + DisplayPort + USB-C inventory uses the G8's three-port layout. Other devices retain TV and HDMI 1-4, plus DisplayPort when present as before. On All apps and on Sources, holding OK adds the entry to the end of the row or takes it
 out (`RowEdit.Toggle`, sent to Vetro with `RowEdit.Command`), and a tick marks what the row holds; a short OK opens it or
 switches to the input when the key comes up. A Sources list without row keys (written by an older Vetro) keeps OK on the

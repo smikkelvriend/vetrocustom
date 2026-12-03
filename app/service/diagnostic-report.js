@@ -207,7 +207,7 @@ var projectors = {
     launcher:function(d){return Object.assign({entryCount:Array.isArray(d.entries)?d.entries.length:null,inputCount:Array.isArray(d.inputs)?d.inputs.length:null,inputTypes:inputTypes(d.inputs),monitorInputLayout:Array.isArray(d.inputs)?inputTypes(d.inputs).indexOf(41)>=0:null,
         appCount:numeric((d.apps||{}).count),rowFrom:choice((d.apps||{}).rowFrom,['csfs','media']),homeStores:homeStores((d.apps||{}).homeStores),skippedCount:Array.isArray((d.apps||{}).skipped)?d.apps.skipped.length:null,failures:numeric(d.failures),hasError:boolean(d.hasError),
         tizenTubeTile:Array.isArray(d.entries)?d.entries.some(function(e){return LAUNCHER_RE.test(String(e.appId));}):null},
-        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','autorunSwitchedOff','customHomeDisabled','openAtPowerOn']),
+        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','autorunSwitchedOff','customHomeDisabled','openAtPowerOn','parkAtStandby']),
         {powerOnLast:d.powerOnLast&&typeof d.powerOnLast==='object'?{kind:choice(d.powerOnLast.kind,['boot','wake']),result:choice(d.powerOnLast.result,POWER_ON_RESULTS),agoSeconds:numeric(d.powerOnLast.agoSeconds)}:null,
          homeHelper:d.homeHelper&&typeof d.homeHelper==='object'?{foreignCount:Array.isArray(d.homeHelper.foreign)?d.homeHelper.foreign.length:null,arn0:boolean(d.homeHelper.arn0)}:null,
          lastWake:d.lastWake&&typeof d.lastWake==='object'?{how:choice(d.lastWake.how,['screen','agent','gap']),agoSeconds:numeric(d.lastWake.agoSeconds)}:null},

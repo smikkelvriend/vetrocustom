@@ -73,7 +73,9 @@ function definition(dock, options) {
                 if (!up && agentWas && typeof dock.noteAgentDown === 'function') dock.noteAgentDown();
                 agentWas = up;
                 if (edge || dock.changes !== seenChanges) { seenChanges = dock.changes; streak = 0; }
-                if (edge || ++ticks >= roundTicks(streak)) {
+                // In standby (Open at power-on saw it) every tick is a round: the wake is seen within about 2 s, not 10.
+                var standby = typeof dock.inStandby === 'function' && dock.inStandby();
+                if (edge || standby || ++ticks >= roundTicks(streak)) {
                     ticks = 0;
                     Promise.resolve(dock.supervise(up)).then(function (result) { streak = result === 'running' ? streak + 1 : 0; },
                         function () { streak = 0; /* the next round tries again */ });
@@ -100,6 +102,7 @@ function definition(dock, options) {
                 if (p.action === 'noMotion') return dock.setNoMotion(p.on);
                 if (p.action === 'closeIdleHome') return dock.setCloseIdleHome(p.on);
                 if (p.action === 'openAtPowerOn') return dock.setOpenAtPowerOn(p.on);
+                if (p.action === 'parkAtStandby') return dock.setParkAtStandby(p.on);
                 if (p.action === 'volumePill') return dock.setVolumePill(p.on);
                 if (p.action === 'volumeEdge') return dock.setVolumeEdge(p.edge);
                 if (p.action === 'numberPad') return dock.setNumberPad(p.on);

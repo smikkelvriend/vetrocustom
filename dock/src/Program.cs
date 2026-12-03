@@ -138,6 +138,24 @@ namespace Launcher
         private static readonly List<IntPtr> _inputHandlers = new List<IntPtr>();
         private static IntPtr _rescanTimer;
         private static readonly Efl.TaskCb RescanCb = OnRescan;
+        // --park-on-standby (custom launcher mode): the power state is read twice a second, in this process (a library call, no new
+        // process); when the TV goes to standby the custom app is brought to the front, so the TV comes back in it (StandbyPark).
+        private static readonly Efl.TaskCb ParkCb = OnParkLook;
+        private static readonly StandbyPark Park = new StandbyPark();
+        private static IntPtr _parkTimer;
+        private static byte OnParkLook(IntPtr data)
+        {
+            try
+            {
+                int state;
+                if (_homeLaunch == null || Efl.vconf_get_int("memory/pm/state", out state) != 0) return 1;
+                if (!Park.Step(state)) return 1;
+                Log("standby: " + _homeLaunch.AppId + " to the front, rc=" + Libc.system(HomeLaunch.Command(_homeLaunch.AppId)));
+                ArmGuard();
+            }
+            catch (Exception ex) { Log("standby park: " + ex.Message); }
+            return 1;
+        }
         private const double RescanSeconds = 3.0;
         private const int EAgain = 11;
         private static readonly byte[] InputBuf = new byte[16 * 32];
@@ -2826,6 +2844,7 @@ namespace Launcher
                     Log(_homeLaunch != null ? "home key launches " + homeLaunch + "; the dock is not shown" : "home-launch: bad app id ignored");
                 }
                 _claimHome = Flag(args, "--claim-home");
+                if (_homeLaunch != null && Flag(args, "--park-on-standby")) { _parkTimer = Efl.ecore_timer_add(0.5, ParkCb, IntPtr.Zero); Log("standby: the custom app is brought to the front when the TV goes to standby"); }
                 Libc.unlink(_claimPath);   // one left by a launcher that was killed
                 // The remote is opened now, before the pages and the warm-up: a Home pressed meanwhile waits in the node's buffer and is answered
                 // when the loop starts (DrainStartupInput). The fifo is still made after the warm-up: until it has a reader the service sends the
