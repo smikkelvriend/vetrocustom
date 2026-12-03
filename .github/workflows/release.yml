@@ -42,7 +42,7 @@ jobs:
       - name: Build Arn0 Launcher
         run: |
           cd arn0
-          ARN0_VERSION=$(sed -n 's/.*<widget[^>]*version="\([0-9.]*\)".*/\1/p' src/config.xml | head -n 1)
+          ARN0_VERSION=$(node -p "require('../app/service/app-update.js').CONFIG_VERSION_RE.exec(require('fs').readFileSync('src/config.xml', 'utf8'))[1]")
           echo "ARN0_VERSION=$ARN0_VERSION" >> "$GITHUB_ENV"
           npm test
           npm run build

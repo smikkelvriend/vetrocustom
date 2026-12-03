@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.6 (custom, smikkelvriend/vetrocustom) — 2026-12-03
+
+- **The Arn0 Launcher card shows the installed version** (Arn0's config.xml has its `<widget>` tag over several lines, which the read did not allow for), and the release names the Arn0 package with its version again. Updates are now signed by the release workflow with the repository secret.
+
 ## 0.7.5 (custom, smikkelvriend/vetrocustom) — 2026-12-03
 
 ### Updates

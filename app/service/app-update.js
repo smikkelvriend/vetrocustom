@@ -118,7 +118,7 @@ AppUpdater.prototype._file = function (n) { return path.join(this.workDir, n); }
 AppUpdater.prototype.status = function () {
     var self = this;
     var line = this.findLines('echo installed=0; exit 0;') + '; echo installed=1; ' +
-        'sed -n \'s/.*<widget[^>]*version="\\([0-9.]*\\)".*/version=\\1/p\' "$I/config.xml" | head -n 1';
+        'tr "\\n" " " < "$I/config.xml" | sed -n \'s/.*<widget[^>]*version="\\([0-9.]*\\)".*/version=\\1/p\' | head -n 1';   // the <widget> tag spans lines
     return Promise.resolve(typeof this.execute === 'function' ? this.execute(line, 8000) : null).then(function (r) {
         var out = r && !r.exit_code && !r.timed_out ? String(r.stdout || '') : null;
         var version = out && /^version=(\d{1,4}\.\d{1,4}\.\d{1,4})$/m.exec(out);

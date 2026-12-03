@@ -33,7 +33,7 @@ assert.throws(() => verifyBundle(JSON.stringify({format: 'vetro-update', v: 1, m
 
 // The TV side, in a real shell: the installed folder is the second of the places looked at.
 const installed = path.join(tmp, 'apps', 'Arn0Lnchr0', 'res', 'wgt'), work = path.join(tmp, 'work');
-put(installed, {'index.html': '<html>v1</html>', 'config.xml': '<widget version="0.6.12"><tizen:application id="Arn0Lnchr0.Launcher"/></widget>',
+put(installed, {'index.html': '<html>v1</html>', 'config.xml': '<?xml version="1.0" encoding="UTF-8"?>\n<widget xmlns="http://www.w3.org/ns/widgets"\n        id="http://arn0.tv/launcher" version="0.6.12" viewmodes="maximized">\n    <tizen:application id="Arn0Lnchr0.Launcher" package="Arn0Lnchr0" required_version="3.0"/>\n</widget>\n',
     'js/home.js': 'home v1', 'js/config.local.js': 'MY WEATHER', 'css/style.css': 'css v1', 'js/old.js': 'stays'});
 fs.chmodSync(path.join(installed, 'js/home.js'), 0o640);
 const sh = cmd => { try { return {exit_code: 0, stdout: cp.execFileSync('sh', ['-c', cmd], {stdio: ['ignore', 'pipe', 'pipe']}).toString(), stderr: ''}; } catch (e) { return {exit_code: e.status, stdout: String(e.stdout || ''), stderr: String(e.stderr || '')}; } };
@@ -94,5 +94,8 @@ const make = () => new AppUpdater({execute: async c => sh(c), publicKey: pub, wo
     assert.match(main, /'\/app-update'/);
     const rel = fs.readFileSync(path.join(__dirname, '..', '..', 'rooting', 'release.cjs'), 'utf8');
     assert.match(rel, /command === 'arn0'/);
+    // The version as the workflow reads it from Arn0's own config.xml (its <widget> tag spans lines)
+    const {CONFIG_VERSION_RE} = require('../service/app-update.js');
+    assert.equal(CONFIG_VERSION_RE.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'arn0', 'src', 'config.xml'), 'utf8'))[1], '0.6.12');
     console.log('PASS Arn0 updates: signed bundle, real-shell swap that keeps config.xml and config.local.js, refused downloads, Go back');
 })().catch(e => { console.log('FAIL ' + (e.stack || e)); process.exitCode = 1; });

@@ -1,4 +1,4 @@
-Vetro 0.7.5 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.6 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -16,7 +16,7 @@ Vetro 0.7.5 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen
 
 ## Nieuw in 0.7.4
 
-**Updates via deze repo.** *System & maintenance → Software update* haalt voortaan updates uit deze repo, ondertekend met een eigen sleutel. Heb je 0.7.4 al geïnstalleerd: gebruik *Check for update* om naar 0.7.5 te gaan. Anders eenmalig installeren met Apps2Samsung; daarna update Vetro zichzelf.
+**Updates via deze repo.** *System & maintenance → Software update* haalt voortaan updates uit deze repo, ondertekend met een eigen sleutel. Heb je 0.7.4 al geïnstalleerd: gebruik *Check for update* om naar de nieuwste versie te gaan. Anders eenmalig installeren met Apps2Samsung; daarna update Vetro zichzelf.
 
 **Open at power-on** (*Launcher & Home → Launcher*, standaard uit):
 - Opent Arn0 (of de Vetro launcher) één keer als de tv aangaat, ook als de tv terugkomt in een app zoals TizenTube.
