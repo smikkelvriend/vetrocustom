@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.8 (custom, smikkelvriend/vetrocustom) — 2026-12-03
+
+- **Open at power-on opened nothing after an off and on within a minute** (owner's test of 0.7.7). A wake within 60 s of the previous one was dropped as the same wake, so a quick off and on, or a moment of picture on while Arn0 was put in front at standby, used up the real wake. Now a wake opens a new cycle whenever the TV was seen off since the last one (standby seen, the root agent gone, a gap in the supervision), and only the two reports of one wake are merged.
+- **What Vetro saw**: the Open at power-on card lists its last 12 events (standby seen, TV on and how, what it did), so a test on the TV can be read back.
+
 ## 0.7.7 (custom, smikkelvriend/vetrocustom) — 2026-12-03
 
 ### Launcher

@@ -479,6 +479,7 @@ Dock.prototype.statusNow = function () {
         openAtPowerOn: state.openAtPowerOn, parkAtStandby: state.parkAtStandby, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
         homeHelper: this.homeHelperCache ? this.homeHelperCache.value : null,
         lastWake: this.lastWake ? {how: this.lastWake.how, agoSeconds: Math.round((this.now() - this.lastWake.at) / 1000)} : null,
+        powerLog: (this.powerLog || []).map(function (e) { return {agoSeconds: Math.round((this.now() - e.at) / 1000), what: e.what}; }, this),
         customHomeDisabled: state.customHomeDisabled,
         entries: this.entries(), inputs: this.inputEntries(), lastShardLaunch: this.lastShardLaunch, bootTimeline: this.timeline,
         runningCheck: this.cheapBroken ? 'full' : 'cheap'};   // which check the supervision uses (see runningNow)
@@ -1377,7 +1378,7 @@ var PM_STATE_RE = /^pm=(-?\d+)$/m;
 Dock.prototype.inStandby = function () { return !!this.standbySeen; };
 Dock.prototype.notePowerState = function (m) {
     var v = m ? +m[1] : null;
-    if (v === 4 || v === 5) { if (!this.standbySeen) this.changes++; this.standbySeen = true; return; }
+    if (v === 4 || v === 5) { if (!this.standbySeen) { this.changes++; this.offEpoch = (this.offEpoch || 0) + 1; this.powerEvent('standby seen (power state ' + v + ')'); } this.standbySeen = true; return; }
     if ((v === 1 || v === 2) && this.standbySeen) { this.standbySeen = false; this.noteWake('screen'); }
 };
 // how: 'screen' when the power state went from standby to on (notePowerState), 'gap' when the supervision itself missed WAKE_GAP_MS (the TV was suspended); otherwise the agent came back (plugin-launcher.js).
@@ -1389,15 +1390,21 @@ Dock.prototype.noteWake = function (how) {
     // relaunched while the TV stayed on. The choice itself is read when it is used, so the cycle is noted with it off too.
     var away = how === 'gap' || how === 'screen' || (this.agentDownAt !== null && now - this.agentDownAt >= WAKE_MIN_DOWN_MS);
     this.agentDownAt = null;
-    // One cycle for one wake: the agent coming back and the power state seen on can both report the same wake.
-    if (away && !(this.wakeOpen && now - this.wakeOpen.at < WAKE_OPEN_WINDOW_MS) && !(this.lastWake && now - this.lastWake.at < WAKE_OPEN_WINDOW_MS)) {
+    // One cycle for one wake: the agent coming back and the power state seen on can both report the same wake, so a wake opens a new
+    // cycle only when the TV was seen off since the last one (offEpoch: standby seen, the agent gone, a gap in the supervision). Until
+    // 0.7.7 a second wake within 60 s was dropped by the clock, which also dropped a real off and on within a minute (owner's test,
+    // 2026-12-03), and a moment of picture on while Arn0 was put in front at standby used up the next real wake.
+    if (how === 'gap') this.offEpoch = (this.offEpoch || 0) + 1;
+    if (away) this.powerEvent('TV on, seen by ' + ({screen: 'the power state', gap: 'a pause of the service'}[how] || 'the root agent') + ((this.offEpoch || 0) !== this.wakeEpoch ? '' : ' (same wake)'));
+    if (away && (this.offEpoch || 0) !== this.wakeEpoch) {
+        this.wakeEpoch = this.offEpoch || 0;
         this.wakeOpen = {at: now};
         this.lastWake = {how: how || 'agent', at: now};
     }
 };
 // The root agent went away (standby stops sdbd): the start of a possible wake cycle.
 Dock.prototype.noteAgentDown = function () {
-    if (this.agentDownAt === null) this.agentDownAt = this.now();
+    if (this.agentDownAt === null) { this.agentDownAt = this.now(); this.offEpoch = (this.offEpoch || 0) + 1; this.powerEvent('root agent gone'); }
 };
 
 Dock.prototype.maintainIdleHome = function (state) {
@@ -1549,7 +1556,11 @@ Dock.prototype.openAtPowerOn = function (state) {
         if (result === 'opened') self.mark(kind === 'boot' ? 'openedAtPowerOn' : 'openedAtWake');
     }).catch(function () { self.note(kind, 'wait:error'); });
 };
-Dock.prototype.note = function (kind, result) { this.powerOnLast = {kind: kind, result: result, at: this.now()}; };
+Dock.prototype.note = function (kind, result) { this.powerOnLast = {kind: kind, result: result, at: this.now()}; this.powerEvent((kind === 'boot' ? 'after the restart: ' : 'after standby: ') + result); };
+// What Open at power-on saw, newest last, for the Launcher page ("What Vetro saw"): the last 12 events, in memory only.
+Dock.prototype.powerEvent = function (what) {
+    this.powerLog = (this.powerLog || []).concat([{at: this.now(), what: what}]).slice(-12);
+};
 
 // Switch Open at power-on on or off. Only the saved choice changes; nothing is opened or restarted now.
 Dock.prototype.setOpenAtPowerOn = function (on) {

@@ -212,13 +212,38 @@ function runScript(answers, opts) {
     f.tv.pm = 1; f.tv.clock += 10000; await d.supervise(true); await d.supervise(true);
     assert.equal(f.tv.opened, 1, 'standby, then the picture on: opened once');
     assert.equal((await d.status()).lastWake.how, 'screen');
-    d.noteAgentDown(); f.tv.clock += 30000; d.noteWake(); await d.supervise(true);
+    d.noteWake(); await d.supervise(true);
     assert.equal(f.tv.powerOn, 1, 'the agent reporting the same wake does not open it again');
     f.tv.pm = 3; for (let t = 0; t < 600000; t += 30000) { f.tv.clock += 30000; await d.supervise(true); }   // 10 min of Picture Off, rounds as the supervision makes them
     f.tv.pm = 1; f.tv.clock += 10000; await d.supervise(true); await d.supervise(true);
     assert.equal(f.tv.powerOn, 1, 'Picture Off and back is not a wake');
     f.tv.pm = 5; f.tv.clock += 10000; await d.supervise(true); f.tv.pm = 1; f.tv.clock += 10000; await d.supervise(true);
     assert.equal(f.tv.opened, 2, 'the next standby (sleep) and wake opens again');
+
+    // 6b2. owner's test (2026-12-03): off and on again within a minute opens again; a moment of picture on during standby (Arn0 put
+    // in front as the TV goes off) does not use up the real wake that follows.
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, parkAtStandby: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    f.tv.pm = 1; await d.supervise(true);
+    f.tv.pm = 4; f.tv.clock += 2000; await d.supervise(true);
+    d.noteAgentDown();
+    f.tv.pm = 1; f.tv.clock += 2000; await d.supervise(true);
+    f.tv.clock += 2000; d.noteWake(); await d.supervise(true);
+    assert.equal(f.tv.opened, 1, 'first wake: opened, once (power state and agent)');
+    f.tv.pm = 4; f.tv.clock += 2000; await d.supervise(true);
+    f.tv.pm = 1; f.tv.clock += 2000; await d.supervise(true);
+    assert.equal(f.tv.opened, 2, 'off and on again within seconds: opened again');
+    f.tv.answer = 'skip:already';
+    f.tv.pm = 4; f.tv.clock += 2000; await d.supervise(true);
+    f.tv.pm = 1; f.tv.clock += 2000; await d.supervise(true);   // a moment of picture on while Arn0 comes to the front
+    f.tv.pm = 4; f.tv.clock += 2000; await d.supervise(true);
+    f.tv.answer = 'opened';
+    f.tv.pm = 1; f.tv.clock += 2000; await d.supervise(true);
+    assert.equal(f.tv.opened, 3, 'the real wake after it still opens');
+    const powerSeen = (await d.status()).powerLog.map(e => e.what);
+    assert.ok(powerSeen.includes('standby seen (power state 4)') && powerSeen.includes('TV on, seen by the power state') && powerSeen.includes('after standby: opened'), 'what Vetro saw is listed: ' + powerSeen.join(' | '));
+    assert.ok(powerSeen.length <= 12);
 
     // 6c. the Vetro launcher at a cold boot with the option on: opened by the new path too (over an app as well)
     f = fixture();
