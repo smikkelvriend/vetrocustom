@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.5 (custom, smikkelvriend/vetrocustom) — 2026-12-03
+
+### Updates
+
+- **Arn0 Launcher updates from this repository.** Arn0 Launcher's source (NelsonEU/arn0-tv b35c292 with Rename, MIT) is now in `arn0/`. The release workflow builds it and publishes a signed Arn0 update next to Vetro's (`updates/arn0/`). *System & maintenance → Updates and backup → Arn0 Launcher* checks for it, and **Update** has Vetro download it, check its signature with the same key as Vetro's own updates, and replace Arn0's files in place with the root agent: config.xml and Arn0's `js/config.local.js` are never replaced, its saved settings stay, and **Go back to the previous files** undoes it. Arn0 closes once so that it starts with the new files. Unit tests and the swap in a real shell against a fake app folder; not yet tried on a TV (whether the TV runs swapped files of another app is known only for Vetro's own).
+
 ## 0.7.4 (custom, smikkelvriend/vetrocustom) — 2026-12-03
 
 ### Updates

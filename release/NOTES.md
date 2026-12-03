@@ -1,4 +1,4 @@
-Vetro 0.7.4 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.5 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -7,12 +7,16 @@ Vetro 0.7.4 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen
 | Bestand | Wat |
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
-| `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher (origineel, `Arn0Lnchr0.Launcher`, commit `b35c292`) met Rename en Original name |
+| `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.5
+
+**Arn0 updaten via deze repo.** In *System & maintenance → Updates and backup* staat een kaart *Arn0 Launcher*. *Check for update* zoekt een nieuwe versie, *Update* laat Vetro de bestanden van Arn0 vervangen, *Go back to the previous files* zet ze terug. Je Arn0-instellingen en `config.local.js` blijven behouden. Een update op deze manier is nog niet op een tv geprobeerd.
 
 ## Nieuw in 0.7.4
 
-**Updates via deze repo.** *System & maintenance → Software update* haalt voortaan updates uit deze repo, ondertekend met een eigen sleutel. Eenmalig installeren met Apps2Samsung is nodig; daarna update Vetro zichzelf.
+**Updates via deze repo.** *System & maintenance → Software update* haalt voortaan updates uit deze repo, ondertekend met een eigen sleutel. Heb je 0.7.4 al geïnstalleerd: gebruik *Check for update* om naar 0.7.5 te gaan. Anders eenmalig installeren met Apps2Samsung; daarna update Vetro zichzelf.
 
 **Open at power-on** (*Launcher & Home → Launcher*, standaard uit):
 - Opent Arn0 (of de Vetro launcher) één keer als de tv aangaat, ook als de tv terugkomt in een app zoals TizenTube.

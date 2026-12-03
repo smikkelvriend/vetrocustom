@@ -3,6 +3,9 @@
 // Release tooling for self-update (app/docs/UPDATING.md). Runs on the maintainer's computer, never on the TV.
 //   node release.cjs keygen <folder>   make the update signing key pair (keep update-private.pem offline)
 //   node release.cjs build <folder>    write vetro-update-<version>.json and update-index.json, signed with VETRO_UPDATE_KEY
+//   node release.cjs arn0 <app folder> <folder>
+//                                       write arn0-update-<version>.json and update-index.json for Arn0 Launcher (its built src/),
+//                                       signed with the same key (app/service/app-update.js)
 // The bundle holds the same files as the integration package (app + root adapter + payload) minus what a file swap
 // cannot change (config.xml, signatures). It carries no Samsung certificate and is useless without the TV's own install.
 
@@ -107,13 +110,34 @@ function checkReach(raw, publicPem) {
     return lines;
 }
 
-module.exports = { buildBundle, checkReach, keygen, build };
+// Arn0 Launcher's update, from its built src/ folder (after its own npm run build): every file an update may carry.
+function arn0(appFolder, folder) {
+    if (!appFolder || !folder) throw new Error('Usage: node release.cjs arn0 <app folder> <folder>');
+    if (!process.env.VETRO_UPDATE_KEY) throw new Error('Set VETRO_UPDATE_KEY to the path of update-private.pem');
+    const appUpdate = require('../app/service/app-update.js');
+    const config = fs.readFileSync(path.join(appFolder, 'config.xml'), 'utf8');
+    const version = appUpdate.CONFIG_VERSION_RE.exec(config), id = /<tizen:application\s+id="([^"]+)"/.exec(config);
+    if (!version || !id) throw new Error('config.xml has no version or application id');
+    const raw = appUpdate.buildBundle(appFolder, id[1], version[1], fs.readFileSync(process.env.VETRO_UPDATE_KEY, 'utf8'));
+    const publicPem = crypto.createPublicKey(fs.readFileSync(process.env.VETRO_UPDATE_KEY, 'utf8')).export({ type: 'spki', format: 'pem' });
+    if (require('../app/service/update-key.js').trim() !== publicPem.trim()) throw new Error('This key does not match app/service/update-key.js: TVs would refuse the bundle');
+    appUpdate.verifyBundle(raw, publicPem, id[1]);
+    fs.mkdirSync(folder, { recursive: true });
+    const name = 'arn0-update-' + version[1] + '.json';
+    fs.writeFileSync(path.join(folder, name), raw);
+    const index = { version: version[1], file: name, sha256: sha256(Buffer.from(raw)), size: Buffer.byteLength(raw) };
+    fs.writeFileSync(path.join(folder, 'update-index.json'), JSON.stringify(index, null, 2) + '\n');
+    console.log('wrote ' + path.join(folder, name) + ' (' + index.size + ' bytes, ' + Object.keys(JSON.parse(raw).files).length + ' files, ' + id[1] + ' ' + version[1] + ')');
+}
+
+module.exports = { buildBundle, checkReach, keygen, build, arn0 };
 if (require.main === module) {
     try {
         const [command, folder] = process.argv.slice(2);
         if (command === 'keygen') keygen(folder);
         else if (command === 'build') build(folder);
-        else throw new Error('Usage: node release.cjs keygen|build <folder>');
+        else if (command === 'arn0') arn0(process.argv[3], process.argv[4]);
+        else throw new Error('Usage: node release.cjs keygen|build <folder> | arn0 <app folder> <folder>');
     } catch (error) {
         console.error(error.message);
         process.exit(1);

@@ -1450,6 +1450,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/control') return handleControl(req, res);
         if (url === '/install') return handleInstall(req, res);
         if (url === '/update/apply' || url === '/update/check') return handleUpdate(req, res, url === '/update/apply');
+        if (url === '/app-update') return handleAppUpdate(req, res);
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
         if (url === '/probe') return handleProbe(req, res);
         if (url === '/screen/control') return handleScreenControl(req, res);
@@ -1480,6 +1481,7 @@ var server = http.createServer(function (req, res) {
     if (url === '/leftovers') return handleLeftovers(req,res);
     if (url === '/status') return serveJson(res, Object.assign({}, platform.status(), {app: buildInfo, rootCommands: commandStats(Date.now()), remoteBridge: bridgeTiming}));
     if (url === '/update') return serveJson(res, updater.status());
+    if (url === '/app-update') return appUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/screen/controls') return screenControls().read(auth.tvApp(req) && auth.hostOk(req)).then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/screen') return screenSummary().then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/exec') return handleExecStatus(res);
@@ -1603,6 +1605,20 @@ bridge.setTopics(remapStore.rules.filter(function(r){return r.enabled&&r.trigger
 var updater = new Updater({publicKey: require('./update-key.js'), installDir: path.resolve(__dirname, '..'),
     workDir: process.env.VETRO_UPDATE_DIR || '/opt/usr/home/owner/share/vetro-update', buildInfo: buildInfo, execute: agentExecute, dockStopCommand: dock.stopLines() + '\n' + tuner.stopLines(),
     source: process.env.VETRO_UPDATE_SOURCE || 'https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/'});
+// Arn0 Launcher (the custom launcher, source in arn0/ of this repository) is updated the same way, from the arn0/ folder of the
+// same updates (app-update.js). The service downloads and checks the bundle itself: nothing is sent from the browser.
+var appUpdater = new (require('./app-update.js').AppUpdater)({publicKey: require('./update-key.js'), execute: agentExecute,
+    workDir: process.env.VETRO_ARN0_UPDATE_DIR || '/opt/usr/home/owner/share/vetro-arn0-update', appId: 'Arn0Lnchr0.Launcher',
+    installDirs: ['/opt/usr/apps/Arn0Lnchr0/res/wgt', '/opt/usr/globalapps/Arn0Lnchr0/res/wgt'],
+    source: process.env.VETRO_UPDATE_SOURCE || 'https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/', fetchText: require('./screen-controls.js').fetchText});
+function handleAppUpdate(req, res) {
+    readJsonBody(req, res, function (p) {
+        var task = p.action === 'check' ? appUpdater.check() : p.action === 'apply' ? appUpdater.apply() : p.action === 'rollback' ? appUpdater.rollback() : Promise.reject(new Error('Invalid action'));
+        task.then(function (d) { return appUpdater.status().then(function (st) { serveJson(res, Object.assign({ok: true, result: d}, st)); }); }, function (e) {
+            serveJson(res, {ok: false, error: e.message, code: e.code || null}, e.code === 'busy' ? 409 : e.statusCode || 400);
+        });
+    });
+}
 // Once the root agent has connected, a freshly updated version restarts the launcher if the update changed its files,
 // then tells the watchdog it is up (otherwise the old version comes back). The dock is a separate process: a service
 // restart alone leaves it running the old binary.

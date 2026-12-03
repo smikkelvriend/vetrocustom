@@ -54,7 +54,7 @@ var SETTINGS_VIEWS = {'picture-sound': ['picture', 'audio', 'advanced'], inputs:
 
 // What each Quick settings panel reads from the TV when it is shown (the readers of the dashboard's QUICK_READERS).
 var QUICK_READS = {'q-tracking': ['wins', 'dns', 'hbbtv'], 'q-voice': [], 'q-performance': ['leftovers', 'wins', 'perf'], 'q-apps': ['wins', 'keep'],
-    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-system': ['pairing'], 'q-system-advanced': ['wins'], remote: ['wins']};
+    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-system': ['pairing', 'arn0'], 'q-system-advanced': ['wins'], remote: ['wins']};
 
 // Old addresses (the side menu's tabs, their sub-tabs and the names the page used internally) and where they lead now.
 var REDIRECTS = {
@@ -141,6 +141,7 @@ var SETTINGS = [
     s('network', 'advanced', 'Allow SDB from the local network', 'sdb-access', 'sdb apps2samsung tizen studio developer', {advanced: true}),
     s('system', 'general', 'Software update', '#checkUpdate', 'update version rollback previous'),
     s('system', 'general', 'Update notices', '#autoUpdateCheck', 'check for updates github'),
+    s('system', 'general', 'Arn0 Launcher update', 'arn0-update', 'arn0 launcher update github custom launcher'),
     s('system', 'general', 'Settings file', '#quickBackup', 'backup save load export import'),
     s('system', 'general', 'Diagnostic report', '#downloadDiagnostics', 'diagnostics report json'),
     s('system', 'general', 'Require pairing', 'pairing', 'code password security browser'),

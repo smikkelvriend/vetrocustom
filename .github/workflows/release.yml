@@ -3,9 +3,10 @@ name: Release
 # installed Vetro reads (app/service/main.js: raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/). Runs on a pushed tag
 # custom-*, or by hand with the tag to create.
 # - Vetro: the full package with the root integration, from this commit, unsigned (Apps2Samsung signs it on install).
-# - Arn0 Launcher: NelsonEU/arn0-tv at b35c292 with levering/deel-b-arn0-rename-home-apps.patch, built with its own npm run build.
-# - The self-update is signed with the repository secret VETRO_UPDATE_KEY (the private half of app/service/update-key.js). Without
-#   the secret, the bundle signed beforehand in release/update/ is used, and only when it is for this version.
+# - Arn0 Launcher: from arn0/ in this repository (NelsonEU/arn0-tv b35c292 with Rename, MIT), built with its own npm run build.
+# - The updates are signed with the repository secret VETRO_UPDATE_KEY (the private half of app/service/update-key.js): Vetro's own
+#   (update-index.json) and Arn0's (arn0/update-index.json), which Vetro applies on the TV. Without the secret, the bundles signed
+#   beforehand in release/update/ are used, and only when they are for these versions.
 on:
   push:
     tags: ['custom-*']
@@ -28,12 +29,6 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          repository: NelsonEU/arn0-tv
-          ref: b35c292e5bc63648cb8fef576bf5eacd9ea488d1
-          path: arn0
-          persist-credentials: false
       - name: Application tests
         run: node app/tests/run.cjs
       - name: Integration fixtures
@@ -44,25 +39,28 @@ jobs:
           VERSION=$(node -p "require('./app/service/build-info.js').version")
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           node -e "require('fs').writeFileSync('out/vetro-custom-$VERSION-unsigned.wgt', require('./app/build.cjs').zip(require('./rooting/build.cjs').collectIntegration()))"
-      - name: Build Arn0 Launcher with Rename
+      - name: Build Arn0 Launcher
         run: |
           cd arn0
-          git -c user.name=release -c user.email=release@localhost am ../levering/deel-b-arn0-rename-home-apps.patch
+          ARN0_VERSION=$(sed -n 's/.*<widget[^>]*version="\([0-9.]*\)".*/\1/p' src/config.xml | head -n 1)
+          echo "ARN0_VERSION=$ARN0_VERSION" >> "$GITHUB_ENV"
           npm test
           npm run build
-          cp dist/arn0-launcher.wgt ../out/arn0-launcher-rename-0.6.12-unsigned.wgt
-      - name: Signed self-update
+          cp dist/arn0-launcher.wgt "../out/arn0-launcher-rename-$ARN0_VERSION-unsigned.wgt"
+      - name: Signed updates (Vetro and Arn0)
         env:
           UPDATE_KEY: ${{ secrets.VETRO_UPDATE_KEY }}
         run: |
-          mkdir -p update
+          mkdir -p update/arn0
           if [ -n "$UPDATE_KEY" ]; then
             umask 077; printf '%s\n' "$UPDATE_KEY" > "$RUNNER_TEMP/update-private.pem"
             VETRO_UPDATE_KEY="$RUNNER_TEMP/update-private.pem" node rooting/release.cjs build update
+            VETRO_UPDATE_KEY="$RUNNER_TEMP/update-private.pem" node rooting/release.cjs arn0 arn0/src update/arn0
             rm -f "$RUNNER_TEMP/update-private.pem"
-          elif [ "$(node -p "require('./release/update/update-index.json').version")" = "$VERSION" ]; then
-            echo "No VETRO_UPDATE_KEY secret: publishing the bundle signed beforehand for $VERSION"
+          elif [ "$(node -p "require('./release/update/update-index.json').version")" = "$VERSION" ] && [ "$(node -p "require('./release/update/arn0/update-index.json').version")" = "$ARN0_VERSION" ]; then
+            echo "No VETRO_UPDATE_KEY secret: publishing the bundles signed beforehand for $VERSION and Arn0 $ARN0_VERSION"
             cp release/update/update-index.json "release/update/vetro-update-$VERSION.json" update/
+            cp release/update/arn0/update-index.json "release/update/arn0/arn0-update-$ARN0_VERSION.json" update/arn0/
           else
             echo "::error::Set the repository secret VETRO_UPDATE_KEY (see app/docs/UPDATING.md): there is no signed update for $VERSION"; exit 1
           fi
@@ -74,7 +72,12 @@ jobs:
             if (u.sha256(Buffer.from(raw)) !== index.sha256) throw new Error('index and bundle differ');
             const m = u.verifyBundle(raw, require('./app/service/update-key.js'));
             if (m.manifest.version !== process.env.VERSION) throw new Error('bundle is for ' + m.manifest.version);
-            console.log('update ' + m.manifest.version + ': signature and files verified');"
+            console.log('update ' + m.manifest.version + ': signature and files verified');
+            const a = require('./app/service/app-update.js'), ai = JSON.parse(fs.readFileSync('update/arn0/update-index.json', 'utf8'));
+            const araw = fs.readFileSync('update/arn0/' + ai.file, 'utf8');
+            if (u.sha256(Buffer.from(araw)) !== ai.sha256) throw new Error('Arn0 index and bundle differ');
+            const am = a.verifyBundle(araw, require('./app/service/update-key.js'), 'Arn0Lnchr0.Launcher');
+            console.log('Arn0 update ' + am.manifest.version + ': signature and ' + Object.keys(am.files).length + ' files verified');"
       - name: Checksums
         working-directory: out
         run: sha256sum *.wgt | tee SHA256SUMS
@@ -84,13 +87,13 @@ jobs:
         run: >
           gh release create "$TAG" out/*.wgt out/SHA256SUMS
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
-          --title "Vetro $VERSION custom + Arn0 rename ($TAG)" --notes-file release/NOTES.md
+          --title "Vetro $VERSION custom + Arn0 $ARN0_VERSION ($TAG)" --notes-file release/NOTES.md
       - name: Publish the self-update on the updates branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd update
           git init -q -b updates
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com add -A .
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Vetro update $VERSION ($TAG)"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" updates

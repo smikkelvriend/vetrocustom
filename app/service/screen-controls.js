@@ -213,4 +213,4 @@ Controls.prototype.act = function (p) {
     });
 };
 
-module.exports = {Controls: Controls, newer: newer, groupTile: groupTile};
+module.exports = {Controls: Controls, newer: newer, groupTile: groupTile, fetchText: fetchText};
