@@ -332,6 +332,27 @@ function runScript(answers, opts) {
     pl.start();
     tickFn(); agentUp = false; tickFn(); tickFn(); agentUp = true; tickFn();
     assert.deepEqual(calls, ['down', 'wake'], 'one down, then one wake');
+    // A TV that suspends in standby (owner's TV, 2026-12-05): the ticks stop and the first one after the wake sees the clock jump. That is a
+    // wake however short the TV was off; ticks a few seconds late are not.
+    let clockNow = 1000000, wakes = [];
+    const stub3 = {changes: 0, installed: () => true, readState: () => ({enabled: true}), noteWake(how) { wakes.push(how || 'agent'); }, noteAgentDown() {}, supervise: async () => 'running'};
+    let tick3 = null;
+    plMod.definition(stub3, {now: () => clockNow, timers: {setInterval: fn => { tick3 = fn; return {}; }, clearInterval() {}}}).create({vetro: {agentConnected: () => true, json() {}, readJson() {}}}).start();
+    tick3(); clockNow += 2000; tick3(); clockNow += 6000; tick3();
+    assert.deepEqual(wakes, [], 'ticks 2 to 6 s apart: no wake');
+    clockNow += 40000; tick3();
+    assert.deepEqual(wakes, ['gap'], 'the clock jumped 40 s between two ticks (the TV was suspended): a wake');
+    // the dock side: such a wake opens even when the TV was off for less than the supervision's own 2 minutes, and the window counts
+    // from when the agent is back
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    await d.supervise(true);
+    f.tv.clock += 40000; d.noteAgentDown(); d.noteWake('gap');
+    f.tv.clock += dockMod.WAKE_OPEN_WINDOW_MS - 1000; d.noteWake();   // the agent back almost a minute after the wake was seen
+    f.tv.clock += 5000; await d.supervise(true);
+    assert.equal(f.tv.opened, 1, '40 s off: opened, also when the agent took almost the whole minute to come back');
+
     // In standby every tick (2 s) is a round, so a wake is seen within about 2 s; awake, the rounds keep their pace.
     let rounds = 0, standby = false;
     const stub2 = {changes: 0, installed: () => true, readState: () => ({enabled: true}), inStandby: () => standby, supervise: async () => { rounds++; return 'running'; }};

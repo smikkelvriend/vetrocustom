@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.9 (custom, smikkelvriend/vetrocustom) — 2026-12-05
+
+- **Open at power-on on a TV that suspends in standby** (owner's TV: only "a pause of the service" was ever seen). Such a TV freezes Vetro with it, so neither the power state nor the root agent says it was off, and the supervision's own pause counted only from 2 minutes. Now the launcher plugin's tick (every 2 s) that sees the clock jump by more than 15 s counts as a wake, however short the TV was off, and a wake still waiting gets its full minute from when the root agent is back. On such a TV "Arn0 in front when the TV goes off" cannot work (the launcher is frozen too); the card says so.
+
 ## 0.7.8 (custom, smikkelvriend/vetrocustom) — 2026-12-03
 
 - **Open at power-on opened nothing after an off and on within a minute** (owner's test of 0.7.7). A wake within 60 s of the previous one was dropped as the same wake, so a quick off and on, or a moment of picture on while Arn0 was put in front at standby, used up the real wake. Now a wake opens a new cycle whenever the TV was seen off since the last one (standby seen, the root agent gone, a gap in the supervision), and only the two reports of one wake are merged.

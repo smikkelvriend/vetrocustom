@@ -1396,6 +1396,9 @@ Dock.prototype.noteWake = function (how) {
     // 2026-12-03), and a moment of picture on while Arn0 was put in front at standby used up the next real wake.
     if (how === 'gap') this.offEpoch = (this.offEpoch || 0) + 1;
     if (away) this.powerEvent('TV on, seen by ' + ({screen: 'the power state', gap: 'a pause of the service'}[how] || 'the root agent') + ((this.offEpoch || 0) !== this.wakeEpoch ? '' : ' (same wake)'));
+    // After a suspend the root agent comes back some seconds after the wake was seen: a wake still waiting counts its window from there,
+    // so the TV gets its full minute once Vetro can act.
+    else if (!away && this.wakeOpen && how !== 'gap' && how !== 'screen') this.wakeOpen.at = now;
     if (away && (this.offEpoch || 0) !== this.wakeEpoch) {
         this.wakeEpoch = this.offEpoch || 0;
         this.wakeOpen = {at: now};

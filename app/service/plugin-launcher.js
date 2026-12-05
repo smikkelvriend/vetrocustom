@@ -36,7 +36,8 @@ function slugOf(rawUrl) {
     try { return decodeURIComponent(m[1].replace(PLUS_RE, ' ')); } catch (e) { return undefined; }
 }
 
-var TICK_MS = 2000;          // how often the supervision looks at the root agent
+var TICK_MS = 2000;
+var SUSPEND_MS = 15000;      // ticks this far apart: the process was frozen (the TV suspended in standby)          // how often the supervision looks at the root agent
 var ROUND_TICKS = 5;         // every 5th tick (10 s) the launcher is checked even if nothing changed
 // Once it has been seen running a few rounds in a row nothing changes for hours, so the check slows down: 10 s, then 30 s, then
 // 60 s, never longer, so a crash is still noticed within a minute. Back to 10 s at once after anything that changes it: an
@@ -51,6 +52,7 @@ function roundTicks(streak) { return streak < SLOW_AFTER ? ROUND_TICKS : streak 
 //   readJson(req, res, cb)    reads and checks a JSON object body, answers 400/408/413 itself
 function definition(dock, options) {
     var tickMs = options && options.tickMs || TICK_MS;
+    var clock = options && options.now || Date.now;
     var timers = options && options.timers || {setInterval: function (f, ms) { return setInterval(f, ms); }, clearInterval: function (t) { clearInterval(t); }};
     return {
         id: 'launcher',
@@ -64,7 +66,14 @@ function definition(dock, options) {
         create: function (ctx) {
             var vetro = ctx.vetro, timer = null, agentWas = false, hadAgent = false, ticks = 0, streak = 0, seenChanges = dock.changes;
 
+            var lastTickAt = null;
             function tick() {
+                // A TV that suspends in standby freezes this process with it: the ticks (every 2 s) stop, and the first one after the wake
+                // sees the clock jump. That is a wake however short the TV was off (the supervision's own gap needs 2 minutes and the
+                // root agent, which comes back only after the wake). Seen on the owner's TV, 2026-12-05: only "a pause of the service" was seen.
+                var nowAt = clock();
+                if (lastTickAt !== null && nowAt - lastTickAt > SUSPEND_MS && typeof dock.noteWake === 'function') dock.noteWake('gap');
+                lastTickAt = nowAt;
                 var up = !!vetro.agentConnected(), edge = up && !agentWas;
                 if (edge) {
                     if (hadAgent && typeof dock.noteWake === 'function') dock.noteWake();
