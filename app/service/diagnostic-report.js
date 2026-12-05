@@ -59,7 +59,7 @@ function searchDays(date, now) {
 // Which Home stores the TV has (see dock-catalog.js), yes/no only: the row's source on Tizen 10 was not known from the first exports.
 function homeStores(o) { return o && typeof o === 'object' ? flags(o, ['csfsCache', 'mediaCache', 'mainhub', 'mainhubCache', 'mainhubDb']) : null; }
 // Open at power-on: what the last attempt saw (dock.js powerOnScript); anything else is reported as unknown.
-var POWER_ON_RESULTS = ['opened', 'skip:already', 'skip:screensaver', 'skip:input', 'skip:bootid', 'wait:screen', 'wait:front', 'wait:launcher', 'wait:error', 'expired'];
+var POWER_ON_RESULTS = ['opened', 'skip:app', 'skip:screensaver', 'skip:input', 'skip:bootid', 'wait:screen', 'wait:front', 'wait:launcher', 'wait:error', 'expired'];
 function flags(o, keys) { var out={}; keys.forEach(function(k){out[k]=boolean((o||{})[k]);});return out; }
 function hash(v) { return typeof v === 'string' && HASH_RE.test(v) ? v : null; }
 // Samsung's own description of a component: plain words only; anything that looks like an address, URL or path is refused.

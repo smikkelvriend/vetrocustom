@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.10 (custom, smikkelvriend/vetrocustom) — 2026-12-05
+
+- **Open at power-on no longer stays away when Arn0 was in front at power-off** (owner's TV: a wake after 59 minutes was seen, nothing opened). After a power-on the TV shows a channel while its key still names the app that was in front at power-off, and Vetro took that for "Arn0 is already there". The launcher app in front is now no reason to stay away: opening it again only brings it forward.
+- **Opened, then checked twice.** Right after a power-on the TV may bring its channel back over the app that was just opened. The app is opened up to three times, 5 s apart; the second and third time only while the TV app, Samsung's Home or the app itself is in front, never over an app you chose meanwhile.
+- While a power-on is handled, the supervision looks every 2 s.
+- Unit tests, including the owner's case end to end (a TV suspended for 59 minutes with Arn0 in front, the root agent back a few seconds after the wake); not yet tried on a TV.
+
 ## 0.7.9 (custom, smikkelvriend/vetrocustom) — 2026-12-05
 
 - **Open at power-on on a TV that suspends in standby** (owner's TV: only "a pause of the service" was ever seen). Such a TV freezes Vetro with it, so neither the power state nor the root agent says it was off, and the supervision's own pause counted only from 2 minutes. Now the launcher plugin's tick (every 2 s) that sees the clock jump by more than 15 s counts as a wake, however short the TV was off, and a wake still waiting gets its full minute from when the root agent is back. On such a TV "Arn0 in front when the TV goes off" cannot work (the launcher is frozen too); the card says so.

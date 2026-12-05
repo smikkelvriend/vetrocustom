@@ -1401,7 +1401,7 @@ Dock.prototype.noteWake = function (how) {
     else if (!away && this.wakeOpen && how !== 'gap' && how !== 'screen') this.wakeOpen.at = now;
     if (away && (this.offEpoch || 0) !== this.wakeEpoch) {
         this.wakeEpoch = this.offEpoch || 0;
-        this.wakeOpen = {at: now};
+        this.wakeOpen = {at: now, tries: 0, nextAt: 0};
         this.lastWake = {how: how || 'agent', at: now};
     }
 };
@@ -1503,9 +1503,9 @@ Dock.prototype.showAtPowerOn = function (state) {
 // press's guard closes Samsung's Home behind it. A launcher binary older than this build drops the unknown word: nothing opens.
 // The script on the TV decides, and only says what it saw:
 //   skip:screensaver  the screensaver is on
-//   skip:already      the launcher's own app is already in front (custom mode)
-//                     any other app in front (TizenTube the TV came back to, for one) is opened over: that is what the owner asked
-//                     for (2026-12-03); the short window after a wake (WAKE_OPEN_WINDOW_MS) keeps it to the app the TV came back with
+//   skip:app          a follow-up attempt found an app other than the TV app, Home or the launcher app in front (the user chose it);
+//                     the first attempt opens over any app (TizenTube the TV came back to, for one: the owner's choice, 2026-12-03),
+//                     and over the launcher app itself, whose key may be stale (the owner's TV, 2026-12-05)
 //   skip:input        tv-viewer shows an HDMI or other external input: a console or set-top box may have switched the TV on through
 //                     HDMI-CEC (Anynet+), which Vetro cannot tell from the last input coming back, so it does not open
 //   wait:screen       memory/pm/state is not 1 or 2 (picture on): asked again at the next round, inside the window
@@ -1514,7 +1514,10 @@ Dock.prototype.showAtPowerOn = function (state) {
 //   opened            "open" was written to the launcher's fifo
 // skip:* ends the attempt for this boot or this wake; Samsung's Home is never disabled or touched beyond the Home press's guard.
 var POWER_ON_SCREEN_ON = 'case "$(vconftool get memory/pm/state 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p")" in 1|2) ;; *) echo wait:screen; exit 0;; esac';
-function powerOnScript(ownApp) {
+// again: a follow-up attempt (see openAtPowerOn). The first attempt opens over whatever the TV came back in; a follow-up only over the
+// TV app on the TV input, Samsung's Home or the launcher app itself (its key can be stale: the TV shows a channel while the key still
+// names the app that was in front at power-off), never over an app the user picked meanwhile (skip:app).
+function powerOnScript(ownApp, again) {
     return [
         'case "$(vconftool get memory/window_system/screensaver_on_off 2>/dev/null)" in *"value = True"*|*"value = TRUE"*|*"value = 1 "*) echo skip:screensaver; exit 0;; esac',
         POWER_ON_SCREEN_ON,
@@ -1523,42 +1526,53 @@ function powerOnScript(ownApp) {
         '  org.tizen.tv-viewer) t=$(vconftool get memory/system/source_type 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p"); [ "$t" = 0 ] || { echo skip:input; exit 0; } ;;',
         '  com.samsung.tv.csfs|com.samsung.tv.home.*) ;;',
         '  "") echo wait:front; exit 0 ;;',
-        (ownApp && APP_ID_RE.test(ownApp) ? '  ' + ownApp + ') echo skip:already; exit 0 ;;\n' : '') + '  *) ;;',
+        (ownApp && APP_ID_RE.test(ownApp) ? '  ' + ownApp + ') ;;\n' : '') + (again ? '  *) echo skip:app; exit 0 ;;' : '  *) ;;'),
         'esac',
         'p=$(cat ' + PID_FILE + ' 2>/dev/null); if [ -n "$p" ] && [ -d /proc/$p ] && [ -p ' + FIFO + ' ]; then ( exec 3<>' + FIFO + ' && echo open >&3 ) && echo opened || echo wait:launcher; else echo wait:launcher; fi'
     ].join('\n');
 }
-var POWER_ON_RESULT_RE = /^(opened|skip:(?:already|screensaver|input)|wait:(?:screen|front|launcher))$/m;
+var POWER_ON_RESULT_RE = /^(opened|skip:(?:app|screensaver|input)|wait:(?:screen|front|launcher))$/m;
+// Right after a power-on the TV may still bring its last input back over the app that was just opened (it showed channel 4001 first on
+// the owner's TV): the app is opened up to POWER_ON_TRIES times, POWER_ON_AGAIN_MS apart, the follow-ups only while the TV app or Home
+// is in front. Opening the app that is already in front only brings it forward.
+var POWER_ON_TRIES = 3, POWER_ON_AGAIN_MS = 5000;
 
 Dock.prototype.openAtPowerOn = function (state) {
     if (!state || state.openAtPowerOn !== true || (!state.customApp && state.enabled !== true)) return Promise.resolve();
-    var self = this, now = this.now(), kind = null;
-    if (this.wakeOpen && now - this.wakeOpen.at > WAKE_OPEN_WINDOW_MS) { this.note('wake', 'expired'); this.wakeOpen = null; }
-    if (this.wakeOpen) kind = 'wake';
-    else if (!this.bootOpenDone && this.serviceStart < BOOT_WINDOW_S && this.uptime() <= POWER_ON_WINDOW_S) kind = 'boot';
+    var self = this, now = this.now(), kind = null, cycle = null;
+    if (this.wakeOpen && now - this.wakeOpen.at > WAKE_OPEN_WINDOW_MS) { if (!this.wakeOpen.tries) this.note('wake', 'expired'); this.wakeOpen = null; }
+    if (this.wakeOpen) { kind = 'wake'; cycle = this.wakeOpen; }
+    else if (!this.bootOpenDone && this.serviceStart < BOOT_WINDOW_S && this.uptime() <= POWER_ON_WINDOW_S) { kind = 'boot'; cycle = this.bootTry || (this.bootTry = {tries: 0, nextAt: 0}); }
     if (!kind) return Promise.resolve();
+    if (cycle.nextAt && now < cycle.nextAt) return Promise.resolve();
     var boot = null;
     if (kind === 'boot') {
         boot = this.bootId();
         // No boot id to remember: when in doubt, nothing opens (a later restart could not know it had opened already).
         if (!boot) { this.bootOpenDone = true; this.note('boot', 'skip:bootid'); return Promise.resolve(); }
-        if (state.powerOnBoot === boot) { this.bootOpenDone = true; return Promise.resolve(); }
+        if (state.powerOnBoot === boot && !cycle.tries) { this.bootOpenDone = true; return Promise.resolve(); }
     }
-    return this.execute(wrap(powerOnScript(state.customApp)), 6000).then(function (r) {
+    var again = (cycle.tries || 0) > 0;
+    return this.execute(wrap(powerOnScript(state.customApp, again)), 6000).then(function (r) {
         var m = r && !r.exit_code && !r.timed_out ? POWER_ON_RESULT_RE.exec(String(r.stdout || '')) : null;
         var result = m ? m[1] : 'wait:error';
         // Still the same cycle (a mode change or a new wake while the command ran starts again from what is there now).
-        if (kind === 'wake' && !self.wakeOpen) return;
-        if (/^wait:/.test(result)) { self.note(kind, result); return; }
-        if (kind === 'wake') self.wakeOpen = null;
-        else {
-            self.bootOpenDone = true;
-            if (result === 'opened') { try { self.patchState({powerOnBoot: boot}); } catch (e) { /* in memory it is done for this run */ } }
+        if (kind === 'wake' && self.wakeOpen !== cycle) return;
+        self.note(kind, result + (again && result === 'opened' ? ' again' : ''));
+        if (/^wait:/.test(result)) return;
+        if (result === 'opened') cycle.tries = (cycle.tries || 0) + 1;
+        var done = result !== 'opened' || cycle.tries >= POWER_ON_TRIES;
+        if (result === 'opened') {
+            cycle.nextAt = self.now() + POWER_ON_AGAIN_MS;
+            if (cycle.tries === 1) self.mark(kind === 'boot' ? 'openedAtPowerOn' : 'openedAtWake');
+            if (kind === 'boot' && cycle.tries === 1) { try { self.patchState({powerOnBoot: boot}); } catch (e) { /* in memory it is done for this run */ } }
         }
-        self.note(kind, result);
-        if (result === 'opened') self.mark(kind === 'boot' ? 'openedAtPowerOn' : 'openedAtWake');
+        // A follow-up that finds another app in front (the user chose it) ends the cycle; so does the last try.
+        if (done) { if (kind === 'wake') self.wakeOpen = null; else self.bootOpenDone = true; }
     }).catch(function () { self.note(kind, 'wait:error'); });
 };
+// While a power-on is being handled (or the TV is in standby), every tick of the launcher plugin is a round: about 2 s.
+Dock.prototype.fastRounds = function () { return !!(this.standbySeen || this.wakeOpen || (this.bootTry && !this.bootOpenDone)); };
 Dock.prototype.note = function (kind, result) { this.powerOnLast = {kind: kind, result: result, at: this.now()}; this.powerEvent((kind === 'boot' ? 'after the restart: ' : 'after standby: ') + result); };
 // What Open at power-on saw, newest last, for the Launcher page ("What Vetro saw"): the last 12 events, in memory only.
 Dock.prototype.powerEvent = function (what) {

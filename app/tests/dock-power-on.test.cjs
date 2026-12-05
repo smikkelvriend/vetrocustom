@@ -15,13 +15,16 @@ function fixture(extra) {
     fs.mkdirSync(path.join(dir, 'res'), {recursive: true});
     fs.writeFileSync(path.join(dir, 'tvlauncher-dotnet.dll'), 'x');
     fs.writeFileSync(path.join(dir, 'res', 'glass_tile.png'), 'x');
-    const tv = {clock: 1000000, uptime: 100, answer: 'opened', powerOn: 0, opened: 0, showScripts: 0, boot: BOOT_A, homeKeys: 'db/appfw/home_appid|com.samsung.tv.csfs'};
+    const tv = {clock: 1000000, uptime: 100, answer: 'opened', powerOn: 0, opened: 0, again: 0, openedAgain: 0, showScripts: 0, boot: BOOT_A, homeKeys: 'db/appfw/home_appid|com.samsung.tv.csfs'};
     const execute = async cmd => {
         if (cmd.startsWith('p=; [ -r ')) return {exit_code: 0, stdout: 'dock=4242\n' + (tv.pm ? 'pm=' + tv.pm + '\n' : '')};
         if (/^echo "db\/appfw\/home_appid\|/.test(cmd)) return {exit_code: 0, stdout: tv.homeKeys + '\n'};
         const script = /^echo \S+ \| base64 -d \| sh$/.test(cmd) ? Buffer.from(cmd.split(' ')[1], 'base64').toString() : cmd;
         if (script.includes('echo "dock=')) return {exit_code: 0, stdout: 'dock=4242\nhome=0\nlog:\n'};
-        if (script.includes('echo open >&3')) { tv.powerOn++; if (tv.answer === 'opened') tv.opened++; return {exit_code: 0, stdout: tv.answer + '\n'}; }
+        if (script.includes('echo open >&3')) {
+            // a follow-up attempt (the script that leaves an app the user chose alone) is counted apart: powerOn/opened count first attempts
+            if (script.includes('*) echo skip:app')) { tv.again++; if ((tv.againAnswer || tv.answer) === 'opened') tv.openedAgain++; return {exit_code: 0, stdout: (tv.againAnswer || tv.answer) + '\n'}; }
+            tv.powerOn++; if (tv.answer === 'opened') tv.opened++; return {exit_code: 0, stdout: tv.answer + '\n'}; }
         if (script.includes('get_root_app') && script.includes('echo show >&3')) { tv.showScripts++; return {exit_code: 0, stdout: ''}; }
         return {exit_code: 0, stdout: ''};
     };
@@ -48,7 +51,7 @@ function runScript(answers, opts) {
         cp.execFileSync('mkfifo', [fifo]);
         fd = fs.openSync(fifo, fs.constants.O_RDWR | fs.constants.O_NONBLOCK);   // holds the fifo open, so what the script writes stays readable
     }
-    const script = dockMod.powerOnScript('Arn0Lnchr0.Launcher').split('/usr/bin/get_root_app').join(rootApp).split('/home/owner/tvlauncher.pid').join(pidFile).split('/home/owner/tvlauncher.fifo').join(fifo);
+    const script = dockMod.powerOnScript('Arn0Lnchr0.Launcher', !!opts.again).split('/usr/bin/get_root_app').join(rootApp).split('/home/owner/tvlauncher.pid').join(pidFile).split('/home/owner/tvlauncher.fifo').join(fifo);
     const out = cp.execFileSync('sh', ['-c', script], {env: {PATH: bin + ':/usr/bin:/bin'}}).toString().trim();
     let sent = '';
     if (fd !== null) { const buf = Buffer.alloc(64); try { sent = buf.slice(0, fs.readSync(fd, buf, 0, 64, null)).toString(); } catch (e) { sent = ''; } fs.closeSync(fd); }
@@ -69,7 +72,13 @@ function runScript(answers, opts) {
     assert.deepEqual(r, {out: 'opened', sent: 'open\n'}, 'the TV came back in TizenTube: opened over it');
     r = runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'org.tizen.netflix-app (string)', 'memory/system/source_type': '13 (int)'}));
     assert.equal(r.out, 'opened', 'an app in front: the input under it does not count');
-    assert.deepEqual(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'Arn0Lnchr0.Launcher (string)'})), {out: 'skip:already', sent: ''}, 'the launcher app already in front: not again');
+    // The owner's TV (2026-12-05): after a power-on with Arn0 in front at power-off, the TV shows a channel while the key still names
+    // Arn0. So the launcher app in front is no reason to stay away; opening it again only brings it forward.
+    assert.deepEqual(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'Arn0Lnchr0.Launcher (string)'})), {out: 'opened', sent: 'open\n'}, 'the launcher app named in front (maybe stale): opened');
+    // A follow-up attempt: over the TV app, Home or the launcher app, never over an app the user chose meanwhile
+    assert.equal(runScript(tvInput, {again: true}).out, 'opened', 'follow-up, the channel back in front: opened again');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'Arn0Lnchr0.Launcher (string)'}), {again: true}).out, 'opened', 'follow-up, the launcher app named: opened (harmless)');
+    assert.deepEqual(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'org.tizen.netflix-app (string)'}), {again: true}), {out: 'skip:app', sent: ''}, 'follow-up, Netflix chosen meanwhile: left alone');
     r = runScript(Object.assign({}, tvInput, {'memory/window_system/screensaver_on_off': 'True (bool)'}));
     assert.deepEqual(r, {out: 'skip:screensaver', sent: ''}, 'never over the screensaver');
     r = runScript(Object.assign({}, tvInput, {'memory/system/source_type': '13 (int)'}));
@@ -144,7 +153,7 @@ function runScript(answers, opts) {
     await f.make({serviceStart: 400, uptime: () => 410}).supervise(true);
     await f.make({bootId: () => null}).supervise(true);
     assert.equal(f.tv.powerOn, 0, 'outside the window, a later service start, no boot id: never asked');
-    for (const answer of ['skip:already', 'skip:screensaver', 'skip:input']) {
+    for (const answer of ['skip:app', 'skip:screensaver', 'skip:input']) {
         f = fixture(); f.tv.answer = answer;
         write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true});
         d = f.make();
@@ -192,12 +201,12 @@ function runScript(answers, opts) {
     assert.equal(f.tv.opened, 0, 'past the window after the wake: not opened any more');
     assert.equal((await d.status()).powerOnLast.result, 'expired');
     // a wake decided against (the launcher already in front) is not tried again
-    f = fixture(); f.tv.answer = 'skip:already';
+    f = fixture(); f.tv.answer = 'skip:app';
     write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
     d = f.make({uptime: () => 5000});
     d.noteAgentDown(); f.tv.clock += 60000; d.noteWake();
     await d.supervise(true); f.tv.answer = 'opened'; await d.supervise(true);
-    assert.deepEqual([f.tv.powerOn, f.tv.opened], [1, 0], 'skip:already ends the wake cycle');
+    assert.deepEqual([f.tv.powerOn, f.tv.opened], [1, 0], 'skip:app ends the wake cycle');
 
     // 6b. a TV whose root agent stays connected through standby: the power state says when it wakes (4 standby, 5 sleep, 1 on).
     // Picture Off (3) and back is not a wake. The agent and the power state seeing the same wake open it once.
@@ -220,6 +229,49 @@ function runScript(answers, opts) {
     f.tv.pm = 5; f.tv.clock += 10000; await d.supervise(true); f.tv.pm = 1; f.tv.clock += 10000; await d.supervise(true);
     assert.equal(f.tv.opened, 2, 'the next standby (sleep) and wake opens again');
 
+    // 6a. follow-ups (owner's TV, 2026-12-03 and 05): the TV may bring its channel back over the app just opened, so after the first open
+    // the app is opened twice more, 5 s apart, while the TV app, Home or the app itself is in front; an app the user chose stops them.
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    d.noteAgentDown(); f.tv.clock += 40000; d.noteWake('gap');
+    await d.supervise(true); await d.supervise(true);
+    assert.deepEqual([f.tv.opened, f.tv.again], [1, 0], 'opened; no follow-up before 5 s');
+    assert.equal(d.fastRounds(), true, 'while it is handled, every tick is a round');
+    for (let i = 0; i < 6; i++) { f.tv.clock += 5000; await d.supervise(true); }
+    assert.deepEqual([f.tv.opened, f.tv.openedAgain, f.tv.again], [1, 2, 2], 'two follow-ups, then it stops');
+    assert.equal(d.fastRounds(), false, 'done: the rounds keep their pace again');
+    assert.equal((await d.status()).powerOnLast.result, 'opened again');
+    f = fixture(); f.tv.againAnswer = 'skip:app';
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    d.noteAgentDown(); f.tv.clock += 40000; d.noteWake('gap');
+    await d.supervise(true);
+    for (let i = 0; i < 6; i++) { f.tv.clock += 5000; await d.supervise(true); }
+    assert.deepEqual([f.tv.opened, f.tv.again, f.tv.openedAgain], [1, 1, 0], 'the user chose another app: the follow-ups stop at once');
+
+    // 6a2. the owner's TV end to end (2026-12-05): the launcher plugin and the dock together; the TV suspends for 59 minutes with Arn0 in
+    // front, so the service is frozen; after the wake the root agent is gone for a few ticks, then back. Arn0 opens, then is opened again.
+    {
+        const plMod2 = require('../service/plugin-launcher.js');
+        const g = fixture();
+        write(g, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+        const dd = g.make({uptime: () => 5000});
+        let agent = true, tickE = null;
+        plMod2.definition(dd, {now: () => g.tv.clock, timers: {setInterval: fn => { tickE = fn; return {}; }, clearInterval() {}}})
+            .create({vetro: {agentConnected: () => agent, json() {}, readJson() {}}}).start();
+        const ticks = async n => { for (let i = 0; i < n; i++) { g.tv.clock += 2000; tickE(); await new Promise(r => setImmediate(r)); await new Promise(r => setImmediate(r)); } };
+        await ticks(20);
+        assert.equal(g.tv.powerOn, 0, 'the TV on and used: nothing');
+        g.tv.clock += 59 * 60000;           // frozen: no tick for 59 minutes
+        agent = false; await ticks(3);      // awake again, the agent not back yet
+        assert.equal(g.tv.powerOn, 0, 'nothing can be done before the agent is back');
+        agent = true; await ticks(15);
+        assert.equal(g.tv.opened, 1, 'opened once the agent is back');
+        assert.equal(g.tv.openedAgain, 2, 'and opened again twice in the following seconds');
+        assert.ok((await dd.status()).powerLog.some(e => e.what === 'TV on, seen by a pause of the service'));
+    }
+
     // 6b2. owner's test (2026-12-03): off and on again within a minute opens again; a moment of picture on during standby (Arn0 put
     // in front as the TV goes off) does not use up the real wake that follows.
     f = fixture();
@@ -234,7 +286,7 @@ function runScript(answers, opts) {
     f.tv.pm = 4; f.tv.clock += 2000; await d.supervise(true);
     f.tv.pm = 1; f.tv.clock += 2000; await d.supervise(true);
     assert.equal(f.tv.opened, 2, 'off and on again within seconds: opened again');
-    f.tv.answer = 'skip:already';
+    f.tv.answer = 'skip:app';
     f.tv.pm = 4; f.tv.clock += 2000; await d.supervise(true);
     f.tv.pm = 1; f.tv.clock += 2000; await d.supervise(true);   // a moment of picture on while Arn0 comes to the front
     f.tv.pm = 4; f.tv.clock += 2000; await d.supervise(true);

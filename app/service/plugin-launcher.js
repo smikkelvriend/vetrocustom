@@ -83,7 +83,7 @@ function definition(dock, options) {
                 agentWas = up;
                 if (edge || dock.changes !== seenChanges) { seenChanges = dock.changes; streak = 0; }
                 // In standby (Open at power-on saw it) every tick is a round: the wake is seen within about 2 s, not 10.
-                var standby = typeof dock.inStandby === 'function' && dock.inStandby();
+                var standby = typeof dock.fastRounds === 'function' ? dock.fastRounds() : typeof dock.inStandby === 'function' && dock.inStandby();
                 if (edge || standby || ++ticks >= roundTicks(streak)) {
                     ticks = 0;
                     Promise.resolve(dock.supervise(up)).then(function (result) { streak = result === 'running' ? streak + 1 : 0; },

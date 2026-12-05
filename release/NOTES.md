@@ -1,4 +1,4 @@
-Vetro 0.7.9 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.10 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -9,6 +9,11 @@ Vetro 0.7.9 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.10
+
+- **Bugfix:** Arn0 opende niet als hij bij het uitzetten op het scherm stond. De tv zegt dan na het aanzetten nog "Arn0 staat vooraan" terwijl er een zender te zien is.
+- **Opnieuw proberen:** Arn0 wordt na het aanzetten tot drie keer geopend, 5 seconden na elkaar, als de tv de zender terugzet. Kies je zelf al een andere app, dan blijft die staan.
 
 ## Nieuw in 0.7.9
 

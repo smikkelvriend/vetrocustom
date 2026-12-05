@@ -1755,7 +1755,7 @@ function showDockTab(id){
  if(dockTab==='vetro')fitPreview();
 }
 // Open at power-on: one switch for both launcher modes, in one place above the launcher's tabs (#dockPowerOn).
-var POWER_ON_NOTES={'opened':'Opened','skip:already':'Already on screen','skip:screensaver':'Not opened: the screensaver was on','skip:input':'Not opened: an HDMI input was on screen','skip:bootid':'Not opened: the boot could not be identified','expired':'Not opened: the TV did not settle in time','wait:screen':'Waiting for the picture','wait:front':'Waiting for the TV','wait:launcher':'Waiting for the launcher','wait:error':'The TV did not answer'};
+var POWER_ON_NOTES={'opened':'Opened','opened again':'Opened (again)','skip:app':'Stopped: another app was chosen','skip:screensaver':'Not opened: the screensaver was on','skip:input':'Not opened: an HDMI input was on screen','skip:bootid':'Not opened: the boot could not be identified','expired':'Not opened: the TV did not settle in time','wait:screen':'Waiting for the picture','wait:front':'Waiting for the TV','wait:launcher':'Waiting for the launcher','wait:error':'The TV did not answer'};
 var WAKE_HOW={screen:'the TV’s power state',agent:'the root agent coming back',gap:'a pause of the service'};
 function powerOnItem(d){
  var on=d.openAtPowerOn===true,last=d.powerOnLast,note=last&&POWER_ON_NOTES[last.result];
