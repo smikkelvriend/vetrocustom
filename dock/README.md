@@ -23,6 +23,10 @@ guard closes Samsung's Home behind it. An older launcher drops the word, so noth
 `--park-on-standby` (custom launcher mode, Vetro's "Arn0 in front when the TV goes off"): the launcher reads `memory/pm/state` twice a
 second in its own process and, when the TV goes from picture on to standby or sleep, opens the chosen app with the Home press's command,
 so the TV comes back from standby in that app (`StandbyPark`). Picture Off is not a power-off.
+`--open-on-wake` (custom launcher mode, Vetro's "Open at power-on"): the launcher sees the TV come back from standby itself (`WakeWatch`:
+a jump between /proc/uptime and the monotonic clock, a frozen 0.5 s timer, or the power state from standby to on; never the wall clock)
+and, once the picture is on, opens the chosen app with the Home press's command, never over the screensaver or an HDMI input under the TV
+app. It does not wait for Vetro's service, whose root agent can take many seconds to come back after a suspend.
 Up opens Sources. A complete HDMI + DisplayPort + USB-C inventory uses the G8's three-port layout. Other devices retain TV and HDMI 1-4, plus DisplayPort when present as before. On All apps and on Sources, holding OK adds the entry to the end of the row or takes it
 out (`RowEdit.Toggle`, sent to Vetro with `RowEdit.Command`), and a tick marks what the row holds; a short OK opens it or
 switches to the input when the key comes up. A Sources list without row keys (written by an older Vetro) keeps OK on the

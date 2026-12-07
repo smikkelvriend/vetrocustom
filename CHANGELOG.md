@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.11 (custom, smikkelvriend/vetrocustom) — 2026-12-07
+
+- **Arn0 opens about a second after the TV comes on, from the launcher process itself** (owner: "sometimes it takes very long"). On a TV that suspends in standby, Vetro's service could open the app only once its root agent was back, which can take many seconds. The custom launcher process (root, its own unit) now watches for the wake itself (`--open-on-wake`, `WakeWatch`): twice a second it compares a clock that runs on during a suspend (/proc/uptime) with one that stops (the monotonic clock), notices a frozen process, and reads the power state (standby to on); the wall clock is never used, so setting the time is not a wake. Once the picture is on it opens the app with the Home press's command and the Home guard; never over the screensaver, not on an HDMI input under the TV app. Vetro's service still looks after a wake, and now only brings the app back over the TV app, Samsung's Home or the app itself, never over an app chosen meanwhile. The launcher DLL is rebuilt; it is started with the new argument when Open at power-on and the custom launcher are on.
+- Unit tests (dock/tests WakeWatch: suspend, freeze, standby to on, Picture Off, slow ticks, the picture staying off, unreadable states; dock-power-on); not yet tried on a TV.
+
 ## 0.7.10 (custom, smikkelvriend/vetrocustom) — 2026-12-05
 
 - **Open at power-on no longer stays away when Arn0 was in front at power-off** (owner's TV: a wake after 59 minutes was seen, nothing opened). After a power-on the TV shows a channel while its key still names the app that was in front at power-off, and Vetro took that for "Arn0 is already there". The launcher app in front is now no reason to stay away: opening it again only brings it forward.

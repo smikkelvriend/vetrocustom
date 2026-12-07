@@ -550,7 +550,7 @@ Dock.prototype.startScript = function () {
         (!state.customApp && fs.existsSync(this.allAppsFile) ? ' --all-apps ' + q(this.allAppsFile) : '') +
         // Claim the Home key at the compositor in both Vetro and custom launcher modes (#184), so Samsung's Home no longer
         // flashes or triggers its transition before the dock or custom Home app appears; the guard stays armed as fallback.
-        ' --hidden --claim-home' + (state.customApp ? ' --no-premap --no-warmup --home-launch ' + state.customApp + (parkOn(state) ? ' --park-on-standby' : '') : '') +
+        ' --hidden --claim-home' + (state.customApp ? ' --no-premap --no-warmup --home-launch ' + state.customApp + powerOnArgs(state) : '') +
         // The launcher calls Vetro for a tile a plugin took over and to save the row: on the port this build answers on.
         (servicePort(this.port) ? ' --service-port ' + servicePort(this.port) : '') +
         ' --home-code ' + HOME_CODE + ' --kill-on-home ' + HOME_KILL.join(',') + (state.noMotion && !state.customApp ? ' --no-motion' : '') + ' --volume-edge ' + state.volumeEdge +
@@ -1552,7 +1552,9 @@ Dock.prototype.openAtPowerOn = function (state) {
         if (!boot) { this.bootOpenDone = true; this.note('boot', 'skip:bootid'); return Promise.resolve(); }
         if (state.powerOnBoot === boot && !cycle.tries) { this.bootOpenDone = true; return Promise.resolve(); }
     }
-    var again = (cycle.tries || 0) > 0;
+    // After a wake in custom mode the launcher has opened the app itself (--open-on-wake), so the service only brings it back over the TV
+    // app, Home or the app itself, never over an app chosen meanwhile.
+    var again = (cycle.tries || 0) > 0 || (kind === 'wake' && opensOnWake(state));
     return this.execute(wrap(powerOnScript(state.customApp, again)), 6000).then(function (r) {
         var m = r && !r.exit_code && !r.timed_out ? POWER_ON_RESULT_RE.exec(String(r.stdout || '')) : null;
         var result = m ? m[1] : 'wait:error';
@@ -1605,10 +1607,14 @@ Dock.prototype.setParkAtStandby = function (on) {
 // When the launcher's start argument changed and it runs in custom mode, it is started again; otherwise only the status.
 Dock.prototype.restartForPark = function (before, undo) {
     var self = this, after = this.readState();
-    if (!after.customApp || parkOn(before) === parkOn(after)) return this.status();
+    if (!after.customApp || powerOnArgs(before) === powerOnArgs(after)) return this.status();
     return this.refreshOr(function () { undo.call(self); });
 };
 function parkOn(state) { return !!(state && state.customApp && state.openAtPowerOn === true && state.parkAtStandby === true); }
+// The custom launcher's own part of Open at power-on: --open-on-wake (it sees the wake itself and opens the app about a second after it,
+// without waiting for this service and its root agent: WakeWatch in the launcher) and, when chosen, --park-on-standby.
+function opensOnWake(state) { return !!(state && state.customApp && state.openAtPowerOn === true); }
+function powerOnArgs(state) { return (opensOnWake(state) ? ' --open-on-wake' : '') + (parkOn(state) ? ' --park-on-standby' : ''); }
 
 // Restore the TV: back to the default (off), with nothing left waiting. Throws when the file cannot be written.
 Dock.prototype.resetPowerOn = function () {

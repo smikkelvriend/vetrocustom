@@ -23,7 +23,8 @@ function fixture(extra) {
         if (script.includes('echo "dock=')) return {exit_code: 0, stdout: 'dock=4242\nhome=0\nlog:\n'};
         if (script.includes('echo open >&3')) {
             // a follow-up attempt (the script that leaves an app the user chose alone) is counted apart: powerOn/opened count first attempts
-            if (script.includes('*) echo skip:app')) { tv.again++; if ((tv.againAnswer || tv.answer) === 'opened') tv.openedAgain++; return {exit_code: 0, stdout: (tv.againAnswer || tv.answer) + '\n'}; }
+            // powerOn/opened count every attempt; again/openedAgain the cautious ones among them (only over the TV app, Home or the app itself)
+            if (script.includes('*) echo skip:app')) { tv.powerOn++; tv.again++; const a = tv.againAnswer || tv.answer; if (a === 'opened') { tv.opened++; tv.openedAgain++; } return {exit_code: 0, stdout: a + '\n'}; }
             tv.powerOn++; if (tv.answer === 'opened') tv.opened++; return {exit_code: 0, stdout: tv.answer + '\n'}; }
         if (script.includes('get_root_app') && script.includes('echo show >&3')) { tv.showScripts++; return {exit_code: 0, stdout: ''}; }
         return {exit_code: 0, stdout: ''};
@@ -225,30 +226,45 @@ function runScript(answers, opts) {
     assert.equal(f.tv.powerOn, 1, 'the agent reporting the same wake does not open it again');
     f.tv.pm = 3; for (let t = 0; t < 600000; t += 30000) { f.tv.clock += 30000; await d.supervise(true); }   // 10 min of Picture Off, rounds as the supervision makes them
     f.tv.pm = 1; f.tv.clock += 10000; await d.supervise(true); await d.supervise(true);
-    assert.equal(f.tv.powerOn, 1, 'Picture Off and back is not a wake');
+    assert.equal(f.tv.powerOn, 3, 'Picture Off and back is not a wake (the 3 are the first wake: once and its two follow-ups)');
     f.tv.pm = 5; f.tv.clock += 10000; await d.supervise(true); f.tv.pm = 1; f.tv.clock += 10000; await d.supervise(true);
-    assert.equal(f.tv.opened, 2, 'the next standby (sleep) and wake opens again');
+    assert.equal(f.tv.opened, 4, 'the next standby (sleep) and wake opens again');
 
     // 6a. follow-ups (owner's TV, 2026-12-03 and 05): the TV may bring its channel back over the app just opened, so after the first open
     // the app is opened twice more, 5 s apart, while the TV app, Home or the app itself is in front; an app the user chose stops them.
+    // The Vetro launcher: the service makes the first open (over anything) and the two follow-ups.
     f = fixture();
-    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    write(f, {enabled: true, openAtPowerOn: true, powerOnBoot: BOOT_A});
     d = f.make({uptime: () => 5000});
     d.noteAgentDown(); f.tv.clock += 40000; d.noteWake('gap');
     await d.supervise(true); await d.supervise(true);
     assert.deepEqual([f.tv.opened, f.tv.again], [1, 0], 'opened; no follow-up before 5 s');
     assert.equal(d.fastRounds(), true, 'while it is handled, every tick is a round');
     for (let i = 0; i < 6; i++) { f.tv.clock += 5000; await d.supervise(true); }
-    assert.deepEqual([f.tv.opened, f.tv.openedAgain, f.tv.again], [1, 2, 2], 'two follow-ups, then it stops');
+    assert.deepEqual([f.tv.opened, f.tv.openedAgain, f.tv.again], [3, 2, 2], 'two follow-ups, then it stops');
     assert.equal(d.fastRounds(), false, 'done: the rounds keep their pace again');
     assert.equal((await d.status()).powerOnLast.result, 'opened again');
+    // The custom launcher opens the app itself right after the wake (--open-on-wake, WakeWatch in the launcher): the service's three
+    // attempts are all the cautious kind, and an app the user chose meanwhile stops them at once.
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 5000});
+    assert.match(d.startScript(), /--home-launch Arn0Lnchr0\.Launcher --open-on-wake/, 'the custom launcher watches for the wake itself');
+    d.noteAgentDown(); f.tv.clock += 40000; d.noteWake('gap');
+    await d.supervise(true);
+    for (let i = 0; i < 6; i++) { f.tv.clock += 5000; await d.supervise(true); }
+    assert.deepEqual([f.tv.opened, f.tv.openedAgain], [3, 3], 'custom launcher: the service only brings the app back, three times');
     f = fixture(); f.tv.againAnswer = 'skip:app';
     write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true, powerOnBoot: BOOT_A});
     d = f.make({uptime: () => 5000});
     d.noteAgentDown(); f.tv.clock += 40000; d.noteWake('gap');
     await d.supervise(true);
     for (let i = 0; i < 6; i++) { f.tv.clock += 5000; await d.supervise(true); }
-    assert.deepEqual([f.tv.opened, f.tv.again, f.tv.openedAgain], [1, 1, 0], 'the user chose another app: the follow-ups stop at once');
+    assert.deepEqual([f.tv.powerOn, f.tv.opened], [1, 0], 'the user chose another app before the service could look: left alone');
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: false});
+    assert.ok(!/--open-on-wake/.test(f.make().startScript()), 'Open at power-on off: the launcher does not watch');
+    write(f, {enabled: true, openAtPowerOn: true});
+    assert.ok(!/--open-on-wake/.test(f.make().startScript()), 'the Vetro launcher never gets it');
 
     // 6a2. the owner's TV end to end (2026-12-05): the launcher plugin and the dock together; the TV suspends for 59 minutes with Arn0 in
     // front, so the service is frozen; after the wake the root agent is gone for a few ticks, then back. Arn0 opens, then is opened again.
@@ -267,8 +283,9 @@ function runScript(answers, opts) {
         agent = false; await ticks(3);      // awake again, the agent not back yet
         assert.equal(g.tv.powerOn, 0, 'nothing can be done before the agent is back');
         agent = true; await ticks(15);
-        assert.equal(g.tv.opened, 1, 'opened once the agent is back');
-        assert.equal(g.tv.openedAgain, 2, 'and opened again twice in the following seconds');
+        // the launcher has opened it itself right after the wake (--open-on-wake); the service brings it back three times once the agent is
+        // back, each time only over the TV app, Home or the app itself
+        assert.deepEqual([g.tv.opened, g.tv.openedAgain], [3, 3], 'the service brings it back once the agent is back, cautiously');
         assert.ok((await dd.status()).powerLog.some(e => e.what === 'TV on, seen by a pause of the service'));
     }
 
@@ -294,7 +311,7 @@ function runScript(answers, opts) {
     f.tv.pm = 1; f.tv.clock += 2000; await d.supervise(true);
     assert.equal(f.tv.opened, 3, 'the real wake after it still opens');
     const powerSeen = (await d.status()).powerLog.map(e => e.what);
-    assert.ok(powerSeen.includes('standby seen (power state 4)') && powerSeen.includes('TV on, seen by the power state') && powerSeen.includes('after standby: opened'), 'what Vetro saw is listed: ' + powerSeen.join(' | '));
+    assert.ok(powerSeen.includes('standby seen (power state 4)') && powerSeen.includes('TV on, seen by the power state') && powerSeen.some(w => /^after standby: opened/.test(w)), 'what Vetro saw is listed: ' + powerSeen.join(' | '));
     assert.ok(powerSeen.length <= 12);
 
     // 6c. the Vetro launcher at a cold boot with the option on: opened by the new path too (over an app as well)
@@ -313,7 +330,7 @@ function runScript(answers, opts) {
     let refreshed = 0; d.refreshOr = async () => { refreshed++; return d.status(); };
     await assert.rejects(d.setParkAtStandby('yes'), /Invalid value/);
     assert.equal((await d.setParkAtStandby(true)).parkAtStandby, true, 'read back');
-    assert.match(d.startScript(), /--home-launch Arn0Lnchr0\.Launcher --park-on-standby/, 'passed to the custom launcher');
+    assert.match(d.startScript(), /--home-launch Arn0Lnchr0\.Launcher --open-on-wake --park-on-standby/, 'passed to the custom launcher');
     assert.equal(refreshed, 1, 'the running custom launcher is started again with it');
     await d.setOpenAtPowerOn(false);
     assert.ok(!/--park-on-standby/.test(d.startScript()), 'without Open at power-on it is not passed');

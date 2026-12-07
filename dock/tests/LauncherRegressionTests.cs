@@ -133,6 +133,56 @@ namespace Launcher.Tests
                 T.True(refused, "an id with shell characters never reaches the command line");
             });
 
+            T.Run("open on wake: suspend, freeze or standby to on is a wake, once; normal ticks, Picture Off and slow ticks are not", () =>
+            {
+                var w = new WakeWatch();
+                double boot = 1000, mono = 50;
+                Func<int, bool> tick = pm => { boot += 0.5; mono += 0.5; return w.Step(boot, mono, pm); };
+                for (int i = 0; i < 20; i++) T.True(!tick(1), "picture on, normal ticks: nothing");
+                // suspended for an hour: the boot clock runs on, the monotonic one stops
+                boot += 3600;
+                T.True(!tick(4), "suspended for an hour, the power state still standby right after the thaw: wait");
+                T.True(w.Step(boot += 0.5, mono += 0.5, 1), "picture on: due");
+                T.True(w.Step(boot += 0.5, mono += 0.5, 1), "due until handled (nothing in front yet: the caller waits)");
+                w.Finish();
+                T.True(!tick(1), "handled: once per wake");
+                // a frozen process (the monotonic clock ran on, no tick for 30 s)
+                mono += 30; boot += 30;
+                T.True(tick(1), "frozen for 30 s: a wake");
+                w.Finish();
+                // a slow tick (the main loop busy for 3 s) is not
+                mono += 3; boot += 3;
+                T.True(!tick(1), "3 s late: not a wake");
+                // standby to on read from the power state (a TV that does not suspend)
+                T.True(!tick(4), "standby");
+                T.True(!tick(5), "sleep");
+                T.True(tick(1), "standby, then the picture on: a wake");
+                w.Finish();
+                // Picture Off and back is not a wake
+                T.True(!tick(3), "Picture Off"); T.True(!tick(3), "Picture Off still"); T.True(!tick(1), "Picture Off and back: nothing");
+                // the picture stays off after a wake: given up after the wait
+                boot += 600; T.True(!tick(3), "woke into Picture Off: wait");
+                for (int i = 0; i < 45; i++) tick(3);
+                T.True(!tick(1), "more than 20 s later the picture comes on: no longer due");
+                // an unreadable power state does not hold a wake back
+                boot += 600; T.True(tick(-1), "suspended, power state unreadable: due");
+                w.Finish();
+                // the wall clock is not used: only the two clocks given; a boot clock that cannot be read never makes a wake
+                T.True(!w.Step(double.NaN, mono += 0.5, 1), "no boot clock"); T.True(!w.Step(double.NaN, mono += 0.5, 1), "no boot clock: no suspend seen");
+            });
+
+            T.Run("open on wake: what is on screen decides", () =>
+            {
+                T.Eq(WakeWatch.Decide(true, "org.tizen.tv-viewer", 0), WakeWatch.Decision.Skip, "screensaver: never");
+                T.Eq(WakeWatch.Decide(false, "org.tizen.tv-viewer", 13), WakeWatch.Decision.Skip, "HDMI under the TV app (CEC): not");
+                T.Eq(WakeWatch.Decide(false, "org.tizen.tv-viewer", -1), WakeWatch.Decision.Skip, "input unreadable under the TV app: not (when in doubt)");
+                T.Eq(WakeWatch.Decide(false, "org.tizen.tv-viewer", 0), WakeWatch.Decision.Open, "a channel on the TV input: open");
+                T.Eq(WakeWatch.Decide(false, "xvvl3S1TT1.TizenTubeStandalone", 13), WakeWatch.Decision.Open, "the app the TV came back in: open over it");
+                T.Eq(WakeWatch.Decide(false, "Arn0Lnchr0.Launcher", 0), WakeWatch.Decision.Open, "the launcher app named (maybe stale): open");
+                T.Eq(WakeWatch.Decide(false, "com.samsung.tv.csfs", 0), WakeWatch.Decision.Open, "Samsung Home: open");
+                T.Eq(WakeWatch.Decide(false, null, 0), WakeWatch.Decision.Wait, "nothing in front yet: wait");
+            });
+
             T.Run("park on standby: once per step from on to standby or sleep, never for Picture Off", () =>
             {
                 var p = new StandbyPark();

@@ -1,4 +1,4 @@
-Vetro 0.7.10 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.11 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -9,6 +9,10 @@ Vetro 0.7.10 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eige
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.11
+
+- **Arn0 opent ongeveer een seconde na het aanzetten.** Het launcher-proces op de tv ziet het ontwaken nu zelf en wacht niet meer op de root-toegang van Vetro. Vetro zet Arn0 daarna alleen nog terug als de tv-app of Samsung Home weer vooraan komt; een app die je zelf kiest blijft staan.
 
 ## Nieuw in 0.7.10
 

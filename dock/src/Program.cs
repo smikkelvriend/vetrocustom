@@ -141,6 +141,53 @@ namespace Launcher
         // --park-on-standby (custom launcher mode): the power state is read twice a second, in this process (a library call, no new
         // process); when the TV goes to standby the custom app is brought to the front, so the TV comes back in it (StandbyPark).
         private static readonly Efl.TaskCb ParkCb = OnParkLook;
+        // --open-on-wake (custom launcher mode, Vetro's Open at power-on): the TV coming back from standby is seen here, by two clocks and
+        // the power state, twice a second, and the custom app opens about a second after the wake (WakeWatch), without waiting for Vetro's
+        // service and its root agent. Vetro's service still looks too, and then only brings the app back over the TV app or Home.
+        private static readonly Efl.TaskCb WakeCb = OnWakeLook;
+        private static readonly WakeWatch Wake = new WakeWatch();
+        private static IntPtr _wakeTimer;
+        private static readonly System.Diagnostics.Stopwatch WakeMono = System.Diagnostics.Stopwatch.StartNew();
+        private static double BootSeconds()
+        {
+            try
+            {
+                string t = File.ReadAllText("/proc/uptime");
+                int sp = t.IndexOf(' ');
+                double v;
+                return double.TryParse(sp > 0 ? t.Substring(0, sp) : t, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v) ? v : double.NaN;
+            }
+            catch (Exception) { return double.NaN; }
+        }
+        private static string VconfString(string key)
+        {
+            IntPtr p = Efl.vconf_get_str(key);
+            if (p == IntPtr.Zero) return null;
+            try { return Marshal.PtrToStringAnsi(p); } finally { Libc.free(p); }
+        }
+        private static byte OnWakeLook(IntPtr data)
+        {
+            try
+            {
+                int pm;
+                if (_homeLaunch == null) return 1;
+                if (Efl.vconf_get_int("memory/pm/state", out pm) != 0) pm = -1;
+                if (!Wake.Step(BootSeconds(), WakeMono.Elapsed.TotalSeconds, pm)) return 1;
+                int saver, source;
+                bool screensaver = Efl.vconf_get_bool("memory/window_system/screensaver_on_off", out saver) == 0 ? saver != 0
+                    : Efl.vconf_get_int("memory/window_system/screensaver_on_off", out saver) == 0 && saver != 0;
+                if (Efl.vconf_get_int("memory/system/source_type", out source) != 0) source = -1;
+                string front = VconfString("memory/appfw/current_fullscreen_appid");
+                var d = WakeWatch.Decide(screensaver, front, source);
+                if (d == WakeWatch.Decision.Wait) return 1;
+                Wake.Finish();
+                if (d == WakeWatch.Decision.Skip) { Log("wake: not opened (" + (screensaver ? "screensaver" : "input " + source + " under " + front) + ")"); return 1; }
+                Log("wake: " + _homeLaunch.AppId + " opened over " + front + ", rc=" + Libc.system(HomeLaunch.Command(_homeLaunch.AppId)));
+                ArmGuard();
+            }
+            catch (Exception ex) { Log("wake: " + ex.Message); }
+            return 1;
+        }
         private static readonly StandbyPark Park = new StandbyPark();
         private static IntPtr _parkTimer;
         private static byte OnParkLook(IntPtr data)
@@ -2844,6 +2891,7 @@ namespace Launcher
                     Log(_homeLaunch != null ? "home key launches " + homeLaunch + "; the dock is not shown" : "home-launch: bad app id ignored");
                 }
                 _claimHome = Flag(args, "--claim-home");
+                if (_homeLaunch != null && Flag(args, "--open-on-wake")) { _wakeTimer = Efl.ecore_timer_add(0.5, WakeCb, IntPtr.Zero); Log("wake: the custom app opens when the TV comes back from standby"); }
                 if (_homeLaunch != null && Flag(args, "--park-on-standby")) { _parkTimer = Efl.ecore_timer_add(0.5, ParkCb, IntPtr.Zero); Log("standby: the custom app is brought to the front when the TV goes to standby"); }
                 Libc.unlink(_claimPath);   // one left by a launcher that was killed
                 // The remote is opened now, before the pages and the warm-up: a Home pressed meanwhile waits in the node's buffer and is answered
