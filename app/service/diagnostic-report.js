@@ -125,10 +125,14 @@ var TUNER_EVENT_RES=[/^start pid=\d{1,7}(?: [a-z]{1,12})?$/,/^elm_init (?:start|
     /^window up engine=[a-z_]{1,24}$/,/^(?:elm_win_add failed|pipe failed|shown|hidden)$/,/^not shown: no channel list yet, Samsung's live TV keeps the screen$/,
     /^(?:takeover|resume|live): [A-Za-z0-9 .,()>_=-]{1,160}$/,
     // The TV's input as the tuner reads it (Samsung's source type: 0 the tuner, -1 an app or Samsung TV Plus, 13-16 HDMI).
-    /^input: source type (?:first|-?\d{1,3}) -> -?\d{1,3} \((?:TV|not the TV tuner)\)$/];
+    /^input: source type (?:first|-?\d{1,3}) -> -?\d{1,3} \((?:TV|not the TV tuner)\)$/,
+    // The programme lookup found nothing on that try (a line with a title is never kept: the title is what the user watches).
+    /^programme try \d: none$/,
+    // The guide's reads: a channel with no programmes, a read that failed, or its exception's type (the message is cut), with the count so far.
+    /^schedule: (?:empty reply|the TV service gave no schedule) \(\d{1,7} so far\)$/,/^schedule: [A-Za-z][A-Za-z0-9_.]{0,80}Exception$/];
 function tunerEvents(text){return String(text||'').split('\n').map(function(l){
         var m=/^\+(\d{1,7})ms (.*)$/.exec(l.trim());if(!m)return null;
-        var body=m[2].replace(/^(tvs: .*?) -> .*$/,'$1').replace(/^(tvs worker: [A-Za-z][A-Za-z0-9_.]{0,80}Exception)[:\s].*$/,'$1').trim();
+        var body=m[2].replace(/^(tvs: .*?) -> .*$/,'$1').replace(/^(tvs worker: [A-Za-z][A-Za-z0-9_.]{0,80}Exception)[:\s].*$/,'$1').replace(/^(schedule: [A-Za-z][A-Za-z0-9_.]{0,80}Exception)[:\s].*$/,'$1').trim();
         return TUNER_EVENT_RES.some(function(re){return re.test(body);})?{ms:+m[1],line:body}:null;}).filter(Boolean).slice(0,40);}
 // The tuner's threads, one "name|state|wait|stack" line each (main.js): the thread's name, its state letter, the kernel function it waits
 // in, and for a thread stuck in D the function names of its kernel stack. Kernel and thread names only, nothing of the user's.
@@ -150,6 +154,17 @@ function mbrSection(d){
         activities:raw?{bytes:Math.min(raw.length,99999),count:(raw.match(/"ActivityName"/g)||[]).length,sendIrTypes:mbrNumbers(raw,'SendIRType'),
             audioSources:mbrNumbers(raw,'AudioSource'),deviceTypes:mbrNumbers(raw,'DeviceType'),activityModes:mbrNumbers(raw,'ActivityMode')}:null};
 }
+// Quick boot's read-only facts (quick-wins.js bootFactsScript): what kind of script the early hook point is on this TV, its size and sha256
+// (a vendor file's, not the user's), the four boot markers, Samsung's boot gate and when the three targets became active (ms since boot).
+function sha(v){return /^[0-9a-f]{64}$/.test(String(v||''))?String(v):null;}
+function bootFacts(d){
+    var t={},m=/^(?:(?:basic|graphical|delayed)=\d{1,9})(?:,(?:basic|graphical|delayed)=\d{1,9}){0,2}$/.test(String(d.qbTargets||''))?String(d.qbTargets).split(','):[];
+    m.forEach(function(x){var p=x.split('=');t[p[0]]=+p[1];});
+    return {bootingStatus:intIn(d.bootingStatus,-9,99),hookKind:choice(d.qbHookKind,['missing','ours','known','small','other']),hookBytes:intIn(d.qbHookSize,0,999999),
+        hookSha:sha(d.qbHookSha),vendorBackup:bit(d.qbBackup),vendorSha:sha(d.qbBackupSha),
+        markers:/^[01]{4}$/.test(String(d.qbMarkers||''))?String(d.qbMarkers).split('').map(function(c){return c==='1';}):null,
+        targetsMs:Object.keys(t).length?t:null};
+}
 function firmwareSection(d){
     var pm=/^ii (\d{1,7}) (-?\d{1,4})$/.exec(String(d.pictureMode||'')),nc=/(\d{1,2}\.\d{1,2}\.\d{1,3})\/?$/.exec(String(d.netcoreapp||''));
     return {rootApp:bit(d.rootApp),rootColdBoot:intIn(d.rootColdBoot,0,9),homeApp:d.homeApp?(['com.samsung.tv.csfs','org.tizen.tv-viewer'].indexOf(d.homeApp)>=0?d.homeApp:'other'):null,
@@ -157,17 +172,20 @@ function firmwareSection(d){
         showStatus:d.showStatus?choice(d.showStatus,['full','partial','none'])||'other':null,front:frontKind(d.front),homeShown:intIn(d.homeShown,-9,9),
         pictureMode:pm?+pm[1]:null,pictureModeResult:pm?+pm[2]:null,speakerSelection:intIn(d.speakerSelection,-1,99),extVolume:intIn(d.extVolume,-99999,99999)!==null?intIn(d.extVolume,-99999,99999):bit(d.extVolume),mbr:mbrSection(d),displayState:intIn(d.displayState,0,9),
         autoProtection:intIn(d.autoProtection,-1,999),screensaverOn:intIn(d.screensaverOn,-9,9),screensaverRunning:bit(d.screensaverRunning),
+        otnSupport:bit(d.otnSupport),
         keyGuides:{volume:bit(d.guideVolume),viewer:bit(d.guideViewer),viewerDb:intIn(d.guideViewerDb,0,9)!==null?intIn(d.guideViewerDb,0,9)>0:bit(d.guideViewerDb),
             settingsMenuGuide:bit(d.settingsMenuGuide),oobStatus:intIn(d.oobStatus,-9,99)},
         dotnetRuntime:nc?nc[1]:null,inputKeyevent:bit(d.inputKeyevent),volumeApp:bit(d.volumeApp),functionOsd:bit(d.functionOsd),quicklaunch:bit(d.quicklaunch),
-        hbbtvApp:bit(d.hbbtvApp),inputHelpers:intIn(d.inputHelpers,0,99),uptimeMinutes:intIn(d.uptime,0,99999999)!==null?Math.round(+d.uptime/60):null};
+        hbbtvApp:bit(d.hbbtvApp),inputHelpers:intIn(d.inputHelpers,0,99),uptimeMinutes:intIn(d.uptime,0,99999999)!==null?Math.round(+d.uptime/60):null,
+        boot:bootFacts(d)};
 }
 var KEY_NAME_RE=/^[A-Z][A-Z0-9_]{1,31}$/, SCAN_RE=/^0x[0-9A-F]{8}$/;
 // Linux key codes that type something: the digits (KEY_1..KEY_0, the keypad's, KEY_NUMERIC_0..9) and the letters.
 function TYPED_KEY(c){return (c>=2&&c<=11)||(c>=16&&c<=25)||(c>=30&&c<=38)||(c>=44&&c<=50)||[71,72,73,75,76,77,79,80,81,82].indexOf(c)>=0||(c>=512&&c<=521);}
 var ROOT_CODES=['platformUnsupported','prepare-failed','token-write-failed','preflight-failed','runtime-unsupported','runtime-probe-failed',
     'capabilities-probe-failed','dotnet-capabilities-missing','launcher-capabilities-missing','tar-probe-failed','tar-unsupported','agent-disconnected','agent-timeout',
-    'sdbRefused','sdbTimeout','sdbReset','sdbAuthRequired','sdbError','sdbClosed','sdbStreamFailed','sdbStreamError','error'];
+    'sdbRefused','sdbTimeout','sdbReset','sdbAuthRequired','sdbError','sdbClosed','sdbStreamFailed','sdbStreamError',
+    'vddebugClosed','vddebugTimeout','vddebugStreamError','vddebugDesync','error'];
 function rooting(d) {
     var r=d.rooting||{}, f=r.failure||{};
     return {backend:choice(r.backend,['sdb-archive','vddebugmenu']),
@@ -190,7 +208,7 @@ function channel(d){var c=d.channel||{},secs=function(ms){return typeof ms==='nu
         busyRefusals:Number.isInteger(c.busyRefusals)?c.busyRefusals:null,
         drops:list(c.drops,6).map(function(x){return {reason:choice(x&&x.reason,['closed','command-timeout','frame-too-large','bad-frame','bad-result','send-failed']),agoSeconds:x&&typeof x.at==='number'?Math.max(0,Math.round((Date.now()-x.at)/1000)):null,timeoutSeconds:secs(x&&x.timeoutMs)};})};}
 var projectors = {
-    platform:function(d){return {mode:token(d.mode),running:boolean(d.running),prepared:boolean(d.prepared),rootAgent:{connected:boolean((d.agent||{}).connected),uid:numeric((d.agent||{}).uid)},rooting:rooting(d),rootAttempts:attempts(d),rootChannel:channel(d),rootRuntime:choice((d.preflight||{}).runtime,['3.1','6.0']),runtime:token((d.self||{}).node),persistence:'unknown',backgroundExecution:'unknown'};},
+    platform:function(d){return {mode:token(d.mode),running:boolean(d.running),prepared:boolean(d.prepared),rootAgent:{connected:boolean((d.agent||{}).connected),uid:numeric((d.agent||{}).uid)},rooting:rooting(d),rootAttempts:attempts(d),rootChannel:channel(d),rootRuntime:choice((d.preflight||{}).runtime,['3.1','6.0']),runtime:token((d.self||{}).node),persistence:'unknown',backgroundExecution:'unknown',serviceMetadata:choice(d.serviceMetadata,['unsupported','unregistered','present','added','failed'])};},
     device:function(d){var out={};['model','realModel','modelCode','firmware'].forEach(function(k){out[k]=token((d||{})[k]);});out.source='widget-probe';out.probeAgeMinutes=ageMinutes((d||{}).receivedAt);out.firmwareSource=out.firmware===null?null:(d||{}).firmwareSource==='service-read'?'service-read':'widget-probe';out.modelSource=out.realModel===null&&out.model===null?null:(d||{}).modelSource==='service-api'?'service-api':'widget-probe';out.tizenVersion=require('./device-info.js').version((d||{}).tizenVersion);out.tizenVersionSource=out.tizenVersion===null?'unknown':(d||{}).tizenVersionSource==='widget-capability'?'widget-capability':'service-read';return out;},
     inventory:function(d){return {source:token(d.source),registryAvailable:!d.registryError,dependenciesAvailable:boolean(d.dependenciesAvailable),apps:list(d.apps).map(function(a){return Object.assign({appId:token(a.appId),packageId:token(a.packageId),version:token(a.version),type:token(a.type),component:token(a.component),category:token(a.category),origin:token(a.origin),size:numeric(a.size),dependencies:dependencies(a.dependencies),dependents:dependencies(a.dependents)},flags(a,['disabled','onboot','autorestart','show','system','removable','protected']));})};},
     settings:function(d){return {items:list(d.items).filter(function(x){return settings.some(function(s){return s.id===x.id;});}).map(function(x){return {id:x.id,value:typeof x.value==='boolean'?x.value:numeric(x.value),writable:boolean(x.writable),access:x.access==='verified'?'implemented':token(x.access),probe:token(x.probe),available:!x.error};}),api:d.api&&typeof d.api==='object'?{status:token(d.api.status),methods:numeric(d.api.methods)}:null};},
@@ -199,7 +217,16 @@ var projectors = {
     startup:function(d){return {services:list(d).map(function(x){return {name:token(x.name),load:token(x.load),active:token(x.active),sub:token(x.sub),bootState:token(x.bootState)};})};},
     network:function(d){return {available:!d.configurationError,services:list(d.services,64).filter(function(s){return s.state!=='idle';}).map(function(s){return {type:token(s.type),state:token(s.state),autoConnect:boolean(s.autoConnect),ipv4Method:token((s.ipv4||{}).Method),ipv6Method:token((s.ipv6||{}).Method),customDnsConfigured:Array.isArray(s.nameserversConfigured)?s.nameserversConfigured.some(function(v){return ADDRESS_START_RE.test(v);}):null};})};},
     dns:function(d){return {enabled:boolean(d.enabled),applied:boolean(d.applied),domainCount:Array.isArray(d.domains)?d.domains.length:null};},
-    mqtt:function(d){return Object.assign({state:['connected','connecting','disconnected','disabled','error'].indexOf(d.state)>=0?d.state:'unknown',hasError:!!d.lastError},flags(d,['connected']),numbers(d,['sent','received']));},
+    // Which optional MQTT features are on and whether their sensors have data: the key events mode and how many codes it lists (never the codes),
+    // the Programme (tuner) and Playback (video decoder) sensors.
+    mqtt:function(d){var k=d.keyEvents||{};return Object.assign({state:['connected','connecting','disconnected','disabled','error'].indexOf(d.state)>=0?d.state:'unknown',hasError:!!d.lastError},flags(d,['connected','programme','playback']),numbers(d,['sent','received']),
+        {keyEvents:{mode:choice(k.mode,['off','selected','all']),keys:Number.isInteger(k.keys)&&k.keys>=0?Math.min(k.keys,64):null}});},
+    // Vetro's own updates: whether one is waiting for its confirmation or can be rolled back, and whether the running version was written into the
+    // TV's package and web app records (registry-version.js): that it did, whether it changed anything, the version and how long ago. No paths, no error text.
+    selfUpdate:function(d){var r=d.registry,l=d.last||{};return {shell:numeric(d.shell),version:typeof d.version==='string'&&/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(d.version)?d.version:null,
+        busy:boolean(d.busy),pending:!!d.pending,canRollBack:boolean(d.canRollBack),lastState:choice(l.state,['updated','rolled-back']),
+        registry:r&&typeof r==='object'?{ok:boolean(r.ok),changed:boolean(r.changed),version:typeof r.version==='string'&&/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(r.version)?r.version:null,
+            ageMinutes:numeric(r.at)===null?null:Math.max(0,Math.round((Date.now()-r.at)/60000)),hasError:!!r.error}:null};},
     privacy:function(d){return {doNotTrack:numeric(d.doNotTrack),acr:numbers(d.acr,['recognitionStatus','reset']),hbbtv:Object.assign(numbers(d.hbbtv,['dataService']),flags(d.hbbtv,['off','appRunning'])),tvPlusConsent:boolean(d.tvPlusConsent),agreementsAvailable:boolean(d.agreementsAvailable)};},
     hbbtv:function(d){return Object.assign({value:numeric(d.value)},flags(d,['off','canRestore']));},
     // Launcher: states and counts only. The error text, the log tail and the app list (names of installed apps) stay out; `events` is the
@@ -207,7 +234,7 @@ var projectors = {
     launcher:function(d){return Object.assign({entryCount:Array.isArray(d.entries)?d.entries.length:null,inputCount:Array.isArray(d.inputs)?d.inputs.length:null,inputTypes:inputTypes(d.inputs),monitorInputLayout:Array.isArray(d.inputs)?inputTypes(d.inputs).indexOf(41)>=0:null,
         appCount:numeric((d.apps||{}).count),rowFrom:choice((d.apps||{}).rowFrom,['csfs','media']),homeStores:homeStores((d.apps||{}).homeStores),skippedCount:Array.isArray((d.apps||{}).skipped)?d.apps.skipped.length:null,failures:numeric(d.failures),hasError:boolean(d.hasError),
         tizenTubeTile:Array.isArray(d.entries)?d.entries.some(function(e){return LAUNCHER_RE.test(String(e.appId));}):null},
-        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','autorunSwitchedOff','customHomeDisabled','openAtPowerOn','parkAtStandby']),
+        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','nameLabels','autorunSwitchedOff','customHomeDisabled','openAtPowerOn','parkAtStandby']),
         {powerOnLast:d.powerOnLast&&typeof d.powerOnLast==='object'?{kind:choice(d.powerOnLast.kind,['boot','wake']),result:choice(d.powerOnLast.result,POWER_ON_RESULTS),agoSeconds:numeric(d.powerOnLast.agoSeconds)}:null,
          homeHelper:d.homeHelper&&typeof d.homeHelper==='object'?{foreignCount:Array.isArray(d.homeHelper.foreign)?d.homeHelper.foreign.length:null,arn0:boolean(d.homeHelper.arn0)}:null,
          lastWake:d.lastWake&&typeof d.lastWake==='object'?{how:choice(d.lastWake.how,['screen','agent','gap']),agoSeconds:numeric(d.lastWake.agoSeconds)}:null},
@@ -235,7 +262,7 @@ var projectors = {
     performance:function(d){function count(v,max){return Number.isInteger(v)&&v>=0?Math.min(v,max):null;}
         return {on:boolean(d.on),keepOpen:Array.isArray(d.keepOpen)?Math.min(d.keepOpen.length,999):null,closed:count(d.closed,99999),
             legacyParts:Array.isArray(d.legacy)?Math.min(d.legacy.length,9):null,idleMinutes:count(d.idleMinutes,999)};},
-    quickWins:function(d){var w=d.wins||{},out={};['firmware','multiscreen','ambient','telemetry','airplay','keyguides','tvstoreboot'].forEach(function(k){out[k]=Object.assign({status:['on','off','partial','unknown'].indexOf((w[k]||{}).status)>=0?w[k].status:null},flags(w[k],['running','chosen']));});
+    quickWins:function(d){var w=d.wins||{},out={};['firmware','quickboot','multiscreen','ambient','telemetry','airplay','keyguides','tvstoreboot'].forEach(function(k){out[k]=Object.assign({status:['on','off','partial','unknown'].indexOf((w[k]||{}).status)>=0?w[k].status:null},flags(w[k],['running','chosen']));});
         var f=w.firmware||{};function count(v){return Number.isInteger(v)&&v>=0&&v<=99?v:null;}
         Object.assign(out.firmware,{units:count(f.units),masked:count(f.masked),searchDays:searchDays(f.lastSearch)},flags(f,['guard','standalone','standaloneOtn','dnsBlocked']));return out;},
     probe:function(d){var out={source:'widget-probe',probeAgeMinutes:ageMinutes(d.receivedAt)};['tizenObject','webapisObject','supportedKeys','apps','packages','productinfo','systeminfoBattery','remoteApi8001','serviceReach'].forEach(function(k){var p=(d.probe||{})[k];out[k]={available:p?boolean(p.ok):null};if(p&&k==='supportedKeys')out[k].keys=list(p.value,256).map(token).filter(Boolean);if(p&&(k==='tizenObject'||k==='webapisObject'))out[k].present=boolean(p.value);});out.screen=screenProgress(d);return out;},

@@ -41,6 +41,7 @@ function tv(start){
   if(/^set -e\ntouch \/opt\/usr\/share\/systemd\/system\/com.samsung.tv.airplay-service /.test(sh)){s.apFlag=true;if(!s.apStays){s.apSvc=false;s.apWeb=false;}s.apOffRuns=(s.apOffRuns||0)+1;}
   if(/^rm -f \/opt\/usr\/share\/systemd\/system\/com.samsung.tv.airplay-service /.test(sh)){s.apFlag=false;s.apSvc=true;}
   if(/AirPlayWebApp/.test(sh)&&/airplay-app\(-2\)/.test(sh)&&/ && echo up/.test(sh))return {exit_code:0,stdout:s.apWeb?'up\n':'down\n'};   // the web app check, Tizen 9's airplay-app-2 included (#279)
+  if(/SELECT COUNT\(\*\) FROM package_app_info WHERE app_id='org\.tizen\.ambientapp'/.test(sh))return {exit_code:0,stdout:s.ambRun?'up\n':s.ambInstalled===false?'absent\n':s.ambProbeFail?'':'down\n'};
   if(/up \|\| echo down/.test(sh))return {exit_code:0,stdout:s.ambRun?'up\n':'down\n'};
   if(/systemctl stop screend;.*kill -9.*systemctl start screend/s.test(sh)&&s.ambRun&&!s.ambStays){s.ambRun=false;s.screendCycles=(s.screendCycles||0)+1;}
   if(/app_launcher -f org.tizen.ambientapp/.test(sh))s.ambRun=true;
@@ -133,6 +134,11 @@ const noWait=()=>Promise.resolve();
  t=tv();io=store();w=new qw.Wins(t.execute,{fs:io,sleep:noWait});await w.apply('firmware',true);await w.apply('quickboot',true);
  r=await w.apply('quickboot',false);assert.equal(r.status,'off');assert.equal(t.s.hookInstalled,true,'the update lock still needs the hook');
  r=await w.apply('firmware',false);assert.equal(t.s.hookInstalled,false,'both off: the vendor script is back');
+ // The boot facts the diagnostic reads: only reads (no write, remove, move or service command), one name|value line each
+ {const sh=qw.bootFactsScript();for(const word of ['qbHookKind','qbHookSize','qbHookSha','qbBackup','qbBackupSha','qbMarkers','qbTargets'])assert.ok(sh.includes(word),word);
+  assert.ok(!/(^|[\s;&|])(rm|mv|cp|chmod|touch|mkdir|tee|systemctl (start|stop|restart|mask|enable|disable))\b/.test(sh),'only reads');
+  assert.equal(sh.replace(/2>\/dev\/null/g,'').replace(/\$2\+0>0/,'').indexOf('>'),-1,'no redirect into a file');
+  for(const m of qw.BOOT_MARKERS||['/run/systemd/system/graphical.target.done','/run/user/5001/systemd/default.target.done'])assert.ok(sh.includes(m),m);}
  // A TV without the AT-HUB script cannot use quick boot; the failed choice is not kept
  t=tv({parseinfo:null});io=store();w=new qw.Wins(t.execute,{fs:io,sleep:noWait});
  await assert.rejects(w.apply('quickboot',true),/not available/);assert.equal(JSON.parse(io.data).quickboot,false);
@@ -168,6 +174,20 @@ const noWait=()=>Promise.resolve();
  // It gives up when the app never starts
  t=tv({ambRun:false});w=new qw.Wins(t.execute,{fs:store(),sleep:noWait,bootId:()=>'boot-8'});w.remember('ambient',true);
  did=await w.boot(null);assert.deepEqual(did,[]);assert.ok(t.s.calls.length<=40,'bounded polling');
+ // On Tizen 9+ where org.tizen.ambientapp is absent, first poll detects absence, skips 36-poll loop, and records ambientBoot without claiming did
+ t=tv({ambRun:false,ambInstalled:false});io=store();let sleptAbsent=0;w=new qw.Wins(t.execute,{fs:io,sleep:async()=>{sleptAbsent++;},bootId:()=>'boot-absent'});w.remember('ambient',true);
+ did=await w.boot(null);assert.deepEqual(did,[]);assert.equal(t.s.calls.length,1,'stops after the first probe when absent');assert.equal(sleptAbsent,0,'no 10s sleep loop');
+ assert.equal(JSON.parse(io.data).ambientBoot,'boot-absent','marks this boot done immediately');
+ assert.ok(t.s.calls[0].includes('/usr/apps/org.tizen.ambientapp')&&t.s.calls[0].includes('/opt/usr/apps/org.tizen.ambientapp'));
+ assert.ok(t.s.calls[0].includes('/opt/dbspace/.pkgmgr_parser.db')&&!t.s.calls[0].includes('undefined'),'PKGDB resolved before AMBIENT_FIRST_POLL');
+ assert.ok(t.s.calls[0].includes('sqlite3 -readonly -cmd ".timeout 3000"')&&t.s.calls[0].includes('|| echo down'));
+ did=await w.boot(null);assert.deepEqual(did,[]);assert.equal(t.s.calls.length,1,'same boot id makes zero further calls');
+ // When org.tizen.ambientapp is already running on the first poll, stops immediately on n === 0
+ t=tv({ambRun:true});io=store();let sleptFirst=0;w=new qw.Wins(t.execute,{fs:io,sleep:async()=>{sleptFirst++;},bootId:()=>'boot-first-up'});w.remember('ambient',true);
+ did=await w.boot(null);assert.deepEqual(did,['ambient']);assert.equal(sleptFirst,0);assert.equal(t.s.screendCycles,1);assert.equal(JSON.parse(io.data).ambientBoot,'boot-first-up');
+ // When the sqlite3 check fails/returns empty (e.g. busy or missing), fail open to bounded polling without prematurely saving ambientBoot
+ t=tv({ambRun:false,ambProbeFail:true});io=store();w=new qw.Wins(t.execute,{fs:io,sleep:noWait,bootId:()=>'boot-probe-fail'});w.remember('ambient',true);
+ did=await w.boot(null);assert.deepEqual(did,[]);assert.equal(t.s.calls.length,36,'failed probe falls open to full polling');assert.equal(JSON.parse(io.data).ambientBoot,null);
  // A build that does not offer Ambient ignores a choice saved by an earlier one
  t=tv({ambRun:true});w=new qw.Wins(t.execute,{fs:store(),sleep:noWait,bootId:()=>'boot-9',skipAmbient:true});w.remember('ambient',true);
  assert.deepEqual(await w.boot(null),[]);assert.equal(t.s.ambRun,true);assert.equal(t.s.calls.length,0);

@@ -1903,6 +1903,11 @@ namespace Launcher
         private static NumberPad _pad;
         private static void TogglePad()
         {
+            if ((_pad == null || !_pad.IsShown) && TunerAudioOpen())
+            {
+                Log("pad: tuner Audio menu is open");
+                return;
+            }
             double keyAt = _perf ? Efl.ecore_time_get() : 0;
             bool first = _pad == null;
             if (_pad == null)
@@ -1930,6 +1935,21 @@ namespace Launcher
             }
             _pad.Toggle();
             if (_perf && opening) _padProbe.HandlerDone(Efl.ecore_time_get());
+        }
+
+        private static bool TunerAudioOpen()
+        {
+            string flag = TunerPipe + ".shown";
+            if (!File.Exists(flag)) return false;
+            try
+            {
+                string state = File.ReadAllText(flag);
+                int pid;
+                return state.StartsWith("audio:", StringComparison.Ordinal) && int.TryParse(state.Substring(6), out pid) && pid > 1
+                    && Directory.Exists("/proc/" + pid) && File.ReadAllText("/home/owner/vetro-tuner.pid").Trim() == pid.ToString();
+            }
+            catch (IOException) { return false; }
+            catch (UnauthorizedAccessException) { return false; }
         }
 
         // The Audio output card: the TV speakers and the paired Bluetooth audio devices, read when the Control center opens and again after a choice.
@@ -2687,8 +2707,10 @@ namespace Launcher
                 if (e.KillFirst != null && e.AppId != null)
                 {
                     // Close the other app first, then start this one: one detached shell, so the dock does not wait.
+                    // The start follows the close with no pause: a Tizen 8 TV starts Samsung's YouTube engine again within
+                    // 0.4 s of a close, and TizenTube then reuses that engine without its own proxy settings (#188 by chemicalsno, #185).
                     // Both ids are plain Tizen ids (Catalog.ValidAppId), safe on a command line.
-                    int rc = Libc.system("( /usr/bin/app_launcher -k " + e.KillFirst + "; sleep 0.4; /usr/bin/app_launcher -s " + e.AppId + " ) >/dev/null 2>&1 &");
+                    int rc = Libc.system("( /usr/bin/app_launcher -k " + e.KillFirst + "; /usr/bin/app_launcher -s " + e.AppId + " ) >/dev/null 2>&1 &");
                     Log("launch " + e.AppId + " after closing " + e.KillFirst + " rc=" + rc);
                     return;
                 }
@@ -2798,6 +2820,8 @@ namespace Launcher
             ShardLaunch.ServicePort = ShardLaunch.ParsePort(Arg(args, "--service-port"));
             // --no-motion (Reduce motion): show, hide, page changes and navigation are immediate; no icon zoom or lift.
             if (Flag(args, "--no-motion")) { Controller.Instant = true; DockLayout.Grow = false; DockLayout.GlowFromIcon = false; PadMotion.Instant = true; VolumeFade.Instant = true; }
+            // --name-labels (Names under icons): the focused tile's name is written under it, and the bar is one row taller.
+            if (Flag(args, "--name-labels")) DockLayout.NameLabels = true;
             _dir = ResolveDir(args);
             _logPath = Path.Combine(_dir, "tvlauncher.log");
             _pidPath = Path.Combine(_dir, "tvlauncher.pid");

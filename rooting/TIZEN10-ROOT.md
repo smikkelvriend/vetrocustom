@@ -1,7 +1,10 @@
 # Tizen 10 root backend (`vddebugmenu`)
 
 Status: ported to the release-0.7.1 line on branch `tizen10-root-071` (commit on top of `c48e56c`, from PR #309 by
-MaomaoADHD, plus the OS→payload rule below). The unit suites pass (`node rooting/tests/run.cjs`,
+MaomaoADHD, plus the OS→payload rule below). The transport sequence follows the public `tvroot.sh` reproducer and
+Tizen 10 test protocol from [geckods/samsung-tizen-root](https://github.com/geckods/samsung-tizen-root) (MIT),
+discussed in [#221](https://github.com/andrearicci93/vetro/issues/221); the Vetro provider implementation is by
+MaomaoADHD. The unit suites pass (`node rooting/tests/run.cjs`,
 `node app/tests/run.cjs`). No new field run was made from this branch; the mechanism is the one three retail
 Tizen 10 sets already reached `uid 0` with.
 
@@ -64,10 +67,26 @@ Backend `vddebugmenu`, service running on the TV (`rooting/service/vddebugmenu.j
    Vetro LAN tunnel (26101 is what the TV's own sdbd listens on; the tunnel is 26201 and causes a local
    `sdbClosed`). Developer mode must be on, which is what makes `sdbd_tcp.socket` listen at all.
 5. **Dispatch**: create the SDB stream with the **wire service name** `shell:0 hyperuart_vddebugmenu` (with the
-   `shell:` prefix; without it the TV closes the stream before OKAY/open). Then send, waiting 1 s between
-   writes, the published one-shot sequence:
+   `shell:` prefix; without it the TV closes the stream before OKAY/open). Then send the published sequence:
    `20089999` → `94` → `7` → `1` → `x;pkill -f dlogd_sdb;#` → `1` →
    `x;echo VB<id>;<command>;echo VE<id>;echo VD<id>;#` → `99` → `99` → `99`.
+   Two transports send it, chosen by the caller:
+   - **`generic`** (Tizen 10, and Tizen 6-9 when the backend was detected, not fallen back to): the whole
+     sequence in **one write**, 1 s pacing between writes. This is the published reproducer and what the T10
+     and Q80A-6.0 live runs used.
+   - **`paced`** (`paced: true`, used for an **archive-fallback on Tizen 6-9**): **one line per prompt**, each
+     line written only after the menu printed the text the next line depends on (`[ VDTizen Debug Menu ]` /
+     `Please Select a menu` → `Logging Framework Menu` → `Dlog ByPass List Menu` → `Please Select TASK NAME`,
+     twice, then the task line, then `99`×3). This exists because on firmware 1740 (#397) the top menu eats a
+     line of the one-shot batch, echoes the last `99`, exits, and waits again for `20089999` until the 60 s
+     timeout. A step that never sees its prompt fails fast with **`vddebugDesync`** and names the step
+     (`err.step`), instead of a blind `vddebugTimeout`.
+   On 2104.0 (S95H, `T-RSMFDEUC-0100-2104.0`) sending each answer as its own write fails: after the menu choice
+   `1`, the task-name prompt reads the rest of the current input and answers `Invalid input` before the task line
+   arrives. Keep the whole sequence in one write (what `generic` does), or at least each choice together with its
+   input. The task line is also cut short on that firmware: a task of about 180 characters lost its `VE`/`VD`
+   markers, one of about 90 did not, so keep `<command>` short, as `cat /tmp/vetro/l.sh|/bin/sh` is.
+   Both transports use the same success test (step 6).
 6. **Wait**: the menu echoes input, so the success test is a line that **starts with `VD<id>`** (the TV may
    append the menu separator on the same line). A marker that only appears after `echo ` in the echoed input
    is not success. Timeout 60 s → `vddebugTimeout`.
@@ -87,14 +106,16 @@ bypass after the kill.
 `preflight` (`bypassed`), `vddebugmenu` (`dispatching`), `agent-listener`, `agent-authentication`.
 `rooting.failure` stays one of the fixed transport/preflight codes used by 0.7.0
 (`sdb-handshake`, `launch-command`, `preparation`, `agent-authentication`, …); the vddebugmenu module adds
-`vddebugTimeout`, `vddebugClosed`, `vddebugStreamError`. Nothing here contains raw output, addresses or tokens;
+`vddebugTimeout`, `vddebugClosed`, `vddebugStreamError` and (paced only) `vddebugDesync`. The `bootstrapLog`
+line `vddebug-step` events carry the step `label`, and `vddebug-diagnosis` records `paced` plus the marker
+flags, so a report says where the menu stopped. Nothing here contains raw output, addresses or tokens;
 the diagnostic export keeps the allowlist from `app/docs/DIAGNOSTIC-EXPORT.md`.
 
 ## 4. Running it
 
 ```sh
-node rooting/tests/run.cjs    # 22 suites, includes backend selection, host bootstrap, wire sequence, Node 4.4 syntax
-node app/tests/run.cjs        # 149 suites
+node rooting/tests/run.cjs    # 24 suites, includes backend selection, host bootstrap, wire sequence, Node 4.4 syntax
+node app/tests/run.cjs        # 167 suites
 ```
 
 - Backend/payload rules and the wire sequence are covered headlessly; `VETRO_ROOT_BACKEND` is the override used
@@ -102,7 +123,9 @@ node app/tests/run.cjs        # 149 suites
 - What still needs a TV: a real `uid 0` on a firmware you are about to support, the timing (3 s / 21 s on two
   retail boards) and that the menu ids/password are unchanged (94/7/1, `20089999`). The static source for those
   is the PTMH 01204 dump; the wiki holds the full trace.
-- Field evidence: four Tizen 10 sets reached `uid 0` with this backend (Q70F `25_RSL_QTV_T10`,
+- Field evidence: the one-shot sequence of this backend also reached `uid 0` on an S95H (`TQ65S95HFTXXC`) on
+  `T-RSMFDEUC-0100-2104.0`, sent from a host with SDB 4.2.36 (root path only, the Vetro app was not installed).
+- Earlier field evidence: four Tizen 10 sets reached `uid 0` with this backend (Q70F `25_RSL_QTV_T10`,
   U8000F `25_KSUE_UB_T10`, QN900F `25_OSCP_8K_T10` — the model code the released archive path failed on, with
   retries `sdbClosed`, `sdbClosed`, `ok` and Vetro's launcher off — and the PR reports on `T-PTMFDEUC-2103.1`).
 

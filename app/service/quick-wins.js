@@ -97,6 +97,7 @@ var VCONF_INT32_RE = /value = (-?\d+) \(Int32\)/;
 var VCONF_BOOL_RE = /value = (True|False) \(Boolean\)/;
 var DIGITS_RE = /^\d+$/;
 var UP_RE = /up/;
+var ABSENT_RE = /\babsent\b/;
 var BTIME_RE = /^btime (\d+)$/m;
 
 var FILE = '/opt/usr/home/owner/share/vetro-quick-wins.json';
@@ -198,6 +199,12 @@ var MASK_WINS = {
 var MASK_IDS = Object.keys(MASK_WINS);
 var APP_ID_RE = /^[A-Za-z0-9_.-]{1,180}$/;
 var PKGDB = '/opt/dbspace/.pkgmgr_parser.db';
+// On the first boot poll, confirm org.tizen.ambientapp is actually installed on this TV; Tizen 9+ models do not ship it,
+// so fail open to normal polling if sqlite3 is unavailable or busy, and mark the boot done immediately only when absent is confirmed.
+var AMBIENT_FIRST_POLL = running(AMBIENT_ID) + ' && { echo up; exit 0; }\n' +
+    'if [ -d /usr/apps/' + AMBIENT_ID + ' ] || [ -d /opt/usr/apps/' + AMBIENT_ID + ' ]; then echo down; exit 0; fi\n' +
+    'c=$(sqlite3 -readonly -cmd ".timeout 3000" ' + PKGDB + ' "SELECT COUNT(*) FROM package_app_info WHERE app_id=\'' + AMBIENT_ID + '\';" 2>/dev/null)\n' +
+    '[ "$c" = "0" ] && echo absent || echo down';
 // One mask call, then the stops (as the update lock: systemd 244 masks a unit this firmware lacks with a warning and rc 0).
 // bin: '/usr/bin/' in the boot hook, which names every program by its path.
 function maskLines(units, bin) {
@@ -395,7 +402,7 @@ Wins.prototype.read = function () {
             : {status: !s.airplayFlag ? 'off' : (s.airplayService || s.airplayWeb) ? 'partial' : 'on',
                running: s.airplayService === true || s.airplayWeb === true};
         var quickboot = s.quickbootHook === null ? {status: 'unknown'}
-            : {status: !mine.quickboot ? 'off' : s.quickbootHook ? 'on' : 'partial'};
+            : {status: !mine.quickboot ? 'off' : s.quickbootHook ? 'on' : 'partial', chosen: mine.quickboot};
         telemetry.masked = TELEMETRY_MASK.filter(function (u) { return s.fwUnits[u] && s.fwUnits[u].load === 'masked'; }).length;
         var wins = {firmware: firmware, quickboot: quickboot, multiscreen: multiscreen, ambient: ambient, telemetry: telemetry, airplay: airplay};
         MASK_IDS.forEach(function (id) { wins[id] = maskState(id, mine, s); });
@@ -604,6 +611,29 @@ function fwHookRemoveScript() {
         'if [ -f "$B" ] && grep -q ' + FW_HOOK_MARK + ' "$F" 2>/dev/null; then cp -p "$B" "$F" && rm -f "$B" && echo "vetro-hook: restored"; ' +
         'else echo "vetro-hook: unchanged"; fi\n' +
         'true';
+}
+
+// What the diagnostic export says about the boot, read only, one "name|value" line each (main.js adds them to the firmware items): which
+// kind of script /opt/etc/parseinfo.sh is (the kinds the installer tells apart: ours, the known Q80A one, a small bash one it would accept,
+// anything else it would refuse, or none), its size and sha256 (the vendor script's own, from the backup, when ours is in place), the four
+// boot markers (1 = present now), and when the three targets the boot waits for became active (ms since the kernel started). Nothing of
+// the user's. The TV's own answer to "would the hook be accepted here" is what a report from a Tizen 6.5 / 9 / 10 TV needs.
+function bootFactsScript() {
+    return [
+        'F=' + FW_HOOK + '; B=' + FW_HOOK_BAK,
+        'if [ ! -f "$F" ]; then k=missing',
+        'elif grep -q ' + FW_HOOK_MARK + ' "$F" 2>/dev/null; then k=ours',
+        'elif [ "$(sha256sum "$F" 2>/dev/null | cut -d" " -f1)" = "' + FW_HOOK_SHA + '" ]; then k=known',
+        'elif [ "$(wc -l < "$F")" -le 8 ] && head -1 "$F" | grep -q "^#!/bin/bash" && grep -q /proc/target_version "$F" && [ "$(wc -c < "$F")" -le 4096 ]; then k=small',
+        'else k=other; fi',
+        'echo "qbHookKind|$k"',
+        '[ -f "$F" ] && echo "qbHookSize|$(wc -c < "$F" 2>/dev/null | tr -d " ")" && echo "qbHookSha|$(sha256sum "$F" 2>/dev/null | cut -d" " -f1)"',
+        'if [ -f "$B" ]; then echo "qbBackup|1"; echo "qbBackupSha|$(sha256sum "$B" 2>/dev/null | cut -d" " -f1)"; else echo "qbBackup|0"; fi',
+        'm=; for p in ' + BOOT_MARKERS.join(' ') + '; do if [ -e "$p" ]; then m="${m}1"; else m="${m}0"; fi; done; echo "qbMarkers|$m"',
+        'echo "qbTargets|$(systemctl show -p Id -p ActiveEnterTimestampMonotonic basic.target graphical.target delayed.target 2>/dev/null | ' +
+            "awk -F= '/^Id=/{id=$2; sub(/[.]target$/,\"\",id)} /^ActiveEnterTimestampMonotonic=/{if ($2+0>0) {printf \"%s%s=%.0f\", (n++?\",\":\"\"), id, $2/1000}}')\"",
+        'true'
+    ].join('\n');
 }
 
 // Installs or removes the shared early hook according to the saved choices. true only while the hook is installed.
@@ -961,15 +991,20 @@ Wins.prototype.bootAmbient = function (mine, id, did) {
     var n = 0;
     function poll() {
         if (self.changing === 'ambient' || !self.load().ambient) return Promise.resolve();
-        return self.execute(wrap(running(AMBIENT_ID) + ' && echo up || echo down'), 8000).then(function (r) {
+        var cmd = n === 0 ? AMBIENT_FIRST_POLL : running(AMBIENT_ID) + ' && echo up || echo down';
+        return self.execute(wrap(cmd), 8000).then(function (r) {
             if (self.changing === 'ambient' || !self.load().ambient) return;
-            if (UP_RE.test(r.stdout || '') && !r.exit_code) {
+            if (!r.exit_code && UP_RE.test(r.stdout || '')) {
                 return self.execute(wrap(AMBIENT_OFF + '\nsleep 1\ntrue'), 15000).then(function (r) {
                     check(r);
                     if (!self.load().ambient) return;
                     did.push('ambient');
                     if (id) self.save({ambientBoot: id});
                 });
+            }
+            if (!r.exit_code && ABSENT_RE.test(r.stdout || '')) {
+                if (id) self.save({ambientBoot: id});
+                return null;
             }
             if (++n >= BOOT_POLLS) return null;
             return self.sleep(BOOT_POLL_MS).then(poll);
@@ -982,6 +1017,6 @@ Wins.prototype.bootAmbient = function (mine, id, did) {
 };
 
 module.exports = {Wins: Wins, stop: stop, parse: parse, IDS: IDS, MASK_WINS: MASK_WINS, MASK_IDS: MASK_IDS, TELEMETRY_MASK: TELEMETRY_MASK,
-    wantedMasks: wantedMasks, hookWanted: hookWanted, maskState: maskState, fwUnmaskScript: fwUnmaskScript, FILE: FILE, AUTOUPDATE: AUTOUPDATE, FWSERVICE: FWSERVICE, FWUNITS: FWUNITS, FWMARKERS: FWMARKERS, FW_HOOK: FW_HOOK, fwHookScript: fwHookScript, MULTISCREEN_FLAG: MULTISCREEN_FLAG, AMBIENT_ID: AMBIENT_ID, TELEMETRY_HOST: TELEMETRY_HOST, TELEMETRY_UNITS: TELEMETRY_UNITS, TELEMETRY_BRAKES: TELEMETRY_BRAKES, MULTISCREEN_ID: MULTISCREEN_ID,
+    wantedMasks: wantedMasks, bootFactsScript: bootFactsScript, hookWanted: hookWanted, maskState: maskState, fwUnmaskScript: fwUnmaskScript, FILE: FILE, AUTOUPDATE: AUTOUPDATE, FWSERVICE: FWSERVICE, FWUNITS: FWUNITS, FWMARKERS: FWMARKERS, FW_HOOK: FW_HOOK, fwHookScript: fwHookScript, MULTISCREEN_FLAG: MULTISCREEN_FLAG, AMBIENT_ID: AMBIENT_ID, TELEMETRY_HOST: TELEMETRY_HOST, TELEMETRY_UNITS: TELEMETRY_UNITS, TELEMETRY_BRAKES: TELEMETRY_BRAKES, MULTISCREEN_ID: MULTISCREEN_ID,
     AIRPLAY_FLAGS: AIRPLAY_FLAGS, AIRPLAY_UNITS: AIRPLAY_UNITS, currentBoot: currentBoot,
     STANDALONE_FLAG: STANDALONE_FLAG, FW_GUARD: FW_GUARD, FW_GUARD_DIR: FW_GUARD_DIR, FW_GUARD_FILES: FW_GUARD_FILES, FW_DNS_HOSTS: FW_DNS_HOSTS, FW_LOCK_REV: FW_LOCK_REV, FW_STANDALONE_OTN: FW_STANDALONE_OTN};

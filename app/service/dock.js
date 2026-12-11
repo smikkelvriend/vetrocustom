@@ -254,7 +254,7 @@ Dock.prototype.readState = function () {
     try {
         var s = this.readStateFile();
         return {enabled: s && s.enabled === true, since: typeof s.since === 'number' ? s.since : null, fixTizenTube: s && s.fixTizenTube === true,
-            noMotion: s && s.noMotion === true, volumePill: s && s.volumePill === true, volumeEdge: s && VOLUME_EDGES.indexOf(s.volumeEdge) >= 0 ? s.volumeEdge : 'left', numberPad: s && s.numberPad === true, taskManager: stateCards(s).indexOf('tasks') >= 0, cards: stateCards(s), closeIdleHome: s && typeof s.closeIdleHome === 'boolean' ? s.closeIdleHome : true, row: cleanRow(s && s.row), autorunWas: s && s.autorunWas === 1 ? 1 : null,
+            noMotion: s && s.noMotion === true, nameLabels: s && s.nameLabels === true, volumePill: s && s.volumePill === true, volumeEdge: s && VOLUME_EDGES.indexOf(s.volumeEdge) >= 0 ? s.volumeEdge : 'left', numberPad: s && s.numberPad === true, taskManager: stateCards(s).indexOf('tasks') >= 0, cards: stateCards(s), closeIdleHome: s && typeof s.closeIdleHome === 'boolean' ? s.closeIdleHome : true, row: cleanRow(s && s.row), autorunWas: s && s.autorunWas === 1 ? 1 : null,
             customApp: s && typeof s.customApp === 'string' && APP_ID_RE.test(s.customApp) ? s.customApp : null,
             customSince: s && typeof s.customSince === 'number' ? s.customSince : null,
             customHomeDisabled: s && s.customHomeDisabled === true,
@@ -279,7 +279,7 @@ Dock.prototype.readState = function () {
             // Put the custom launcher's app in front when the TV goes to standby (the launcher's --park-on-standby): experimental.
             parkAtStandby: s && s.parkAtStandby === true,
             powerOnBoot: s && typeof s.powerOnBoot === 'string' && BOOT_ID_RE.test(s.powerOnBoot) ? s.powerOnBoot : null};
-    } catch (e) { return {enabled: false, since: null, fixTizenTube: false, noMotion: false, volumePill: false, volumeEdge: 'left', numberPad: false, taskManager: false, cards: [], closeIdleHome: true, shownCards: null, row: null, autorunWas: null, customApp: null, customSince: null, customHomeDisabled: false,
+    } catch (e) { return {enabled: false, since: null, fixTizenTube: false, noMotion: false, nameLabels: false, volumePill: false, volumeEdge: 'left', numberPad: false, taskManager: false, cards: [], closeIdleHome: true, shownCards: null, row: null, autorunWas: null, customApp: null, customSince: null, customHomeDisabled: false,
         showHomeSources: this.legacy('home'), useSourceImages: this.legacy('images'), connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, parkAtStandby: false, powerOnBoot: null}; }
 };
 
@@ -474,7 +474,7 @@ Dock.prototype.bootSettled = function () {
 Dock.prototype.statusNow = function () {
     var self = this, state = this.readState();
     var base = {installed: this.installed(), enabled: state.enabled, since: state.since, busy: this.busy,
-        error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, volumePill: state.volumePill, volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
+        error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, nameLabels: state.nameLabels, volumePill: state.volumePill, volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
         mode: state.customApp ? 'custom' : state.enabled ? 'vetro' : 'off', customApp: state.customApp, customSince: state.customSince,
         openAtPowerOn: state.openAtPowerOn, parkAtStandby: state.parkAtStandby, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
         homeHelper: this.homeHelperCache ? this.homeHelperCache.value : null,
@@ -553,7 +553,7 @@ Dock.prototype.startScript = function () {
         ' --hidden --claim-home' + (state.customApp ? ' --no-premap --no-warmup --home-launch ' + state.customApp + powerOnArgs(state) : '') +
         // The launcher calls Vetro for a tile a plugin took over and to save the row: on the port this build answers on.
         (servicePort(this.port) ? ' --service-port ' + servicePort(this.port) : '') +
-        ' --home-code ' + HOME_CODE + ' --kill-on-home ' + HOME_KILL.join(',') + (state.noMotion && !state.customApp ? ' --no-motion' : '') + ' --volume-edge ' + state.volumeEdge +
+        ' --home-code ' + HOME_CODE + ' --kill-on-home ' + HOME_KILL.join(',') + (state.noMotion && !state.customApp ? ' --no-motion' : '') + (state.nameLabels && !state.customApp ? ' --name-labels' : '') + ' --volume-edge ' + state.volumeEdge +
         // The Control center (Down from the apps row) is opt-in: without a card the dock looks and acts as before.
         (!state.customApp && this.cardsArg(state) ? ' --cards ' + this.cardsArg(state) : ' --no-tasks');
     return [
@@ -1080,6 +1080,20 @@ Dock.prototype.setNoMotion = function (on) {
     return this.refreshOr(function () { self.patchState({noMotion: state.noMotion}); tell(); });
 };
 
+// Names under icons: the focused tile's name is written under it (the dock's --name-labels). Off, the bar is as it always was.
+// It is a start argument, so a running dock is restarted; a failed restart puts the old choice back.
+Dock.prototype.setNameLabels = function (on) {
+    var self = this;
+    if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
+    if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
+    var state = this.readState();
+    if (state.nameLabels === on) return this.status();
+    try { this.patchState({nameLabels: on}); }
+    catch (e) { return Promise.reject(e); }
+    if (!state.enabled) return this.status();
+    return this.refreshOr(function () { self.patchState({nameLabels: state.nameLabels}); });
+};
+
 Dock.prototype.setCloseIdleHome = function (on) {
     if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
     if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
@@ -1344,13 +1358,16 @@ Dock.prototype.iconFile = function (slug) {
     return null;
 };
 
-// Samsung's Home on screen as the window manager sees it. On 2021 firmware the fullscreen app key keeps naming the app under Samsung
-// Home's bar (Q80A 2026-11-22: com.samsung.tv.cobalt-yt with Home open over YouTube; csfs itself reads that key to learn what is under
-// it), so csfs's own window is asked too: shown, it is not iconified (Icon 0) and not fully covered (Vsbt 0); after Back it stays mapped
-// with Icon 1 and Vsbt 2. Columns are counted from the end of the row (the title, csfs's dll path, has no space; the Foc and InReg
-// columns before can be blank). Only csfs's window: on 2022 and later the key names the Home already, and a preloaded media hub
-// window must not keep the Home open. About 40 ms on the Q80A. A TV without enlightenment_info answers from the key alone.
-var HOME_ON_SCREEN_AWK = '$NF ~ /com[.]samsung[.]tv[.]csfs.bin.csfs[.]dll$/ && $(NF-6) == 0 && $(NF-7) != 2 { f = 1 } END { exit !f }';
+// Samsung's Home on screen as the window manager sees it. On 2021 (Q80A) and Tizen 9 (S90C) firmware the fullscreen app key can keep
+// naming the app under Samsung Home (cobalt-yt or org.tizen.tv-viewer), so csfs's own window is asked too: shown, it is mapped (Map V),
+// visible (Vis 1), not iconified (Icon 0) and not fully covered (Vsbt not 2, not negative); after Back it stays mapped with Icon 1 and
+// Vsbt 2. A csfs window that is not mapped (Map N, Vis 0, Vsbt -1: the Q80A's own capture of 2026-11-17 has one) is not on screen.
+// The row is anchored on Map (V or N) followed by Frame (0 or 1), which sits at NF-4, or at NF-5 when the TP column of 2022 and later
+// firmware is filled; whatever the HWC_ST column holds. A row with no such anchor (a layout not seen yet) falls back to the older rule
+// that counted Icon and Vsbt from the end, so an unknown layout keeps Home rather than closing it. Only csfs's window counts: on 2022
+// and later the key names the Home already, and a preloaded media hub window must not keep the Home open. A TV without
+// enlightenment_info answers from the key alone.
+var HOME_ON_SCREEN_AWK = '$NF ~ /com[.]samsung[.]tv[.]csfs.bin.csfs[.]dll$/ { m = 0; if (NF >= 8 && $(NF-4) ~ /^[VN]$/ && $(NF-3) ~ /^[01]$/) m = NF - 4; else if (NF >= 9 && $(NF-5) ~ /^[VN]$/ && $(NF-4) ~ /^[01]$/) m = NF - 5; if (m) { if ($m == "V" && $(m-1) == "1" && $(m-2) == "0" && $(m-3) ~ /^[0-9]+$/ && $(m-3) != 2) f = 1 } else if (NF >= 8 && $(NF-6) == 0 && $(NF-7) != 2) f = 1 } END { exit !f }';
 
 function idleHomeScript(allowKill) {
     var kill = allowKill ? (PREVIEW_OFF + '; ' + HOME_KILL.concat([PREVIEW_UNIT]).map(function (id) { return 'app_launcher -k ' + id + ' >/dev/null 2>&1'; }).join('; ') + '; ') : '';

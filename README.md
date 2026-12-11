@@ -5,7 +5,7 @@
 <p align="center"><strong>Launcher. Debloater. Remapper.<br>The all-in-one TV manager for Samsung Tizen.</strong></p>
 <p align="center">Manage your Samsung TV from a browser, and give it a launcher, a Control center and a live TV screen of its own.</p>
 <p align="center">
-  <a href="#whats-new-in-073">What's new</a> ·
+  <a href="#whats-new-in-074">What's new</a> ·
   <a href="#vetro-ui-preview">Vetro UI</a> ·
   <a href="#debloater">Debloater</a> ·
   <a href="#remapper">Remapper</a> ·
@@ -23,6 +23,19 @@ Vetro runs on your Samsung TV and gives you a dashboard, open from any computer 
   <img src="app/docs/images/launcher-0.7.jpg" alt="The Vetro launcher on the TV: a row of app tiles, All apps and Samsung Home buttons, Source above and Control center below" width="1000">
   <br><em>The Vetro launcher, rendered from its own code in Vetro's preview.</em>
 </p>
+
+## What's new in 0.7.4
+
+- **Optional names under the icons** of the launcher (Launcher → Customization, off by default).
+- **Home Assistant gets the programme on air and what is playing**, and the telemetry sensors have units. Optional: remote key presses as events.
+- **Updating from inside Vetro now shows the new version** in the TV and in TV-Store.
+- **A remote key can be switched off** with the Remapper's new Do nothing action (the Netflix or Prime Video button, say).
+- **Fixes:** a hidden Samsung Home is closed on more TVs, the colour keys work with the tuner on (a real remote), the TizenTube tile opens TizenTube on Tizen 8, Disable HbbTV works on Tizen 9 and 10 (HbbTV-link apps cannot open while it is on), and the TV's own browser can change settings while pairing is on. The dashboard and sign-in page can no longer be framed by another web page.
+- **The diagnostic report says more** about boot, Quick boot and the self-update.
+
+Most of it was tried on a Q80A before the release; the changelog says what was checked and on which TV.
+
+See the full [0.7.4 changelog](CHANGELOG.md#074--2026-12-04). Earlier: [0.7.3](CHANGELOG.md#073--2026-11-28), [0.7.2](CHANGELOG.md#072--2026-11-27).
 
 ## What's new in 0.7.3
 
@@ -101,7 +114,7 @@ Disabling a component keeps it installed and can be reversed; stopping ends the 
 
 ## Remapper
 
-Do what you want with the remote. Press a button, then choose what it does: open an app, press another key (an HDMI input, the TV input, Play/Pause, Home, Back, the arrows or the volume keys), or turn the screen off while the sound plays on (press any key but Volume and Power to bring it back). Shortcuts survive restarts, and the Home Assistant page can also turn a key press into an MQTT message.
+Do what you want with the remote. Press a button, then choose what it does: open an app, press another key (an HDMI input, the TV input, Play/Pause, Home, Back, the arrows or the volume keys), or turn the screen off while the sound plays on (press any key but Volume and Power to bring it back). Shortcuts survive restarts, and the Home Assistant page can also turn a key press into an MQTT message, or send every press (or the keys you choose) as an event: [details](app/docs/mqtt/README.md#remote-key-presses-event).
 
 The Odyssey OLED G8 and monitors with the same HDMI + DisplayPort + USB-C configuration offer those three input choices. Other devices keep Vetro's default input options. The **Picture & sound → Inputs** part detects the same layout. [Input compatibility and validation](app/docs/INPUTS.md).
 
@@ -130,7 +143,7 @@ Whichever way you choose, finish with the same two steps: **open Vetro once** on
 
 **Already on Vetro 0.7.0?** With root connected, open *System & maintenance → Software update*, press **Check for update**, then **Update**. Your settings stay. On a Tizen 6.5 or later TV, 0.7.0 still restarts its old service, so restart the whole TV within 3 minutes once it says *Updating…* (hold the remote's power button until it restarts, or unplug it for 30 seconds; standby is not enough), or install with Apps2Samsung instead. If you are on **0.5.0 or earlier**, install the current version with Apps2Samsung or follow the installation guide. [Supported update paths](app/docs/UPDATING.md#which-versions-can-update)
 
-The root comes from [Chris Ritsen's Samsung TV root research](https://github.com/chris-ritsen/samsung-tv-root) and works through TV-local SDB, so no computer needs to stay connected. Startup time varies by TV; wait for the status shown in the Vetro app. This is experimental software: privileged changes can disrupt TV features, so read what a switch does before turning it on.
+The Tizen 6–9 root path comes from [Chris Ritsen's Samsung TV root research](https://github.com/chris-ritsen/samsung-tv-root) and works through TV-local SDB, so no computer needs to stay connected. The Tizen 10 `vddebugmenu` backend follows the public minimal reproducer and test protocol from [geckods/samsung-tizen-root](https://github.com/geckods/samsung-tizen-root), discussed in [#221](https://github.com/andrearicci93/vetro/issues/221). Startup time varies by TV; wait for the status shown in the Vetro app. This is experimental software: privileged changes can disrupt TV features, so read what a switch does before turning it on.
 
 **Pairing is automatic by default:** once the Vetro app on the TV has been seen, every browser or script pairs once with a 6-digit code shown on the TV; until then (and on a TV whose app is never recognised) the dashboard is open and says so. **Require pairing** (System & maintenance → Pairing) lets you force it on or off ([sign-in](app/docs/SIGN-IN.md)). Traffic is plain HTTP, so keep the TV on a trusted LAN and never expose it to the Internet. [Integration details](rooting/README.md) · [Validation record](app/docs/RELEASE-AUDIT.md)
 
@@ -148,16 +161,16 @@ For Vetro UI, say which part (launcher, Control center, Live TV, volume bar, num
 
 Vetro is developed on a **Samsung Q80A**. The table also draws on community reports and diagnostics. Find your model and firmware under **Settings › Support › About this TV**. Check the exact firmware because two TVs from the same year can run different Tizen versions.
 
-**Tizen 10 root support starts in Vetro 0.7.1.** The four positive reports below came from test builds on firmware variants ending in **2103.1**. They confirm that root connected on those sets. Feature coverage varies by model, and field reports for the final 0.7.1 build are still pending. [Tizen 10 validation summary](CHANGELOG.md#tizen-10)
+**Tizen 10 root support starts in Vetro 0.7.1.** The four positive reports below came from test builds on firmware variants ending in **2103.1**. They confirm that root connected on those sets. Feature coverage varies by model, and field reports for the final 0.7.1 build are still pending. [Tizen 10 validation summary](CHANGELOG.md#tizen-10) A later firmware, **2104.0**, reached `uid=0` on an S95H with the same one-shot sequence (root path only, see the table).
 
-**2022 TVs on firmware 1722.0 or 1722.1.** Owners reported losing root or being unable to connect on these versions. Vetro 0.7.1 can attempt recovery, which still needs confirmation on the affected TVs. [Firmware reports](https://github.com/andrearicci93/vetro/issues/223) · [1722.1 report](https://github.com/andrearicci93/vetro/issues/319)
+**2022 TVs on firmware 1722.0 or 1722.1.** Owners reported losing root or being unable to connect on these versions. Since 0.7.1 Vetro tries a fallback route on them, but no 1722 TV has got root with it so far (0.7.1 and 0.7.3 on a QN90B on 1722.1): assume root is not available on these versions. [Firmware reports](https://github.com/andrearicci93/vetro/issues/223) · [1722.1 report](https://github.com/andrearicci93/vetro/issues/319) · [QN90B on 0.7.3](https://github.com/andrearicci93/vetro/issues/389)
 
 | Tizen (typical year) | Dashboard, app list, diagnostics | Root features (launcher, privacy switches, remapper) | Reports |
 | --- | --- | --- | --- |
 | **10** (2025–2026) | Reported working on some models | Root connected in test builds on the QE65S85F, Q70F, U8000F and QN900F on 2103.1. See the model reports for earlier failures. | QE65S85F, Q70F, U8000F, QN900F, QN74F, M70H, M73H, U8000H, QN80F |
 | **9** (2024–2025 and some older TVs after updates) | Reported working | Reported working on some TVs. Some TVs have service connection or root issues ([#122](https://github.com/andrearicci93/vetro/issues/122), [#99](https://github.com/andrearicci93/vetro/issues/99)). | S90C, S90D, S90F, S95F, Q7F, GU75CU7179, DUE77, DU6900, DU7700, CU8070 |
-| **7 and 8** (2023–2024) | Reported working | Reported working | S90C, S95C, Q65D, QN90D, DU7000, DU7179 |
-| **6.5** (2022) | Reported working | Reported working on 1720.7. Root failures were reported on 1722.0 and 1722.1. | Q60B, Q67B, QN85B, QN90B, S95B, BU8002, BU8075, The Frame, Odyssey OLED G8 |
+| **7 and 8** (2023–2024) | Reported working | Reported working | S90C, S95C, Q65D, QN90D, DU7000, DU7179, DU8100 |
+| **6.5** (2022) | Reported working | Reported working on 1720.7. Root failures were reported on 1722.0 and 1722.1. | Q60B, Q67B, Q70B, QN85B, QN90B, QN95B, S95B, BU8002, BU8075, The Frame, Odyssey OLED G8 |
 | **6** (2021) | Reported working | Reported working; one TV needs the Host PC IP step to be confirmed ([#134](https://github.com/andrearicci93/vetro/issues/134)) | Q80A, Q70A, Q60A, QN85A, QN95A, AU7000, AU7170, AU7172 |
 | **5.5** (2020) | Reported working | Not available | TU7090, T4300 |
 | **5.0** (2019) | Not with the stock package | One Q80R works with a personal port ([#35](https://github.com/andrearicci93/vetro/issues/35)) | Q80R |
@@ -176,6 +189,7 @@ Vetro is developed on a **Samsung Q80A**. The table also draws on community repo
 | UE43AU7170UXZT (2021, Tizen 6.0) · [#195](https://github.com/andrearicci93/vetro/issues/195) | T-KSU2EDEUC-2310.0 | Reported working with Vetro 0.5.0, installed with a coding agent following the guide |
 | QN95A 65QN95A (2021, Tizen 6.0) · [#165](https://github.com/andrearicci93/vetro/issues/165) | 2310.0 | Vetro 0.5.0, diagnostic report only: root agent connected |
 | Q67B QE43Q67BAUXXH (2022) | T-NKLBDEUC-1720.7 | Reported working |
+| Q70B QE55Q70BATXXC (2022, Tizen 6.5) · [#393](https://github.com/andrearicci93/vetro/issues/393) | T-PTMLDEUC-1720.7 | Vetro 0.7.3 (Apps2Samsung): root agent with UID 0 on the first cold boot after Host PC IP 127.0.0.1; the Vetro launcher was running |
 | Q60B QE43Q60BAUXXC (43", 2022, Tizen 6.5) | T-NKLBDEUC-1720.7 | Vetro 0.5.0: dashboard, UID-0 agent, dock and physical Home key verified; service, root and dock recovered automatically after a software restart (observed after about 100 s). Power-cut recovery not tested. |
 | UE65BU8002KXXH (2022) · [#22](https://github.com/andrearicci93/vetro/issues/22) | T-KSU2EBDEUC-1720.7 | Reported working; the Launcher needed the 0.3.1 fix for the Home cache folder |
 | QE75QN85BATXXU (2022) · [#25](https://github.com/andrearicci93/vetro/issues/25) | 1720.7 | Core functions reported working; the Launcher failed before 0.3.1 (Home cache folder) |
@@ -184,7 +198,9 @@ Vetro is developed on a **Samsung Q80A**. The table also draws on community repo
 | QN90B (2022, Tizen 6.5) · [#223](https://github.com/andrearicci93/vetro/issues/223#issuecomment-7097349522) | 1722.1 | Root unavailable in the report |
 | Q60B QN75Q60BDFXZA (2022, Tizen 6.5) · [#319](https://github.com/andrearicci93/vetro/issues/319) | 1722.1 | Root unavailable with Vetro 0.7.0 |
 | Odyssey OLED G8 LS34BG850SNXZA (Tizen 6.5) · [#316](https://github.com/andrearicci93/vetro/issues/316) | T-PTMLWWC-1720.7 | Root, launcher and remote interception verified on a test build for the input fix |
+| QN95B GQ75QN95BATXZG (2022, Tizen 6.5) · [#386](https://github.com/andrearicci93/vetro/issues/386) | T-PTMDEUC-1720.7 | Vetro 0.7.3 (Apps2Samsung): root agent with UID 0 on the first attempt, after Host PC IP 127.0.0.1 and a cold boot |
 | QN55S95B QN55S95BAFXZA (2022) · [#14](https://github.com/andrearicci93/vetro/issues/14) | T-PTMAKUC-1720.7 | Reported working |
+| QN65S95B QN65S95BAFXZA (2022) · [#394](https://github.com/andrearicci93/vetro/issues/394) | T-PTMAKUC-1720.7 | Vetro 0.7.3: root agent with UID 0; custom launcher mode on |
 | Q65S95C (2023) · [#13](https://github.com/andrearicci93/vetro/issues/13) | T-PTMCDEUC-0090-2220.4 | Reported working |
 | GU75CU7179 (2023, Tizen 9.0) · [#17](https://github.com/andrearicci93/vetro/issues/17) | Tizen 9.0 (23_KSUE_UB_T09) | Reported working, installed with Apps2Samsung |
 | QN55Q65D QN55Q65DAGXZS (2024) · [#10](https://github.com/andrearicci93/vetro/issues/10) | T-NKLDUABC-0090-2123.9 | Reported working, installed with Apps2Samsung |
@@ -198,6 +214,7 @@ Vetro is developed on a **Samsung Q80A**. The table also draws on community repo
 | UN65DU6900FXZA (Crystal UHD DU6900, 2024, Tizen 9) · [#68](https://github.com/andrearicci93/vetro/issues/68) | T-KSU2EDAKUC-0090-2130.0 | Reported working with Vetro 0.3.5: root agent with UID 0 after setting Host PC IP to 127.0.0.1 and restarting; custom launcher running |
 | UA85DU7700WXXY (Crystal UHD DU7700, 2024, Tizen 9) · [#72](https://github.com/andrearicci93/vetro/issues/72) | T-KSU2EDUABC-0090-2130.0 | Reported working with Vetro 0.3.5 (Apps2Samsung, installed under a new package ID): root and Debloater |
 | DU7000 / DU7179 (Tizen 8) · [#313](https://github.com/andrearicci93/vetro/issues/313) | T-KSU2EDDEUC-1400.0 | Reported working with Vetro 0.7.0 |
+| UA55DU8100KXXT (Crystal UHD DU8100, 2024, Tizen 8) · [#391](https://github.com/andrearicci93/vetro/issues/391) | T-NKLDUABC-1301.1 | Vetro 0.7.3 (Apps2Samsung): after the install and a cold boot the service did not answer; it started after two more restarts, then the root agent connected with UID 0. Why the first starts failed is not known |
 | S90F (2025, Tizen 9) · [#85](https://github.com/andrearicci93/vetro/issues/85) | T-RSMFAKUC-0090-1301.0 | Reported working with Vetro 0.3.5 on port 9000 (another YouTube app uses 8099) |
 | S95F QN65S95FAFXZA (2025, Tizen 9) · [#284](https://github.com/andrearicci93/vetro/issues/284) | T-RSMFAKUC-0090-1301.0 | Root reported working across restarts with Vetro 0.7.0 |
 | Q7F QN43Q7FAAFXZA (2025) · [#203](https://github.com/andrearicci93/vetro/issues/203) | Not reported | Reported working; no firmware or Vetro version given |
@@ -205,6 +222,7 @@ Vetro is developed on a **Samsung Q80A**. The table also draws on community repo
 | Q70F (2025, Tizen 10) | T-RSLFDEUC-0100-2103.1 | Root connected in a test build |
 | U8000F (2025, Tizen 10) | T-KSU2EFAKUC-0100-2103.1 | Root connected in a test build |
 | QN900F QA65QN900FWXXY (2025, Tizen 10) | T-OSCPFUABC-0100-2103.1 | Root connected after retries in a test build. The launcher was off during the test. Earlier builds failed on this model ([#193](https://github.com/andrearicci93/vetro/issues/193), [#194](https://github.com/andrearicci93/vetro/issues/194)) |
+| S95H TQ65S95HFTXXC (2025, Tizen 10) | T-RSMFDEUC-0100-2104.0 | Root connected (`uid=0`) with the published one-shot `vddebugmenu` sequence, the wire format of Vetro's Tizen 10 backend, sent from a host with SDB 4.2.36 after the 2104.0 upgrade. Writing each answer separately fails on this firmware (the task-name prompt answers "Invalid input"). Root path only: the Vetro app was not installed on this TV |
 | QN74F TQ65QN74FATXXC (2025, Tizen 10) · [#340](https://github.com/andrearicci93/vetro/issues/340) | T-PTMFDEUC-0100-2103.1 | Vetro 0.7.1 with a hand-built root package: root connected in 2.4 s and again after a cold boot, the launcher opens on Home, and the Live TV tuner works on an antenna (DVB-T). Channel Guide key (code 130) opened Samsung's guide before 0.7.2; 0.7.2 opened both guides, 0.7.3 holds Samsung's back (not tried on this TV) |
 | QN80F (2025, Tizen 10) · [#181](https://github.com/andrearicci93/vetro/issues/181) | 2103.1 | Root stopped connecting with Vetro 0.5.0 after a firmware update. Root is still unconfirmed on this model with 0.7.1 |
 | M70H, M73H, U8000H (2026, Tizen 10) | Varies by model | Earlier builds had service or dashboard reports and root failures. Root remains unconfirmed on these models with 0.7.1 ([#91](https://github.com/andrearicci93/vetro/issues/91), [#140](https://github.com/andrearicci93/vetro/issues/140), [#177](https://github.com/andrearicci93/vetro/issues/177), [#178](https://github.com/andrearicci93/vetro/issues/178)) |
@@ -254,9 +272,13 @@ The launcher (`dock/`) and the tuner (`tuner/`) are .NET programs that run on th
 
 Thanks to the people who contributed code and documentation to Vetro (including adapted work whose PR was not merged on GitHub):
 
-- [swiezaczek](https://github.com/swiezaczek): a code review and fixes taken into 0.7.0: keyless remote parts no longer listed, payload folders for later updates, pairing refused to sandboxed pages, Shard isolation in Restore the TV, smaller launcher icons, MQTT topics in place, release checks, the YouTube tile fallback, systemd restarts without waiting, the Channel list hold and Task manager fixes, and in 0.7.3 the screensaver idle reset and a sturdier SDB tunnel ([#218](https://github.com/andrearicci93/vetro/pull/218), [#227](https://github.com/andrearicci93/vetro/pull/227), [#231](https://github.com/andrearicci93/vetro/pull/231), [#241](https://github.com/andrearicci93/vetro/pull/241), [#243](https://github.com/andrearicci93/vetro/pull/243), [#245](https://github.com/andrearicci93/vetro/pull/245), [#249](https://github.com/andrearicci93/vetro/pull/249), [#258](https://github.com/andrearicci93/vetro/pull/258), [#259](https://github.com/andrearicci93/vetro/pull/259), [#268](https://github.com/andrearicci93/vetro/pull/268), [#270](https://github.com/andrearicci93/vetro/pull/270)).
+- [swiezaczek](https://github.com/swiezaczek): a code review and fixes taken into 0.7.0: keyless remote parts no longer listed, payload folders for later updates, pairing refused to sandboxed pages, Shard isolation in Restore the TV, smaller launcher icons, MQTT topics in place, release checks, the YouTube tile fallback, systemd restarts without waiting, the Channel list hold and Task manager fixes, and in 0.7.3 the screensaver idle reset and a sturdier SDB tunnel ([#218](https://github.com/andrearicci93/vetro/pull/218), [#227](https://github.com/andrearicci93/vetro/pull/227), [#231](https://github.com/andrearicci93/vetro/pull/231), [#241](https://github.com/andrearicci93/vetro/pull/241), [#243](https://github.com/andrearicci93/vetro/pull/243), [#245](https://github.com/andrearicci93/vetro/pull/245), [#249](https://github.com/andrearicci93/vetro/pull/249), [#258](https://github.com/andrearicci93/vetro/pull/258), [#259](https://github.com/andrearicci93/vetro/pull/259), [#268](https://github.com/andrearicci93/vetro/pull/268), [#270](https://github.com/andrearicci93/vetro/pull/270)). In 0.7.4: the app list surviving a busy database, closing a hidden Samsung Home, the browser and Smart View helper in Extra performance mode, and Disable HbbTV on Tizen 9 and 10 ([#363](https://github.com/andrearicci93/vetro/pull/363), [#373](https://github.com/andrearicci93/vetro/pull/373), [#374](https://github.com/andrearicci93/vetro/pull/374), [#381](https://github.com/andrearicci93/vetro/pull/381)).
+- [alexw23](https://github.com/alexw23): the Playback sensor, units for the telemetry sensors and the foreground-app fix in Home Assistant, read on a Freestyle 2nd gen ([#358](https://github.com/andrearicci93/vetro/pull/358), [#359](https://github.com/andrearicci93/vetro/pull/359), [#360](https://github.com/andrearicci93/vetro/pull/360)).
+- [luismalves](https://github.com/luismalves): remote key presses as Home Assistant events ([#357](https://github.com/andrearicci93/vetro/pull/357)).
+- [HerbertExtrem](https://github.com/HerbertExtrem): the colour keys with the tuner on, read on a The Frame LS03B ([#372](https://github.com/andrearicci93/vetro/pull/372), [#369](https://github.com/andrearicci93/vetro/issues/369)).
+- [Dornuslp](https://github.com/Dornuslp): a static security review of the dashboard and sign-in page ([#356](https://github.com/andrearicci93/vetro/issues/356)).
 - [YounessFkhach](https://github.com/YounessFkhach): the Home claim in custom launcher mode, tried on a Tizen 9 TV ([#341](https://github.com/andrearicci93/vetro/pull/341)).
-- [chemicalsno](https://github.com/chemicalsno): the idea and first version of the launcher's Home claim, which keeps Samsung's Home from flashing before the launcher ([#184](https://github.com/andrearicci93/vetro/pull/184)).
+- [chemicalsno](https://github.com/chemicalsno): the idea and first version of the launcher's Home claim, which keeps Samsung's Home from flashing before the launcher ([#184](https://github.com/andrearicci93/vetro/pull/184)). In 0.7.4: the TizenTube tile opening TizenTube on Tizen 8 ([#188](https://github.com/andrearicci93/vetro/pull/188)).
 - [genesai](https://github.com/genesai): SVT Play and other HbbTV-link apps open from Vetro ([#211](https://github.com/andrearicci93/vetro/pull/211)), tried on a Samsung The Frame LS03B.
 - [BirikuSistema](https://github.com/BirikuSistema): the input watcher that picks up a Bluetooth remote coming back from standby ([#219](https://github.com/andrearicci93/vetro/issues/219)).
 - [zerodevb](https://github.com/zerodevb): dashboard and API pairing sign-in ([#9](https://github.com/andrearicci93/vetro/pull/9)).
@@ -280,6 +302,6 @@ People who reported problems or shared results from their TVs are credited in th
 
 ## Credits & license
 
-Vetro builds on [Chris Ritsen and contributors' Samsung TV root research](https://github.com/chris-ritsen/samsung-tv-root), including runtime detection and compatibility checks adapted from [v0.0.12](https://github.com/chris-ritsen/samsung-tv-root/releases/tag/v0.0.12) under the Unlicense. [Glasshouse](https://github.com/rorygallagher2024/glasshouse) inspired the TV-management concept and dashboard. [TizenBrew, TizenTube and tizen.js](https://github.com/reisxd) informed installation and runtime research; [Samsung's developer documentation](https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html) documents the device workflow. The install-leftovers cleanup is ported from [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), which is also the recommended way to install Vetro. See [third-party notices](THIRD_PARTY_NOTICES.md) for provenance and licenses.
+Vetro builds on [Chris Ritsen and contributors' Samsung TV root research](https://github.com/chris-ritsen/samsung-tv-root), including runtime detection and compatibility checks adapted from [v0.0.12](https://github.com/chris-ritsen/samsung-tv-root/releases/tag/v0.0.12) under the Unlicense. The Tizen 10 `vddebugmenu` sequence follows [geckods/samsung-tizen-root](https://github.com/geckods/samsung-tizen-root) (MIT), with the provider test protocol in [#221](https://github.com/andrearicci93/vetro/issues/221). [Glasshouse](https://github.com/rorygallagher2024/glasshouse) inspired the TV-management concept and dashboard. [TizenBrew, TizenTube and tizen.js](https://github.com/reisxd) informed installation and runtime research; [Samsung's developer documentation](https://developer.samsung.com/smarttv/develop/getting-started/using-sdk/tv-device.html) documents the device workflow. The install-leftovers cleanup is ported from [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), which is also the recommended way to install Vetro. See [third-party notices](THIRD_PARTY_NOTICES.md) for provenance and licenses.
 
 Original Vetro code is [MIT licensed](LICENSE); vendored code retains its own license. Independent, experimental software, provided as is and unaffiliated with Samsung or the projects above. Generative AI and coding agents assisted development; tests and device observations define what has been verified.

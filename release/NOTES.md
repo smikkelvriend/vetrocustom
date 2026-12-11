@@ -1,4 +1,4 @@
-Vetro 0.7.11 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.12 (eigen versie, op basis van de officiële Vetro 0.7.5) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -9,6 +9,11 @@ Vetro 0.7.11 (eigen versie, op basis van 0.7.3) en Arn0 Launcher 0.6.12 met eige
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.12
+
+- **De officiële Vetro 0.7.5 zit erin** (met 0.7.4): o.a. *Names under icons* voor de launcher, *Do nothing* om een knop van de afstandsbediening uit te zetten, *Show hidden apps* bij snelkoppelingen, kleurknoppen, een betere root-route voor sommige tv's, en beveiligingsverbeteringen. Al jouw aanpassingen blijven: Open at power-on, het nieuwe dashboard, updates via jouw GitHub en Arn0-updates. De volledige lijst staat in de CHANGELOG.
+- **Volgt de officiële Vetro voortaan automatisch.** Elke dag wordt gekeken of er een nieuwe officiële Vetro is; zo ja, dan wordt die samengevoegd, getest en als update gepubliceerd.
 
 ## Nieuw in 0.7.11
 

@@ -86,6 +86,7 @@ var SETTINGS = [
     s('launcher-home', 'launcher', 'HDMI source images', 'useSourceImages', 'hdmi pictures', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'Connected sources only', 'connectedSourcesOnly', 'hdmi plugged', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'Hide TV on Sources', 'hideTvSource', 'antenna tuner input', {dock: 'vetro'}),
+    s('launcher-home', 'launcher', 'Names under icons', 'name-labels', 'labels titles text icons dock', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'Reduce motion', 'reduce-motion', 'animations still', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'Close idle Samsung Home', 'close-idle-home', 'memory standby', {dock: 'vetro'}),
     s('launcher-home', 'launcher', 'Fix TizenTube', 'fix-tizentube', 'youtube icon', {dock: 'vetro'}),

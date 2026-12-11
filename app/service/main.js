@@ -291,8 +291,11 @@ function serveJson(res, obj, code) {
     res.end(body);
 }
 
+// The dashboard and sign-in pages cannot be put in a frame by another page (clickjacking); the Shard pages the dashboard frames are other responses.
+var FRAME_GUARD = { 'x-frame-options': 'DENY', 'content-security-policy': "frame-ancestors 'none'" };
+
 function serveHtml(res, html) {
-    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': FRAME_GUARD['x-frame-options'], 'content-security-policy': FRAME_GUARD['content-security-policy'] });
     res.end(html);
 }
 
@@ -309,7 +312,8 @@ function serveDashboard(req, res) {
         if (!packed) return serveHtml(res, text);
         dashboardCache = {gzip: packed, etag: '"' + require('crypto').createHash('sha1').update(packed).digest('hex').slice(0, 20) + '"'};
     }
-    var out = {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'etag': dashboardCache.etag, 'vary': 'accept-encoding'};
+    var out = {'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'etag': dashboardCache.etag, 'vary': 'accept-encoding',
+        'x-frame-options': FRAME_GUARD['x-frame-options'], 'content-security-policy': FRAME_GUARD['content-security-policy']};
     if (headers['if-none-match'] === dashboardCache.etag) { res.writeHead(304, out); return res.end(); }
     if (!/\bgzip\b/.test(String(headers['accept-encoding'] || ''))) return serveHtml(res, auth.decorate(dashboardHtml()));
     out['content-encoding'] = 'gzip';
@@ -362,7 +366,7 @@ function downloadDiagnostics(res, withComponents) {
     if (diagnosticPending && diagnosticComponents !== withComponents) return diagnosticPending.then(function () { return downloadDiagnostics(res, withComponents); }, function () { return downloadDiagnostics(res, withComponents); });
     diagnosticComponents = withComponents;
     if (!diagnosticPending) diagnosticPending = require('./diagnostic-report.js').collect({
-        platform: function () { return platform.status(); },
+        platform: function () { return Object.assign({}, platform.status(), {serviceMetadata: serviceMetadataState}); },
         // The widget's probe wins. The service adds the firmware and Tizen version it reads itself; that read starts at once
         // (a few milliseconds, ahead of the slow ones) and gives up after 8 s, so it can only add to the probe.
         device: function () {
@@ -377,6 +381,7 @@ function downloadDiagnostics(res, withComponents) {
         network: later(function () { return tvSettings.readNetwork(); }),
         dns: later(function () { return dnsFilter.status(); }),
         mqtt: function () { return bridge.status(); },
+        selfUpdate: function () { return updater.status(); },
         privacy: later(function () { return privacy.read(); }),
         hbbtv: later(function () { return hbbtv.read(); }),
         // The collector treats a truthy "error" as an unreadable section; the launcher keeps its last error there.
@@ -398,7 +403,7 @@ function downloadDiagnostics(res, withComponents) {
         tuner: later(function () { return tuner.status().then(function (d) {
             var log = tunerModule.LOG_FILE, pid = tunerModule.PID_FILE;
             return agentExecute('echo ' + Buffer.from("grep -E '^\\+[0-9]+ms (elm_init |tvs: |tvs worker: |start |window up |elm_win_add |pipe failed)' " + log + " | head -n 30; " +
-                "grep -E '^\\+[0-9]+ms (shown$|hidden$|not shown|takeover: |resume: |live: |input: source type )' " + log + " | tail -n 12; echo ---; " +
+                "grep -E '^\\+[0-9]+ms (shown$|hidden$|not shown|takeover: |resume: |live: |input: source type |programme try [0-9]: none$)' " + log + " | tail -n 12; echo ---; " +
                 "p=$(cat " + pid + " 2>/dev/null); [ -n \"$p\" ] && for t in /proc/$p/task/*; do s=$(sed 's/.*) //' $t/stat | cut -d' ' -f1); k=''; " +
                 "[ \"$s\" = D ] && k=$(sed 's/.*] //' $t/stack 2>/dev/null | cut -d+ -f1 | head -n 8 | tr '\\n' ' '); echo \"$(cat $t/comm)|$s|$(cat $t/wchan 2>/dev/null)|$k\"; done; true").toString('base64') + ' | base64 -d | sh', 5000)
                 .then(function (r) { return r && r.stdout || ''; }, function () { return ''; })
@@ -442,6 +447,7 @@ function downloadDiagnostics(res, withComponents) {
         // "name|value", every value cut down to a number, a yes/no or a fixed word by the report (diagnostic-report.js FIRMWARE). No paths, names
         // or text of the user's: the app in front is reported as a kind (Samsung's Home, live TV, Vetro, another app).
         firmware: later(function () {
+            var tvStateFile = path.join(__dirname, '..', 'native', 'TvState.dll').split("'").join("'\\''");
             var v = function (k) { return '$(vconftool get ' + k + ' 2>/dev/null | sed -n "s/.*value = \\(.*\\) (.*)$/\\1/p" | head -n 1)'; };
             var has = function (p) { return '$([ -e ' + p + ' ] && echo 1 || echo 0)'; };
             var lines = [
@@ -451,6 +457,7 @@ function downloadDiagnostics(res, withComponents) {
                 'front|' + v('memory/appfw/current_fullscreen_appid'), 'homeShown|' + v('memory/avoc/home_shown'),
                 'pictureMode|$(busctl --timeout=3 call org.tizen.tv.avoc /org/tizen/tv/avoc org.tizen.tv.avoc.AvOutputControl GetPictureMode i 1 2>/dev/null)',
                 'speakerSelection|' + v('file/private/sound/feature/SpeakerSelection'),
+                "otnSupport|$(/usr/bin/dotnet '" + tvStateFile + "' --otn-support 2>/dev/null)",
                 // Samsung's universal remote (mbr-daemon) driving an optical soundbar by IR (Ghidra, Tizen 9, 2026-11-20): it takes Vol from
                 // volume-app only with the route on optical, an MBR activity whose input is optical and ext_bt_spp_spdif_status != 2. ext_volume is
                 // -1 / -2 once it has sent an IR Vol+ / Vol- since boot. The activity list leaves as base64 and the report keeps only its numbers.
@@ -468,9 +475,12 @@ function downloadDiagnostics(res, withComponents) {
                 'quicklaunch|$([ -d /usr/apps/com.samsung.tv.quicklaunch ] || [ -d /opt/usr/apps/com.samsung.tv.quicklaunch ] && echo 1 || echo 0)',
                 'hbbtvApp|$([ -d /usr/apps/org.tizen.hbbtv ] || [ -d /opt/usr/apps/org.tizen.hbbtv ] && echo 1 || echo 0)',
                 'inputHelpers|$(ps -eo args 2>/dev/null | grep -c "[S]amsungTvRemoteInputAgent.dll")',
-                'uptime|$(cut -d. -f1 /proc/uptime 2>/dev/null)'
+                'uptime|$(cut -d. -f1 /proc/uptime 2>/dev/null)',
+                // Samsung's boot gate (1 = the delayed target was reported done, 3 = its 30 s wait ran out); Quick boot's own facts follow below.
+                'bootingStatus|' + v('memory/sysman/booting_status')
             ];
-            var script = lines.map(function (l) { var i = l.indexOf('|'); return 'echo "' + l.slice(0, i) + '|' + l.slice(i + 1) + '"'; }).join('\n');
+            var script = lines.map(function (l) { var i = l.indexOf('|'); return 'echo "' + l.slice(0, i) + '|' + l.slice(i + 1) + '"'; }).join('\n') +
+                '\n' + require('./quick-wins.js').bootFactsScript();
             return agentExecute('echo ' + Buffer.from(script).toString('base64') + ' | base64 -d | sh', 15000).then(function (r) {
                 var out = {};
                 String(r && r.stdout || '').split('\n').forEach(function (l) { var i = l.indexOf('|'); if (i > 0) out[l.slice(0, i)] = l.slice(i + 1).trim(); });
@@ -701,7 +711,7 @@ function handleMqttConfig(req,res){
  if(req.method==='GET')return serveJson(res,{config:mod.publicConfig(mod.readConfig()),status:bridge.status(),connected:bridge.connected});
  readJsonBody(req,res,function(p){var cfg;try{cfg=mod.validateConfig(p,mod.readConfig());}catch(e){return serveJson(res,{ok:false,error:e.message},400);}
   try{mod.saveConfig(cfg);}catch(e){return serveJson(res,{ok:false,error:'Configuration save failed'},500);}
-  bridge.configure(cfg);serveJson(res,{ok:true,config:mod.publicConfig(cfg),status:bridge.status()});
+  bridge.configure(cfg);keyObserverRetryAt=0;restoreKeyEvents();serveJson(res,{ok:true,config:mod.publicConfig(cfg),status:bridge.status()});
  });
 }
 
@@ -781,12 +791,13 @@ var REMAP_PATH = '/opt/usr/home/owner/share/vetro-remap.json';
 var remapStore = (function () {
     try { return JSON.parse(fs.readFileSync(REMAP_PATH, 'utf8')); } catch (e) { return {}; }
 })();
-// Rules with a condition are kept under their own key on disk (remap.js toDisk): a Vetro from before the condition must not see them.
-remapStore.rules = remap.fromDisk(remapStore); delete remapStore.guarded;
+// Rules with a condition, and Do nothing rules, are kept under their own keys on disk (remap.js toDisk): an older Vetro must not see them.
+remapStore.rules = remap.fromDisk(remapStore); delete remapStore.guarded; delete remapStore.blocked;
 function saveRemap() {
     try {
         var split = remap.toDisk(remapStore.rules), out = Object.assign({}, remapStore, {rules: split.rules});
         if (split.guarded.length) out.guarded = split.guarded;
+        if (split.blocked.length) out.blocked = split.blocked;
         atomicFile.write(fs, REMAP_PATH, JSON.stringify(out)); return true;
     } catch (e) { return false; }
 }
@@ -1188,6 +1199,8 @@ function runActions(actions, direct, dispatchGuard) {
         // A named key goes to the window with the focus; with Vetro TV Tuner on screen that is the tuner's, so its keys go to it (key-routing.js).
         else if(a.type==='key')return sendShortcutKey(a.key,dispatchGuard).then(function(){sent++;});
         // Picture Off. A TV that refuses it is not an input fault (that would hand the remote back to Samsung for a minute): skipped, and the diagnostics say so.
+        // Do nothing (actionsOf leaves it out): the key was held back by the interception, which is all the rule wants.
+        else if(a.type==='none')return;
         else if(a.type==='screenoff')return turnScreenOff(dispatchGuard).then(function(ok){if(ok)sent++;else skipped.push('screenoff:refused');});
         else {skipped.push(a.type);return;}
         return agentExecute(command,10000,dispatchGuard).then(function(r){if(r.exit_code||r.timed_out)throw new Error(r.stderr||'native action failed');sent++;});
@@ -1196,7 +1209,10 @@ function runActions(actions, direct, dispatchGuard) {
 var actionQueue=Promise.resolve(), pendingActions=0, inputError=null;
 var volumeKeys=require('./volume-keys.js');
 // The glass volume pill is on when the dock (or the custom launcher) runs and the user switched it on.
-function keyFlags(){var s=dock.readState(),live=s.enabled===true||!!s.customApp,guide=false;try{guide=tuner.readState().enabled===true;}catch(e){}return {volume:live&&s.volumePill===true,pad:live&&s.numberPad===true,guide:guide};}
+// The colour keys of a real remote (#369) are held back only while Vetro's tuner is on, and never over a Remapper rule of the
+// user's own that already answers that key.
+function colourRemapped(){var codes=volumeKeys.GROUPS.colour;return (remapStore.rules||[]).some(function(r){return r&&r.enabled&&r.trigger&&r.trigger.type==='physical'&&codes.indexOf(String(r.trigger.value))>=0;});}
+function keyFlags(){var s=dock.readState(),live=s.enabled===true||!!s.customApp,guide=false;try{guide=tuner.readState().enabled===true;}catch(e){}return {volume:live&&s.volumePill===true,pad:live&&s.numberPad===true,guide:guide,colour:guide&&!colourRemapped()};}
 var keyRouting=require('./key-routing.js');
 // volumeRoute (diagnostics): which way the last Vol / 123 key went to the launcher (its FIFO opened by the service, or written by the root
 // agent once the service was refused), or back to Samsung, with the service's errno for its own open. In memory only.
@@ -1222,6 +1238,8 @@ var physicalHooks={onStop:function(lost){volumeRepeat.stop();if(lost)inputNote(l
         if(bridgeWait&&status&&status.policy&&status.policy.mode==='filter'){bridgeWait.bridgeMs=Date.now()-bridgeWait.agentAt;bridgeTiming[bridgeTiming.first?'last':'first']=bridgeWait;bridgeWait=null;}
         if(status&&status.policy&&status.policy.mode==='filter')agentExecute(keyRouting.rescanCommand(),5000).catch(function(){});}};
 var physical=new PhysicalInput(agentExecute,function(event){
+    // MQTT key events: while the interception holds the remote, its own events (every key, blocked or not) are the ones sent.
+    if(inputLifecycleActive&&physical.status().policy.mode==='filter'){try{bridge.publishKey(event);}catch(e){}}
     if(inputLifecycleActive&&volumeKeys.wants(event,keyFlags())){
         volumeRepeat.event(event);
         return;
@@ -1252,7 +1270,7 @@ function inputRetryFailed(){if(++inputFailures>=INPUT_RETRY_FAST)inputRetryAt=Da
 function pauseInputFault(message){inputError=message;inputFaultUntil=Date.now()+INPUT_FAULT_PAUSE_MS;physical.stop();}
 var inputLifecycleActive=true, inputGeneration=0;
 function startInputLifecycle(){inputLifecycleActive=true;}
-function stopInputLifecycle(){inputLifecycleActive=false;stopInput('lifecycle');}
+function stopInputLifecycle(){inputLifecycleActive=false;stopInput('lifecycle');if(keyObserver)keyObserver.stop();}
 if(typeof module!=='undefined'){
     module.exports.onStart=startInputLifecycle;module.exports.onRequest=startInputLifecycle;
     module.exports.onStop=stopInputLifecycle;module.exports.onExit=stopInputLifecycle;
@@ -1310,6 +1328,26 @@ function restoreInput(){
     }).then(function(){if(generation===inputGeneration){inputError=null;inputRetryReset();}}).catch(function(e){inputNote('failed',e.message);if(generation===inputGeneration){inputError=e.message;inputRetryFailed();}}).finally(function(){if(generation===inputGeneration)inputRestoring=false;});
 }
 function stopInput(why){inputNote('stop',why||'other');volumeRepeat.stop();++inputGeneration;inputRestoring=false;inputObservers.forEach(function(b){b.stop();});inputObservers=[];physical.stop();}
+// MQTT key events (mqtt-bridge.js publishKey) without the interception: a listen-only helper that never grabs the remote, so keys keep
+// working as before. While the interception holds the remote (EVIOCGRAB) this reader gets nothing and the interception's events are
+// published instead (above), so a press is sent once. The remote: the Remapper's saved one, else the only remote found.
+var keyObserver=null,keyObserverBusy=false,keyObserverRetryAt=0;
+function restoreKeyEvents(){
+    if(!serviceOwner||keyObserverBusy)return;
+    var on=inputLifecycleActive&&require('./mqtt-bridge.js').keyEventsOn(bridge.config)&&platform.status().agent.connected;
+    var running=!!keyObserver&&keyObserver.status().policy.mode!=='off';
+    if(!on){if(running)keyObserver.stop();return;}
+    if(running||Date.now()<keyObserverRetryAt)return;
+    keyObserverBusy=true;
+    if(!keyObserver)keyObserver=new PhysicalInput(agentExecute,function(event){if(inputLifecycleActive){try{bridge.publishKey(event);}catch(e){}}});
+    keyObserver.inventory().then(function(list){
+        var pref=inputPreference(),candidates=list.filter(function(d){return d.selectable;});
+        var device=candidates.find(function(d){return pref.enabled&&d.node===pref.node;})||(candidates.length===1?candidates[0]:null);
+        if(!device)throw new Error(candidates.length?'more than one remote found: choose yours in the Remapper and turn the interception on':'no remote found');
+        return keyObserver.start(device.node,'observe',[],list);
+    // ponytail: fixed 30 s wait after a failed start; restoreInput's fast/slow backoff if helpers that never connect show up in reports.
+    }).then(function(){keyObserverRetryAt=0;},function(e){keyObserverRetryAt=Date.now()+30000;bridge.event('error','Key events: '+e.message);}).finally(function(){keyObserverBusy=false;});
+}
 function inputSnapshot(){
     if(!inputObservers.length)return Object.assign({},physical.status(),{preference:inputPreference()});
     var events=[],connected=false,errors=[];
@@ -1578,7 +1616,7 @@ if(typeof platform.onAgent==='function')platform.onAgent(function(up){
 // platform.start() and plugins.start() run in becomeOwner(), once this copy owns the port.
 // The launcher is started again after a boot or a crash while its switch is on: that supervision is the launcher plugin's (plugin-launcher.js).
 // Retry after boot and helper disconnects, including late adapter availability.
-var inputRestoreTimer=setInterval(restoreInput,5000);if(inputRestoreTimer.unref)inputRestoreTimer.unref();
+var inputRestoreTimer=setInterval(function(){restoreInput();restoreKeyEvents();},5000);if(inputRestoreTimer.unref)inputRestoreTimer.unref();
 
 // MQTT bridge: publishes telemetry + Home Assistant discovery when a broker
 // is configured (persistent owner config, /tmp fallback). No-op without config.
@@ -1651,7 +1689,14 @@ var updateConfirmTimer = setInterval(function () {
     if (++updateConfirmAttempts > 60) { clearInterval(updateConfirmTimer); return; }
     if (!platform.status().agent.connected) return;
     clearInterval(updateConfirmTimer);
-    updater.finish(restartNativeAfterUpdate).catch(function () { /* the watchdog decides */ });
+    // The TV's own record of Vetro's version (package manager and web app registry) is written once the update has confirmed
+    // itself, or at any start: a self-update never installs a package, so those rows would keep the version of the install
+    // (TV-Store and Samsung's Apps menu then offered an update that was already there). Skipped while an update is still waiting
+    // for its confirmation: the watchdog may put the old files back, and the rows must follow what actually runs.
+    updater.finish(restartNativeAfterUpdate).catch(function () { /* the watchdog decides */ }).then(function () {
+        if (updater._pendingUpdate()) return null;
+        return updater.syncRegistry(require('./registry-version.js'));
+    }).catch(function () { /* the rows are tried again at the next start */ });
 }, 5000);
 if (updateConfirmTimer.unref) updateConfirmTimer.unref();
 // Third-party plugins (see docs/plugins.md): loaded from the plugin folder, off until switched on, guarded, safe mode after a failed boot.
@@ -1707,6 +1752,15 @@ var tvStateTimer=setInterval(function(){
  if(!bridge.connected)return;
  tvState.read().then(function(d){bridge.publishTvState(d);}).catch(function(){bridge.publishTvState(null);});
 },10000);if(tvStateTimer.unref)tvStateTimer.unref();
+// Playback: the video decoder's interrupt count, read here every second (/proc/interrupts is world-readable: no root command).
+// When the decoder starts or stops, the full read runs at once instead of up to 10 s later. Stops on a TV without that decoder.
+var decoderTimer=setInterval(function(){
+ if(!bridge.connected)return;
+ var text='';try{text=fs.readFileSync('/proc/interrupts','utf8');}catch(e){}
+ var count=tvStateModule.decoderCount(text);
+ if(count===null){clearInterval(decoderTimer);return;}
+ if(tvState.sample(count))tvState.read().then(function(d){bridge.publishTvState(d);}).catch(function(){});
+},1000);if(decoderTimer.unref)decoderTimer.unref();
 var perfTimer=setInterval(function(){perfMode.tick();},perfModule.TICK_MS);if(perfTimer.unref)perfTimer.unref();
 
 // Boot tasks below also wait for the launcher (dock.bootSettled(): off, up, or 60 s after the agent connected): the root agent runs

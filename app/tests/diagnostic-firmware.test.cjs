@@ -24,6 +24,7 @@ fs.writeFileSync(path.join(bin, 'vconftool'), '#!/bin/sh\ncase "$2" in\n' +
     Object.keys(vconf).map(k => '  ' + k + ') echo "' + k + ', value = ' + vconf[k] + '";;').join('\n') + '\n  *) exit 1;;\nesac\n', {mode: 0o755});
 fs.writeFileSync(path.join(bin, 'busctl'), '#!/bin/sh\necho "ii 327705 0"\n', {mode: 0o755});
 fs.writeFileSync(path.join(bin, 'readlink'), '#!/bin/sh\necho /usr/share/dotnet/shared/Microsoft.NETCore.App/6.0.9/\n', {mode: 0o755});
+fs.writeFileSync(path.join(bin, 'dotnet'), '#!/bin/sh\ncase "$1:$2" in\n  */TvState.dll:--otn-support) echo 0;;\n  *) exit 1;;\nesac\n', {mode: 0o755});
 
 const service = require('./service-harness.cjs')(path.resolve(__dirname, '..'));
 vm.runInContext(`
@@ -42,7 +43,7 @@ service.context.agentExecute = function (command) {
     if (!m) return Promise.reject(Error('not in this test'));
     const script = Buffer.from(m[1], 'base64').toString();
     if (script.indexOf('rootApp|') < 0) return Promise.reject(Error('not in this test'));
-    return Promise.resolve({exit_code: 0, stdout: execFileSync('/bin/sh', ['-c', script], {env: {PATH: bin + ':/usr/bin:/bin'}}).toString()});
+    return Promise.resolve({exit_code: 0, stdout: execFileSync('/bin/sh', ['-c', script.replace('/usr/bin/dotnet ', 'dotnet ')], {env: {PATH: bin + ':/usr/bin:/bin'}}).toString()});
 };
 function request() {
     return new Promise(resolve => {
@@ -58,6 +59,7 @@ function request() {
         assert.equal(f.status, 'ok', JSON.stringify(f));
         const d = f.data;
         assert.equal(d.rootApp, false, 'this Mac has no get_root_app');
+        assert.equal(d.otnSupport, false, 'OTN Off remains distinguishable from an unavailable read');
         assert.equal(d.rootColdBoot, 1); assert.equal(d.homeApp, 'com.samsung.tv.csfs'); assert.equal(d.autoStart, 0); assert.equal(d.appBooting, 0);
         assert.equal(d.firstscreenState, 1); assert.equal(d.showStatus, 'none');
         assert.equal(d.front, 'other', 'the app in front is a kind, never its id');
@@ -68,11 +70,28 @@ function request() {
         assert.ok(JSON.stringify(r).indexOf('Acme') < 0 && JSON.stringify(r).indexOf('Soundbar') < 0, 'no activity or brand name'); assert.equal(d.displayState, 1); assert.equal(d.autoProtection, 2); assert.equal(d.screensaverOn, null);
         assert.equal(JSON.stringify(d.keyGuides), JSON.stringify({volume: false, viewer: true, viewerDb: null, settingsMenuGuide: true, oobStatus: 5}));
         assert.equal(d.dotnetRuntime, '6.0.9'); assert.equal(d.inputHelpers, 0); assert.ok(d.uptimeMinutes === null || Number.isInteger(d.uptimeMinutes), 'minutes, or nothing without /proc');
+        // Quick boot's facts, read on this computer: no parseinfo.sh, none of the four markers.
+        assert.equal(d.boot.hookKind, 'missing'); assert.equal(d.boot.hookBytes, null); assert.equal(d.boot.hookSha, null); assert.equal(d.boot.vendorBackup, false);
+        assert.deepEqual(d.boot.markers, [false, false, false, false]);
+        // No systemd on a Mac: nothing. A Linux runner with systemd has real target times: then only whole milliseconds by known name.
+        assert.ok(d.boot.targetsMs === null || Object.keys(d.boot.targetsMs).every(k => ['basic', 'graphical', 'delayed'].includes(k) && Number.isInteger(d.boot.targetsMs[k])),
+            JSON.stringify(d.boot.targetsMs));
+        // The facts as a TV with the hook in place and the boot done reports them, then odd values.
+        const b = report.projectors.firmware({bootingStatus: '1', qbHookKind: 'ours', qbHookSize: '1520', qbHookSha: 'a'.repeat(64), qbBackup: '1', qbBackupSha: 'B'.repeat(64),
+            qbMarkers: '1111', qbTargets: 'basic=7490,graphical=35100,delayed=49000'}).boot;
+        assert.deepEqual(b, {bootingStatus: 1, hookKind: 'ours', hookBytes: 1520, hookSha: 'a'.repeat(64), vendorBackup: true, vendorSha: null, markers: [true, true, true, true],
+            targetsMs: {basic: 7490, graphical: 35100, delayed: 49000}}, 'a sha is lower-case hex of 64 characters, nothing else');
+        const o = report.projectors.firmware({bootingStatus: '3', qbHookKind: '/etc/passwd', qbHookSize: '-5', qbHookSha: 'x', qbBackup: 'maybe', qbMarkers: '12', qbTargets: 'basic=1;rm,graphical=2'}).boot;
+        assert.deepEqual(o, {bootingStatus: 3, hookKind: null, hookBytes: null, hookSha: null, vendorBackup: null, vendorSha: null, markers: null, targetsMs: null});
+        assert.equal(report.projectors.firmware({qbTargets: 'graphical=35100'}).boot.targetsMs.graphical, 35100);
         // The projector on its own: hostile or odd values become null or a fixed word.
         const p = report.projectors.firmware({homeApp: 'evil;rm', front: 'com.samsung.tv.csfs', showStatus: '<x>', pictureMode: 'ii 1 2 3', speakerSelection: '1e9', extVolume: 'soundbar',
-            netcoreapp: '/etc/passwd', rootApp: 'yes', inputHelpers: '-1'});
+            netcoreapp: '/etc/passwd', rootApp: 'yes', inputHelpers: '-1', otnSupport: '/home/owner/private'});
         assert.equal(p.homeApp, 'other'); assert.equal(p.front, 'samsung-home'); assert.equal(p.showStatus, 'other'); assert.equal(p.pictureMode, null);
         assert.equal(p.speakerSelection, null); assert.equal(p.extVolume, null); assert.equal(report.projectors.firmware({extVolume: 'True'}).extVolume, true); assert.equal(p.dotnetRuntime, null); assert.equal(p.rootApp, null); assert.equal(p.inputHelpers, null);
+        assert.equal(p.otnSupport, null);
+        assert.equal(report.projectors.firmware({otnSupport: '1'}).otnSupport, true);
+        assert.equal(report.projectors.firmware({}).otnSupport, null);
         assert.equal(report.projectors.firmware({front: 'vetrotvapp.app'}).front, 'vetro');
         assert.equal(report.projectors.firmware({front: 'org.tizen.tv-viewer'}).front, 'tv-viewer');
 

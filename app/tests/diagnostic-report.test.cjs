@@ -22,14 +22,15 @@ const probeStore=require('../service/probe');
  const secret='PERSONAL_SENTINEL@example.com';
  const poison={username:secret,password:secret,serial:secret,hostname:secret,bootId:secret,token:secret,error:null,unknown:secret};
  const readers={
-  platform:()=>({...poison,mode:'tv-integration',running:true,agent:{connected:true,uid:0,pid:123,identity:secret},self:{node:'v12.4.0',pid:123},timing:{firstConnect:{ms:65400}},
+  platform:()=>({...poison,serviceMetadata:'added',mode:'tv-integration',running:true,agent:{connected:true,uid:0,pid:123,identity:secret},self:{node:'v12.4.0',pid:123},timing:{firstConnect:{ms:65400}},
    attempts:[{phase:'launch',t:Date.now()-120000,connect:'fail:sdbClosed',err:secret},{phase:'agent-connected',output:secret},{phase:'launch',t:Date.now()-60000,connect:'fail:'+secret},{phase:'launch',t:Date.now()-30000,connect:'fail:preflight-failed'},{phase:'launch',t:Date.now(),connect:'ok'},{phase:'launch',t:Date.now()}]}),
   device:()=>({...poison,model:'QE50Q80A',firmware:'T-NKM2DEUC-2301.1',realModel:'192.0.2.10'}),
   inventory:()=>({...poison,apps:[{...poison,name:secret,author:secret,appId:'com.samsung.tv.acr',packageId:'com.samsung.tv.acr-service',version:'1.0',disabled:true,onboot:false,dependencies:[{packageId:'org.tizen.test',version:'1.0',token:secret}]}]}),
   settings:()=>({items:[{id:'pictureMode',value:65538,writable:false,error:secret},{id:'backlight',value:secret},{id:'password',value:secret}]}),
   monitor:()=>({...poison,cpu:{percent:4},memory:{totalBytes:1024},telemetry:{hostname:secret,soctemp_c:42},processes:[{...poison,pid:123,ppid:456,name:'acr-service',appId:'com.samsung.tv.acr',cmdline:secret,cpuPercent:2,rssBytes:42}]}),
   network:()=>({services:[{name:secret,mac:secret,ipv4:{Address:secret,Method:'dhcp'},nameserversConfigured:['192.0.2.53']}]}),
-  mqtt:()=>({...poison,state:'connected',connected:true,identity:secret,events:[secret],subscriptions:[secret],sent:5}),
+  mqtt:()=>({...poison,state:'connected',connected:true,identity:secret,events:[secret],subscriptions:[secret],sent:5,keyEvents:{mode:'selected',keys:3,list:[secret]},playback:true,programme:false}),
+  selfUpdate:()=>({...poison,shell:1,version:'0.7.4',busy:false,pending:{from:secret},canRollBack:true,last:{state:'updated',from:secret,to:secret,at:1},registry:{ok:true,changed:true,version:'0.7.4',at:Date.now()-120000,error:null,path:secret}}),
   dns:()=>({domains:[secret],enabled:true,applied:false}),
   probe:()=>({probe:{supportedKeys:{ok:true,value:['VolumeUp',secret]},systeminfoBattery:{ok:true,value:poison}},settings:poison}),
   catalog:()=>({items:[{id:'picture-mode',vconfKey:'db/menu/picture/mode',provider:'vconf-dataprovider',value:secret,options:[secret]}]}),
@@ -37,7 +38,7 @@ const probeStore=require('../service/probe');
   privacy:()=>({...poison,adId:{psid:secret},agreements:[secret],doNotTrack:1}),
   serviceApis:()=>({tizenObject:false,application:false,secret}),
   hbbtv:()=>{throw Error(secret);},
-  launcher:()=>({...poison,installed:true,enabled:true,running:true,samsungHome:false,busy:false,fixTizenTube:true,noMotion:false,autorunSwitchedOff:true,customHomeDisabled:false,mode:'vetro',customApp:'com.example.'+secret,volumePill:true,numberPad:false,cards:['tasks',secret],appStore:secret,failures:2,hasError:true,log:secret,
+  launcher:()=>({...poison,installed:true,enabled:true,running:true,samsungHome:false,busy:false,fixTizenTube:true,noMotion:false,nameLabels:true,autorunSwitchedOff:true,customHomeDisabled:false,mode:'vetro',customApp:'com.example.'+secret,volumePill:true,numberPad:false,cards:['tasks',secret],appStore:secret,failures:2,hasError:true,log:secret,
    keyLog:['10:00:00.001 command VolDown','10:00:00.002 volume: the level cannot be read','10:00:01.000 command Pad','10:00:01.100 pad: elm_win_add failed','10:00:02.000 pad: sending 12-1 rc=0',
      '10:00:03.000 outputs: speaker selection 1, 1 rows, read in 4 ms','10:00:04.000 outputs: connect AA:BB:CC:DD:EE:FF ok','10:00:05.000 pad: /home/'+secret,'10:00:06.000 fifo: System.IO.IOException: broken','10:00:07.000 command '+secret].join('\n'),
    apps:{count:11,skipped:[{item:secret,reason:secret}]},entries:[{slug:'tizentube',label:secret,appId:'xvvl3S1TT1.TizenTubeStandalone'},{slug:'x',label:secret,appId:secret}],inputs:[{label:secret,key:'source:13'},{label:secret,key:'source:41'},{label:secret,key:secret}]}),
@@ -54,7 +55,10 @@ const probeStore=require('../service/probe');
  const text=JSON.stringify(d);
  assert(!text.includes(secret));assert(!text.includes('192.168.'));assert(!text.includes('"pid"'));assert(!text.includes('"bootId"'));assert(!text.includes('"cmdline"'));
  assert.equal(d.sections.platform.data.rootAgent.uid,0);
+ assert.deepEqual(d.sections.mqtt.data.keyEvents,{mode:'selected',keys:3},'the key events mode and how many codes, never the codes');assert.equal(d.sections.mqtt.data.playback,true);assert.equal(d.sections.mqtt.data.programme,false);
+ const su=d.sections.selfUpdate.data;assert.equal(su.version,'0.7.4');assert.equal(su.pending,true);assert.equal(su.lastState,'updated');assert.deepEqual([su.registry.ok,su.registry.changed,su.registry.version,su.registry.hasError],[true,true,'0.7.4',false]);assert(su.registry.ageMinutes>=1&&su.registry.ageMinutes<=3);
  assert.equal(d.sections.platform.data.persistence,'unknown');
+ assert.equal(d.sections.platform.data.serviceMetadata,'added','whether the boot-start key reached the registry is in the report');
  assert.equal(d.sections.inventory.data.apps[0].disabled,true);
  assert.equal(d.sections.settings.data.items[0].value,65538);
  assert.equal(d.sections.settings.data.items.length,2);
@@ -62,7 +66,7 @@ const probeStore=require('../service/probe');
  assert.equal(d.sections.startup.data.services[0].bootState,'disabled');
  assert.equal(d.sections.serviceApis.data.tizenObject,false);
  assert.equal(d.sections.hbbtv.status,'unavailable');
- assert.deepEqual(d.sections.launcher.data,{entryCount:2,inputCount:3,inputTypes:[13,41],monitorInputLayout:true,appCount:11,rowFrom:null,homeStores:null,skippedCount:1,failures:2,hasError:true,tizenTubeTile:true,installed:true,enabled:true,running:true,samsungHome:false,busy:false,fixTizenTube:true,noMotion:false,autorunSwitchedOff:true,customHomeDisabled:false,openAtPowerOn:null,parkAtStandby:null,powerOnLast:null,homeHelper:null,lastWake:null,mode:'vetro',customApp:true,volumeBar:true,numberPad:false,cardCount:2,homePictureClears:null,homePictureAgoSeconds:null,appStore:null,events:['command VolDown','volume: the level cannot be read','command Pad','pad: elm_win_add failed','pad: sending 12-1 rc=0','outputs: speaker selection 1, 1 rows, read in 4 ms','fifo: System.IO.IOException: broken'],bootTimeline:null,openings:[]},'launcher: states and counts only, and the key lines of its log in fixed shapes (no device addresses, no paths) (the custom app id is reduced to a yes/no)');
+ assert.deepEqual(d.sections.launcher.data,{entryCount:2,inputCount:3,inputTypes:[13,41],monitorInputLayout:true,appCount:11,rowFrom:null,homeStores:null,skippedCount:1,failures:2,hasError:true,tizenTubeTile:true,installed:true,enabled:true,running:true,samsungHome:false,busy:false,fixTizenTube:true,noMotion:false,nameLabels:true,autorunSwitchedOff:true,customHomeDisabled:false,openAtPowerOn:null,parkAtStandby:null,powerOnLast:null,homeHelper:null,lastWake:null,mode:'vetro',customApp:true,volumeBar:true,numberPad:false,cardCount:2,homePictureClears:null,homePictureAgoSeconds:null,appStore:null,events:['command VolDown','volume: the level cannot be read','command Pad','pad: elm_win_add failed','pad: sending 12-1 rc=0','outputs: speaker selection 1, 1 rows, read in 4 ms','fifo: System.IO.IOException: broken'],bootTimeline:null,openings:[]},'launcher: states and counts only, and the key lines of its log in fixed shapes (no device addresses, no paths) (the custom app id is reduced to a yes/no)');
 { // Where the Home row came from, and which Home stores the TV has (Tizen 10 keeps the row in mainhub's database): words and yes/no only.
  const l=report.projectors.launcher({apps:{count:5,rowFrom:'media',homeStores:{csfsCache:false,mediaCache:true,mainhub:true,mainhubCache:true,mainhubDb:true,path:'/opt/x'}}});
  assert.equal(l.rowFrom,'media');
@@ -78,7 +82,7 @@ const probeStore=require('../service/probe');
  assert(ra.last[0].agoSeconds>=119&&ra.last[0].agoSeconds<=121);
  assert.deepEqual(d.sections.performance.data,{on:true,keepOpen:2,closed:3,legacyParts:1,idleMinutes:15},'Extra performance mode: counts only');
  assert.ok(!JSON.stringify(d.sections.performance).includes('com.') && !JSON.stringify(d.sections.performance).includes('Private label'),'no app ids or labels');
- assert.deepEqual(d.sections.quickWins.data,{firmware:{status:'on',running:null,chosen:null,units:17,masked:17,searchDays:null,guard:true,standalone:false,standaloneOtn:false,dnsBlocked:null},multiscreen:{status:'off',running:true,chosen:null},ambient:{status:'partial',running:true,chosen:true},telemetry:{status:null,running:null,chosen:null},airplay:{status:null,running:null,chosen:null},keyguides:{status:null,running:null,chosen:null},tvstoreboot:{status:null,running:null,chosen:null}});
+ assert.deepEqual(d.sections.quickWins.data,{firmware:{status:'on',running:null,chosen:null,units:17,masked:17,searchDays:null,guard:true,standalone:false,standaloneOtn:false,dnsBlocked:null},quickboot:{status:null,running:null,chosen:null},multiscreen:{status:'off',running:true,chosen:null},ambient:{status:'partial',running:true,chosen:true},telemetry:{status:null,running:null,chosen:null},airplay:{status:null,running:null,chosen:null},keyguides:{status:null,running:null,chosen:null},tvstoreboot:{status:null,running:null,chosen:null}});
  assert.deepEqual(d.sections.factoryTest.data,{present:true,value:1,type:'Int32',active:true},'#135: the Aging key, read only');
  assert.equal(d.sections.probe.data.supportedKeys.keys[0],'VolumeUp');
  assert.equal(d.sections.network.data.services[0].customDnsConfigured,true);
@@ -114,6 +118,11 @@ const probeStore=require('../service/probe');
     const lines = (tuner.events || []).map(e => e.line);
     assert.ok(lines.includes('live: the TV is on 4965 (TV Plus)') && lines.includes('input: source type -1 -> 0 (TV)'), 'live and source lines kept');
     assert.ok(!lines.some(l => l.indexOf("'") >= 0), 'a line with a quote is dropped');
+    // The guide's reads: the TV Plus count on the list line, empty and failed reads with their count, an exception by its type only.
+    const guide = report.projectors.tuner({installed: true, tunerLog: '+10ms tvs: list r=1 n=205 ms=105 tvplus=205\n+20ms schedule: empty reply (1 so far)\n'
+        + '+21ms schedule: the TV service gave no schedule (100 so far)\n+22ms schedule: TargetInvocationException: /opt/usr/x failed (1 so far)\n+23ms schedule: Rai 1 "Tg1"\n'});
+    assert.deepStrictEqual((guide.events || []).map(e => e.line), ['tvs: list r=1 n=205 ms=105 tvplus=205', 'schedule: empty reply (1 so far)',
+        'schedule: the TV service gave no schedule (100 so far)', 'schedule: TargetInvocationException']);
     // Days since Samsung's last update search: a number from a YYYY-MM-DD date, never the date; nothing for a bad or future date.
     const now = Date.UTC(2026, 10, 24, 12);
     assert.equal(report.searchDays('2026-08-28', now), 88);
