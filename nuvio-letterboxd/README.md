@@ -24,7 +24,7 @@ Nuvio ──(ingebouwde Trakt-scrobble)──▶ Trakt ──(deze addon, elke 1
 ## Installatie
 
 1. **Trakt in Nuvio aanzetten.** Log in Nuvio bij de instellingen in op Trakt (onder Integraties of Trakt, afhankelijk van je versie) en laat scrobbelen aanstaan.
-2. **Trakt-app aanmaken.** Ga naar <https://trakt.tv/oauth/applications/new>. Geef de app een naam, vul bij Redirect URI `urn:ietf:wg:oauth:2.0:oob` in en sla op. Noteer de *Client ID* en het *Client Secret*.
+2. **Trakt-app aanmaken.** Maak een app aan op <https://developer.trakt.tv> (My Apps). Noteer de *Client ID*. Toont Trakt geen *Client Secret* ("This app signs users in with PKCE"), laat `clientSecret` dan leeg. Zet bij de app-instellingen (Settings) als Redirect URI `urn:ietf:wg:oauth:2.0:oob`, als dat kan.
 3. **Configureren:**
    ```sh
    cd nuvio-letterboxd
@@ -35,7 +35,7 @@ Nuvio ──(ingebouwde Trakt-scrobble)──▶ Trakt ──(deze addon, elke 1
    ```sh
    npm run setup
    ```
-   Je krijgt een code die je op trakt.tv/activate invult. Daarna test de setup de Letterboxd-login.
+   Je krijgt een code die je op trakt.tv/activate invult. Weigert Trakt dat zonder Client Secret, dan krijg je vanzelf een link: open die, keur goed en plak de code die Trakt toont terug in de terminal. Met `node setup.js --pkce` sla je de eerste methode over. Daarna test de setup de Letterboxd-login.
 5. **Starten:**
    ```sh
    npm start

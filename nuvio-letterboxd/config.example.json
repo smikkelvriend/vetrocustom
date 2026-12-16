@@ -1,7 +1,8 @@
 {
   "trakt": {
     "clientId": "",
-    "clientSecret": ""
+    "clientSecret": "",
+    "redirectUri": "urn:ietf:wg:oauth:2.0:oob"
   },
   "letterboxd": {
     "username": "",

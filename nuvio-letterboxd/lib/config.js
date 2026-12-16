@@ -17,7 +17,6 @@ export function loadConfig() {
   cfg.dataDir = process.env.DATA_DIR || path.join(root, 'data');
   for (const [k, v] of Object.entries({
     'trakt.clientId': cfg.trakt?.clientId,
-    'trakt.clientSecret': cfg.trakt?.clientSecret,
     'letterboxd.username': cfg.letterboxd?.username,
     'letterboxd.password': cfg.letterboxd?.password,
   })) {

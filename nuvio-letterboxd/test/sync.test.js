@@ -143,3 +143,24 @@ test('addon-server: manifest en catalogus', async () => {
   assert.match(await get('/'), /The Matrix/);
   server.close();
 });
+
+test('PKCE: challenge en code-inwisseling zonder secret', async () => {
+  const crypto = await import('node:crypto');
+  const store = new Store(tmp());
+  const t = new Trakt({ clientId: 'cid' }, store);
+  const { url, verifier } = t.pkceStart();
+  const u = new URL(url);
+  assert.equal(u.searchParams.get('code_challenge'),
+    crypto.createHash('sha256').update(verifier).digest('base64url'));
+  assert.equal(u.searchParams.get('redirect_uri'), 'urn:ietf:wg:oauth:2.0:oob');
+  let body;
+  globalThis.fetch = async (_url, o) => {
+    body = JSON.parse(o.body);
+    return reply(200, { access_token: 'A', refresh_token: 'R', expires_in: 86400, created_at: 1 });
+  };
+  await t.pkceFinish(' abc ', verifier);
+  assert.equal(body.code, 'abc');
+  assert.equal(body.code_verifier, verifier);
+  assert.equal('client_secret' in body, false);
+  assert.equal(store.data.trakt.access_token, 'A');
+});
