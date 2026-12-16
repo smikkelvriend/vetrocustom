@@ -9,6 +9,7 @@
     "password": "",
     "authenticationCode": ""
   },
+  "mode": "direct",
   "timezone": "Europe/Amsterdam",
   "intervalMinutes": 10,
   "port": 7000,

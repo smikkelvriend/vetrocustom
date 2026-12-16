@@ -45,10 +45,27 @@ Nuvio ──(ingebouwde Trakt-scrobble)──▶ Trakt ──(deze addon, elke 1
 
 Laat de addon blijvend draaien, bijvoorbeeld met `pm2 start index.js --name letterboxd-sync` of een systemd-service.
 
+## CSV-modus (als Letterboxd de addon blokkeert)
+
+Letterboxd zit achter Cloudflare, en dat kan het inloggen door de addon weigeren, ook vanaf je eigen internetverbinding. Zet dan in `config.json`:
+
+```json
+"mode": "csv",
+```
+
+Herstart de addon. Elke film die je kijkt komt dan op de statuspagina (`http://<ip>:7000/`) te staan. Zo zet je ze in Letterboxd:
+
+1. Tik op **Download letterboxd-import.csv**.
+2. Open **letterboxd.com/import**, kies het bestand en importeer het. Dit lukt op je telefoon, eventueel met de desktopweergave van je browser. Letterboxd toont eerst een voorbeeld.
+3. Tik terug op de statuspagina op **Ik heb ze geïmporteerd**. Die films komen dan niet nog eens in een volgend bestand.
+
+In deze modus zijn je Letterboxd-gebruikersnaam en -wachtwoord niet nodig.
+
 ## Instellingen (`config.json`)
 
 | Sleutel | Betekenis |
 |---|---|
+| `mode` | `direct` logt automatisch, `csv` zet films klaar voor import (zie hierboven) |
 | `timezone` | Tijdzone voor de kijkdatum (standaard `Europe/Amsterdam`) |
 | `intervalMinutes` | Hoe vaak Trakt wordt gecontroleerd (standaard 10) |
 | `port` | Poort van de addon (standaard 7000) |
@@ -65,6 +82,6 @@ Andere opdrachten:
 
 ## Problemen
 
-- **"Cloudflare blokkeert dit verzoek"**: de computer staat niet thuis, of gebruikt een VPN.
+- **"Cloudflare blokkeert dit verzoek"**: Letterboxd laat de addon niet inloggen. Gebruik de CSV-modus.
 - **Film staat niet in Letterboxd**: kijk op de statuspagina onder *Mislukt*. De addon probeert het tot 5 keer, één keer per ronde.
 - **Niets gelogd**: kijk op trakt.tv of de film in je geschiedenis staat. Zo niet, dan heeft Nuvio niet gescrobbeld: controleer stap 1 en kijk de film tot het einde.

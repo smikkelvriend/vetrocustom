@@ -40,14 +40,23 @@ if (!store.data.trakt || process.argv.includes('--relogin')) {
   console.log('Trakt is al gekoppeld (gebruik --relogin om opnieuw te koppelen).');
 }
 
-console.log('Letterboxd-login testen…');
-const lb = new Letterboxd(cfg.letterboxd);
-await lb.login();
-console.log(`Ingelogd op Letterboxd als ${cfg.letterboxd.username}.`);
-
 if (!store.data.startedAt || process.argv.includes('--reset-start')) {
   store.data.startedAt = new Date().toISOString();
   store.save();
 }
-console.log(`\nKlaar. Films die je vanaf ${store.data.startedAt} kijkt worden gelogd.`);
+
+if (cfg.mode === 'csv') {
+  console.log('\nCSV-modus: films komen klaar te staan op de statuspagina om in Letterboxd te importeren.');
+} else {
+  console.log('Letterboxd-login testen…');
+  try {
+    await new Letterboxd(cfg.letterboxd).login();
+    console.log(`Ingelogd op Letterboxd als ${cfg.letterboxd.username}.`);
+  } catch (e) {
+    console.log(`\nLetterboxd-login mislukt: ${e.message}`);
+    console.log('Gebruik dan de CSV-modus: zet  "mode": "csv"  in config.json (zie README).');
+    process.exitCode = 1;
+  }
+}
+console.log(`\nFilms die je vanaf ${store.data.startedAt} kijkt worden meegenomen.`);
 console.log('Start de addon met:  npm start');

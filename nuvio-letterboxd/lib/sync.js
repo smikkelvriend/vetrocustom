@@ -39,7 +39,7 @@ export async function syncOnce({ cfg, store, trakt, letterboxd, log = console.lo
     const label = `${m.title} (${m.year}) op ${date}`;
 
     // Dezelfde film op dezelfde dag twee keer in Trakt (bv. scrobble + handmatig): één keer loggen.
-    if (done.some((d) => d.tmdb === entry.tmdb && d.date === date && d.status === 'logged')) {
+    if (done.some((d) => d.tmdb === entry.tmdb && d.date === date && d.status !== 'duplicate' && d.status !== 'skipped')) {
       store.data.synced[key] = { ...entry, status: 'duplicate' };
       store.save();
       continue;
@@ -48,6 +48,15 @@ export async function syncOnce({ cfg, store, trakt, letterboxd, log = console.lo
       store.data.synced[key] = { ...entry, status: 'skipped', reason: 'geen TMDb-id' };
       store.save();
       log(`Overgeslagen (geen TMDb-id): ${label}`);
+      continue;
+    }
+    if (cfg.mode === 'csv') {
+      const result = { ...entry, status: 'pending' };
+      store.data.synced[key] = result;
+      done.push(result);
+      store.save();
+      logged++;
+      log(`Klaar voor CSV-import: ${label}`);
       continue;
     }
     if (cfg.dryRun) {
@@ -73,4 +82,15 @@ export async function syncOnce({ cfg, store, trakt, letterboxd, log = console.lo
     }
   }
   return { checked: history.length, logged };
+}
+
+// Letterboxd-importformaat: https://letterboxd.com/about/importing-data/
+export function toLetterboxdCsv(entries, tags = []) {
+  const cell = (v) => {
+    const s = String(v ?? '');
+    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const rows = [['tmdbID', 'imdbID', 'Title', 'Year', 'WatchedDate', 'Tags']];
+  for (const e of entries) rows.push([e.tmdb, e.imdb, e.title, e.year, e.date, tags.join(', ')]);
+  return rows.map((r) => r.map(cell).join(',')).join('\n') + '\n';
 }

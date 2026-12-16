@@ -164,3 +164,38 @@ test('PKCE: challenge en code-inwisseling zonder secret', async () => {
   assert.equal('client_secret' in body, false);
   assert.equal(store.data.trakt.access_token, 'A');
 });
+
+test('CSV-modus: klaarzetten, downloaden, als geïmporteerd markeren', async () => {
+  const { ctx, calls, store } = setup(
+    [matrix(1, '2026-12-16T21:00:00Z'), { ...matrix(2, '2026-12-17T20:00:00Z'), movie: { title: 'Say "hi", world', year: 2020, ids: { tmdb: 5, imdb: 'tt5' } } }],
+    { mode: 'csv', tags: ['nuvio'] }
+  );
+  const r = await syncOnce(ctx);
+  assert.equal(r.logged, 2);
+  assert.equal(calls.filter((c) => c.url.host === 'letterboxd.com').length, 0);
+  assert.equal(store.pending().length, 2);
+
+  const server = createServer({ cfg: ctx.cfg, store, status: {} }).listen(0);
+  await new Promise((r) => server.once('listening', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const { request } = await import('node:http');
+  const call = (p, method = 'GET', body) =>
+    new Promise((resolve) => {
+      const rq = request(base + p, { method, headers: body ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {} }, (res) => {
+        let b = '';
+        res.on('data', (d) => (b += d));
+        res.on('end', () => resolve({ status: res.statusCode, body: b }));
+      });
+      rq.end(body);
+    });
+  const csv = (await call('/letterboxd-import.csv')).body;
+  assert.equal(csv, 'tmdbID,imdbID,Title,Year,WatchedDate,Tags\n603,tt0133093,The Matrix,1999,2026-12-16,nuvio\n5,tt5,"Say ""hi"", world",2020,2026-12-17,nuvio\n');
+  assert.match((await call('/')).body, /Ik heb ze geïmporteerd/);
+  const post = await call('/mark-imported', 'POST', 'id=1&id=2');
+  assert.equal(post.status, 303);
+  assert.equal(store.pending().length, 0);
+  assert.equal(store.logged().length, 2);
+  // Volgende ronde zet niets opnieuw klaar.
+  assert.equal((await syncOnce(ctx)).logged, 0);
+  server.close();
+});

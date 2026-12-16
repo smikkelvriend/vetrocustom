@@ -19,11 +19,18 @@ export class Store {
     fs.renameSync(tmp, this.file);
   }
 
-  // Recent gelogde films, nieuwste eerst.
+  // Films die in Letterboxd staan of klaarstaan voor de CSV, nieuwste eerst.
   logged(limit = 100) {
     return Object.values(this.data.synced)
-      .filter((e) => e.status === 'logged')
+      .filter((e) => ['logged', 'pending', 'exported'].includes(e.status))
       .sort((a, b) => (b.watchedAt || '').localeCompare(a.watchedAt || ''))
       .slice(0, limit);
+  }
+
+  // Nog niet geïmporteerd (CSV-modus), oudste eerst.
+  pending() {
+    return Object.values(this.data.synced)
+      .filter((e) => e.status === 'pending')
+      .sort((a, b) => a.watchedAt.localeCompare(b.watchedAt));
   }
 }
