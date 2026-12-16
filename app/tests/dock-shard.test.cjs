@@ -27,9 +27,10 @@ function fixture(shards, extra) {
         if (/^app_launcher -k /.test(cmd)) return {exit_code: 0, stdout: ''};
         if (cmd.startsWith('p=; [ -r ')) return {exit_code: 0, stdout: 'dock=' + (tv.running ? tv.pid : '') + '\n'};
         const script = /^echo \S+ \| base64 -d \| sh$/.test(cmd) ? Buffer.from(cmd.split(' ')[1], 'base64').toString() : cmd;   // the running check goes unwrapped
+        // The app list read first: that one script asks the TV for its Home row, its app registry and (for the TV Plus tile) a few vconf values.
+        if (script.includes('.appLayerCache')) return {exit_code: 0, stdout: HOME_DATA};
         if (script.includes('vconftool get')) return {exit_code: 0, stdout: 'x, value = 0 (Int32)\n'};
         if (script.includes('vconftool set')) return {exit_code: 0, stdout: ''};
-        if (script.includes('.appLayerCache')) return {exit_code: 0, stdout: HOME_DATA};
         if (script.includes('setsid nohup')) { tv.refreshes++; tv.running = true; return {exit_code: 0, stdout: 'started\n'}; }
         if (script.includes('kill -9') && !script.includes('echo "dock=')) { tv.running = false; return {exit_code: 0, stdout: ''}; }
         if (script.includes('echo "dock=')) return {exit_code: 0, stdout: (tv.running ? 'dock=' + tv.pid : 'dock=') + '\nhome=0\nlog:\n\n'};
@@ -211,6 +212,23 @@ function fakeShards(opts) {
     assert.equal(reloaded, 1, 'successful retry tells launcher to reload');
     assert.equal(rf.dock.refreshPending, false, 'refreshPending clears after retry succeeds');
     assert.equal(rf.dock.refreshRetries, 0, 'retry counter resets after success');
+
+    // 9b. #250 (swiezaczek): the later rebuild runs inside the supervision round, so no other launcher change (a relist, a
+    // setting, a Shard rebuild) writes the same lists while it does.
+    const sv = fixture(null);
+    await sv.dock.enable();
+    let release = null, writes = 0;
+    sv.dock.writeCatalog = () => { writes++; return new Promise(r => { release = r; }); };
+    sv.dock.tellReload = () => Promise.resolve();
+    sv.dock.refreshPending = true;
+    const round = sv.dock.supervise(true);
+    await nextTick(30);
+    assert.equal(writes, 1, 'the later rebuild started');
+    assert.equal(sv.dock.busy, true, 'the round holds the launcher until the lists are written');
+    assert.deepEqual(await sv.dock.relist(), {queued: true}, 'a relist in the meantime waits for it');
+    release();
+    assert.equal(await round, 'running');
+    assert.equal(sv.dock.busy, false);
 
     // 10. dllStamp() SHA-1 auto-restart: a .wgt reinstall with the same version string but updated tvlauncher-dotnet.dll restarts the running launcher once
     const sf = fixture(null, {build: '0.7.1'});

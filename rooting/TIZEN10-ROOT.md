@@ -80,7 +80,9 @@ Backend `vddebugmenu`, service running on the TV (`rooting/service/vddebugmenu.j
      twice, then the task line, then `99`×3). This exists because on firmware 1740 (#397) the top menu eats a
      line of the one-shot batch, echoes the last `99`, exits, and waits again for `20089999` until the 60 s
      timeout. A step that never sees its prompt fails fast with **`vddebugDesync`** and names the step
-     (`err.step`), instead of a blind `vddebugTimeout`.
+     (`err.step`), instead of a blind `vddebugTimeout`. When a paced attempt fails with a `vddebug*` error or
+     does not connect, the next attempt uses `generic` once; `/status` and the report say which profile ran
+     (`vdProfile`).
    On 2104.0 (S95H, `T-RSMFDEUC-0100-2104.0`) sending each answer as its own write fails: after the menu choice
    `1`, the task-name prompt reads the rest of the current input and answers `Invalid input` before the task line
    arrives. Keep the whole sequence in one write (what `generic` does), or at least each choice together with its
@@ -103,10 +105,12 @@ bypass after the kill.
 
 `platform.js` keeps a bounded `bootstrapLog` (80 entries, 1200 chars each) and a `bootstrap` object
 (`step`, `status`, `detail`, `at`). Steps: `service`, `preparation`, `host-bootstrap`, `local-sdb`,
-`preflight` (`bypassed`), `vddebugmenu` (`dispatching`), `agent-listener`, `agent-authentication`.
+`preflight` (`bypassed`), `vddebugmenu` (`dispatching`, `refused`), `agent-listener`, `agent-authentication`.
 `rooting.failure` stays one of the fixed transport/preflight codes used by 0.7.0
 (`sdb-handshake`, `launch-command`, `preparation`, `agent-authentication`, …); the vddebugmenu module adds
-`vddebugTimeout`, `vddebugClosed`, `vddebugStreamError` and (paced only) `vddebugDesync`. The `bootstrapLog`
+`vddebugTimeout`, `vddebugClosed`, `vddebugStreamError`, (paced only) `vddebugDesync`, and `vddebugTaskRefused`: the
+menu answered "Invalid Task Name (contains forbidden characters)" (firmware 1722.x and 1740.x check the task name), so
+the route is marked unusable (`unsupported`, phase `unsupported`) and not retried until the service starts again. The `bootstrapLog`
 line `vddebug-step` events carry the step `label`, and `vddebug-diagnosis` records `paced` plus the marker
 flags, so a report says where the menu stopped. Nothing here contains raw output, addresses or tokens;
 the diagnostic export keeps the allowlist from `app/docs/DIAGNOSTIC-EXPORT.md`.

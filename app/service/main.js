@@ -20,12 +20,13 @@ var buildInfo = require('./build-info.js');
 var apps = require('./apps.js');
 var probe = require('./probe.js');
 var remap = require('./remap.js');
+var remapGestures = require('./remap-gestures.js');
 var dockCatalog = require('./dock-catalog.js');
 var hbbtvLink = dockCatalog.hbbtvLink;
 var settings = require('./settings.js');
 var TVSettings = require('./tv-settings.js').Store;
 var AppRegistry = require('./app-registry.js');
-var PhysicalInput = require('./physical-input.js').Bridge;
+var physicalInput = require('./physical-input.js'), PhysicalInput = physicalInput.Bridge;
 // The dashboard page is the largest file of the service: it is loaded when a browser first asks for it, not at every start.
 function renderDashboard() { return require('./dashboard.js')(); }
 var SystemMonitor = require('./system-monitor.js').Monitor;
@@ -47,6 +48,7 @@ var LEGACY_INPUT_ACTION_RE = /^(?:KEY_TV|KEY_HDMI[1-4]|KEY_DISPLAYPORT)$/;
 var WHITESPACE_CHAR_RE = /\s/g;
 var FORMAT_QUERY_RE = /(?:^|&)format=(hosts|domains)(?:&|$)/;
 var KEY_CAPABILITY_RE = /[1-9a-f]/i;
+var RC_EMPTY_RE = /^NAME=rc-empty$/m;
 var PLUGIN_SESSION_API_RE = /^\/plugins\/[^\/]+\/s\/[0-9a-f]{32}\/api(?:\/|$)/;
 var COMPONENTS_QUERY_RE = /(?:\?|&)components=1(?:&|$)/;
 var MENU_ID_QUERY_RE = /[?&]id=([^&]+)/;
@@ -65,7 +67,10 @@ var dockModule = require('./dock.js');
 // What tells one build of Vetro from another: the launcher and the tuner run in units of their own and outlive the service,
 // so each remembers which build started it.
 var nativeBuild = buildInfo.version + (buildInfo.sourceRevision ? '+' + buildInfo.sourceRevision : '');
-var dock = new dockModule.Dock({execute: agentExecute, build: nativeBuild, port: function () { return PORT; },
+// The icon library (github.com/andrearicci93/vetro-icons): the dashboard reads its index.json and PNGs in the browser and hands a chosen one
+// to the TV as an upload (api/picture), so the TV never fetches it. VETRO_ICON_LIBRARY points it elsewhere (the preview: a local copy).
+var ICON_LIBRARY = process.env.VETRO_ICON_LIBRARY || 'https://raw.githubusercontent.com/andrearicci93/vetro-icons/main/';
+var dock = new dockModule.Dock({execute: agentExecute, build: nativeBuild, port: function () { return PORT; }, iconLibrary: ICON_LIBRARY,
     // Vol/123 switched, or the launcher mode changed: the bridge restarts with the new key list, and Vetro UI turns the
     // remote interception on (or back off, if it had turned it on itself) when its keys need it.
     onVolumeChange: function () { stopInput('keys'); return vetroUiInput(); },
@@ -80,7 +85,7 @@ var dock = new dockModule.Dock({execute: agentExecute, build: nativeBuild, port:
             return AppRegistry.one(agentExecute, appId).then(function (row) { return dockModule.customAppCheck(row ? [row] : [], appId, false); });
         }
         return inventory(!!fresh).then(function (d) {
-            if (d.registryError) throw new Error('App registry unavailable');
+            if (d.registryError) throw new Error('The TV\u2019s app list could not be read');
             return dockModule.customAppCheck(d.apps, appId, !!fresh);
         });
     }});
@@ -325,15 +330,19 @@ function serveDashboard(req, res) {
 // {file} says what loading it would change on this TV, as the requests the dashboard then makes itself, one at a time.
 // Reads only: files Vetro keeps, and with the root agent the Quick settings states, domain blocking, MultiScreen and HbbTV.
 var settingsBackup = require('./settings-backup.js');
-function settingsNow(forPlan) {
+// What Vetro's own files say (no root reads): the Settings file starts from it, and the diagnostic report's `choices` section is it.
+function settingsSource() {
     function safe(fn) { try { return fn(); } catch (e) { return null; } }
     var root = safe(function () { return platform.status().agent.connected === true; }) === true;
-    var src = {appVersion: buildInfo.version, now: new Date().toISOString(), root: root,
+    return {appVersion: buildInfo.version, now: new Date().toISOString(), root: root,
         dock: safe(function () { return dock.readState(); }), tuner: safe(function () { return tuner.readState(); }),
         rules: remapStore.rules, wins: safe(function () { return wins.load(); }), keyGuides: safe(function () { return keyGuides.chosen(); }),
         perf: safe(function () { return perfMode.load(); }), keepRemoved: safe(function () { return keepRemoved.state().enabled; }),
         mqtt: safe(function () { var m = require('./mqtt-bridge.js'); return m.publicConfig(m.readConfig()); }),
         shards: safe(function () { return {developer: plugins._readState().developer === true, list: plugins.list()}; })};
+}
+function settingsNow(forPlan) {
+    var src = settingsSource(), root = src.root;
     var quick = {}, hbbtvValue = null;
     var reads = !root ? Promise.resolve() : inventory(false).then(function (inv) {
         return quickSettings.readMarkers(agentExecute).then(function (markers) {
@@ -367,6 +376,8 @@ function downloadDiagnostics(res, withComponents) {
     diagnosticComponents = withComponents;
     if (!diagnosticPending) diagnosticPending = require('./diagnostic-report.js').collect({
         platform: function () { return Object.assign({}, platform.status(), {serviceMetadata: serviceMetadataState}); },
+        // The user's choices as the Settings file would save them, from Vetro's own files only (Quick settings and DNS are in their own sections).
+        choices: function () { return settingsBackup.build(settingsSource()).sections; },
         // The widget's probe wins. The service adds the firmware and Tizen version it reads itself; that read starts at once
         // (a few milliseconds, ahead of the slow ones) and gives up after 8 s, so it can only add to the probe.
         device: function () {
@@ -395,47 +406,72 @@ function downloadDiagnostics(res, withComponents) {
                     // The Home stores are asked whether or not the launcher is on (a launcher that is off has loaded no catalog): where Samsung
                     // Home's row could come from, not what the dock used.
                     var stores = dockCatalog.parse(parts[2] || '').homeStores;
-                    return Object.assign({}, d, {error: null, hasError: !!d.error, keyLog: parts[0] || '', openLog: parts[1] || '', apps: Object.assign({}, d.apps, {rowFrom: dockCatalog.rowFromStores(stores), homeStores: stores})}); }); }); }),
+                    return Object.assign({}, d, {error: null, hasError: !!d.error, keyLog: parts[0] || '', openLog: parts[1] || '', inputSwitch: inputSources.lastSelection(), apps: Object.assign({}, d.apps, {rowFrom: dockCatalog.rowFromStores(stores), homeStores: stores})}); }); }); }),
         // tunerLog: the tuner's start and its talk with Samsung's TV client (EFL start, which client was loaded, the first reads, a stall, an
-        // exception, its window), then its last show / hide / takeover lines; the report keeps fixed shapes only and cuts the channel name
+        // exception, its window), then its last show / hide / takeover lines and, since 0.7.6, its last teletext, subtitle, TV Plus and focus lines; the report keeps fixed shapes only and cuts the channel name
         // off the first read. tunerThreads: each thread of the running tuner as name|state|kernel wait (and the kernel stack's function
         // names for a thread stuck in D): which thread stops, and where, when the start stalls (S95B, 2022).
         tuner: later(function () { return tuner.status().then(function (d) {
             var log = tunerModule.LOG_FILE, pid = tunerModule.PID_FILE;
             return agentExecute('echo ' + Buffer.from("grep -E '^\\+[0-9]+ms (elm_init |tvs: |tvs worker: |start |window up |elm_win_add |pipe failed)' " + log + " | head -n 30; " +
-                "grep -E '^\\+[0-9]+ms (shown$|hidden$|not shown|takeover: |resume: |live: |input: source type |programme try [0-9]: none$)' " + log + " | tail -n 12; echo ---; " +
+                "grep -E '^\\+[0-9]+ms (shown$|hidden$|not shown|takeover: |resume: |live: |input: source type |programme try [0-9]: none$|teletext: |subtitles: |tvplus: |focus: )' " + log + " | tail -n 20; echo ---; " +
                 "p=$(cat " + pid + " 2>/dev/null); [ -n \"$p\" ] && for t in /proc/$p/task/*; do s=$(sed 's/.*) //' $t/stat | cut -d' ' -f1); k=''; " +
                 "[ \"$s\" = D ] && k=$(sed 's/.*] //' $t/stack 2>/dev/null | cut -d+ -f1 | head -n 8 | tr '\\n' ' '); echo \"$(cat $t/comm)|$s|$(cat $t/wchan 2>/dev/null)|$k\"; done; true").toString('base64') + ' | base64 -d | sh', 5000)
                 .then(function (r) { return r && r.stdout || ''; }, function () { return ''; })
                 .then(function (out) { var parts = diagnosticParts(out); return Object.assign({}, d, {error: null, hasError: !!d.error, tunerLog: parts[0] || '', tunerThreads: parts[1] || ''}); }); }); }),
         input: later(function () {
-            var pref = inputPreference(), snap = inputSnapshot(), keys = keyFlags(), helperLog = '', prevHelperLog = '', subtype = '', remoconNode = '', now = Date.now();
+            var pref = inputPreference(), snap = inputSnapshot(), keys = keyFlags(), helperLog = '', prevHelperLog = '', subtype = '', remoconNode = '', remoconPhys = '', remoconCopy = '', now = Date.now();
             // What the restore loop is waiting on, read before the commands below: paused by the Remapper, the service's input stopped, a
             // start in progress, a pause after a fault or failed tries, no key to hold.
             var loop = {paused: inputPaused, lifecycle: inputLifecycleActive, restoring: inputRestoring, faultPauseSeconds: Math.max(0, Math.ceil((inputFaultUntil - now) / 1000)),
                 retryWaitSeconds: Math.max(0, Math.ceil((inputRetryAt - now) / 1000)), retryFailures: inputFailures, tokenCount: inputTokens().length, mode: snap.policy && snap.policy.mode};
             var history = inputHistory.map(function (e) { return {secondsAgo: Math.round((now - e.at) / 1000), kind: e.kind, why: e.why}; });
-            // The helper's own last words (it writes them to /tmp/vetro-input.log, root only): why it could not hold the remote. The helper
-            // before it (vetro-input.prev.log) says why that one ended.
-            // remoconSubtype: whether the helper's copy of the remote was made a Remocon (its "remocon subtype: ..." line).
-            // The Remocon lines are read apart (the previous helper's log first, so the current helper's line wins) and kept out of the last
+            // The helpers' own last words (each writes them to /tmp/vetro-input-eventN.log, root only): why one could not hold its remote.
+            // The helper before it on that node (.prev.log) says why that one ended. Only the six newest logs are read: a Bluetooth remote
+            // that comes back gets a new node, and the old node's log stays in /tmp until the TV restarts. ls -tr | tail puts the oldest of
+            // them first, so the newest helper's line comes last and wins (helperError and the Remocon lines both take the last one).
+            // GNU ls on 6.0 to 10. grep reads /dev/null, not the pipe, when no log is there.
+            // remoconSubtype: whether the helper's copy of the remote was made a Remocon (its "remocon subtype: ..." line). remoconPhys and
+            // remoconCopy: whether the copy got the Phys that marks it as Vetro's, and if not whether it was marked by a file (#417).
+            // The Remocon lines are read apart (the previous helpers' logs first, so a current helper's line wins) and kept out of the last
             // words, where they would push out an exception logged before them.
-            return agentExecute('grep -v "^remocon " /tmp/vetro-input.log 2>/dev/null | tail -n 2; echo ---; grep -v "^remocon " /tmp/vetro-input.prev.log 2>/dev/null | tail -n 2; echo ---; ' +
-                'grep -h "remocon subtype: " /tmp/vetro-input.prev.log /tmp/vetro-input.log 2>/dev/null | tail -n 1; echo ---; grep -h "remocon node: " /tmp/vetro-input.prev.log /tmp/vetro-input.log 2>/dev/null | tail -n 1', 5000).then(function (r) {
-                var parts = diagnosticParts(r && r.stdout); helperLog = parts[0] || ''; prevHelperLog = parts[1] || ''; subtype = parts[2] || ''; remoconNode = parts[3] || ''; }, function () {}).then(function () {
+            function newest(glob) { return '$(ls -tr ' + glob + ' 2>/dev/null | tail -n 6)'; }
+            function lastWords(glob) { return 'for f in ' + newest(glob) + '; do grep -v "^remocon " "$f" 2>/dev/null | tail -n 2; done; echo ---; '; }
+            function remocon(word) { return 'grep -h "remocon ' + word + ': " ' + newest(physicalInput.HELPER_PREV_LOGS) + ' ' + newest(physicalInput.HELPER_LOGS) + ' </dev/null 2>/dev/null | tail -n 1'; }
+            return agentExecute(lastWords(physicalInput.HELPER_LOGS) + lastWords(physicalInput.HELPER_PREV_LOGS) + remocon('subtype') + '; echo ---; ' + remocon('node') + '; echo ---; ' +
+                remocon('phys') + '; echo ---; ' + remocon('copy'), 5000).then(function (r) {
+                var parts = diagnosticParts(r && r.stdout); helperLog = parts[0] || ''; prevHelperLog = parts[1] || ''; subtype = parts[2] || ''; remoconNode = parts[3] || ''; remoconPhys = parts[4] || ''; remoconCopy = parts[5] || ''; }, function () {}).then(function () {
                 return physical.inventory();
             }).then(function (all) {
-                var named = pref.device ? all.filter(function (d) { return d.name === pref.device; }) : null;
+                // 'all' (every remote intercepted) has no one saved remote to look up, so the same-name counts stay null.
+                var named = pref.device && !holdsEvery(pref) ? all.filter(function (d) { return d.name === pref.device; }) : null;
                 // Which of the same-name nodes advertise keys (what restoreInput chooses among), and whether the node saved with the choice is
                 // still one of them: a remote whose nodes were renumbered after a reboot, with several keyed ones, cannot be picked again.
-                var keyed = named ? named.filter(function (d) { try { return d.selectable && KEY_CAPABILITY_RE.test(require('fs').readFileSync('/sys/class/input/' + d.node.split('/').pop() + '/device/capabilities/key', 'utf8')); } catch (e) { return false; } }) : null;
-                return {enabled: pref.enabled === true, auto: pref.auto === true, connected: !!(snap.policy && snap.policy.connected),
+                function keyedNode(d) { try { return d.selectable && KEY_CAPABILITY_RE.test(require('fs').readFileSync('/sys/class/input/' + d.node.split('/').pop() + '/device/capabilities/key', 'utf8')); } catch (e) { return false; } }
+                var keyed = named ? named.filter(keyedNode) : null;
+                // heldNodes: how many input nodes the interception holds (one helper each). heldBus: their kind (bluetooth; the TV's own IR
+                // receiver shows as virtual or host on the Q80A), "mixed" when they are of more than one kind. unheldKeyNodes: the selectable
+                // nodes that report keys and are not held, unheldBluetoothNodes how many of them are Bluetooth, unheldPointerNodes how many
+                // are left to the TV because they move a pointer. Nodes, not remotes: one Bluetooth remote can have two, and the TV's own
+                // receivers count too (an rc-empty receiver is never held). The keys of a node not held reach Samsung as before: Vol shows
+                // Samsung's bar, Guide opens Samsung's guide over Vetro's.
+                var policy = snap.policy || {}, heldNodes = policy.connected ? (policy.nodes || (policy.node ? [policy.node] : [])) : [];
+                var kinds = all.filter(function (d) { return heldNodes.indexOf(d.node) >= 0; }).map(function (d) { return physicalInput.busKind(d.bus); })
+                    .filter(function (k, i, list) { return list.indexOf(k) === i; });
+                var unheld = all.filter(function (d) { return heldNodes.indexOf(d.node) < 0 && keyedNode(d); });
+                return {enabled: pref.enabled === true, auto: pref.auto === true, connected: !!policy.connected, heldNodes: heldNodes.length,
+                    heldBus: kinds.length > 1 ? 'mixed' : kinds[0] || null, unheldKeyNodes: unheld.length, unheldBluetoothNodes: unheld.filter(function (d) { return d.bus === '0005'; }).length,
+                    unheldPointerNodes: unheld.filter(function (d) { return d.pointer; }).length,
                     keyedSameNameCount: keyed ? keyed.length : null, savedNodePresent: named && pref.node ? named.some(function (d) { return d.node === pref.node; }) : null,
                     savedPresent: named ? named.some(function (d) { return d.selectable; }) : null, sameNameCount: named ? named.length : null,
-                    selectableCount: all.filter(function (d) { return d.selectable; }).length, volumeKeys: keys.volume, padKey: keys.pad, problem: !!vetroUiInputProblem, failure: inputError || (snap.error || null), helperLog: helperLog, prevHelperLog: prevHelperLog, remoconSubtype: subtype.trim(), remoconNode: remoconNode.trim(), loop: loop, history: history,
+                    selectableCount: all.filter(function (d) { return d.selectable; }).length, volumeKeys: keys.volume, padKey: keys.pad, problem: !!vetroUiInputProblem, failure: inputError || (snap.error || null), helperLog: helperLog, prevHelperLog: prevHelperLog, remoconSubtype: subtype.trim(), remoconNode: remoconNode.trim(), remoconPhys: remoconPhys.trim(), remoconCopy: remoconCopy.trim(), loop: loop, history: history,
                     recentKeys: (snap.events || []).filter(function (e) { return e && e.action === 'down'; }),
                     screenOffRules: remapStore.rules.filter(function (r) { return r.enabled && r.actions.some(function (a) { return a.type === 'screenoff'; }); }).length,
                     screenGuardRules: remapStore.rules.filter(function (r) { return r.enabled && remap.guardOf(r); }).length,
+                    // Double press and Hold (0.7.6): how many enabled rules of each, and the kind of the last rules the detector ran.
+                    doubleRules: remapStore.rules.filter(function (r) { return r.enabled && r.trigger && r.trigger.type === 'double'; }).length,
+                    holdRules: remapStore.rules.filter(function (r) { return r.enabled && r.trigger && r.trigger.type === 'hold'; }).length,
+                    lastGesture: lastGesture ? {type: lastGesture.type, ageSeconds: Math.round((Date.now() - lastGesture.at) / 1000)} : null,
                     screenGuard: screenGuardRun ? {result: screenGuardRun.result, ageSeconds: Math.round((Date.now() - screenGuardRun.at) / 1000)} : null,
                     screenOff: screenOffRun ? {result: screenOffRun.result, ageSeconds: Math.round((Date.now() - screenOffRun.at) / 1000)} : null,
                     volumeRoute: volumeRoute ? {route: volumeRoute.route, errno: volumeRoute.errno, ageSeconds: Math.round((Date.now() - volumeRoute.at) / 1000)} : null};
@@ -457,7 +493,7 @@ function downloadDiagnostics(res, withComponents) {
                 'front|' + v('memory/appfw/current_fullscreen_appid'), 'homeShown|' + v('memory/avoc/home_shown'),
                 'pictureMode|$(busctl --timeout=3 call org.tizen.tv.avoc /org/tizen/tv/avoc org.tizen.tv.avoc.AvOutputControl GetPictureMode i 1 2>/dev/null)',
                 'speakerSelection|' + v('file/private/sound/feature/SpeakerSelection'),
-                "otnSupport|$(/usr/bin/dotnet '" + tvStateFile + "' --otn-support 2>/dev/null)",
+                "otnSupport|$(DOTNET_EnableDiagnostics=0 COMPlus_EnableDiagnostics=0 /usr/bin/dotnet '" + tvStateFile + "' --otn-support 2>/dev/null)",
                 // Samsung's universal remote (mbr-daemon) driving an optical soundbar by IR (Ghidra, Tizen 9, 2026-11-20): it takes Vol from
                 // volume-app only with the route on optical, an MBR activity whose input is optical and ext_bt_spp_spdif_status != 2. ext_volume is
                 // -1 / -2 once it has sent an IR Vol+ / Vol- since boot. The activity list leaves as base64 and the report keeps only its numbers.
@@ -756,7 +792,7 @@ function handleDebloatAction(req, res) {
         var id=appIds[0],desired=action==='disable',original;
         if(id==='com.samsung.tv.csfs'&&(dock.readState().customApp||desired&&dock.readState().enabled)){debloatBusy=false;return serveJson(res,{ok:false,error:homeLockMessage()},409);}
         if(id===tunerModule.TARGET_APP&&desired&&tuner.readState().enabled){debloatBusy=false;return serveJson(res,{ok:false,error:tunerLockMessage()},409);}
-        inventory(true).then(function(d){var row=d.apps.find(function(a){return a.appId===id;});if(d.registryError)throw Error('App registry unavailable');if(!row){var missing=Error('App not installed');missing.statusCode=409;throw missing;}var capability=ComponentActions.availability(row,d.apps,TOGGLE_IDS).toggle;if(!capability.allowed){var unavailable=Error(capability.reason);unavailable.statusCode=409;throw unavailable;}original=row.disabled;if(original===desired)return {ok:true,verified:true,changed:false,appId:id,disabled:desired};
+        inventory(true).then(function(d){var row=d.apps.find(function(a){return a.appId===id;});if(d.registryError)throw Error('The TV\u2019s app list could not be read');if(!row){var missing=Error('App not installed');missing.statusCode=409;throw missing;}var capability=ComponentActions.availability(row,d.apps,TOGGLE_IDS).toggle;if(!capability.allowed){var unavailable=Error(capability.reason);unavailable.statusCode=409;throw unavailable;}original=row.disabled;if(original===desired)return {ok:true,verified:true,changed:false,appId:id,disabled:desired};
             return agentExecute('pkgcmd '+(desired?'-D':'-A')+' -t app -n '+id+' --global',15000).then(function(r){if(r.exit_code||r.timed_out)throw Error(r.stderr||r.stdout||'App state unchanged');invalidateInventory();return inventory(true);}).then(function(after){var r=after.apps.find(function(a){return a.appId===id;});if(after.registryError||!r||r.disabled!==desired)throw Error('Global flag not confirmed');return {ok:true,verified:true,changed:true,appId:id,disabled:r.disabled,scope:'Global flag confirmed; running processes may remain until the next launch'};}).catch(function(e){return agentExecute('pkgcmd '+(original?'-D':'-A')+' -t app -n '+id+' --global',15000).then(function(r){if(r.exit_code||r.timed_out)throw Error('Restore not confirmed');invalidateInventory();return inventory(true);}).then(function(d){var restored=d.apps.find(function(a){return a.appId===id;});throw Error(e.message+' · '+(restored&&restored.disabled===original&&!d.registryError?'previous flag restored':'restore not confirmed'));},function(){throw Error(e.message+' · restore not confirmed');});});
         }).then(function(d){
             // Remember what Vetro disabled, so that "Restore the TV" switches on those and not what the firmware ships disabled.
@@ -791,13 +827,15 @@ var REMAP_PATH = '/opt/usr/home/owner/share/vetro-remap.json';
 var remapStore = (function () {
     try { return JSON.parse(fs.readFileSync(REMAP_PATH, 'utf8')); } catch (e) { return {}; }
 })();
-// Rules with a condition, and Do nothing rules, are kept under their own keys on disk (remap.js toDisk): an older Vetro must not see them.
-remapStore.rules = remap.fromDisk(remapStore); delete remapStore.guarded; delete remapStore.blocked;
+// Rules with a condition, Do nothing rules, and Double press and Hold rules, are kept under their own keys on disk (remap.js toDisk):
+// an older Vetro must not see them.
+remapStore.rules = remap.fromDisk(remapStore); delete remapStore.guarded; delete remapStore.blocked; delete remapStore.gestures;
 function saveRemap() {
     try {
         var split = remap.toDisk(remapStore.rules), out = Object.assign({}, remapStore, {rules: split.rules});
         if (split.guarded.length) out.guarded = split.guarded;
         if (split.blocked.length) out.blocked = split.blocked;
+        if (split.gestures.length) out.gestures = split.gestures;
         atomicFile.write(fs, REMAP_PATH, JSON.stringify(out)); return true;
     } catch (e) { return false; }
 }
@@ -848,7 +886,7 @@ function inventory(refresh) {
 // Resolves the answer; a refusal or a failure rejects (statusCode 400 for a bad request). The caller holds debloatBusy.
 function componentAction(p) {
         return inventory(true).then(function(d) {
-            if(d.registryError)throw Error('App registry unavailable; no command sent');
+            if(d.registryError)throw Error('The TV\u2019s app list could not be read; nothing was changed');
             var a;
             try { a=ComponentActions.validate(p,d.apps); }
             catch(e) { e.statusCode=400;throw e; }
@@ -1217,11 +1255,15 @@ var keyRouting=require('./key-routing.js');
 // volumeRoute (diagnostics): which way the last Vol / 123 key went to the launcher (its FIFO opened by the service, or written by the root
 // agent once the service was refused), or back to Samsung, with the service's errno for its own open. In memory only.
 var volumeRoute=null;
-var volumeRepeat=volumeKeys.repeater({reinject:function(key){var c=volumeKeys.reinjectCommand(key);return c?agentExecute(c,5000):Promise.resolve();},
+// keyRouteOpts: how a key Vetro takes from the remote goes on; the remote's repeater and the Shards' one (plugin-keys.js) share it.
+var keyRouteOpts={reinject:function(key){var c=volumeKeys.reinjectCommand(key);return c?agentExecute(c,5000):Promise.resolve();},
     relay:function(word){var c=keyRouting.dockWordCommand(word);return c?agentExecute(c,5000).then(function(r){if(!r||r.exit_code||r.timed_out)throw new Error('launcher not reading');}):Promise.reject(new Error('bad word'));},
     // The Guide key (#340): to the tuner while it is on screen, by name to Samsung otherwise (key-routing.js keyCommand).
     tuner:function(native){var c=keyRouting.keyCommand(native,control.injectCommand(native));return c?agentExecute(c,5000).then(function(r){if(!r||r.exit_code||r.timed_out)throw new Error('guide key not sent');}):Promise.reject(new Error('bad key'));},
-    route:function(how,errno){volumeRoute={route:how,errno:errno,at:Date.now()};}});
+    // Guide held for a second (#351): Samsung's channel list, as the firmware's own hold gives, with the tuner sent away first.
+    aside:function(native){var c=keyRouting.asideCommand(native,control.injectCommand(native));return c?agentExecute(c,5000).then(function(r){if(!r||r.exit_code||r.timed_out)throw new Error('held key not sent');}):Promise.reject(new Error('bad key'));},
+    route:function(how,errno){volumeRoute={route:how,errno:errno,at:Date.now()};}};
+var volumeRepeat=volumeKeys.repeater(keyRouteOpts);
 // Every stop of the bridge (asked for, or the helper went away on its own) ends a volume repeat: its release will never come.
 // Once a helper holds the remote, its forwarding node is new: the launcher and the tuner are told to watch it now, not at their next 3 s scan.
 // bridgeTiming (GET /status remoteBridge): how long after the root agent connected the remote bridge was listening again,
@@ -1232,26 +1274,54 @@ var bridgeTiming={first:null,last:null}, bridgeWait=null;
 // report keeps fixed words (diagnostic-report.js). A "connected" followed seconds later by a "lost" is a helper that does not stay.
 var inputHistory=[];
 function inputNote(kind,why){inputHistory.push({at:Date.now(),kind:kind,why:why==null?null:String(why)});if(inputHistory.length>24)inputHistory.shift();}
-var physicalHooks={onStop:function(lost){volumeRepeat.stop();if(lost)inputNote(lost.connected?'lost':'ended',lost.reason);},
+var physicalHooks={onStop:function(lost){volumeRepeat.stop();pressGestures.cancel();if(lost)inputNote(lost.connected?'lost':'ended',lost.reason);},
     onConnect:function(status){
         inputNote('connected',status&&status.policy&&status.policy.mode);
         if(bridgeWait&&status&&status.policy&&status.policy.mode==='filter'){bridgeWait.bridgeMs=Date.now()-bridgeWait.agentAt;bridgeTiming[bridgeTiming.first?'last':'first']=bridgeWait;bridgeWait=null;}
         if(status&&status.policy&&status.policy.mode==='filter')agentExecute(keyRouting.rescanCommand(),5000).catch(function(){});}};
-var physical=new PhysicalInput(agentExecute,function(event){
+// One remote can reach the TV on two interfaces (IR and Bluetooth), so the same press can arrive from a second node. A down
+// with the same code from a different node within 300 ms is that echo: it is dropped before MQTT, the volume repeat and the
+// shortcuts, and so are its repeats and its release. A second down from the same node is a real double press and still counts.
+var lastPress={code:null,node:null,at:0}, pressEchoes={};
+function duplicatePress(event){
+    var key=event.node+':'+event.code;
+    if(event.action!=='down'){if(!pressEchoes[key])return false;if(event.action==='up')delete pressEchoes[key];return true;}
+    delete pressEchoes[key];
+    var now=Date.now();
+    if(lastPress.code===event.code&&lastPress.node!==event.node&&now-lastPress.at<300){pressEchoes[key]=true;return true;}
+    lastPress={code:event.code,node:event.node,at:now};return false;
+}
+// Double press and Hold (remap-gestures.js): only an app key with one of them waits, and only on the events above, after the duplicate
+// press is dropped and for a key already held back for its Single press. Every other key goes on as before, at once. Its rules then
+// run through queueRules like a Single press. Cleared with every stop of the bridge (stopInput, physicalHooks.onStop).
+// lastGesture: the kind of the last rules the detector ran (a Double press, a Hold, or the Single press it held back), for the report.
+var lastGesture=null;
+var pressGestures=remapGestures.detector({run:function(rules){var t=rules&&rules[0]&&rules[0].trigger;lastGesture={type:t&&t.type,at:Date.now()};queueRules(rules);},token:function(){return inputGeneration;},
+    now:function(){return Date.now();},setTimer:function(fn,ms){return setTimeout(fn,ms);},clearTimer:function(t){clearTimeout(t);}});
+function handlePhysicalEvent(source,event){
+    if(!inputLifecycleActive||duplicatePress(event))return;
     // MQTT key events: while the interception holds the remote, its own events (every key, blocked or not) are the ones sent.
-    if(inputLifecycleActive&&physical.status().policy.mode==='filter'){try{bridge.publishKey(event);}catch(e){}}
-    if(inputLifecycleActive&&volumeKeys.wants(event,keyFlags())){
+    if(source.status().policy.mode==='filter'){try{bridge.publishKey(event);}catch(e){}}
+    if(pressGestures.event(event,remapStore.rules))return;
+    if(volumeKeys.wants(event,keyFlags())){
         volumeRepeat.event(event);
         return;
     }
-    if(!inputLifecycleActive||event.action!=='down'||event.decision!=='blocked')return;
-    var matched=remap.matches(remapStore.rules,'physical',String(event.code));
+    if(event.action!=='down'||event.decision!=='blocked')return;
+    queueRules(remap.matches(remapStore.rules,'physical',String(event.code)));
+}
+function queueRules(matched){
     if(pendingActions>=8){pauseInputFault('input action queue exceeded');return;}
     pendingActions++;
     var generation=inputGeneration;
     function current(){return inputLifecycleActive&&generation===inputGeneration;}
     actionQueue=actionQueue.then(function(){return current()?guardedActions(matched).then(function(actions){return current()?runActions(actions,false,current):null;}):null;}).catch(function(e){if(current())pauseInputFault(e.message);}).finally(function(){pendingActions--;});
-},physicalHooks);
+}
+function newHelper(){var b=new PhysicalInput(agentExecute,function(event){handlePhysicalEvent(b,event);},physicalHooks);return b;}
+// One helper per physical remote. `physical` is the first and also serves single-device listening and the device inventory;
+// extraInputs hold every other remote while the interception is on.
+var physical=newHelper(), extraInputs=[];
+function filterHelpers(){return [physical].concat(extraInputs);}
 var inputObservers=[], inputPaused=false, inputRestoring=false;
 // inputPaused is the user's own pause (listening mode) and lasts until they act. A fault is different: a rule's action failed
 // (broker down, TV busy, agent reconnecting), so the keys are given back to the TV at once, but only for a while. Without
@@ -1264,10 +1334,11 @@ var INPUT_LISTEN_IDLE_MS=300000, inputSeenAt=Date.now();
 // ever: a read of the input devices each time, and a dotnet helper started each time the remote was found. After a minute of
 // failed tries it is tried every 30 s. Anything that can change the answer goes back to the 5 s pace at once: the root agent
 // connecting, a request to /input, a saved Remapper, Vetro UI's keys changing, a success.
-var INPUT_RETRY_FAST=12, INPUT_RETRY_SLOW_MS=30000, inputFailures=0, inputRetryAt=0;
+var INPUT_RETRY_FAST=12, INPUT_RETRY_SLOW_MS=30000, inputFailures=0, inputRetryAt=0, INPUT_HOTPLUG_MS=30000, INPUT_RETURN_MS=120000, inputInventory={at:0,nodes:[],lostAt:0};
 function inputRetryReset(){inputFailures=0;inputRetryAt=0;}
 function inputRetryFailed(){if(++inputFailures>=INPUT_RETRY_FAST)inputRetryAt=Date.now()+INPUT_RETRY_SLOW_MS;}
-function pauseInputFault(message){inputError=message;inputFaultUntil=Date.now()+INPUT_FAULT_PAUSE_MS;physical.stop();}
+function stopHelpers(){extraInputs.forEach(function(b){b.stop();});extraInputs=[];physical.stop();}
+function pauseInputFault(message){inputError=message;inputFaultUntil=Date.now()+INPUT_FAULT_PAUSE_MS;stopHelpers();}
 var inputLifecycleActive=true, inputGeneration=0;
 function startInputLifecycle(){inputLifecycleActive=true;}
 function stopInputLifecycle(){inputLifecycleActive=false;stopInput('lifecycle');if(keyObserver)keyObserver.stop();}
@@ -1276,16 +1347,61 @@ if(typeof module!=='undefined'){
     module.exports.onStop=stopInputLifecycle;module.exports.onExit=stopInputLifecycle;
 }
 function inputPreference(){var p=remapStore.input;return p&&p.enabled===true&&typeof p.device==='string'?p:{enabled:false};}
+// The interception holds every remote: saved as all:true, with one of the remotes in device and node as well. An older Vetro
+// restores the one remote saved by name (0.7.5 and earlier), so after a Go back it still holds a remote: with the name "all", which
+// the 0.7.6 test builds saved, it found none ("Saved physical remote is unavailable") and the volume bar went back to Samsung's.
+// The remote named: the one chosen before, if it is still held; else the first Bluetooth one (the Smart Control); else the first.
+function holdsEvery(p){return !!p&&(p.all===true||p.device==='all');}
+function everyRemote(devices,previous,auto){
+    var before=previous&&typeof previous.device==='string'&&previous.device!=='all'?devices.filter(function(d){return d.name===previous.device;}):[];
+    var named=before.find(function(d){return d.node===previous.node;})||before[0]||devices.find(function(d){return d.bus==='0005';})||devices[0];
+    var p={enabled:true,all:true,device:named.name,node:named.node};if(auto)p.auto=true;return p;
+}
 function saveInputPreference(preference){
     var previous=remapStore.input;remapStore.input=preference;
     if(!saveRemap()){remapStore.input=previous;throw new Error('Remote setting could not be saved to disk');}
 }
 function inputTokens(){return volumeKeys.withTokens(remapStore.rules.filter(function(r){return r.enabled&&r.trigger.type==='physical';}).map(function(r){return r.trigger.value;}),keyFlags());}
+// Every selectable remote node. Several interfaces can share a name; duplicatePress keeps one press from running twice.
+// An IR receiver whose key map is empty (sdp-mcirb as rc-empty) never reports a key, so it gets no helper. A node that also moves a
+// pointer (physical-input.js blockHasPointer) is left to the TV: the helper's copy has keys only, so its pointer and scroll would stop.
+function emptyKeymap(d){
+    try{return RC_EMPTY_RE.test(fs.readFileSync('/sys/class/input/'+d.node.split('/').pop()+'/device/device/uevent','utf8'));}
+    catch(e){return false;}
+}
+function selectableRemotes(list){return (list||[]).filter(function(d){return d.selectable&&!d.pointer&&!emptyKeymap(d);});}
+// The remotes the interception is to hold, from a device list just read: their nodes are remembered for restoreInput's 30 s round,
+// and when one held before is no longer listed (a Bluetooth remote that dropped), when that was seen.
+function filterRemotes(list){
+    var devices=selectableRemotes(list),nodes=devices.map(function(d){return d.node;}),now=Date.now();
+    var lost=inputInventory.nodes.some(function(n){return nodes.indexOf(n)<0;});
+    inputInventory={at:now,nodes:nodes,lostAt:lost?now:inputInventory.lostAt};return devices;
+}
+// Starts a filter helper for each listed remote, reusing helpers that are not connected. Every start begins synchronously, so a
+// later stopInput() cancels it through the bridge generation; a start issued after a stop would launch a helper nobody tracks.
+// Connected helpers keep running, and a failed remote does not stop the others. Helpers left idle belong to remotes that are
+// gone, so they are retired with their last error.
+function fillFilter(devices,tokens,list){
+    var idle=filterHelpers().filter(function(b){return !b.status().policy.connected;});
+    var started=devices.map(function(d){
+        var b=idle.shift();
+        if(!b){b=newHelper();extraInputs.push(b);}
+        return b.start(d.node,'filter',tokens,list).catch(function(e){return {error:e.message};});
+    });
+    idle.forEach(function(b){b.retire();});
+    extraInputs=extraInputs.filter(function(b){return idle.indexOf(b)<0;});
+    // A start can fail before its helper runs (the remote vanished from the list): that reason is not in the bridge's status.
+    return Promise.all(started).then(function(results){
+        var s=inputSnapshot(),errors=s.error?s.error.split('; '):[];
+        results.forEach(function(r){if(r&&r.error&&!r.policy&&errors.indexOf(r.error)<0)errors.push(r.error);});
+        s.error=errors.join('; ')||null;return s;
+    });
+}
 var vetroUi=require('./vetro-ui.js'),vetroUiInputProblem=null;
 // Vetro UI's keys need the remote interception. It is switched on here only when one of its parts is switched on (or the launcher
-// that draws them comes on), never by the 5 s restore loop: a user who turns the interception off keeps it off. The remote is
-// chosen as restoreInput does (the one remote that reports keys); with more than one candidate nothing is guessed. When the
-// parts go off again, an interception Vetro UI started itself is turned off, unless shortcuts of the user's own still need it.
+// that draws them comes on), never by the 5 s restore loop: a user who turns the interception off keeps it off. Like the
+// Remapper's switch it holds every remote (fillFilter). When the parts go off again, an interception Vetro UI started itself
+// is turned off, unless shortcuts of the user's own still need it.
 function vetroUiInput(){
     inputRetryReset();
     var flags=keyFlags(),wants=flags.volume||flags.pad,pref=remapStore.input||{};
@@ -1297,37 +1413,52 @@ function vetroUiInput(){
     }
     if(inputPreference().enabled)return Promise.resolve(true);
     if(!inputLifecycleActive||inputPaused||!platform.status().agent.connected){vetroUiInputProblem='The remote interception could not be turned on now (the TV is not connected, or the Remapper is listening). Turn it on in the Remapper.';return Promise.resolve(false);}
+    var generation,devices;
     return physical.inventory().then(function(list){
-        var candidates=list.filter(function(d){return d.selectable;});
-        var keyed=candidates.filter(function(d){try{return KEY_CAPABILITY_RE.test(require('fs').readFileSync('/sys/class/input/'+d.node.split('/').pop()+'/device/capabilities/key','utf8'));}catch(e){return false;}});
-        var device=candidates.length===1?candidates[0]:keyed.length===1?keyed[0]:null;
-        if(!device)throw new Error(candidates.length?'More than one remote was found: choose yours in the Remapper and turn the interception on there.':'No remote was found to listen to.');
+        devices=filterRemotes(list);
+        if(!devices.length)throw new Error('No remote was found to listen to.');
         var still=keyFlags();if(!still.volume&&!still.pad)return null;   // switched off again while the remotes were being listed
-        stopInput('vetro-ui');
-        return physical.start(device.node,'filter',inputTokens(),list);
-    }).then(function(status){
-        if(!status)return false;
-        saveInputPreference({enabled:true,device:status.policy.device,node:status.policy.node,auto:true});
-        inputPaused=false;vetroUiInputProblem=null;return true;
+        stopInput('vetro-ui');generation=inputGeneration;
+        return fillFilter(devices,inputTokens(),list);
+    }).then(function(s){
+        if(!s)return false;
+        if(generation!==inputGeneration)throw new Error('Replaced by a newer input request');
+        if(!s.policy.connected)throw new Error(s.error||'Input helpers unavailable');
+        saveInputPreference(everyRemote(devices,remapStore.input,true));
+        inputPaused=false;vetroUiInputProblem=null;inputError=s.error;return true;
     }).catch(function(e){vetroUiInputProblem=e.message;return false;});
 }
 function restoreInput(){
     if(!serviceOwner)return;    // a second copy of the service never touches the remote (see becomeOwner)
     if(inputPaused&&Date.now()-inputSeenAt>INPUT_LISTEN_IDLE_MS){stopInput('listen-idle');inputPaused=false;}
     var preference=inputPreference(),generation=inputGeneration;
-    if(!inputLifecycleActive||!preference.enabled||inputPaused||Date.now()<inputFaultUntil||Date.now()<inputRetryAt||inputRestoring||physical.status().policy.connected||!platform.status().agent.connected||!inputTokens().length)return;
-    inputRestoring=true;inputNote('restore');
+    // With every helper up, the inventory read still finds a remote added after boot and retires helpers whose remote has gone.
+    // A choice of one remote saved by an earlier version is restored as every remote.
+    if(!inputLifecycleActive||!preference.enabled||inputPaused||Date.now()<inputFaultUntil||Date.now()<inputRetryAt||inputRestoring||!platform.status().agent.connected||!inputTokens().length)return;
+    var live=filterHelpers().map(function(b){var p=b.status().policy;return p.connected&&p.node;}).filter(Boolean);
+    // Every remote of the last device read is held: the list is read again every 30 s, for a remote paired since, not on every 5 s
+    // round (the root agent runs one command at a time). A helper that ended leaves its node unheld and is replaced at once. For two
+    // minutes after a remote left the list it is read every round: a Bluetooth remote that dropped comes back on a new node.
+    var now=Date.now(),settled=inputInventory.at&&now-inputInventory.at<INPUT_HOTPLUG_MS&&(!inputInventory.lostAt||now-inputInventory.lostAt>=INPUT_RETURN_MS);
+    if(live.length&&settled&&inputInventory.nodes.every(function(n){return live.indexOf(n)>=0;}))return;
+    inputRestoring=true;
     physical.inventory().then(function(list){
         if(!inputLifecycleActive||generation!==inputGeneration||inputPaused||Date.now()<inputFaultUntil||inputPreference()!==preference)return;
-        var candidates=list.filter(function(d){return d.selectable&&d.name===preference.device;});
-        var keyed=candidates.filter(function(d){try{return KEY_CAPABILITY_RE.test(require('fs').readFileSync('/sys/class/input/'+d.node.split('/').pop()+'/device/capabilities/key','utf8'));}catch(e){return false;}});
-        // Several interfaces share the name: the one that advertises keys, and if more than one does, the saved node among them.
-        var device=candidates.length===1?candidates[0]:keyed.length===1?keyed[0]:keyed.find(function(d){return d.node===preference.node;})||null;
-        if(!device)throw new Error('Saved physical remote is unavailable');
-        return physical.start(device.node,'filter',inputTokens(),list);
-    }).then(function(){if(generation===inputGeneration){inputError=null;inputRetryReset();}}).catch(function(e){inputNote('failed',e.message);if(generation===inputGeneration){inputError=e.message;inputRetryFailed();}}).finally(function(){if(generation===inputGeneration)inputRestoring=false;});
+        var devices=filterRemotes(list);
+        if(!devices.length)throw new Error('No physical remote devices found');
+        // Saved as the remote "all" by a 0.7.6 test build: written again with a remote an older Vetro can find (everyRemote).
+        if(preference.device==='all'){try{saveInputPreference(everyRemote(devices,null,preference.auto));}catch(e){}}
+        var missing=devices.filter(function(d){return live.indexOf(d.node)<0;});
+        if(missing.length)inputNote('restore');
+        return fillFilter(missing,inputTokens(),list);
+    }).then(function(s){
+        if(!s||generation!==inputGeneration)return;
+        if(!s.policy.connected)throw new Error(s.error||'Input helpers unavailable');
+        // A remote that failed while others connected is tried again on the same backoff as a full failure.
+        inputError=s.error;if(s.error)inputRetryFailed();else inputRetryReset();
+    }).catch(function(e){inputNote('failed',e.message);if(generation===inputGeneration){inputError=e.message;inputRetryFailed();}}).finally(function(){if(generation===inputGeneration)inputRestoring=false;});
 }
-function stopInput(why){inputNote('stop',why||'other');volumeRepeat.stop();++inputGeneration;inputRestoring=false;inputObservers.forEach(function(b){b.stop();});inputObservers=[];physical.stop();}
+function stopInput(why){inputNote('stop',why||'other');volumeRepeat.stop();pressGestures.cancel();++inputGeneration;inputRestoring=false;pressEchoes={};inputObservers.forEach(function(b){b.stop();});inputObservers=[];stopHelpers();}
 // MQTT key events (mqtt-bridge.js publishKey) without the interception: a listen-only helper that never grabs the remote, so keys keep
 // working as before. While the interception holds the remote (EVIOCGRAB) this reader gets nothing and the interception's events are
 // published instead (above), so a press is sent once. The remote: the Remapper's saved one, else the only remote found.
@@ -1341,19 +1472,32 @@ function restoreKeyEvents(){
     keyObserverBusy=true;
     if(!keyObserver)keyObserver=new PhysicalInput(agentExecute,function(event){if(inputLifecycleActive){try{bridge.publishKey(event);}catch(e){}}});
     keyObserver.inventory().then(function(list){
-        var pref=inputPreference(),candidates=list.filter(function(d){return d.selectable;});
-        var device=candidates.find(function(d){return pref.enabled&&d.node===pref.node;})||(candidates.length===1?candidates[0]:null);
+        var pref=inputPreference(),every=pref.enabled&&holdsEvery(pref),candidates=list.filter(function(d){return d.selectable;});
+        var device=candidates.find(function(d){return pref.enabled&&!every&&d.node===pref.node;})||(candidates.length===1?candidates[0]:null);
+        // Every remote intercepted: the helpers publish the keys themselves (handlePhysicalEvent), and there is no one remote to watch.
+        if(!device&&every){keyObserverRetryAt=Date.now()+30000;return null;}
         if(!device)throw new Error(candidates.length?'more than one remote found: choose yours in the Remapper and turn the interception on':'no remote found');
         return keyObserver.start(device.node,'observe',[],list);
     // ponytail: fixed 30 s wait after a failed start; restoreInput's fast/slow backoff if helpers that never connect show up in reports.
-    }).then(function(){keyObserverRetryAt=0;},function(e){keyObserverRetryAt=Date.now()+30000;bridge.event('error','Key events: '+e.message);}).finally(function(){keyObserverBusy=false;});
+    }).then(function(s){if(s)keyObserverRetryAt=0;},function(e){keyObserverRetryAt=Date.now()+30000;bridge.event('error','Key events: '+e.message);}).finally(function(){keyObserverBusy=false;});
 }
 function inputSnapshot(){
-    if(!inputObservers.length)return Object.assign({},physical.status(),{preference:inputPreference()});
-    var events=[],connected=false,errors=[];
-    inputObservers.forEach(function(b){var s=b.status();events=events.concat(s.events);connected=connected||s.policy.connected;if(s.error)errors.push(s.error);});
+    // A single helper (listening to one remote, or interception with one remote) reports as before, device and node included.
+    if(!inputObservers.length&&!extraInputs.length)return Object.assign({},physical.status(),{preference:inputPreference()});
+    var events=[],connected=false,errors=[],mode='off',blocked=[],nodes=[];
+    (inputObservers.length?inputObservers:filterHelpers()).forEach(function(b){
+        var s=b.status();
+        events=events.concat(s.events);
+        connected=connected||s.policy.connected;
+        if(s.policy.connected&&s.policy.node)nodes.push(s.policy.node);
+        if(s.policy.connected&&s.policy.mode)mode=s.policy.mode;
+        if(s.policy.blocked&&s.policy.blocked.length)blocked=s.policy.blocked;
+        if(s.error)errors.push(s.error);
+    });
     events.sort(function(a,b){return a.time_seconds-b.time_seconds||a.time_microseconds-b.time_microseconds;});
-    return {policy:{mode:'observe',device:'auto',connected:connected},preference:inputPreference(),events:events.slice(-30),error:errors.join('; ')||null};
+    // nodes: the nodes of the connected helpers (what the diagnostics count as held, the Remapper as "every remote (N)").
+    return {policy:{mode:inputObservers.length?'observe':connected?mode:'off',device:inputObservers.length?'auto':'all',connected:connected,blocked:blocked,nodes:nodes},
+        preference:inputPreference(),events:events.slice(-30),error:errors.join('; ')||null};
 }
 // A newer request (or a remap save, or switching interception off) has taken over since this one began.
 function superseded(){var e=new Error('Replaced by a newer input request');e.superseded=true;return e;}
@@ -1366,38 +1510,60 @@ function handleInput(req,res){
         inputError=null;inputFaultUntil=0;
         if(p.mode==='off'){try{saveInputPreference({enabled:false});}catch(e){return serveJson(res,{ok:false,error:e.message},503);}inputPaused=false;stopInput('request');return serveJson(res,{ok:true,persisted:true,status:inputSnapshot()});}
         if(p.mode!=='observe'&&p.mode!=='filter')return serveJson(res,{error:'invalid input mode'},400);
-        if(p.mode==='filter'&&p.device==='auto')return serveJson(res,{error:'select the detected node before intercepting'},400);
         inputPaused=true;inputNote('request',p.mode);
+        // Interception holds every remote, whichever device the page had selected.
+        if(p.mode==='filter'){
+            stopInput('request');var filterGeneration=inputGeneration,devices;
+            return physical.inventory().then(function(list){
+                if(!inputLifecycleActive)throw new Error('Input request cancelled');
+                if(filterGeneration!==inputGeneration)throw superseded();
+                devices=filterRemotes(list);
+                if(!devices.length)throw new Error('no physical remote devices found');
+                return fillFilter(devices,tokens,list);
+            }).then(function(s){
+                if(!inputLifecycleActive)throw new Error('Input request cancelled');
+                if(filterGeneration!==inputGeneration)throw superseded();
+                if(!s.policy.connected)throw new Error(s.error||'input helpers unavailable');
+                saveInputPreference(everyRemote(devices,remapStore.input,false));
+                inputPaused=false;inputError=s.error;
+                serveJson(res,{ok:true,persisted:true,status:inputSnapshot()});
+            }).catch(function(e){
+                if(inputLifecycleActive&&filterGeneration!==inputGeneration)e=superseded();else stopInput('request');
+                if(!e.superseded){inputNote('failed',e.message);inputPaused=false;inputError=e.message;}
+                serveJson(res,{ok:false,error:e.message},e.superseded?409:503);
+            });
+        }
         if(p.mode==='observe'&&p.device==='auto'){
             stopInput('request');var observerGeneration=inputGeneration;return physical.inventory().then(function(list){
                 if(!inputLifecycleActive)throw new Error('Input request cancelled');
                 if(observerGeneration!==inputGeneration)throw superseded();
-                var candidates=list.filter(function(d){return d.selectable;});
+                var candidates=selectableRemotes(list);
                 if(!candidates.length)throw new Error('no physical remote devices found');
                 inputObservers=candidates.map(function(){return new PhysicalInput(agentExecute,function(){});});
                 return Promise.all(candidates.map(function(d,i){return inputObservers[i].start(d.node,'observe',[]).catch(function(e){return {error:e.message};});}));
             }).then(function(){if(observerGeneration!==inputGeneration)throw superseded();var s=inputSnapshot();if(!s.policy.connected)throw new Error(s.error||'input helpers unavailable');serveJson(res,{ok:true,status:s});})
             .catch(function(e){if(inputLifecycleActive&&observerGeneration!==inputGeneration)e=superseded();else stopInput('request');serveJson(res,{ok:false,error:e.message},e.superseded?409:503);});
         }
-        if(p.device==='auto')return serveJson(res,{error:'select the detected node before intercepting'},400);
+        if(p.device==='auto')return serveJson(res,{error:'select the detected node before listening'},400);
         stopInput('request');var requestGeneration=inputGeneration;
-        physical.start(p.device,p.mode,tokens).then(function(status){
+        physical.start(p.device,p.mode,tokens).then(function(){
             if(!inputLifecycleActive)throw new Error('Input request cancelled');
             if(requestGeneration!==inputGeneration)throw superseded();
-            if(p.mode==='filter'){saveInputPreference({enabled:true,device:status.policy.device,node:status.policy.node});inputPaused=false;}
-            serveJson(res,{ok:true,persisted:p.mode==='filter',status:inputSnapshot()});
+            serveJson(res,{ok:true,persisted:false,status:inputSnapshot()});
         }).catch(function(e){
             // physical.start fails with its own "cancelled" error when a newer request stopped it: that is the same case.
             if(inputLifecycleActive&&requestGeneration!==inputGeneration)e=superseded();else physical.stop();
             // A failed "Intercept" or listen left the restore loop paused (no error, nothing tried) until the Remapper had been closed for 5
             // minutes: the saved choice, if there is one, is tried again by the 5 s loop, and the reason is kept for the diagnostics.
-            if(!e.superseded){inputNote('failed',e.message);inputPaused=false;if(p.mode==='filter')inputError=e.message;}
+            if(!e.superseded){inputNote('failed',e.message);inputPaused=false;}
             serveJson(res,{ok:false,error:e.message},e.superseded?409:503);
         });
     });
 }
 function handleRemapRun(req,res){readJsonBody(req,res,function(p){
     if(typeof p.type!=='string'||typeof p.value!=='string')return serveJson(res,{error:'type and value required'},400);
+    // A Double press or a Hold is a way of pressing a key of the remote, not something to run from here.
+    if(remapGestures.TYPES.indexOf(p.type)>=0)return serveJson(res,{error:'a Double press or a Hold runs only from the remote'},400);
     guardedActions(remap.matches(remapStore.rules,p.type,p.value,p.payload)).then(function(a){return runActions(a);}).then(function(r){serveJson(res,r);}).catch(function(e){serveJson(res,{ok:false,error:e.message},503);});
 });}
 
@@ -1702,10 +1868,13 @@ if (updateConfirmTimer.unref) updateConfirmTimer.unref();
 // Third-party plugins (see docs/plugins.md): loaded from the plugin folder, off until switched on, guarded, safe mode after a failed boot.
 // Bundled plugins ship in this package, are on by default, keep running in safe mode and get ctx.vetro (docs/PLUGIN-ARCHITECTURE.md).
 // The launcher is the first one; MQTT, the remapper and the rest are still Vetro's own code.
-var plugins = new PluginHost({registryKey: require('./plugin-key.js'), developerAllowed: function () { return platform.status().mode !== 'app-only'; }, dir: process.env.VETRO_PLUGIN_DIR || '/opt/usr/home/owner/share/vetro-plugins', execute: agentExecute,
+var pluginKeys = require('./plugin-keys.js').create({execute: agentExecute, flags: keyFlags, repeater: volumeKeys.repeater(keyRouteOpts)});
+var plugins = new PluginHost({registryKey: require('./plugin-key.js'), developerAllowed: function () { return platform.status().mode !== 'app-only'; }, dir: process.env.VETRO_PLUGIN_DIR || '/opt/usr/home/owner/share/vetro-plugins', execute: agentExecute, keys: pluginKeys,
     registry: process.env.VETRO_PLUGIN_REGISTRY || 'https://raw.githubusercontent.com/andrearicci93/vetro-plugins/catalog/index.json',
     services: {agentConnected: function () { return platform.status().agent.connected; }, json: serveJson, readJson: readJsonBody}});
-plugins.register(require('./plugin-launcher.js').definition(dock));
+// A custom tile's actions are a Remapper rule's: the same checks (no factory app) and the same key routing.
+dock.packageOf = packageOf;
+plugins.register(require('./plugin-launcher.js').definition(dock, {runActions: function (actions) { return runActions(actions); }}));
 dock.setShards(plugins);       // plugins that take over an app's launcher tile (manifest "intercepts")
 plugins.register(require('./plugin-tuner.js').definition(tuner));
 // A plugin's timer or socket callback throws outside every guard the host has. Without this the whole service ended with it
@@ -1753,13 +1922,15 @@ var tvStateTimer=setInterval(function(){
  tvState.read().then(function(d){bridge.publishTvState(d);}).catch(function(){bridge.publishTvState(null);});
 },10000);if(tvStateTimer.unref)tvStateTimer.unref();
 // Playback: the video decoder's interrupt count, read here every second (/proc/interrupts is world-readable: no root command).
-// When the decoder starts or stops, the full read runs at once instead of up to 10 s later. Stops on a TV without that decoder.
+// When the decoder starts or stops, the full read runs at once instead of up to 10 s later. Stops on a TV without a known decoder
+// for its chip; waits (no sample) while the first root read has not told the chip yet.
 var decoderTimer=setInterval(function(){
  if(!bridge.connected)return;
  var text='';try{text=fs.readFileSync('/proc/interrupts','utf8');}catch(e){}
- var count=tvStateModule.decoderCount(text);
- if(count===null){clearInterval(decoderTimer);return;}
- if(tvState.sample(count))tvState.read().then(function(d){bridge.publishTvState(d);}).catch(function(){});
+ var d=tvState.decoder(text);
+ if(d===undefined)return;
+ if(d===null){clearInterval(decoderTimer);console.log('VETRO playback: no known video decoder in /proc/interrupts, so no playback state');return;}
+ if(tvState.sample(d))tvState.read().then(function(d){bridge.publishTvState(d);}).catch(function(){});
 },1000);if(decoderTimer.unref)decoderTimer.unref();
 var perfTimer=setInterval(function(){perfMode.tick();},perfModule.TICK_MS);if(perfTimer.unref)perfTimer.unref();
 

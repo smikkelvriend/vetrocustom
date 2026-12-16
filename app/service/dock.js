@@ -23,6 +23,7 @@ var os = require('os');
 var path = require('path');
 var catalog = require('./dock-catalog.js');
 var atomicFile = require('./atomic-file.js');
+var remap = require('./remap.js');
 // Regular expressions compiled once at module load, not on every call.
 var QUOTE_RE = /'/g;
 var AUTORUN_VALUE_RE = /value = (\d+)/;
@@ -60,6 +61,10 @@ var START_WAIT_MS = 15000;
 var BOOT_WAIT_MS = 75000;                             // a start in the first minutes after a TV boot is slow
 var BOOT_WINDOW_S = 300;
 var IDLE_HOME_MS = 600000;                            // close idle Samsung Home after 10 min unused in background
+// #41: some TVs start Samsung Home again about 20 s after every close (a 2024 Frame, Tizen 8; a QN90D, Tizen 8). A close after which the
+// next check finds Home back in the background doubles the wait before the next close (10, then 20 min); after this many such closes in
+// a row Vetro stops closing it, idle or after a wake, until the switch is turned off and on or the service starts again. No new polling.
+var IDLE_HOME_RETURNS_MAX = 2;
 var HOME_CHECK_INTERVAL_MS = 120000;                  // check Samsung Home background presence at most once per 2 min
 var WAKE_HOME_DELAY_MS = 25000;                       // wait 25 s after standby wake so preload settles before one sweep
 var WAKE_GAP_MS = 120000;                             // wall-clock gap fallback if tick missed !agentConnected across suspend
@@ -107,16 +112,11 @@ function parseCheck(out, re) {
     return {running: !!pid, pid: pid ? +pid[1] : null, other: other ? +other[1] : null, cheap: true};
 }
 
-var SOURCE_OPTION_KEYS = ['showHomeSources', 'useSourceImages', 'connectedSourcesOnly', 'hideTvSource'];
-function legacySourceUsage(file, images) {
-    try {
-        if (fs.statSync(file).size > 65536) return false;
-        return fs.readFileSync(file, 'utf8').split('\n').some(function (line) {
-            var fields = line.split('\t');
-            return /^source:(?:13|14|15|16)$/.test(fields[2] || '') && (!images || !!fields[4]);
-        });
-    } catch (e) { return false; }
-}
+// The HDMI tiles of Samsung's Home row always arrive in the row by themselves (0.7.6: no longer a switch; one the user takes out
+// stays out, like any tile). Samsung's pictures for HDMI tiles are on unless the user turned them off with the 0.7.6 switch
+// (sourceImagesChosen): an older off was the default written into the state, not a choice.
+var SOURCE_OPTION_KEYS = ['useSourceImages', 'connectedSourcesOnly', 'hideTvSource'];
+function sourceImagesOn(s) { return !(s && s.useSourceImages === false && s.sourceImagesChosen === true); }
 
 function Dock(options) {
     options = options || {};
@@ -124,6 +124,9 @@ function Dock(options) {
     this.dir = options.dir || path.join(__dirname, '..', 'native', 'dock');
     this.stateFile = options.stateFile || STATE_FILE;
     this.appsFile = options.appsFile || APPS_FILE;
+    this.iconLibrary = options.iconLibrary || null;     // the icon library's base URL, for the dashboard (main.js ICON_LIBRARY)
+    // Where the pictures the user uploads for tiles are kept (catalog.picturePath; tests: a temp folder).
+    this.pictureDir = options.pictureDir || path.dirname(catalog.PICTURE_PREFIX);
     this.customAppsFile = options.customAppsFile || CUSTOM_APPS_FILE;
     // Custom mode needs two things from the shell: appCheck(appId) -> {ok, label|reason} for the chosen app (rejects
     // when the registry cannot be read now), and home {restore()} to put Samsung's Home back when an earlier build
@@ -144,7 +147,7 @@ function Dock(options) {
     this.cheapBroken = false;     // the cheap check said "not ours" for a pid the full probe found running: probe in full from then on
     this.changes = 0;             // counts starts and stops: the supervision goes back to its short interval when it moves
     this.sleep = options.sleep || function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-    this.pendingRow = null; this.rowRunning = false; this.rowRetry = null;
+    this.pendingRow = null; this.rowRunning = false; this.rowRetry = null; this.rowReload = false;
     this.relistPending = false; this.relistRetry = null; this.relistTimer = null; this.reloadedAt = null;
     this.relistFollowMs = options.relistFollowMs || 20000;
     this.rowRetryMs = options.rowRetryMs || 1000;
@@ -185,6 +188,9 @@ function Dock(options) {
     this.powerOnLast = null;
     this.bootOpenDone = false;
     this.homeHelperCache = null;
+    this.idleHomeJustClosed = false;   // the last check closed Samsung Home: the next one says whether Samsung started it again at once
+    this.idleHomeReturns = 0;          // closes in a row that Samsung undid before the next check (#41)
+    this.idleHomeStopped = false;      // given up for this run of the service: Samsung keeps starting its Home again
 }
 
 Dock.prototype.installed = function () {
@@ -192,9 +198,11 @@ Dock.prototype.installed = function () {
     catch (e) { return false; }
 };
 
+// The launcher's clock above the bar (the dock's --clock): none, 12-hour or 24-hour.
+var CLOCKS = ['off', '12', '24'];
 var VOLUME_EDGES = ['left', 'right', 'top', 'bottom', 'hidden'];   // where the volume bar sits (the dock's --volume-edge); hidden: the level changes, no bar
-// The Control center's cards (Down on the apps row), in the order they stand on screen; at most three (the dock's --cards).
-var CARDS = ['tasks', 'audio', 'picture', 'sleep'], MAX_CARDS = 3;
+// The Control center's cards (Down on the apps row), in the order they stand on screen; at most four (3 visible at once, scrollable).
+var CARDS = ['tasks', 'audio', 'picture', 'sleep'], MAX_CARDS = 4;
 // A Shard (plugin) can add one card (manifest "controlCenter"): it is named "shard:<plugin id>". A saved list keeps such a name even while
 // its Shard is off or gone, so the choice comes back with the Shard; what the launcher is started with (cardsArg) only has the running ones.
 var SHARD_CARD_RE = /^shard:([a-z][a-z0-9-]{1,31})$/;
@@ -223,9 +231,72 @@ function cleanRow(r) {
     if (r.labels && typeof r.labels === 'object') Object.keys(r.labels).forEach(function (k) { if (catalog.ROW_KEY.test(k) && typeof r.labels[k] === 'string') labels[k] = catalog.cleanLabel(r.labels[k], ''); });
     return {order: keys(r.order).slice(0, MAX_ROW), hidden: keys(r.hidden), labels: labels};
 }
+// Custom tiles: {id, label, actions, icon}. The actions are the Remapper's (remap.validateAction: a key such as KEY_HDMI1, an app to open,
+// an MQTT message) and run in the service when the tile is pressed. Its picture is the one of its row key tile:<id> (looks, below).
+var MAX_TILES = 20, MAX_TILE_ACTIONS = 5;
+var PICTURE_MAX_BYTES = 512 * 1024, PICTURE_MIN_SIDE = 32, PICTURE_MAX_SIDE = 1024, MAX_LOOKS = 60;
+// A picture chosen from the icon library remembers which icon it is (pack/id) and that icon's sha256, so the dashboard can offer the
+// icon again when the library's copy changes. An upload of the user's own forgets both.
+var LIBRARY_REF = /^([a-z0-9][a-z0-9-]{0,39}\/)?[a-z0-9][a-z0-9-]{0,39}$/, LIBRARY_SHA = /^[0-9a-f]{64}$/;
+function libraryOf(v) { return v && typeof v.library === 'string' && LIBRARY_REF.test(v.library) && typeof v.librarySha === 'string' && LIBRARY_SHA.test(v.librarySha) ? {library: v.library, librarySha: v.librarySha} : null; }
+var PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+// A tile runs only what its editor offers: a key, an app, an MQTT message. The Remapper's other actions (Do nothing, Turn off screen, a
+// condition) answer a key press and mean nothing on a tile.
+var TILE_ACTION_TYPES = ['key', 'launch', 'mqtt'];
+function validateTileAction(a) {
+    var v = remap.validateAction(a);
+    if (TILE_ACTION_TYPES.indexOf(v.type) < 0) throw new Error('A tile cannot use the action ' + v.type);
+    return v;
+}
+function cleanTile(t) {
+    if (!t || typeof t !== 'object' || typeof t.id !== 'string' || !catalog.TILE_ID.test(t.id)) return null;
+    var label = catalog.cleanLabel(t.label, ''), actions = [];
+    (Array.isArray(t.actions) ? t.actions : []).forEach(function (a) {
+        if (actions.length >= MAX_TILE_ACTIONS) return;
+        try { actions.push(validateTileAction(a)); } catch (e) { /* a saved action this build does not know is left out */ }
+    });
+    return label && actions.length ? {id: t.id, label: label, actions: actions} : null;
+}
+function cleanTiles(list) {
+    var out = [], seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (t) { var c = cleanTile(t); if (c && !seen[c.id] && out.length < MAX_TILES) { seen[c.id] = true; out.push(c); } });
+    return out;
+}
+// A new tile's id: its name as a slug, numbered when another tile has it. It never changes afterwards, so a rename keeps the tile's place in the row.
+function newTileId(label, tiles) {
+    var base = catalog.slugify(label).slice(0, 20), id = base, n = 2;
+    while (tiles.some(function (t) { return t.id === id; })) id = base + '-' + n++;
+    return id;
+}
+// A PNG the launcher can draw: the file's own signature and its IHDR size, read here so a wrong file is refused at upload, not on the TV.
+function checkPicture(png) {
+    if (!Buffer.isBuffer(png) || png.length < 33 || !png.slice(0, 8).equals(PNG_SIGNATURE) || png.toString('ascii', 12, 16) !== 'IHDR') throw new Error('The picture must be a PNG file');
+    if (png.length > PICTURE_MAX_BYTES) throw new Error('The picture must be at most ' + (PICTURE_MAX_BYTES / 1024) + ' KB');
+    var w = png.readUInt32BE(16), h = png.readUInt32BE(20);
+    if (w < PICTURE_MIN_SIDE || h < PICTURE_MIN_SIDE || w > PICTURE_MAX_SIDE || h > PICTURE_MAX_SIDE) throw new Error('The picture must be between ' + PICTURE_MIN_SIDE + ' and ' + PICTURE_MAX_SIDE + ' pixels on each side');
+}
+// The name and picture the user gave a tile of the row, by row key (app:, live:, source:, tile:): {name} and/or {picture: <12 hex, the
+// file's hash>}, with {library, librarySha} for a picture from the icon library. Kept apart from the row, so Use Samsung's row again keeps them. A custom tile's name is its own (saveTile).
+function cleanLooks(o) {
+    var out = {}, n = 0;
+    if (!o || typeof o !== 'object') return out;
+    Object.keys(o).forEach(function (k) {
+        var v = o[k], look = {};
+        if (n >= MAX_LOOKS || !catalog.ROW_KEY.test(k) || !v || typeof v !== 'object') return;
+        var name = k.indexOf('tile:') === 0 ? '' : catalog.cleanLabel(v.name, '');
+        if (name) look.name = name;
+        if (typeof v.picture === 'string' && catalog.PICTURE_HASH.test(v.picture) && catalog.iconPathOk(catalog.picturePath(k, v.picture))) look.picture = v.picture;
+        var lib = look.picture && libraryOf(v);
+        if (lib) { look.library = lib.library; look.librarySha = lib.librarySha; }
+        if (look.name || look.picture) { out[k] = look; n++; }
+    });
+    return out;
+}
 // Before the Control center there was one switch, the Task manager: it reads as that card alone.
 // The row the user left (keys in order) over Samsung's row: their order, and every Samsung tile they left out as taken out.
 // A tile they put back is no longer taken out; custom names stay.
+// Row keys, each once, at most 120: the apps hidden from All apps.
+function cleanKeys(list) { var out = []; (Array.isArray(list) ? list : []).forEach(function (k) { if (typeof k === 'string' && catalog.ROW_KEY.test(k) && out.indexOf(k) < 0 && out.length < 120) out.push(k); }); return out; }
 function rowAfter(before, list, samsungKeys) {
     var hidden = (before && before.hidden || []).filter(function (k) { return list.indexOf(k) < 0; });
     samsungKeys.forEach(function (k) { if (k && list.indexOf(k) < 0 && hidden.indexOf(k) < 0) hidden.push(k); });
@@ -245,16 +316,12 @@ Dock.prototype.readStateFile = function () {
     return value;
 };
 
-Dock.prototype.legacy = function (which) {
-    if (!this.legacySources) this.legacySources = {home: legacySourceUsage(this.appsFile, false), images: legacySourceUsage(this.inputsFile, true)};
-    return this.legacySources[which];
-};
 
 Dock.prototype.readState = function () {
     try {
         var s = this.readStateFile();
         return {enabled: s && s.enabled === true, since: typeof s.since === 'number' ? s.since : null, fixTizenTube: s && s.fixTizenTube === true,
-            noMotion: s && s.noMotion === true, nameLabels: s && s.nameLabels === true, volumePill: s && s.volumePill === true, volumeEdge: s && VOLUME_EDGES.indexOf(s.volumeEdge) >= 0 ? s.volumeEdge : 'left', numberPad: s && s.numberPad === true, taskManager: stateCards(s).indexOf('tasks') >= 0, cards: stateCards(s), closeIdleHome: s && typeof s.closeIdleHome === 'boolean' ? s.closeIdleHome : true, row: cleanRow(s && s.row), autorunWas: s && s.autorunWas === 1 ? 1 : null,
+            noMotion: s && s.noMotion === true, nameLabels: s && s.nameLabels === true, sourcesPage: !(s && s.sourcesPage === false), controlCenterHint: !(s && s.controlCenterHint === false), clock: s && CLOCKS.indexOf(s.clock) > 0 ? s.clock : 'off', volumePill: s && s.volumePill === true, volumeEdge: s && VOLUME_EDGES.indexOf(s.volumeEdge) >= 0 ? s.volumeEdge : 'left', numberPad: s && s.numberPad === true, taskManager: stateCards(s).indexOf('tasks') >= 0, cards: stateCards(s), closeIdleHome: s && typeof s.closeIdleHome === 'boolean' ? s.closeIdleHome : true, row: cleanRow(s && s.row), tiles: cleanTiles(s && s.tiles), looks: cleanLooks(s && s.looks), allAppsHidden: cleanKeys(s && s.allAppsHidden), autorunWas: s && s.autorunWas === 1 ? 1 : null,
             customApp: s && typeof s.customApp === 'string' && APP_ID_RE.test(s.customApp) ? s.customApp : null,
             customSince: s && typeof s.customSince === 'number' ? s.customSince : null,
             customHomeDisabled: s && s.customHomeDisabled === true,
@@ -262,11 +329,11 @@ Dock.prototype.readState = function () {
             buildPid: s && typeof s.buildPid === 'number' ? s.buildPid : null,
             dllStamp: s && typeof s.dllStamp === 'string' ? s.dllStamp : null,
             // The --cards the running launcher was started with (null: started by a Vetro that did not note it).
-            shownCards: s && typeof s.shownCards === 'string' ? s.shownCards.slice(0, 400) : null,
+            shownCards: s && typeof s.shownCards === 'string' ? s.shownCards.slice(0, 512) : null,
             // The cards the Control center had when it was last on: switching it off and on again (the TV screen's Vetro UI tile) brings them back.
             lastCards: s && Array.isArray(s.lastCards) ? cleanCards(s.lastCards) : [],
-            showHomeSources: s && typeof s.showHomeSources === 'boolean' ? s.showHomeSources : this.legacy('home'),
-            useSourceImages: s && typeof s.useSourceImages === 'boolean' ? s.useSourceImages : this.legacy('images'),
+            showHomeSources: true,
+            useSourceImages: sourceImagesOn(s), sourceImagesChosen: s && s.sourceImagesChosen === true,
             // Sources lists only the inputs with something plugged in (off: TV and HDMI 1-4 always, as before).
             connectedSourcesOnly: s && s.connectedSourcesOnly === true,
             // Sources leaves out TV (Samsung reports it connected with or without an antenna); the input itself stays usable.
@@ -279,8 +346,8 @@ Dock.prototype.readState = function () {
             // Put the custom launcher's app in front when the TV goes to standby (the launcher's --park-on-standby): experimental.
             parkAtStandby: s && s.parkAtStandby === true,
             powerOnBoot: s && typeof s.powerOnBoot === 'string' && BOOT_ID_RE.test(s.powerOnBoot) ? s.powerOnBoot : null};
-    } catch (e) { return {enabled: false, since: null, fixTizenTube: false, noMotion: false, nameLabels: false, volumePill: false, volumeEdge: 'left', numberPad: false, taskManager: false, cards: [], closeIdleHome: true, shownCards: null, row: null, autorunWas: null, customApp: null, customSince: null, customHomeDisabled: false,
-        showHomeSources: this.legacy('home'), useSourceImages: this.legacy('images'), connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, parkAtStandby: false, powerOnBoot: null}; }
+    } catch (e) { return {enabled: false, since: null, fixTizenTube: false, noMotion: false, nameLabels: false, sourcesPage: true, controlCenterHint: true, clock: 'off', volumePill: false, volumeEdge: 'left', numberPad: false, taskManager: false, cards: [], closeIdleHome: true, shownCards: null, row: null, tiles: [], looks: {}, allAppsHidden: [], autorunWas: null, customApp: null, customSince: null, customHomeDisabled: false,
+        showHomeSources: true, useSourceImages: true, sourceImagesChosen: false, connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, parkAtStandby: false, powerOnBoot: null}; }
 };
 
 // Source-option migration must never overwrite an unreadable or malformed existing state.
@@ -474,14 +541,15 @@ Dock.prototype.bootSettled = function () {
 Dock.prototype.statusNow = function () {
     var self = this, state = this.readState();
     var base = {installed: this.installed(), enabled: state.enabled, since: state.since, busy: this.busy,
-        error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, nameLabels: state.nameLabels, volumePill: state.volumePill, volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
+        error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, nameLabels: state.nameLabels, sourcesPage: state.sourcesPage, controlCenterHint: state.controlCenterHint, clock: state.clock, volumePill: state.volumePill, volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, visibleCards: 3, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, idleHomeReturns: this.idleHomeReturns || 0, idleHomeStopped: !!this.idleHomeStopped, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
         mode: state.customApp ? 'custom' : state.enabled ? 'vetro' : 'off', customApp: state.customApp, customSince: state.customSince,
         openAtPowerOn: state.openAtPowerOn, parkAtStandby: state.parkAtStandby, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
         homeHelper: this.homeHelperCache ? this.homeHelperCache.value : null,
         lastWake: this.lastWake ? {how: this.lastWake.how, agoSeconds: Math.round((this.now() - this.lastWake.at) / 1000)} : null,
         powerLog: (this.powerLog || []).map(function (e) { return {agoSeconds: Math.round((this.now() - e.at) / 1000), what: e.what}; }, this),
         customHomeDisabled: state.customHomeDisabled,
-        entries: this.entries(), inputs: this.inputEntries(), lastShardLaunch: this.lastShardLaunch, bootTimeline: this.timeline,
+        tiles: state.tiles, looks: state.looks, maxTiles: MAX_TILES, maxTileActions: MAX_TILE_ACTIONS, lastTilePress: this.lastTilePress || null, iconLibrary: this.iconLibrary,
+        entries: this.entries(), inputs: this.inputEntries(), allApps: this.allAppEntries(), allAppsHidden: this.hiddenAppEntries(), lastShardLaunch: this.lastShardLaunch, bootTimeline: this.timeline,
         runningCheck: this.cheapBroken ? 'full' : 'cheap'};   // which check the supervision uses (see runningNow)
     return this.probe().then(function (p) {
         return Object.assign(base, {running: p.running, pid: p.pid, samsungHome: p.samsungHome, log: p.log});
@@ -542,8 +610,9 @@ Dock.prototype.cardsShown = function () {
 // 60 s supervisor would take up to a minute; a stop from Vetro (systemctl stop) is not a failure, so it stays down, and systemd's own limit
 // (5 starts in 10 s) ends a crash loop, which the supervisor then clears with reset-failed. If systemd-run is missing or refuses, the old detached start is used.
 Dock.prototype.startScript = function () {
-    // DOTNET_EnableDiagnostics=0 (#278): no diagnostics IPC socket and thread in the launcher; nothing attaches a debugger on a TV.
-    var env = 'HOME=/home/owner XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 TVLAUNCHER_ENGINE=egl TVLAUNCHER_DIR=' + RUN_DIR + ' DOTNET_EnableDiagnostics=0';
+    // No .NET diagnostics IPC socket and thread, and no debugger thread, in the launcher (#278, #403): nothing attaches a debugger on a TV.
+    // .NET Core 3.1 (Tizen 6.0 and 6.5) reads only COMPlus_EnableDiagnostics; .NET 6 and 8 (Tizen 9 and 10) read both spellings.
+    var env = 'HOME=/home/owner XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 TVLAUNCHER_ENGINE=egl TVLAUNCHER_DIR=' + RUN_DIR + ' DOTNET_EnableDiagnostics=0 COMPlus_EnableDiagnostics=0';
     var state = this.readState();
     // Custom mode: headless. The one-line list only gives the process something to load; the window is never shown.
     var args = DLL + ' --apps ' + q(state.customApp ? this.customAppsFile : this.appsFile) + ' --inputs ' + q(this.inputListPath()) +
@@ -553,7 +622,7 @@ Dock.prototype.startScript = function () {
         ' --hidden --claim-home' + (state.customApp ? ' --no-premap --no-warmup --home-launch ' + state.customApp + powerOnArgs(state) : '') +
         // The launcher calls Vetro for a tile a plugin took over and to save the row: on the port this build answers on.
         (servicePort(this.port) ? ' --service-port ' + servicePort(this.port) : '') +
-        ' --home-code ' + HOME_CODE + ' --kill-on-home ' + HOME_KILL.join(',') + (state.noMotion && !state.customApp ? ' --no-motion' : '') + (state.nameLabels && !state.customApp ? ' --name-labels' : '') + ' --volume-edge ' + state.volumeEdge +
+        ' --home-code ' + HOME_CODE + ' --kill-on-home ' + HOME_KILL.join(',') + (state.noMotion && !state.customApp ? ' --no-motion' : '') + (state.clock !== 'off' && !state.customApp ? ' --clock ' + state.clock : '') + (state.nameLabels && !state.customApp ? ' --name-labels' : '') + (!state.sourcesPage && !state.customApp ? ' --no-sources' : '') + (!state.controlCenterHint && !state.customApp ? ' --no-cards-hint' : '') + ' --volume-edge ' + state.volumeEdge +
         // The Control center (Down from the apps row) is opt-in: without a card the dock looks and acts as before.
         (!state.customApp && this.cardsArg(state) ? ' --cards ' + this.cardsArg(state) : ' --no-tasks');
     return [
@@ -582,7 +651,7 @@ Dock.prototype.writeCatalog = function () {
     var self = this;
     var state = this.readState();
     // Persist defaults/migration before generating lists, so a fresh preview cannot be mistaken for legacy data later.
-    try { this.validateSourcePreferenceState(); this.patchState({showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages}); } catch (e) { return Promise.reject(e); }
+    try { this.validateSourcePreferenceState(); this.patchState({useSourceImages: state.useSourceImages}); } catch (e) { return Promise.reject(e); }
     return catalog.load(this.execute, this.catalogOptions(state)).then(function (c) {
         self.saveLists(c);
         return c;
@@ -593,7 +662,7 @@ Dock.prototype.writeCatalog = function () {
 // launcher that left the store choice out would put TV-Store back on a TV where the user chose Samsung's store).
 Dock.prototype.catalogOptions = function (state, row) {
     return {fixTizenTube: state.fixTizenTube, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource,
-        intercepted: this.shards ? this.shards.intercepted() : {}, row: row === undefined ? state.row : row, appStore: state.appStore};
+        intercepted: this.shards ? this.shards.intercepted() : {}, row: row === undefined ? state.row : row, appStore: state.appStore, tiles: state.tiles, looks: state.looks, allAppsHidden: state.allAppsHidden};
 };
 // Writes the three lists the launcher reads. Returns true when one of them is not what was there before.
 Dock.prototype.saveLists = function (c) {
@@ -680,15 +749,17 @@ Dock.prototype.otherBuild = function (state, p) {
 
 // The saved list is rebuilt once the TV has settled: in the first minutes Samsung's Home may still
 // be rewriting its own row, and a half-written read must not replace the good list.
+// Resolves when the lists are written (or the try failed and a retry is set); it never rejects. The supervision waits for it
+// while it holds the launcher (busy), so no other change writes the same lists meanwhile (#250).
 var REFRESH_MAX_RETRIES = 5;
 Dock.prototype.refreshCatalogLater = function () {
-    if (!this.refreshPending || this.refreshing || this.refreshRetryTimer || this.uptime() < BOOT_WINDOW_S) return;
+    if (!this.refreshPending || this.refreshing || this.refreshRetryTimer || this.uptime() < BOOT_WINDOW_S) return Promise.resolve();
     this.refreshPending = false;
     this.refreshing = true;
     var self = this;
     // The running launcher is told too: these lists may also hold an app installed meanwhile, and once they are written the launcher's
     // own check (its lists newer than the package database) would not ask for them any more.
-    this.writeCatalog().then(function () {
+    return this.writeCatalog().then(function () {
         self.refreshRetries = 0;
         return self.tellReload();
     }).then(function () {
@@ -1008,6 +1079,12 @@ Dock.prototype.entries = function () {
 Dock.prototype.allAppEntries = function () {
     try { return parseTsv(fs.readFileSync(this.allAppsFile, 'utf8')); } catch (e) { return []; }
 };
+// The apps hidden from All apps, from the comment lines of its list.
+Dock.prototype.hiddenAppEntries = function () {
+    var text;
+    try { text = fs.readFileSync(this.allAppsFile, 'utf8'); } catch (e) { return []; }
+    return parseTsv(text.split('\n').filter(function (l) { return l.indexOf(catalog.HIDDEN_PREFIX) === 0; }).map(function (l) { return l.slice(catalog.HIDDEN_PREFIX.length); }).join('\n'));
+};
 Dock.prototype.inputListPath = function () {
     return fs.existsSync(this.inputsFile) ? this.inputsFile : path.join(this.dir, 'res', 'inputs.tsv');
 };
@@ -1025,6 +1102,7 @@ Dock.prototype.setSourceOption = function (key, on) {
     if (before[key] === on) return this.status();
     var patch = {};
     patch[key] = on;
+    if (key === 'useSourceImages') patch.sourceImagesChosen = true;
     try { this.patchState(patch); } catch (e) { return Promise.reject(e); }
     this.busy = true; this.lastError = null;
     function rebuild() { return before.enabled ? self.launch() : self.writeCatalog(); }
@@ -1094,6 +1172,47 @@ Dock.prototype.setNameLabels = function (on) {
     return this.refreshOr(function () { self.patchState({nameLabels: state.nameLabels}); });
 };
 
+// Sources page: Up on the row opens the Sources page. Off (--no-sources), Up does nothing and the bar says nothing about it; the
+// inputs stay on the row and in the TV's own Source menu. A start argument like Names under icons.
+Dock.prototype.setSourcesPage = function (on) {
+    var self = this;
+    if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
+    if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
+    var state = this.readState();
+    if (state.sourcesPage === on) return this.status();
+    try { this.patchState({sourcesPage: on}); }
+    catch (e) { return Promise.reject(e); }
+    if (!state.enabled) return this.status();
+    return this.refreshOr(function () { self.patchState({sourcesPage: state.sourcesPage}); });
+};
+
+// Clock above the bar ('off', '12' or '24'): the time at the bar's top right, above the pinned pills (--clock 12|24). A start argument like Names under icons.
+Dock.prototype.setClock = function (mode) {
+    var self = this;
+    if (CLOCKS.indexOf(mode) < 0) return Promise.reject(new Error('Invalid value'));
+    if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
+    var state = this.readState();
+    if (state.clock === mode) return this.status();
+    try { this.patchState({clock: mode}); }
+    catch (e) { return Promise.reject(e); }
+    if (!state.enabled) return this.status();
+    return this.refreshOr(function () { self.patchState({clock: state.clock}); });
+};
+
+// Control center name under the bar: off (--no-cards-hint), the bar no longer writes "Control center" (or its only card's name) under
+// it; Down still opens the cards. A start argument like Names under icons.
+Dock.prototype.setControlCenterHint = function (on) {
+    var self = this;
+    if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
+    if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
+    var state = this.readState();
+    if (state.controlCenterHint === on) return this.status();
+    try { this.patchState({controlCenterHint: on}); }
+    catch (e) { return Promise.reject(e); }
+    if (!state.enabled) return this.status();
+    return this.refreshOr(function () { self.patchState({controlCenterHint: state.controlCenterHint}); });
+};
+
 Dock.prototype.setCloseIdleHome = function (on) {
     if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
     if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
@@ -1102,11 +1221,15 @@ Dock.prototype.setCloseIdleHome = function (on) {
     this.homeCheckedAt = null;
     this.homeIdleSince = null;
     this.idleHomeClosed = false;
+    // Turning the switch off and on again is the way to try once more on a TV where Vetro gave up (#41).
+    this.idleHomeJustClosed = false;
+    this.idleHomeReturns = 0;
+    this.idleHomeStopped = false;
     if (!on) this.wakeHomePending = false;
     return this.status();
 };
 
-// The Control center: Down from the apps row shows up to three cards side by side (the Task manager, the Audio output). A start
+// The Control center: Down from the apps row shows up to four cards (3 visible at once, scrollable). A start
 // argument (--cards, or --no-tasks when there is none), so a running Vetro launcher is restarted.
 Dock.prototype.setCards = function (list) {
     var self = this;
@@ -1172,11 +1295,13 @@ Dock.prototype.shardCardSelect = function (id, rowId) {
 // older pending one; it is applied as soon as the launcher is free (a quick second hold on All apps is not lost). One read of the Home
 // data gives both the lists to write and Samsung's row, from which the tiles left out are remembered as taken out. The running launcher
 // already shows the row, so it is not restarted, and the Home row cleanup does not run.
-Dock.prototype.setRow = function (list) {
+Dock.prototype.setRow = function (list, fromDashboard) {
     if (!Array.isArray(list) || !list.length || list.length > MAX_ROW || list.some(function (k) { return typeof k !== 'string' || !catalog.ROW_KEY.test(k); })) return Promise.reject(new Error('Invalid row'));
     var state = this.readState();
     if (!state.enabled || state.customApp) return Promise.reject(new Error('The Vetro launcher is off'));
     this.pendingRow = list.slice();
+    // The launcher already shows a row it sent; one from the dashboard (Launcher > Tiles) it is told to read once it is saved.
+    if (fromDashboard) this.rowReload = true;
     if (this.rowRunning) return Promise.resolve({queued: true});
     return this.drainRows();
 };
@@ -1208,12 +1333,118 @@ Dock.prototype.drainRows = function () {
     }).then(function () {
         // A relist that read the row before this one arrived may have sent the launcher its lists, with the old row: they are
         // sent again (the launcher does nothing when they are what it shows).
-        var resend = !self.pendingRow && self.reloadedAt !== null && self.now() - self.reloadedAt < 60000;
+        var resend = !self.pendingRow && (self.rowReload || (self.reloadedAt !== null && self.now() - self.reloadedAt < 60000));
+        if (!self.pendingRow) self.rowReload = false;
         return (resend ? self.tellReload() : Promise.resolve()).then(function () { return self.pendingRow ? self.drainRows() : {ok: true}; });
     }, function (e) {
         if (self.pendingRow) return self.drainRows();
         throw e;
     });
+};
+
+// --- custom tiles (the dashboard's Launcher > Tiles) -------------------------------------------------------------------------------------
+// After a change the launcher's lists are written again and, when it runs, it is told to read them (relist): no restart, no rebuild.
+// With the launcher off only the preview's lists are written, when there are any.
+Dock.prototype.tilesChanged = function () {
+    var state = this.readState();
+    if (state.enabled && !state.customApp) return this.relist(true);
+    if (this.busy || !this.entries().length) return Promise.resolve({ok: true});
+    return this.writeCatalog().then(function () { return {ok: true}; }, function () { return {ok: true}; });
+};
+// New ({label, actions}) or changed ({id, label, actions}). The actions are checked as a new Remapper rule's are: no factory, hotel or shop
+// app, no part of Samsung's Settings (remap.checkLaunchable). Answers the saved tile.
+Dock.prototype.saveTile = function (input) {
+    var self = this, state = this.readState(), tiles = state.tiles.slice();
+    if (!input || typeof input !== 'object') return Promise.reject(new Error('Invalid tile'));
+    var label = catalog.cleanLabel(input.label, '');
+    if (!label) return Promise.reject(new Error('A tile needs a name'));
+    if (!Array.isArray(input.actions) || !input.actions.length || input.actions.length > MAX_TILE_ACTIONS) return Promise.reject(new Error('A tile needs 1 to ' + MAX_TILE_ACTIONS + ' actions'));
+    var actions;
+    try { actions = input.actions.map(validateTileAction); remap.checkLaunchable([{actions: actions}], this.packageOf); }
+    catch (e) { return Promise.reject(e); }
+    var at = -1;
+    if (input.id !== undefined && input.id !== null) {
+        tiles.forEach(function (t, i) { if (t.id === input.id) at = i; });
+        if (at < 0) return Promise.reject(new Error('No tile with that id'));
+    } else if (tiles.length >= MAX_TILES) return Promise.reject(new Error('At most ' + MAX_TILES + ' tiles'));
+    var tile = {id: at >= 0 ? tiles[at].id : newTileId(label, tiles), label: label, actions: actions};
+    if (at >= 0) tiles[at] = tile; else tiles.push(tile);
+    try { this.patchState({tiles: tiles}); } catch (e) { return Promise.reject(e); }
+    return this.tilesChanged().then(function () { return {ok: true, tile: tile, tiles: self.readState().tiles}; });
+};
+// Deletes the tile, its picture and its place in the user's row.
+Dock.prototype.deleteTile = function (id) {
+    var self = this, state = this.readState(), key = 'tile:' + id;
+    if (!state.tiles.some(function (t) { return t.id === id; })) return Promise.reject(new Error('No tile with that id'));
+    var row = state.row ? {order: state.row.order.filter(function (k) { return k !== key; }), hidden: state.row.hidden.filter(function (k) { return k !== key; }), labels: Object.assign({}, state.row.labels)} : null;
+    if (row) delete row.labels[key];
+    var looks = Object.assign({}, state.looks), old = looks[key];
+    delete looks[key];
+    try { this.patchState({tiles: state.tiles.filter(function (t) { return t.id !== id; }), row: row, looks: looks}); } catch (e) { return Promise.reject(e); }
+    if (old && old.picture) this.removePicture(key, old.picture);
+    return this.tilesChanged().then(function () { return {ok: true, tiles: self.readState().tiles}; });
+};
+// --- names and pictures of the row's tiles (Launcher > Tiles) ----------------------------------------------------------------------------
+Dock.prototype.picturePath = function (key, hash) { return path.join(this.pictureDir, catalog.pictureName(key, hash)); };
+Dock.prototype.removePicture = function (key, hash) { try { fs.unlinkSync(this.picturePath(key, hash)); } catch (e) { /* already gone */ } };
+// A tile of the row the user can give a name or a picture: any row key; a custom tile only while it exists.
+function lookKeyError(state, key) {
+    if (typeof key !== 'string' || !catalog.ROW_KEY.test(key)) return 'No tile with that key';
+    if (key.indexOf('tile:') === 0 && !state.tiles.some(function (t) { return 'tile:' + t.id === key; })) return 'No tile with that id';
+    return null;
+}
+Dock.prototype.patchLook = function (state, key, change) {
+    var looks = Object.assign({}, state.looks), look = Object.assign({}, looks[key] || {}, change);
+    Object.keys(look).forEach(function (k) { if (look[k] === null || look[k] === undefined) delete look[k]; });
+    if (look.name || look.picture) {
+        if (!looks[key] && Object.keys(looks).length >= MAX_LOOKS) throw new Error('At most ' + MAX_LOOKS + ' tiles can have their own name or picture');
+        looks[key] = look;
+    } else delete looks[key];
+    this.patchState({looks: looks});
+};
+// A tile's picture (a PNG Buffer), or null to go back to its own icon (a custom tile: the launcher's letter). The file is named after
+// the picture's hash, so the launcher, which keeps what it has drawn by path, shows a new picture at once. from: {library, librarySha}
+// when the picture is an icon of the library (see LIBRARY_REF); anything else leaves the picture as the user's own.
+Dock.prototype.setPicture = function (key, png, from) {
+    var self = this, state = this.readState(), bad = lookKeyError(state, key), old = state.looks[key] && state.looks[key].picture, hash = null;
+    if (bad) return Promise.reject(new Error(bad));
+    try {
+        if (png) {
+            checkPicture(png);
+            hash = crypto.createHash('sha1').update(png).digest('hex').slice(0, 12);
+            atomicFile.write(fs, this.picturePath(key, hash), png);
+        }
+        var lib = png ? libraryOf(from) : null;
+        this.patchLook(state, key, {picture: hash, library: lib ? lib.library : null, librarySha: lib ? lib.librarySha : null});
+    } catch (e) {
+        if (hash && hash !== old) this.removePicture(key, hash);
+        return Promise.reject(e.code ? new Error('The picture could not be saved: ' + e.message) : e);
+    }
+    if (old && old !== hash) this.removePicture(key, old);
+    return this.tilesChanged().then(function () { return self.statusTiles(); }).then(function (st) { st.ok = true; return st; });
+};
+// A tile's own name in the launcher, or null (or '') to go back to the app's. A custom tile is renamed in its editor (saveTile).
+Dock.prototype.setName = function (key, name) {
+    var self = this, state = this.readState(), bad = lookKeyError(state, key);
+    if (bad) return Promise.reject(new Error(bad));
+    if (key.indexOf('tile:') === 0) return Promise.reject(new Error('Rename a custom tile in its editor'));
+    var clean = name === null || name === undefined ? '' : catalog.cleanLabel(name, '');
+    if (name && !clean) return Promise.reject(new Error('That name cannot be shown'));
+    try { this.patchLook(state, key, {name: clean || null}); } catch (e) { return Promise.reject(e); }
+    return this.tilesChanged().then(function () { return self.statusTiles(); }).then(function (st) { st.ok = true; return st; });
+};
+Dock.prototype.picture = function (key) {
+    var look = typeof key === 'string' ? this.readState().looks[key] : null;
+    if (!look || !look.picture) return null;
+    try { var png = fs.readFileSync(this.picturePath(key, look.picture)); return png.slice(0, 8).equals(PNG_SIGNATURE) ? png : null; } catch (e) { return null; }
+};
+Dock.prototype.statusTiles = function () { var st = this.readState(); return {tiles: st.tiles, looks: st.looks, maxTiles: MAX_TILES, maxTileActions: MAX_TILE_ACTIONS, lastTilePress: this.lastTilePress || null}; };
+// The actions of the tile the launcher reports pressed (null for a tile that is gone). runActions (main.js) carries them out.
+Dock.prototype.tilePressed = function (id) {
+    var tile = this.readState().tiles.filter(function (t) { return t.id === id; })[0];
+    if (!tile) return null;
+    this.lastTilePress = {id: id, at: this.now()};
+    return tile.actions;
 };
 
 // Back to Samsung's row as it is (the dashboard's Reset), without restarting the launcher: the next start shows it.
@@ -1223,6 +1454,21 @@ Dock.prototype.resetRow = function () {
     try { this.patchState({row: null}); } catch (e) { return Promise.reject(e); }
     var state = this.readState();
     return (state.enabled && !state.customApp ? this.refresh() : this.status());
+};
+
+// The dashboard's row editor (Launcher > Tiles): the whole row in its new order, without the tiles taken out. It goes the way the launcher's
+// own row goes (setRow), so a row the launcher sends meanwhile simply replaces it, and the launcher is then told to read its lists.
+Dock.prototype.editRow = function (order) {
+    var self = this;
+    return this.setRow(order, true).then(function () { return self.status(); });
+};
+// Apps hidden from All apps, by row key (the whole list each time). They stay on the row when they are there; the launcher reads its lists
+// again (no restart). Kept apart from the row, so a row the launcher sends never brings them back.
+Dock.prototype.setAllAppsHidden = function (keys) {
+    var self = this;
+    if (!Array.isArray(keys) || keys.length > 120 || keys.some(function (k) { return typeof k !== 'string' || !catalog.ROW_KEY.test(k); })) return Promise.reject(new Error('Invalid app list'));
+    try { this.patchState({allAppsHidden: cleanKeys(keys)}); } catch (e) { return Promise.reject(e); }
+    return this.tilesChanged().then(function () { return self.status(); });
 };
 
 // An app was installed or removed (from any store, Apps2Samsung, pkgcmd): the launcher found the package manager's database newer than
@@ -1341,7 +1587,7 @@ Dock.imageType = imageType;
 // safe path, else the dock's packaged icon. Returns a Buffer (PNG or WebP) or null.
 Dock.prototype.iconFile = function (slug) {
     if (!SLUG_RE.test(String(slug))) return null;
-    var all = this.entries().concat(this.inputEntries()), entry = all.filter(function (e) { return e.slug === slug; })[0];
+    var all = this.entries().concat(this.inputEntries(), this.allAppEntries(), this.hiddenAppEntries()), entry = all.filter(function (e) { return e.slug === slug; })[0];
     var systemIcon = slug === 'settings' || slug === 'samsunghome';
     if (!entry && !systemIcon) return null;
     var files = [];
@@ -1430,13 +1676,16 @@ Dock.prototype.noteAgentDown = function () {
 Dock.prototype.maintainIdleHome = function (state) {
     if (!state || !state.enabled || state.customApp || state.closeIdleHome === false) return Promise.resolve();
     if (this.uptime() < BOOT_WINDOW_S) return Promise.resolve();
+    // Given up (#41): Samsung started its Home again right after each of the last closes. No more checks or closes in this run.
+    if (this.idleHomeStopped) { this.wakeHomePending = false; return Promise.resolve(); }
     var now = this.now();
     if (this.homeCheckedAt === null) this.homeCheckedAt = now;
     var wakeDue = !!(this.wakeHomePending && this.wakeSeenAt !== null && now - this.wakeSeenAt >= WAKE_HOME_DELAY_MS);
     var pollDue = now - this.homeCheckedAt >= HOME_CHECK_INTERVAL_MS;
     if (!wakeDue && !pollDue) return Promise.resolve();
     this.homeCheckedAt = now;
-    var idleDue = !this.idleHomeClosed && this.homeIdleSince !== null && now - this.homeIdleSince >= IDLE_HOME_MS;
+    // Each close Samsung undid doubles the wait: 10 min, then 20.
+    var idleDue = !this.idleHomeClosed && this.homeIdleSince !== null && now - this.homeIdleSince >= IDLE_HOME_MS * Math.pow(2, this.idleHomeReturns);
     var allowKill = wakeDue || idleDue;
     var self = this;
     return this.execute(wrap(idleHomeScript(allowKill)), 8000).then(function (r) {
@@ -1444,9 +1693,18 @@ Dock.prototype.maintainIdleHome = function (state) {
         var out = String(r.stdout || '').trim();
         var t = self.now();
         if (wakeDue) self.wakeHomePending = false;
+        // Samsung's Home running again at the first check after a close (in the background, or closed again by a wake sweep) is
+        // Samsung starting it at once, not the user: count it, and stop after IDLE_HOME_RETURNS_MAX in a row.
+        var undone = self.idleHomeJustClosed && (out === 'bg:csfs' || out === 'closed:csfs');
+        self.idleHomeJustClosed = false;
+        if (undone) {
+            self.idleHomeReturns = (self.idleHomeReturns || 0) + 1;
+            if (self.idleHomeReturns >= IDLE_HOME_RETURNS_MAX) self.idleHomeStopped = true;
+        }
         if (out === 'fg' || out === 'off') {
             self.homeIdleSince = null;
             self.idleHomeClosed = false;
+            self.idleHomeReturns = 0;   // Home stayed closed, or the user has it on screen: the count starts again
             return;
         }
         if (out.indexOf('closed') === 0) {
@@ -1454,6 +1712,7 @@ Dock.prototype.maintainIdleHome = function (state) {
             self.homeIdleSince = null;
             self.idleHomeClears = (self.idleHomeClears || 0) + 1;
             self.idleHomeAt = t;
+            self.idleHomeJustClosed = true;
             return;
         }
         if (out === 'bg:csfs') {
@@ -1717,8 +1976,8 @@ Dock.prototype.supervise = function (agentConnected) {
             self.relisted = true; self.refreshPending = false;
             return self.launch(false).then(function () { self.failures = 0; self.superviseFailed = false; self.lastError = null; self.up(); return 'started'; });
         }
-        if (p.running) { self.failures = 0; if (self.superviseFailed) { self.superviseFailed = false; self.lastError = null; } self.up(); self.refreshCatalogLater(); return self.closeHomeOnce(p.samsungHome).then(function () { return self.maintainIdleHome(state); }).then(function () { return self.showAtPowerOn(state); }).then(function () { return self.openAtPowerOn(state); }).then(function () { return 'running'; }); }
-        return self.launch(true).then(function () { self.failures = 0; self.superviseFailed = false; self.lastError = null; self.up(); self.refreshCatalogLater(); return 'started'; });
+        if (p.running) { self.failures = 0; if (self.superviseFailed) { self.superviseFailed = false; self.lastError = null; } self.up(); return self.closeHomeOnce(p.samsungHome).then(function () { return self.maintainIdleHome(state); }).then(function () { return self.showAtPowerOn(state); }).then(function () { return self.openAtPowerOn(state); }).then(function () { return self.refreshCatalogLater(); }).then(function () { return 'running'; }); }
+        return self.launch(true).then(function () { self.failures = 0; self.superviseFailed = false; self.lastError = null; self.up(); return self.refreshCatalogLater(); }).then(function () { return 'started'; });
     }).then(function (result) {
         return custom ? self.checkCustomApp(state.customApp).then(function (gone) { return gone || result; }) : result;
     }).catch(function (e) {
@@ -1759,6 +2018,6 @@ Dock.prototype.checkCustomApp = function (appId) {
     }, function () { return null; });
 };
 
-module.exports = {HOME_PICTURE_SCRIPT: HOME_PICTURE_SCRIPT, HOME_ON_SCREEN_AWK: HOME_ON_SCREEN_AWK, idleHomeScript: idleHomeScript, parseAudio: parseAudio, rowAfter: rowAfter, cleanRow: cleanRow, Dock: Dock, runningCheck: runningCheck, parseCheck: parseCheck, STATE_FILE: STATE_FILE, APPS_FILE: APPS_FILE, CUSTOM_APPS_FILE: CUSTOM_APPS_FILE,
+module.exports = {MAX_TILES: MAX_TILES, MAX_LOOKS: MAX_LOOKS, checkPicture: checkPicture, cleanTiles: cleanTiles, cleanLooks: cleanLooks, HOME_PICTURE_SCRIPT: HOME_PICTURE_SCRIPT, HOME_ON_SCREEN_AWK: HOME_ON_SCREEN_AWK, idleHomeScript: idleHomeScript, parseAudio: parseAudio, rowAfter: rowAfter, cleanRow: cleanRow, Dock: Dock, runningCheck: runningCheck, parseCheck: parseCheck, STATE_FILE: STATE_FILE, APPS_FILE: APPS_FILE, CUSTOM_APPS_FILE: CUSTOM_APPS_FILE,
     customCandidate: customCandidate, customAppCheck: customAppCheck, hexLabel: hexLabel, LOG_FILE: LOG_FILE, shardCardText: shardCardText, cleanCards: cleanCards,
     powerOnScript: powerOnScript, parseHomeKeys: parseHomeKeys, WAKE_OPEN_WINDOW_MS: WAKE_OPEN_WINDOW_MS, WAKE_MIN_DOWN_MS: WAKE_MIN_DOWN_MS, POWER_ON_WINDOW_S: POWER_ON_WINDOW_S};

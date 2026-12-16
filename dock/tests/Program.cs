@@ -68,6 +68,8 @@ namespace Launcher.Tests
         private static int Main()
         {
             SourceSwitchTests.Run();
+            UsbSourcesTests.Run();
+            ProcFileTests.Run();
             T.Run("catalog parses well-formed lines", () =>
             {
                 var r = Catalog.Parse("# comment\nnetflix\tNetflix\torg.tizen.netflix-app\n\ntvplus\tTV Plus\tcom.x.y\torg.tizen.tv-viewer\n");
@@ -103,6 +105,26 @@ namespace Launcher.Tests
                 T.Eq(ShardLaunch.Command(evil2, 8099), null, "an app id with shell characters is refused");
             });
 
+            T.Run("catalog: custom tiles are handed to Vetro", () =>
+            {
+                var r = Catalog.Parse("plex\tPlex\ttile:plex\t\t/opt/usr/home/owner/share/vetro-icon-tile_plex-0123456789ab.png\t\t\ttile:plex\n" +
+                    "bad\tBad\ttile:a;reboot\nupper\tUpper\ttile:Plex\nfar\tFar\ttile:far\t\t/opt/usr/home/owner/share/other.png\n");
+                T.Eq(r.Entries.Length, 1, "only the good tile is kept");
+                T.Eq(r.Problems.Length, 3, "a tile id with shell characters, capitals or an icon outside the tile pictures is refused");
+                AppEntry e = r.Entries[0];
+                T.Eq(e.Tile, "plex", "tile id read");
+                T.Eq(e.AppId, null, "a tile has no app of its own");
+                T.Eq(e.IconPath, "/opt/usr/home/owner/share/vetro-icon-tile_plex-0123456789ab.png", "its uploaded picture is accepted");
+                T.True(Catalog.ValidIconPath("/opt/usr/home/owner/share/vetro-icon-app_com.netflix.app-0123456789ab.png"), "a picture for an app's tile is accepted");
+                T.True(!Catalog.ValidIconPath("/opt/usr/home/owner/share/vetro-tile-plex.png") && !Catalog.ValidIconPath("/opt/usr/home/owner/share/vetro-icon-../vetro-auth.png"), "nothing else in share/ is");
+                T.Eq(e.RowKey, "tile:plex", "it can be moved and taken out like any tile");
+                T.True(!e.IsSystem, "it sits with the apps, not the pills");
+                T.Eq(ShardLaunch.TileCommand(e, 8099), "( /usr/bin/curl -sf -m 5 -X POST 'http://127.0.0.1:8099/plugins/launcher/api/tile?id=plex' >/dev/null 2>&1 ) &", "the press goes to Vetro, nothing starts here");
+                T.Eq(ShardLaunch.TileCommand(new AppEntry("ok", "x", "a.b", null), 8099), null, "an app tile is not a custom tile");
+                T.Eq(ShardLaunch.TileCommand(null, 8099), null, "null is refused");
+                T.True(!Catalog.ValidRowKey("tile:a;b") && Catalog.ValidRowKey("tile:my-tile-2"), "row keys follow the same rule");
+            });
+
             T.Run("catalog: HbbTV link in the ninth field (#200, by genesai)", () =>
             {
                 const string svt = "https://hbbtv.play.svt.se/v2/index.xhtml";
@@ -120,6 +142,57 @@ namespace Launcher.Tests
                 T.True(Catalog.ValidHbbtvLink("https://" + new string('a', 500)), "longest link the service also accepts");
                 T.Eq(Catalog.Parse("x\tX\tsys:a.b\t\t\t\t\t\t" + svt + "\n").Entries.Length, 0, "no link on a system row");
                 T.Eq(Catalog.Parse("x\tX\tkey:XF86Menu\ta.b\t\t\t\t\t" + svt + "\n").Entries.Length, 0, "no link on a key row");
+            });
+
+            T.Run("catalog: Samsung TV Plus through Vetro TV Tuner (twelfth field)", () =>
+            {
+                const string viewer = "org.tizen.tv-viewer", head = "tvplus\tSamsung TV Plus\t" + viewer + "\t\t\t\t\tlive:TVPLUS\t\t\t\t";
+                var marked = Catalog.Parse(head + "tvplus\n");
+                T.Eq(marked.Problems.Length, 0, "a marked TV Plus line has no problems");
+                T.True(marked.Entries.Length == 1 && marked.Entries[0].TvPlusTuner, "the word is read");
+                T.Eq(marked.Entries[0].AppId, viewer, "the tile still opens Samsung's live TV app");
+                T.Eq(marked.Entries[0].RowKey, "live:TVPLUS", "the row key is kept");
+                T.Eq(TunerWord.For(marked.Entries[0], true), TunerWord.TvPlus, "the dock asks the tuner for TV Plus");
+                T.Eq(TunerWord.For(marked.Entries[0], false), TunerWord.TvPlus, "and so does the Control center path");
+
+                var plain = Catalog.Parse("tvplus\tSamsung TV Plus\t" + viewer + "\t\t\t\t\tlive:TVPLUS\n");
+                T.True(plain.Entries.Length == 1 && !plain.Entries[0].TvPlusTuner, "a line without the word is the tile it always was");
+                T.Eq(TunerWord.For(plain.Entries[0], true), TunerWord.Resume, "and only resumes the tuner");
+                var keyOnly = Catalog.Parse("tvplus\tSamsung TV Plus\t" + viewer + "\t\t\t\t\tlive:TVPLUS\t\t\t\tlater\n");
+                T.True(keyOnly.Entries.Length == 1 && !keyOnly.Entries[0].TvPlusTuner && keyOnly.Problems.Length == 0, "the row key alone, or another word, never marks the tile");
+
+                foreach (string wrong in new[] {
+                    "x\tX\tcom.samsung.tv.tvplus\t\t\t\t\tlive:TVPLUS\t\t\t\ttvplus",
+                    "x\tX\t" + viewer + "\t" + viewer + "x\t\t\t\tlive:TVPLUS\t\t\t\ttvplus",
+                    "x\tX\tHEPsqFNie0.tvplusstandalone\t" + viewer + "\t\t\t\tlive:TVPLUS\t\t\t\ttvplus",
+                    "x\tX\tsys:" + viewer + "\t\t\t\t\tlive:TVPLUS\t\t\t\ttvplus",
+                    "x\tX\tsource:0\t" + viewer + "\t\t\t\tlive:RF\t\t\t\ttvplus",
+                    "x\tX\tkey:XF86Menu\t" + viewer + "\t\t\t\t\t\t\t\ttvplus",
+                    "x\tX\t" + viewer + "\t\t\t\tshard\tlive:TVPLUS\t\t\t\ttvplus",
+                    "x\tX\t" + viewer + "\t\t\tcom.samsung.tv.cobalt-yt\t\tlive:TVPLUS\t\t\t\ttvplus" })
+                {
+                    var parsed = Catalog.Parse(wrong + "\n");
+                    T.Eq(parsed.Entries.Length, 1, "the tile is never dropped for the word: " + wrong);
+                    T.True(parsed.Entries.Length == 1 && !parsed.Entries[0].TvPlusTuner, "the word is ignored off the viewer's own tile: " + wrong);
+                    T.True(parsed.Entries.Length == 1 && TunerWord.For(parsed.Entries[0], true) != TunerWord.TvPlus, "and never asks for TV Plus: " + wrong);
+                    T.Eq(parsed.Problems.Length, 1, "and the list says why: " + wrong);
+                }
+
+                var live = Catalog.Parse("livetv\tLive TV\tsource:0\t\t\t\t\tlive:RF\n").Entries[0];
+                T.Eq(TunerWord.For(live, true), TunerWord.Live, "the TV input chosen on the dock still says live");
+                T.Eq(TunerWord.For(live, false), TunerWord.Resume, "the Control center path still says resume for it");
+                T.Eq(TunerWord.For(null, true), TunerWord.Resume, "nothing opened: resume");
+                T.Eq(TunerWord.For(new AppEntry("n", "N", "com.netflix.app", null), true), TunerWord.Resume, "another app: resume (the dock calls it only for live TV)");
+                T.True(!TunerWord.IsTvPlusTile(null), "no entry is no TV Plus tile");
+
+                var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+                while (dir != null && !System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "src", "Program.cs"))) dir = dir.Parent;
+                string launcher = dir == null ? "" : System.IO.File.ReadAllText(System.IO.Path.Combine(dir.FullName, "src", "Program.cs"));
+                T.True(launcher.Contains("ResumeTuner(chosen == null ? \"control center closed\" : \"opened \" + chosen.AppId, TunerWord.For(chosen, false));"),
+                    "the Control center's close writes the word TunerWord chooses");
+                T.True(launcher.Contains("TunerWord.For(pending, true));"), "the dock's close writes the word TunerWord chooses");
+                T.True(launcher.Contains("if (pending != null) { if (pending.SourceType >= 0) SwitchSource(pending); else Launch(pending); }"),
+                    "the tile still opens Samsung's live TV app before the tuner is asked");
             });
 
             T.Run("catalog handles CRLF and empty input", () =>
@@ -875,6 +948,33 @@ namespace Launcher.Tests
                 T.Eq(panel.HintTop(30) - down, 30, "back hint follows the slide");
             });
 
+            T.Run("layout: with names under the icons, pills and divider sit in the middle of the sheet", () =>
+            {
+                bool was = DockLayout.NameLabels;
+                try
+                {
+                    DockLayout.NameLabels = false;
+                    var flat = new DockLayout(10, 1920, 1080, 0, false, 8);
+                    T.Eq(flat.SheetCenterY, flat.RowCenterY, "without names the sheet centre is the icon row");
+                    DockLayout.NameLabels = true;
+                    var l = new DockLayout(10, 1920, 1080, 0, false, 8);
+                    var sheet = l.PillBox(0);
+                    int top = l.PillTop(8), bottom = l.PillTop(9) + DockLayout.PillItemH;
+                    T.True(Math.Abs((top - sheet.Y) - (sheet.Y + sheet.H - bottom)) <= 1, "pill stack centred in the sheet");
+                    var d = l.DividerBox(0f, 0);
+                    T.True(Math.Abs((d.Y - sheet.Y) - (sheet.Y + sheet.H - d.Y - d.H)) <= 1, "divider centred in the sheet");
+                    for (int p = 0; p < 8; p++)
+                    {
+                        float sc = l.ScrollFor(p);
+                        int x = l.LabelLeft(p, sc, l.LabelMaxW);
+                        T.True(x + l.LabelMaxW <= d.X, "name stays left of the divider p=" + p);
+                        x = l.LabelLeft(p, sc, 200);
+                        T.True(x + 200 <= d.X, "short name stays left of the divider p=" + p);
+                    }
+                }
+                finally { DockLayout.NameLabels = was; }
+            });
+
             T.Run("layout: divider sits in the gap before the first system entry", () =>
             {
                 var l = new DockLayout(10, 1920, 1080, 0, false, 8);
@@ -885,7 +985,7 @@ namespace Launcher.Tests
                 int gapL = left.X + left.W, gapR = right.X;
                 T.True(d.X >= gapL && d.X + d.W <= gapR, "divider inside the gap: " + d.X + ".." + (d.X + d.W) + " vs " + gapL + ".." + gapR);
                 T.True(Math.Abs((d.X + d.W / 2.0) - (gapL + gapR) / 2.0) <= 1.0, "divider centred in the gap");
-                T.Eq(d.Y + d.H / 2, l.RowCenterY, "divider centred on the icon row");
+                T.Eq(d.Y + d.H / 2, l.SheetCenterY, "divider centred on the sheet");
                 T.True(d.H < DockLayout.Icon, "shorter than an icon");
                 T.Eq(l.DividerBox(0f, 20).Y - l.DividerBox(0f, 0).Y, 20, "divider follows the slide");
                 var many = new DockLayout(30, 1920, 1080, 0, false, 28);
@@ -895,7 +995,7 @@ namespace Launcher.Tests
                 T.Eq(new DockLayout(5, 1920, 1080, 0, false, -3).GroupStart, -1, "negative is no group");
                 T.True(!l.IsPinned(7) && l.IsPinned(8) && l.IsPinned(9), "the system entries after the divider are the pills");
                 T.Eq(l.IconBox(8, 8f, 0f, 0).W, DockLayout.PillItemW, "a focused pill does not grow");
-                T.Eq(l.GlowBox(8, 0f, 0).W, DockLayout.PillItemW + 2 * DockLayout.PillGlowPad, "its glow is the capsule size");
+                T.True(l.GlowBox(8, 0f, 0).Equals(l.IconBox(8, 8f, 0f, 0)), "its light is the ice capsule, exactly under the pill");
                 var p1 = l.IconBox(8, 0f, 0f, 0); var p2 = l.IconBox(9, 0f, 0f, 0);
                 T.Eq(p1.X, p2.X, "the pills are one column");
                 T.Eq(p2.Y - (p1.Y + p1.H), DockLayout.PillItemGap, "stacked with the small gap");
@@ -1215,31 +1315,64 @@ namespace Launcher.Tests
                 T.Eq(DockLayout.Margin + DockLayout.BottomGap, 40, "the designer's distance from the edge");
             });
 
-            T.Run("layout: Names under icons adds one row to the bar and keeps its bottom edge", () =>
+            T.Run("layout: Names under icons sit in the band under the bar, which keeps its height", () =>
             {
                 bool was = DockLayout.NameLabels;
                 try
                 {
                     DockLayout.NameLabels = false;
-                    var off = new DockLayout(11, 1920, 1080, 0, false, 9);
-                    int offBottom = 1080 - (off.WinY + off.Top + off.PillH);
+                    var off = new DockLayout(11, 1920, 1080, 0, false, 9, true);
                     DockLayout.NameLabels = true;
-                    var on = new DockLayout(11, 1920, 1080, 0, false, 9);
-                    T.Eq(DockLayout.LabelRow, DockLayout.LabelGap + DockLayout.LabelH, "the row under the icons");
-                    T.Eq(on.PillH - off.PillH, DockLayout.LabelGap + DockLayout.LabelH, "the bar is one name row taller");
-                    T.Eq(1080 - (on.WinY + on.Top + on.PillH), offBottom, "the bar's bottom edge stays where it was: it grows upward");
-                    T.Eq(on.PillW, off.PillW, "the width does not change");
+                    var on = new DockLayout(11, 1920, 1080, 0, false, 9, true);
+                    T.Eq(DockLayout.LabelRow, 0, "no name row inside the bar");
+                    T.Eq(on.PillH, off.PillH, "the bar keeps its height");
+                    T.Eq(on.WinH, off.WinH, "and so does the window");
                     T.Eq(on.RowCenterY - on.Top, off.RowCenterY - off.Top, "the icons keep their place in the bar");
-                    T.Eq(on.LabelTop(0) - on.Top, DockLayout.PadTop + DockLayout.FocusIcon + DockLayout.LabelGap, "the name starts under the focused icon");
-                    T.Eq(on.LabelTop(0) + DockLayout.LabelH + DockLayout.PadBottom, on.Top + on.PillH, "the name row ends PadBottom above the bar's edge");
-                    // A name never leaves the bar: kept inside the icon area, centred when it is as wide as that area.
-                    int w = on.LabelMaxW;
-                    T.Eq(on.LabelLeft(0, 0f, 200) >= on.Left + DockLayout.PadX ? 1 : 0, 1, "the first tile's name starts inside the bar");
-                    T.Eq(on.LabelLeft(10, 0f, 200) + 200 <= on.Left + on.PillW - DockLayout.PadX ? 1 : 0, 1, "the last tile's name ends inside the bar");
-                    T.Eq(on.LabelLeft(5, 0f, w), on.Left + DockLayout.PadX, "a name as wide as the icon area fills it");
-                    T.Eq(w, on.PillW - 2 * DockLayout.PadX, "the widest name is the icon area");
+                    T.Eq(on.NameLeft, on.Left + DockLayout.PadX, "the name starts where the first icon starts");
+                    T.Eq(on.HintRight, on.Left + on.PillW - DockLayout.PadX, "the hints end where the last entry ends");
+                    T.True(on.NameTop(0) >= on.Top + on.PillH, "the name is under the bar");
+                    T.True(on.NameTop(0) + DockLayout.LabelH <= on.WinH - DockLayout.Margin + DockLayout.HintH, "and inside the window");
+                    T.Eq(on.NameTop(0) + DockLayout.LabelH / 2, on.HintBelowTop(0) + DockLayout.CapsuleH / 2, "on the hints' line");
+                    var raised = new DockLayout(6, 1920, 1080, 0, true, -1, true);
+                    T.True(raised.HintBelowTop(0) + DockLayout.CapsuleH <= raised.WinH, "Sources and All apps have the band too");
+                    // Moving a tile: the remote's keys as pictures, as on Sources, All apps and the cards; Back cancels.
+                    var mk = new System.Collections.Generic.List<string>(RowEdit.MoveKeys);
+                    T.True(mk.Contains("key_down") && mk.Contains("key_ok") && mk.Contains("key_back"), "the move hint draws Down, OK and Back as keys");
+                    T.True(!mk.Exists(w => w.Contains("Down") || w.Contains("OK")), "and never writes a key's name in words");
                 }
                 finally { DockLayout.NameLabels = was; }
+            });
+
+            T.Run("layout: the clock sits above the bar, top left, and the bar keeps its height", () =>
+            {
+                int was = DockLayout.ClockMode;
+                try
+                {
+                    DockLayout.ClockMode = 0;
+                    var off = new DockLayout(11, 1920, 1080, 0, false, 9, true);
+                    DockLayout.ClockMode = 24;
+                    var on = new DockLayout(11, 1920, 1080, 0, false, 9, true);
+                    T.Eq(DockLayout.LabelRow, 0, "no clock row inside the bar");
+                    T.Eq(on.PillH, off.PillH, "the bar keeps its height");
+                    T.Eq(on.WinH, off.WinH, "and so does the window");
+                    T.Eq(on.ClockX(80), on.HintRight - 80, "top right, above the pinned pills, ending where the hints under the bar end");
+                    T.True(on.ClockX(80) > on.Left + on.PillW / 2, "on the bar's right half");
+                    DockLayout.ClockOnRight = false;
+                    T.Eq(on.ClockX(80), on.NameLeft, "the other side: above the first icon, where the name starts");
+                    DockLayout.ClockOnRight = true;
+                    T.True(on.ClockTop(0) >= 0, "inside the window");
+                    T.True(on.ClockTop(0) + DockLayout.LabelH <= on.Top, "above the bar");
+                    T.Eq(on.ClockTop(0) + DockLayout.LabelH / 2, on.HintTop(0) + DockLayout.CapsuleH / 2, "centred in the band above the bar");
+                    T.Eq(ClockFormat.ParseMode("24"), 24, "--clock 24");
+                    T.Eq(ClockFormat.ParseMode("12"), 12, "--clock 12");
+                    T.Eq(ClockFormat.ParseMode(null), 0, "no --clock: no clock");
+                    T.Eq(ClockFormat.ParseMode("13"), 0, "anything else: no clock");
+                    var t = new DateTime(2026, 12, 10, 21, 5, 0);
+                    T.Eq(ClockFormat.Text(t, 24), "21:05", "24-hour");
+                    T.Eq(ClockFormat.Text(t, 12), "9:05 PM", "12-hour, AM/PM in English whatever the culture");
+                    T.Eq(ClockFormat.Text(new DateTime(2026, 12, 10, 0, 7, 0), 12), "12:07 AM", "midnight in 12-hour");
+                }
+                finally { DockLayout.ClockMode = was; DockLayout.ClockOnRight = true; }
             });
 
             T.Run("controller: the cascade brings the items in one after the other", () =>
@@ -1275,6 +1408,74 @@ namespace Launcher.Tests
                 var warm = NewController(6, out l); warm.HoldFaint(0.012f);
                 T.True(warm.ItemPresence(5) > 0f, "the warm-up pass draws the last item too");
                 T.True(warm.ItemPresence(5) == warm.Presence, "at the bar's own faint opacity");
+            });
+
+            T.Run("glow: a light in the icon's hue, the ice glow for a grey", () =>
+            {
+                // Dominant colours read in the preview, 2026-12-10: TV Plus, the TV icon, a dark indigo, teal, vivid blue, amber, pink.
+                T.Eq(IconPrep.GlowLight(0x5A5E66), -1, "a grey icon (TV Plus) takes the ice glow");
+                T.Eq(IconPrep.GlowLight(0x2B3848), -1, "the slate TV icon too");
+                T.Eq(IconPrep.GlowLight(-1), -1, "no colour: ice");
+                foreach (int c in new[] { 0x0C5A60, 0x0D5171, 0x0D7CFF, 0xE5A00D, 0xF5A6AA, 0x565CEC, 0x76D3F0 })
+                {
+                    int g = IconPrep.GlowLight(c);
+                    int r = (g >> 16) & 0xFF, gg = (g >> 8) & 0xFF, b = g & 0xFF, mx = Math.Max(r, Math.Max(gg, b)), mn = Math.Min(r, Math.Min(gg, b));
+                    double l = (mx + mn) / 510.0;
+                    T.True(g >= 0 && l >= IconPrep.GlowMinL - 0.01 && l <= IconPrep.GlowMaxL + 0.01, c.ToString("X6") + ": lifted into a light (L " + l.ToString("0.00") + ")");
+                    int cr = (c >> 16) & 0xFF, cg = (c >> 8) & 0xFF, cb = c & 0xFF;
+                    int dom = cr >= cg && cr >= cb ? 0 : cg >= cb ? 1 : 2, gdom = r >= gg && r >= b ? 0 : gg >= b ? 1 : 2;
+                    T.Eq(gdom, dom, c.ToString("X6") + ": keeps its hue's strongest channel");
+                }
+                T.True(((IconPrep.GlowLight(0x0C5A60) >> 16) & 0xFF) < 128, "a dark teal stays teal, lighter (no red added)");
+            });
+
+            T.Run("controller: the entrance, frame by frame, stays inside the bar and counts only what is in view", () =>
+            {
+                // Every item starts its rise inside the bar: no icon, ring or pill hangs below the bar's bottom edge or over the line under it.
+                foreach (int[] k in new[] { new[] { 13, 11 }, new[] { 6, -1 }, new[] { 30, 28 } })
+                {
+                    var l = new DockLayout(k[0], 1920, 1080, 0, false, k[1], true);
+                    int bottom = l.PillBox(0).Y + l.PillBox(0).H;
+                    for (int i = 0; i < l.Count; i++)
+                    {
+                        Box icon = l.IconBox(i, 0f, 0f, DockLayout.ItemRise), ring = l.RingBox(i, i, 0f, DockLayout.ItemRise);
+                        T.True(icon.Y + icon.H <= bottom, k[0] + " items: item " + i + " starts inside the bar");
+                        if (!l.IsPinned(i)) T.True(ring.Y + ring.H <= bottom, k[0] + " items: item " + i + "'s ring, focused, starts inside the bar");
+                    }
+                }
+                // A hide that cuts the entrance short fades the bar where it is (it used to jump 24 px down in one frame).
+                DockLayout l6; var c = NewController(6, out l6);
+                c.Show(); Run(c, Controller.ShowSeconds / 2);
+                int before = c.ItemSlide(2);
+                c.Hide(); c.Tick(1 / 60.0);
+                T.Eq(c.Slide, 0, "cut short: the bar does not jump");
+                T.Eq(c.ItemSlide(2), before, "nor do the items");
+                c.Show(); c.Tick(1 / 60.0);
+                T.True(c.ItemSlide(2) <= before && c.Slide == 0, "shown again: the cascade goes on from where it stopped");
+                int guard = 0; while (c.Tick(1 / 60.0) && guard++ < 200) { }
+                T.Eq(c.Phase, Phase.Shown, "and ends");
+                c.Hide(); Run(c, Controller.HideSeconds / 2);
+                T.True(c.Slide > 0, "a hide after the entrance slides as before");
+                // A long row: the pills come in right after the last icon in view, not after the hidden ones.
+                var row = new DockLayout(32, 1920, 1080, 0, false, 30, true);
+                T.True(row.Scrolls, "the 30-app row scrolls");
+                int first, last;
+                row.AppsInView(0f, out first, out last);
+                T.True(first == 0 && last < 29, "at the start only the first apps are in view");
+                T.Eq(row.CascadeRank(30, 0f), last + 1, "the first pill's turn follows the last app in view");
+                T.Eq(row.CascadeRank(29, 0f), last, "an app out of view takes the turn of the last one in view");
+                // Opened scrolled to the focus (the focus is kept between two shows): the first app in view starts at once.
+                var far = new Controller(row);
+                far.SetFocus(25);
+                float scroll = row.ScrollFor(25);
+                row.AppsInView(scroll, out first, out last);
+                T.True(first > 0, "scrolled: the first apps are out of view");
+                far.Show(); far.Tick(1 / 60.0);
+                T.True(far.ItemPresence(first) > 0f, "the first app in view starts with the bar");
+                T.Eq(far.ItemPresence(30), 0f, "the pills wait their turn");
+                Run(far, Controller.ShowSeconds + (last - first + 2) * Controller.StaggerSeconds + 0.02);
+                T.Eq(far.ItemPresence(31), 1f, "and are in once the apps in view are");
+                T.Eq(far.Phase, Phase.Shown, "the entrance does not wait for the hidden apps");
             });
 
             T.Run("controller: linear focus moves at constant speed and restarts from where it is", () =>
@@ -1576,6 +1777,34 @@ namespace Launcher.Tests
                 T.True(!Tasks.IsUserApp("vetrotvapp.svc", ui), "Vetro protected");
                 T.True(!Tasks.IsUserApp("com.samsung.tv.coba.adagent", ui), "Smart Hub ad agent protected (Samsung's Home loads it)");
                 T.True(!Tasks.IsUserApp("org.tizen.ambientapp", ui), "Ambient app protected (screend starts it again)");
+                var shown = new AppInfo { Component = "uiapp", NoDisplay = false };
+                foreach (string id in new[] { "p2p-asm-UI", "org.tizen.rscm-screensaver", "com.samsung.tv.spotlight-ss", "com.samsung.tv.glscreensaver-launcher" })
+                    T.True(!Tasks.IsUserApp(id, shown), id + " stays protected in Task Manager (PR #270)");
+                var pressed = new RunningApp { AppId = "com.netflix.ninja" };
+                var refreshed = new RunningApp { AppId = "com.netflix.ninja" };
+                var other = new RunningApp { AppId = "com.google.android.youtube.tv" };
+                T.True(Tasks.OkTarget(pressed, refreshed) == refreshed, "OK acts on the row's own object after a refresh during the hold (PR #270)");
+                T.True(Tasks.OkTarget(pressed, pressed) == pressed, "OK acts on the row it went down on");
+                T.True(Tasks.OkTarget(pressed, other) == null, "OK let go or held after a move acts on nothing (PR #270)");
+                T.True(Tasks.OkTarget(null, other) == null, "no press, no target");
+                T.True(Tasks.OkTarget(pressed, null) == null, "an empty row is no target");
+                // The launcher (not compiled here) must ask OkTarget on both the tap and the hold: read its source.
+                var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+                while (dir != null && !System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "src", "Program.cs"))) dir = dir.Parent;
+                T.True(dir != null, "the launcher's source is next to the tests");
+                string launcher = dir == null ? "" : System.IO.File.ReadAllText(System.IO.Path.Combine(dir.FullName, "src", "Program.cs"));
+                Func<string, string> body = head =>
+                {
+                    int a = launcher.IndexOf(head, StringComparison.Ordinal);
+                    int b = a < 0 ? -1 : launcher.IndexOf("\n        private static ", a + head.Length, StringComparison.Ordinal);
+                    return a < 0 || b < 0 ? "" : launcher.Substring(a, b - a);
+                };
+                string tapBody = body("private static void TaskOkUp()"), holdBody = body("private static byte OnTaskOkHold(IntPtr data)"),
+                    targetBody = body("private static RunningApp OkTarget()");
+                T.True(tapBody.Contains("RunningApp app = OkTarget();") && tapBody.Contains("if (app != null) OpenTaskApp(app);"), "a tap opens only the OK target");
+                T.True(holdBody.Contains("CloseTaskApp(OkTarget());") && !holdBody.Contains("CloseTaskApp(_taskOkApp)"), "a hold closes only the OK target");
+                T.True(targetBody.Contains("FocusedCard != CardKind.Tasks") && targetBody.Contains("Tasks.OkTarget(_taskOkApp, _taskPanel.AppAt(_tasksCtl.Selected))"),
+                    "the target is the selected row of the focused, open Task manager");
                 T.True(!Tasks.IsUserApp("capi-bnr-tv", ui), "backup service (bnr-service) hidden");
                 T.True(!Tasks.IsUserApp("com.samsung.tv.preview-updater", ui), "Home preview updater (IotPreviewd) hidden");
                 T.True(!Tasks.IsUserApp("x.y", new AppInfo { Component = "svcapp" }), "services hidden");
@@ -1601,6 +1830,14 @@ namespace Launcher.Tests
                 T.True(Tasks.ParseStat("3547 (browser (x) y) S 452 3547 3547 0 -1 4194560 1 2 3 4 1200 34 0 0 20 0 9", out pid, out ppid, out ticks), "stat with ')' in the name");
                 T.Eq(pid, 3547, "pid"); T.Eq(ppid, 452, "ppid"); T.Eq(ticks, 1234L, "utime + stime");
                 T.True(!Tasks.ParseStat("", out pid, out ppid, out ticks), "empty");
+                // Read in place since 0.7.6: the same answers as cutting the trimmed rest at every single space (values from the old parser).
+                T.True(!Tasks.ParseStat("1 (a) S 2 3 4 5 6 7 8 9 10 11 12", out pid, out ppid, out ticks) && pid == 1 && ppid == 0, "12 fields after the name: refused");
+                T.True(Tasks.ParseStat("1 (a) S 2 3 4 5 6 7 8 9 10 11 12 13", out pid, out ppid, out ticks) && ppid == 2 && ticks == 25L, "13 fields: enough");
+                T.True(Tasks.ParseStat("77 (a b) c) R 5 0 0 0 0 0 0 0 0 0 0 10 20 0 0\n", out pid, out ppid, out ticks) && pid == 77 && ppid == 5 && ticks == 10L, "') ' inside the name, trailing newline");
+                T.True(Tasks.ParseStat("1 (x) S 2  1 1 1 1 1 1 1 1 1 1 1", out pid, out ppid, out ticks) && ticks == 2L, "two spaces make an empty field");
+                T.True(Tasks.ParseStat("1 (x) S -1 1 1 1 1 1 1 1 1 1 1 5 \t6", out pid, out ppid, out ticks) && ppid == -1 && ticks == 6L, "signed ppid, a tab inside a field");
+                T.True(!Tasks.ParseStat("1 (x) S 2147483648 1 1 1 1 1 1 1 1 1 1 1 1", out pid, out ppid, out ticks) && ppid == 0, "ppid past int: refused");
+                T.True(!Tasks.ParseStat("-1 (x) S 2 1 1 1 1 1 1 1 1 1 1 5 6", out pid, out ppid, out ticks) && pid == 0, "signed pid: refused");
                 T.Eq(Tasks.PrivateKbFromStatm("9000 3000 1000 10 0 2000 0", 4), 8000L, "resident - shared pages, in KiB");
                 T.Eq(Tasks.SwapKbFromStatus("Name:\tx\nVmRSS:\t 100 kB\nVmSwap:\t   2048 kB\nThreads: 3\n"), 2048L, "VmSwap");
                 T.Eq(Tasks.SwapKbFromStatus("Name: x\n"), 0L, "no VmSwap");
@@ -1805,7 +2042,10 @@ namespace Launcher.Tests
                 T.Eq(below, above, "same gap below the pill as above it");
                 T.True(apps.HintBelowTop(0) + DockLayout.CapsuleH <= apps.WinH - DockLayout.Margin, "below hint inside the window, clear of the bottom margin");
                 T.Eq(apps.HintBelowTop(30) - apps.HintBelowTop(0), 30, "below hint follows the slide");
-                T.Eq(panel.HintTop(0), new DockLayout(5, 1920, 1080, apps.WinW, true, -1).HintTop(0), "panel page and its back hint unchanged inside the window");
+                T.Eq(panel.Top, apps.Top, "with the band the panel page's bar sits on the apps bar's line");
+                T.Eq(panel.HintBelowTop(0), apps.HintBelowTop(0), "and its keys on the apps page's line under the bar");
+                var lifted = new DockLayout(5, 1920, 1080, apps.WinW, true, -1);
+                T.Eq(lifted.HintTop(0), lifted.HintBelowTop(0), "without the band it is lifted, its keys in the freed band under it");
 
                 var tl = new TaskLayout(1920, 1080, apps.WinW, DockLayout.HintH);
                 Box p = tl.Panel(TaskLayout.MaxRows, 0), bar = apps.PillBox(0);
@@ -1830,6 +2070,11 @@ namespace Launcher.Tests
                         T.True(Math.Abs(2 * (inputs.WinX + inputs.Left) + inputs.PillW - 1920) <= 1, "Sources bar centred on the screen: " + what);
                         T.Eq(apps.GroupStart, k[1] > 0 && k[1] < k[0] ? k[1] : -1, "apps page keeps its group: " + what);
                         T.True(inputs.Raised && !apps.Raised, "Sources is the raised page: " + what);
+                        // With the band under the bar Sources stays on the apps bar's line (its keys go in that band, the clock stays above);
+                        // without it Sources rises into the band above and writes its keys under the bar.
+                        T.Eq(inputs.Lifted, !band, "Sources lifted only without the band under the bar: " + what);
+                        T.Eq(inputs.Top, band ? apps.Top : apps.Top - DockLayout.HintH, "Sources bar's top: " + what);
+                        T.True(inputs.HintBelowTop(0) + DockLayout.CapsuleH <= inputs.WinH, "Sources' keys inside the window: " + what);
                     }
                 DockLayout a, s;
                 DockLayout.Pages(13, 11, 5, 1920, 1080, true, out a, out s);
@@ -1902,7 +2147,7 @@ namespace Launcher.Tests
                 T.Eq(names(ControlCenter.Parse("audio,tasks", false)), "Audio,Tasks", "the order given");
                 T.Eq(names(ControlCenter.Parse(" tasks , radio,audio,tasks", true)), "Tasks,Audio", "unknown and repeated names skipped; --cards wins over --no-tasks");
                 T.Eq(names(ControlCenter.Parse("", false)), "", "an empty list: no card");
-                T.Eq(ControlCenter.HintText(new[] { CardKind.Tasks }), "Task manager", "one card: its own name under the bar");
+                T.Eq(ControlCenter.HintText(new[] { CardKind.Tasks }), "Running apps", "one card: its title under the bar");
                 T.Eq(ControlCenter.HintText(new[] { CardKind.Audio }), "Audio output", "the Audio output alone");
                 T.Eq(ControlCenter.HintText(new[] { CardKind.Tasks, CardKind.Audio }), "Control center", "two or more: Control center");
                 T.True(ControlCenter.HintText(new CardKind[0]) == null, "no card: no hint");
@@ -1940,8 +2185,26 @@ namespace Launcher.Tests
                     T.Eq(cards[0].Rows(9), TaskLayout.MaxRows, "never more than the most rows, n=" + n);
                     T.True(cards[0].NameRight > cards[0].NameX + 180 && cards[0].NameRight < cards[0].MemRight - 100, "a narrow row has room for the name before the CPU and memory figures, n=" + n);
                 }
-                var three = new TaskLayout(1920, 1080, apps.WinW, DockLayout.HintH, 5, 9);
-                T.Eq(three.PanelX, new TaskLayout(1920, 1080, apps.WinW, DockLayout.HintH, 3, 2).PanelX, "more than three cards or an index past the end are clamped");
+                var four = new TaskLayout(1920, 1080, apps.WinW, DockLayout.HintH, 5, 9);
+                T.Eq(four.PanelX, new TaskLayout(1920, 1080, apps.WinW, DockLayout.HintH, 4, 3).PanelX, "more than four cards or an index past the end are clamped");
+                // 4-card carousel: window width stays identical to 3 cards (1704 px), viewport shows 3 cards, ShiftX pans by CardPitch (552).
+                var three0 = new TaskLayout(1920, 1080, 0, DockLayout.HintH, 3, 0);
+                var fourCards = new TaskLayout[4];
+                for (int i = 0; i < 4; i++) fourCards[i] = new TaskLayout(1920, 1080, 0, DockLayout.HintH, 4, i);
+                T.Eq(three0.WinW, 1704, "3-card window is 1704 px");
+                T.Eq(fourCards[0].WinW, 1704, "4-card window stays 1704 px");
+                T.Eq(fourCards[0].ViewportLeft, 40, "viewport starts at Margin (40 px)");
+                T.Eq(fourCards[0].ViewportW, 1624, "viewport width holds 3 narrow cards + 2 gaps");
+                T.Eq(TaskLayout.CardPitch, 552, "card pitch = NarrowW + CardGap");
+                T.Eq(fourCards[3].PanelX, 40 + 3 * 552, "4th card starts off the right edge at scroll 0");
+                fourCards[3].ShiftX = TaskLayout.CardPitch;
+                T.Eq(fourCards[3].PanelX, 40 + 2 * 552, "at scroll 1, 4th card aligns with slot 2");
+                T.Eq(TaskLayout.CardScrollFor(0, 0, 4), 0, "scroll stays 0 for focus 0");
+                T.Eq(TaskLayout.CardScrollFor(2, 0, 4), 0, "scroll stays 0 for focus 2");
+                T.Eq(TaskLayout.CardScrollFor(3, 0, 4), 1, "moving to 4th card scrolls to 1");
+                T.Eq(TaskLayout.CardScrollFor(1, 1, 4), 1, "staying inside [1..3] keeps scroll 1");
+                T.Eq(TaskLayout.CardScrollFor(0, 1, 4), 0, "returning to slot 0 scrolls back to 0");
+                T.Eq(TaskLayout.CardScrollFor(2, 0, 3), 0, "3 cards never scroll");
             });
 
             T.Run("row: keys read from the list, moving, taking out and adding tiles, what is sent to Vetro", () =>
@@ -1979,6 +2242,7 @@ namespace Launcher.Tests
                 DockLayout a, i, all;
                 DockLayout.Pages(5, 3, 5, 30, 28, 1920, 1080, true, out a, out i, out all);
                 T.True(a.WinW == i.WinW && i.WinW == all.WinW && all.Raised && all.GroupStart == 28, "All apps shares the window, raised, with its pills");
+                T.True(a.Top == i.Top && i.Top == all.Top && !all.Lifted, "with the band under the bar the three bars share one line");
             });
 
             T.Run("row: sources added from the Sources page, taken out, marked; older lists", () =>
@@ -2028,7 +2292,7 @@ namespace Launcher.Tests
 
             T.Run("picture mode and sleep timer cards: what is read, what is offered, what is sent", () =>
             {
-                T.Eq(string.Join(",", Array.ConvertAll(ControlCenter.Parse("sleep,picture,tasks,audio", false), k => k.ToString())), "Sleep,Picture,Tasks", "the two new cards, at most three");
+                T.Eq(string.Join(",", Array.ConvertAll(ControlCenter.Parse("sleep,picture,tasks,audio,shard:aa", false), k => k.ToString())), "Sleep,Picture,Tasks,Audio", "at most four cards");
                 T.Eq(ControlCenter.HintText(new[] { CardKind.Picture }), "Picture mode", "one card: its name");
                 // The answers as the Q80A gave them (read only, 2026-11-16): Movie now, five modes offered on that source.
                 Func<int[], string> offer = ids => { var b = new System.Text.StringBuilder(); foreach (int id in PictureModes.Candidates) b.Append(Array.IndexOf(ids, id) >= 0 ? "i 1\n" : "i 2\n"); return b.ToString(); };
@@ -2090,8 +2354,8 @@ namespace Launcher.Tests
                 T.Eq(ControlCenter.HintText(ControlCenter.Parse("tasks,shard:demo-lights", false)), "Control center", "two cards: Control center");
                 T.Eq(names(ControlCenter.Parse("shard:aa,shard:bb,shard:cc", false)), "Shard:aa,Shard:bb,Shard:cc", "three Shards at once");
                 T.Eq(names(ControlCenter.Parse("shard:aa,shard:aa:Other,shard:bb", false)), "Shard:aa,Shard:bb", "each Shard once (the first token wins)");
-                T.Eq(names(ControlCenter.Parse("tasks,audio,picture,shard:aa", false)), "Tasks,Audio,Picture", "at most three cards");
-                T.Eq(names(ControlCenter.Parse("shard:aa,tasks,sleep,audio", false)), "Shard:aa,Tasks,Sleep", "a Shard counts as one of the three");
+                T.Eq(names(ControlCenter.Parse("tasks,audio,picture,sleep,shard:aa", false)), "Tasks,Audio,Picture,Sleep", "at most four cards");
+                T.Eq(names(ControlCenter.Parse("shard:aa,tasks,sleep,audio,picture", false)), "Shard:aa,Tasks,Sleep,Audio", "a Shard counts as one of the four");
                 T.Eq(names(ControlCenter.Parse("shard:,shard:a,shard:Aa,shard:1a,shard:a_b,shard:a;b,shard:" + new string('a', 33) + ",shard,tasks", false)), "Tasks", "bad ids skipped");
                 T.Eq(names(ControlCenter.Parse("shard:" + new string('a', 32), false)), "Shard:" + new string('a', 32), "32 characters is the longest id");
                 T.Eq(ControlCenter.Parse("shard:aa:Caf=C3=A9", false)[0].Label, "Café", "UTF-8 bytes decoded");

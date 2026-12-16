@@ -52,7 +52,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
  // Each part reads what it shows when it opens; the checks below look at every part, so they are opened first
  for(const t of ['privacy-ads/tracking','privacy-ads/voice','performance','apps/manage','network/advanced','system/advanced','remote/remapper','system/general']){sandbox.navigate(t);await tick();await tick();}
  assert.ok(!calls.some(c=>c.url.startsWith('/monitor')),'no live sampling at start');
- assert.equal(el('appVersion').textContent,'Vetro 9.9.9','the sidebar footer shows the version the service reports');assert.ok(!html.includes('id="count"')&&!html.includes('>TV manager<'),'no app count in the footer and no TV manager tagline');assert.equal(el('connection').textContent,'Connected','the corner under the logo says Connected or Not connected');
+ assert.equal(el('appVersion').textContent,'Vetro 9.9.9','the sidebar footer shows the version the service reports');assert.ok(!html.includes('id="count"')&&!html.includes('>TV manager<'),'no app count in the footer and no TV manager tagline');assert.equal(el('connection').textContent,'','nothing under the logo while root is connected');assert.ok(el('connection').hidden,'and the line is hidden');sandbox.setConnection(false,true);assert.equal(el('connection').textContent,'Root not connected','a root install whose agent is down says so');sandbox.setConnection(false,false);assert.ok(el('connection').hidden,'an app-only install never shows a connection line');sandbox.setConnection(false);assert.equal(el('connection').textContent,'Service not reachable','a failed status read says the service is not reachable');sandbox.setConnection(true,true);assert.ok(el('connection').hidden);
  const voice=el('quickVoice').innerHTML;
  assert.match(voice,/Disable Alexa/);assert.match(voice,/Partly done · 3 of 4 components still enabled/);assert.doesNotMatch(voice,/data-quick-toggle="alexa" checked/,'partly done: the switch is not on yet');
  const memory=el('quickMemory').innerHTML;
@@ -63,7 +63,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
  assert.match(memory,/<h3>Stop Ambient<\/h3>/);assert.doesNotMatch(memory,/partial block/,'Ambient is no longer sold as a partial block');assert.match(memory,/Stops Ambient now and after every restart/,'the detail says what it does');
  assert.match(memory,/Partly done · Samsung started it again/,'chosen but running again is shown as partly done');assert.doesNotMatch(memory,/data-win-switch="ambient" checked/);
  const tracking=el('quickTracking').innerHTML;
- assert.match(tracking,/<h3>Stop viewing-data collection<\/h3>/);assert.match(tracking,/data-win-switch="telemetry" checked/,'collection services stopped: the switch is on');assert.match(tracking,/Done · data-service may still run/);
+ assert.match(tracking,/<h3>Stop viewing-data collection<\/h3>/);assert.match(tracking,/data-win-switch="telemetry" checked/,'collection services stopped: the switch is on');assert.ok(!/data-service/.test(tracking.split('<details')[0]),'the state chip names no Samsung process');
  assert.match(tracking,/Uploads can resume · turn on Enable DNS blocking/,'the DNS entry is not applied: the state says so');assert.match(tracking,/lcprd1\.samsungcloudsolution\.net/);
  assert.match(tracking,/Disable advertising and tracking services/);assert.match(tracking,/Partly done · 2 of 3 components still enabled/,'the Smart Hub ad agent (role keep) is not a member');
  assert.doesNotMatch(tracking,/coba\.adagent/);
@@ -94,7 +94,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
  // The new wins go through their own route, one at a time, and read the state back
  const fw={dataset:{winSwitch:'firmware'},checked:true};await el('q-system').onchange({target:fw});await tick();await tick();
  assert.deepEqual(calls.find(c=>c.url==='/wins'&&c.body).body,{id:'firmware',on:true});
- assert.match(sandbox.operationEntries[0].message,/Updates blocked: the firmware, app, app-binary and system updaters are stopped and masked/);assert.equal(sandbox.operationEntries[0].resultLabel,'State read back');
+ assert.match(sandbox.operationEntries[0].message,/Updates blocked: firmware, app and system updates are stopped/);assert.equal(sandbox.operationEntries[0].resultLabel,'Checked on the TV');
  // The Disable tab: AirPlay is a win like the others. Keep removed apps removed is one global switch with its list, in General
  // Part C: the Disable tab is Performance, "Background services you don’t use" (this checked the tab's name and title).
  assert.match(html,/<section id="q-performance"[^\n]*Background services you don’t use/);assert.doesNotMatch(html,/>Free memory</);
@@ -103,7 +103,7 @@ const tick=()=>new Promise(r=>setImmediate(r));
  // Apps you don't use: an app on the TV is drawn with its switch; one that is not on the TV is left out, and with none the group goes
  sandbox.quickGroups.push({id:'test-app-on',label:'Netflix',section:'apps',ids:['org.tizen.netflix-app'],description:''},{id:'test-app-off',label:'Gallery',section:'apps',ids:['com.samsung.tv.gallery-absent'],description:''});
  sandbox.inventory.push({appId:'org.tizen.netflix-app',packageId:'org.tizen.netflix-app',name:'Netflix',disabled:false,area:'other',role:'optional'});sandbox.renderQuick();
- assert.match(el('quickApps').innerHTML,/<h3>Netflix<\/h3>[\s\S]*data-quick-toggle="test-app-on"/,'an app group on the TV is drawn with its switch');assert.equal(el('quickAppsGroup').hidden,false);
+ assert.match(el('quickApps').innerHTML,/<h3>Disable Netflix<\/h3>[\s\S]*data-quick-toggle="test-app-on"/,'an app group on the TV is drawn with its switch');assert.equal(el('quickAppsGroup').hidden,false);
  assert.doesNotMatch(el('quickApps').innerHTML,/test-app-off/,'an app group that is not on the TV is not drawn');
  sandbox.quickGroups.splice(-2,2);sandbox.inventory.pop();sandbox.renderQuick();assert.equal(el('quickAppsGroup').hidden,true,'no app on the TV, no group');
  await sandbox.loadKeep();   // read by the Uninstall tab, which the checks further down open on their own
@@ -211,4 +211,25 @@ const tick=()=>new Promise(r=>setImmediate(r));
  assert.doesNotMatch(el2('quickExperimental').innerHTML,/data-win-switch=/,'nor in Experimental');
  assert.ok(!calls2.includes('/wins'),'/wins is not asked while the root agent is down');
  console.log('PASS quick UI without root: firmware card says Root required, network checklist, no switch, no /wins');
+})().catch(e=>{console.error(e);process.exitCode=1});
+
+// 1722.x / 1740.x: the firmware refuses the way Vetro gets root. The corner under the logo says so instead of "Root not connected",
+// which would suggest root may still come; a TV whose agent is only down keeps "Root not connected".
+(async()=>{
+ for(const [status,expected] of [
+  [{agent:{connected:false},unsupported:true,rooting:{phase:'unsupported',failure:{stage:'launch-command',code:'vddebugTaskRefused'}},mode:'tv-integration',app:{version:'9.9.9'}},'Root not supported on this firmware'],
+  [{agent:{connected:false},unsupported:true,rooting:{phase:'unsupported',failure:{stage:'preparation',code:'platformUnsupported'}},mode:'tv-integration',app:{version:'9.9.9'}},'Root not connected'],
+  [{agent:{connected:false},rooting:{phase:'retrying',failure:{stage:'sdb-handshake',code:'sdbClosed'}},mode:'tv-integration',app:{version:'9.9.9'}},'Root not connected']]){
+  const nodes3={};const el3=id=>nodes3[id]||(nodes3[id]={id,value:'',hidden:true,textContent:'',innerHTML:'',disabled:false,focus(){}});
+  const sb={document:{getElementById:el3,querySelectorAll:()=>[],querySelector:()=>null,addEventListener(){}},console,setTimeout(fn){return 1},clearTimeout(){},setInterval(){},
+   fetch:async(url)=>{
+    if(url==='/status')return {ok:true,json:async()=>status};
+    if(url==='/wins'||url==='/hbbtv'||url==='/keep-removed'||url.startsWith('/quick')||url==='/leftovers')return {ok:false,status:503,json:async()=>({error:'no root agent'})};
+    if(url.startsWith('/apps'))return {ok:true,json:async()=>({apps:[],summary:{total:0}})};
+    return {ok:true,json:async()=>({})};}};
+  vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sb);
+  for(let i=0;i<4;i++)await new Promise(r=>setImmediate(r));
+  assert.equal(el3('connection').textContent,expected,JSON.stringify(status.rooting));
+ }
+ console.log('PASS dashboard corner: a firmware that refuses root says so; any other missing root stays "Root not connected"');
 })().catch(e=>{console.error(e);process.exitCode=1});

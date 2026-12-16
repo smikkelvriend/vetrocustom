@@ -75,11 +75,11 @@ vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sandbox);
  assert.match(el('quickPairing').innerHTML,/Turn pairing off\?[\s\S]*root commands/);
  el('q-system').onclick({target:{dataset:{pairingConfirm:''}}});assert.equal(modes[1],false);
  sandbox.inventory=[{appId:'com.samsung.tv.csfs',packageId:'com.samsung.tv.csfs',disabled:false}];
- // Samsung Home lives in the Custom launcher tab of the Launcher page, locked while any launcher is on
+ // Samsung Home lives in the Launcher page's Settings, locked while any launcher is on
  sandbox.dockData={installed:true,mode:'off',enabled:false,entries:[],inputs:[]};
- sandbox.launcherEnabled=true;sandbox.renderQuick();assert.match(el('dockCustom').innerHTML,/data-quick-toggle="samsung-home" disabled/);
- assert.match(el('dockCustom').innerHTML,/Turn off the launcher to change Samsung Home/);
- sandbox.launcherEnabled=false;sandbox.renderQuick();assert.doesNotMatch(el('dockCustom').innerHTML,/data-quick-toggle="samsung-home" disabled/);
+ sandbox.launcherEnabled=true;sandbox.renderQuick();assert.match(el('dockSettings').innerHTML,/data-quick-toggle="samsung-home" disabled/);
+ assert.match(el('dockSettings').innerHTML,/Locked while the Vetro launcher is on/);
+ sandbox.launcherEnabled=false;sandbox.renderQuick();assert.doesNotMatch(el('dockSettings').innerHTML,/data-quick-toggle="samsung-home" disabled/);
  sandbox.inventory=[{appId:'hotel.app',packageId:'hotel',role:'unused',area:'commercial'}];sandbox.render();
  assert.doesNotMatch(el('roleFilters').innerHTML,/data-role="unused"/);assert.doesNotMatch(el('appGrid').innerHTML,/Not used at home|role-unused/);
  // Part C (new layout): the old General and Developer tabs are split over System & maintenance (Updates and backup, Advanced) and
@@ -92,8 +92,8 @@ vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],sandbox);
  assert.match(advanced,/id="quickControl"/);assert.match(advanced,/id="quickRestore"/);assert.match(advanced,/id="quickRemove"/);
  assert.match(network,/id="quickSdb"/,'SDB access sits in Network & integrations, Advanced');
  assert.doesNotMatch(html.slice(html.indexOf('<section id="diagnostics"'),html.indexOf('<section id="plugins"')),/id="updateVersion"/);
- assert.match(sandbox.previewMarkup({entries:[]}),/slug=allapps/);assert.match(sandbox.previewMarkup({entries:[]}),/slug=samsunghome/);
- assert.match(sandbox.previewMarkup({entries:[],noMotion:true}),/lp-reduced/);
+ assert.match(sandbox.lpMarkup({entries:[]},''),/slug=allapps/);assert.match(sandbox.lpMarkup({entries:[]},''),/slug=samsunghome/);
+ assert.match(sandbox.lpMarkup({entries:[],noMotion:true},''),/lp-reduced/);
  console.log('PASS dashboard states: disabled/running independence, startup mixtures, unknown and stale samples, package expansion');
 })().catch(e=>{console.error(e);process.exitCode=1});
 

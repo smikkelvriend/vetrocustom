@@ -130,7 +130,7 @@ const tick = (n = 6) => new Promise(r => { let i = 0; (function next() { if (++i
     });
     // What each old place held is at the place it leads to.
     const held = {quick: 'checkUpdate', 'quick/developer': 'downloadDiagnostics', 'quick/privacy': 'quickTracking', 'quick/voice': 'quickVoice', 'quick/memory': 'quickMemory',
-        'quick/uninstall': 'quickUninstall', 'quick/experimental': 'quickExperimental', dns: 'dnsEnabled', mqtt: 'mqttEnabled', remote: 'saveRule', dock: 'dockBody', 'vetroui/osd': 'osd', tuner: 'tunerBody'};
+        'quick/uninstall': 'quickUninstall', 'quick/experimental': 'quickExperimental', dns: 'dnsEnabled', mqtt: 'mqttEnabled', remote: 'saveRule', dock: 'dockRow', 'vetroui/osd': 'osd', tuner: 'tunerBody'};
     Object.keys(held).forEach(old => assert.ok(partOfPlace(placeOf(held[old])).includes(layout.REDIRECTS[old]), '#' + old + ': ' + held[old] + ' is where it leads'));
     // In the page: an old name opens the new place and the address shows it.
     for (const [old, want, panel] of [['dock', 'launcher-home/launcher', 'vetroui'], ['tuner', 'picture-sound/tuner', 'vetroui'], ['quick', 'system/general', 'q-system'], ['mqtt', 'network/home-assistant', 'mqtt'], ['tvsettings/keys', 'remote/keys', 'tvsettings']]) {

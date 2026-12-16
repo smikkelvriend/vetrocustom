@@ -130,12 +130,15 @@ internal static partial class Tests
         var cut = new byte[200]; Array.Copy(reply, cut, 200);
         Check(GuideText.Texts(cut).Length == 0, "a truncated reply gives no texts");
         TakeoverTests();
+        TvPlusTests();
         ChannelFileTests();
         KeyRoutingTests();
         KeyRoutingTests2();
         KeyRoutingTests3();
+        TeletextTests();
         InfoTests();
         SubtitleTests();
+        SubtitleHandoffTests();
         ProgressRowTests();
         TextMetricsTests();
         LogoChecks();

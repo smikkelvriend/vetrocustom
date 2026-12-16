@@ -9,13 +9,20 @@
 // client changes. The same routes are also reachable as /plugins/launcher/api/<sub>.
 //
 //   GET  api/status   the launcher's state and the preview of its list      (was GET /dock)
-//   POST api/action   {action: enable|disable|refresh|fixTizenTube|noMotion|nameLabels|cards|resetRow|appStore|enableCustom|disableCustom, on, cards, store, appId}     (was POST /dock)
+//   POST api/action   {action: enable|disable|refresh|fixTizenTube|noMotion|nameLabels|sourcesPage|controlCenterHint|clock|cards|resetRow|row|allAppsHidden|appStore|enableCustom|disableCustom, on, cards, store, appId, row, keys}     (was POST /dock)
 //   GET  api/icon     ?slug=<tile>  the PNG of a tile                       (was GET /dock/icon)
 //   GET  api/card        ?plugin=<id>  the Control center card of a Shard, as text lines (the launcher has no JSON parser): see dock.js shardCardText
 //   POST api/card-select ?plugin=<id>&row=<row id>  choose a row of that card; answers the card as it is after the choice
 //   POST api/open     ?slug=<tile>  start the app of a tile a plugin has taken over (the launcher calls this; answers 202 at once)
 //   POST api/row      {row: [key...]}  the launcher's row as the user left it (moved, taken out, added from All apps)
 //   POST api/relist   an app was installed or removed: the launcher asks for its lists again (answers 202 at once)
+//   GET  api/tiles      the custom tiles {tiles, maxTiles, maxTileActions}
+//   POST api/tiles      {action: save, tile: {id?, label, actions}} | {action: delete, id}   (the dashboard's Launcher > Tiles)
+//   GET  api/picture    ?key=<row key>  the picture uploaded for a tile of the row (an app, an input, Live TV or a custom tile)
+//   POST api/picture    ?key=<row key>  {png: <base64>, library?: {library: <pack/id>, librarySha: <sha256>}} a new picture (an icon of the
+//                       icon library says which), or {png: null} to go back to the tile's own icon
+//   POST api/name       {key, name}  a tile's own name in the launcher, or name null to go back to the app's
+//   POST api/tile       ?id=<tile>  the launcher reports a press of a custom tile; its actions run here (from the TV only; answers 202 at once)
 //
 // Plain ES5, like every module the TV loads.
 
@@ -23,7 +30,10 @@
 var homeCleanup = require('./home-cleanup.js');
 
 var SLUG_QUERY_RE = /[?&]slug=([^&#]*)/;
-var PLUGIN_QUERY_RE = /[?&]plugin=([^&#]*)/, ROW_QUERY_RE = /[?&]row=([^&#]*)/;
+var PLUGIN_QUERY_RE = /[?&]plugin=([^&#]*)/, ROW_QUERY_RE = /[?&]row=([^&#]*)/, ID_QUERY_RE = /[?&]id=([^&#]*)/, KEY_QUERY_RE = /[?&]key=([^&#]*)/;
+var auth = require('./auth.js');
+// A tile's picture is sent as base64 in JSON: 512 KB of PNG is about 683 KB of text.
+var PICTURE_BODY = 768 * 1024;
 function queryOf(re, rawUrl) {
     var m = re.exec(rawUrl || '');
     if (!m) return undefined;
@@ -46,7 +56,8 @@ var ROUND_TICKS = 5;         // every 5th tick (10 s) the launcher is checked ev
 var SLOW_AFTER = 3;          // rounds in a row found running before each step
 function roundTicks(streak) { return streak < SLOW_AFTER ? ROUND_TICKS : streak < 2 * SLOW_AFTER ? 15 : 30; }
 
-// dock: a Dock from dock.js. options.tickMs: the supervision interval (tests). Everything else the plugin needs from the shell comes in ctx.vetro (bundled plugins only):
+// dock: a Dock from dock.js. options.tickMs: the supervision interval (tests). options.runActions(actions): carries out a custom tile's
+// actions (main.js runActions, the Remapper's); without it a tile press is answered and does nothing. Everything else the plugin needs from the shell comes in ctx.vetro (bundled plugins only):
 //   agentConnected()          whether the root agent is connected
 //   json(res, obj, code)      Vetro's JSON answer
 //   readJson(req, res, cb)    reads and checks a JSON object body, answers 400/408/413 itself
@@ -110,6 +121,9 @@ function definition(dock, options) {
                 if (p.action === 'fixTizenTube') return dock.setFixTizenTube(p.on);
                 if (p.action === 'noMotion') return dock.setNoMotion(p.on);
                 if (p.action === 'nameLabels') return dock.setNameLabels(p.on);
+                if (p.action === 'sourcesPage') return dock.setSourcesPage(p.on);
+                if (p.action === 'controlCenterHint') return dock.setControlCenterHint(p.on);
+                if (p.action === 'clock') return dock.setClock(p.clock);
                 if (p.action === 'closeIdleHome') return dock.setCloseIdleHome(p.on);
                 if (p.action === 'openAtPowerOn') return dock.setOpenAtPowerOn(p.on);
                 if (p.action === 'parkAtStandby') return dock.setParkAtStandby(p.on);
@@ -118,8 +132,10 @@ function definition(dock, options) {
                 if (p.action === 'numberPad') return dock.setNumberPad(p.on);
                 if (p.action === 'cards') return dock.setCards(p.cards);
                 if (p.action === 'resetRow') return dock.resetRow();
+                if (p.action === 'row') return dock.editRow(p.row);
+                if (p.action === 'allAppsHidden') return dock.setAllAppsHidden(p.keys);
                 if (p.action === 'appStore') return dock.setAppStore(p.store);
-                if (p.action === 'showHomeSources' || p.action === 'useSourceImages' || p.action === 'connectedSourcesOnly' || p.action === 'hideTvSource') return dock.setSourceOption(p.action, p.on);
+                if (p.action === 'useSourceImages' || p.action === 'connectedSourcesOnly' || p.action === 'hideTvSource') return dock.setSourceOption(p.action, p.on);
                 if (p.action === 'enableCustom') return dock.enableCustom(p.appId);
                 if (p.action === 'disableCustom') return dock.disableCustom();
                 return Promise.reject(new Error('Invalid dock action'));
@@ -194,6 +210,57 @@ function definition(dock, options) {
                     if (sub === 'relist' && req.method === 'POST') {
                         vetro.json(res, { ok: true }, 202);
                         dock.relist().catch(function () { /* the next time the launcher comes on screen it asks again */ });
+                        return true;
+                    }
+                    if (sub === 'tiles' && req.method === 'GET') {
+                        var st = dock.statusTiles();
+                        vetro.json(res, st);
+                        return true;
+                    }
+                    if (sub === 'tiles' && req.method === 'POST') {
+                        vetro.readJson(req, res, function (p) {
+                            var work = p.action === 'save' ? dock.saveTile(p.tile) : p.action === 'delete' ? dock.deleteTile(p.id) : Promise.reject(new Error('Unknown tile action'));
+                            work.then(function (d) { vetro.json(res, d); }).catch(function (e) { vetro.json(res, { ok: false, error: e.message }, 409); });
+                        });
+                        return true;
+                    }
+                    if (sub === 'picture' && req.method === 'GET') {
+                        var pic = dock.picture(queryOf(KEY_QUERY_RE, req.url));
+                        if (!pic) { vetro.json(res, { error: 'icon unavailable' }, 404); return true; }
+                        res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-store', 'content-length': pic.length, 'X-Content-Type-Options': 'nosniff' });
+                        res.end(pic);
+                        return true;
+                    }
+                    if (sub === 'picture' && req.method === 'POST') {
+                        var pictureKey = queryOf(KEY_QUERY_RE, req.url);
+                        vetro.readJson(req, res, function (p) {
+                            var png = null;
+                            if (p.png !== null) {
+                                if (typeof p.png !== 'string' || !/^[A-Za-z0-9+\/]+={0,2}$/.test(p.png)) return vetro.json(res, { ok: false, error: 'The picture must be a PNG file' }, 400);
+                                png = Buffer.from(p.png, 'base64');
+                            }
+                            dock.setPicture(pictureKey, png, p.library).then(function (d) { vetro.json(res, d); }).catch(function (e) { vetro.json(res, { ok: false, error: e.message }, 409); });
+                        }, PICTURE_BODY);
+                        return true;
+                    }
+                    if (sub === 'name' && req.method === 'POST') {
+                        vetro.readJson(req, res, function (p) {
+                            if (p.name !== null && typeof p.name !== 'string') return vetro.json(res, { ok: false, error: 'Invalid name' }, 400);
+                            dock.setName(p.key, p.name).then(function (d) { vetro.json(res, d); }).catch(function (e) { vetro.json(res, { ok: false, error: e.message }, 409); });
+                        });
+                        return true;
+                    }
+                    // The launcher hands over a press of a custom tile (appId tile:<id> in its list). Only the TV itself may ask: the actions
+                    // switch inputs, open apps and send MQTT messages. Answers at once, so the launcher never waits on them.
+                    if (sub === 'tile' && req.method === 'POST') {
+                        if (!auth.fromThisTv(req.socket && req.socket.remoteAddress)) { vetro.json(res, { ok: false, error: 'Tile presses are accepted from the TV only' }, 403); return true; }
+                        var actions = dock.tilePressed(queryOf(ID_QUERY_RE, req.url));
+                        if (!actions) { vetro.json(res, { ok: false, error: 'No tile with that id' }, 404); return true; }
+                        vetro.json(res, { ok: true }, 202);
+                        if (options && typeof options.runActions === 'function') {
+                            Promise.resolve().then(function () { return options.runActions(actions); })
+                                .then(function (r) { dock.lastTilePress.result = r; }, function (e) { dock.lastTilePress.error = e.message; });
+                        }
                         return true;
                     }
                     if (sub === 'icon' && req.method === 'GET') {

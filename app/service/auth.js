@@ -3,7 +3,8 @@
 // Sign-in for the dashboard and API.
 //
 // Pairing is AUTOMATIC by default (republished 0.5.0): it turns on by itself the first time the Vetro app on the TV is seen
-// (a request from the TV with the page's opaque Origin), because that proves the TV can show the code. Until then, and on a
+// (a request from the TV with the page's opaque Origin, or with no Origin from the TV's app runtime, see tvAppSeen), because that
+// proves the TV can show the code. Until then, and on a
 // TV whose page is never recognised (Q8F, Tizen 9, firmware 1300.9), the service behaves like 0.3.5: any device on the home
 // network may use the dashboard and API, so nobody is locked out by a code that can never appear. The owner can also choose:
 // "Require pairing" on (always) or off (never), in the dashboard (Settings, Developer). The same-origin and rebinding
@@ -98,7 +99,7 @@ function setPairingEnabled(enabled) {
     pending = null;
     return pairingMode();
 }
-// The Vetro app on the TV reached the service as the TV itself (opaque Origin, TV address): from now on, in automatic mode,
+// The Vetro app on the TV reached the service as the TV itself (see tvAppSeen): from now on, in automatic mode,
 // pairing is required. Kept in a file, so it survives restarts. Not written again once known.
 function markTvSeen() {
     if (tvSeen) return;
@@ -223,6 +224,24 @@ var PAGE_ROUTES = {'/status': true, '/probe': true, '/screen': true, '/screen/co
 var WEB_ORIGIN_RE = /^https?:/i;
 function pageOrigin(o) { return o === 'null' || (typeof o === 'string' && o !== '' && !WEB_ORIGIN_RE.test(o)); }
 
+// True when this request is the Vetro app on the TV, which turns automatic pairing on (markTvSeen). `local` is tvApp() && hostOk():
+// the TV's own address, an IP or localhost Host, and no Origin or the opaque one. On top of that the route must be one the app calls, and:
+//  - the opaque Origin "null", what the app sends on most TVs; or
+//  - no Origin at all, as a browser's cross-site CORS fetch (Sec-Fetch-Site cross-site, Sec-Fetch-Mode cors, Sec-Fetch-Dest empty):
+//    The Frame 2024 (Tizen 8, #41) sends exactly that on every request of the app. No web page can: the Fetch standard puts an
+//    Origin on every cross-origin CORS request, page scripts cannot set or remove Sec-Fetch-* headers, the dashboard open in the
+//    TV browser is same-origin, and img/script/navigation requests are no-cors or navigate. Programs on the TV (curl, Node, the
+//    launcher, the service's own checks) send no fetch metadata, so they still do not count. A program on the TV that forged the
+//    headers gains nothing: with no Origin it is already the TV itself, and may switch pairing on anyway (trusted()).
+// Being recognised never lets a request in: it can only make pairing required. Engines that send no fetch metadata (Tizen 5.5
+// and older) keep the opaque-Origin rule alone, as before.
+function tvAppSeen(req, url, local) {
+    if (!local || !WIDGET_ROUTES[url]) return false;
+    var h = req.headers || {};
+    if (h.origin === 'null') return true;
+    return h.origin === undefined && h['sec-fetch-site'] === 'cross-site' && h['sec-fetch-mode'] === 'cors' && h['sec-fetch-dest'] === 'empty';
+}
+
 function keyOf(req) {
     var h = req.headers || {};
     var m = BEARER_RE.exec(h.authorization || '');
@@ -249,31 +268,45 @@ function sessionOf(req) {
 }
 
 function body(req, cb) {
-    var data = '', done = false;
+    var chunks = [], size = 0, done = false;
     // A client that never finishes its body is dropped after 10 s (the pairing slot is not held by it).
     var timer = setTimeout(function () { if (!done) { done = true; req.destroy(); } }, BODY_MS);
-    req.on('data', function (c) { data += c; if (data.length > 2048) req.destroy(); });
+    // The limit is in bytes, not characters (#230): 2048 characters of a 3-byte letter are 6 KB. The chunks are joined before
+    // decoding, so a letter cut between two chunks stays whole.
+    req.on('data', function (c) {
+        var b = Buffer.isBuffer(c) ? c : Buffer.from(String(c), 'utf8');
+        size += b.length; chunks.push(b);
+        if (size > 2048) req.destroy();
+    });
     req.on('close', function () { clearTimeout(timer); });
     req.on('end', function () {
-        if (done) return;
+        if (done || size > 2048) return;
         done = true; clearTimeout(timer);
-        var p; try { p = JSON.parse(data || '{}'); } catch (e) { p = {}; }
+        var p; try { p = JSON.parse(Buffer.concat(chunks, size).toString('utf8') || '{}'); } catch (e) { p = {}; }
         cb(p && typeof p === 'object' ? p : {});
     });
 }
 
+// A waiting code is never replaced, not even for the browser that asked for it: that browser resumes it (see /auth/state).
+// Answers 429 and returns true while one is on the TV.
+function codeWaiting(req, res, now) {
+    if (!pending || pending.expires <= now) return false;
+    var left = Math.ceil((pending.expires - now) / 1000);
+    json(res, 429, {error: ownsPending(req, now) ? 'The code is already on the TV screen. Enter it, or wait ' + left + ' seconds for a new one.' :
+        'Another device is pairing right now. Try again in ' + left + ' seconds.', expiresIn: left, mine: ownsPending(req, now)});
+    return true;
+}
+
 function startPair(req, res, onPair) {
     var now = Date.now();
-    // A waiting code is never replaced, not even for the browser that asked for it: that browser resumes it (see /auth/state).
-    if (pending && pending.expires > now) {
-        var left = Math.ceil((pending.expires - now) / 1000);
-        return json(res, 429, {error: ownsPending(req, now) ? 'The code is already on the TV screen. Enter it, or wait ' + left + ' seconds for a new one.' :
-            'Another device is pairing right now. Try again in ' + left + ' seconds.', expiresIn: left, mine: ownsPending(req, now)});
-    }
+    if (codeWaiting(req, res, now)) return;
     if (now - lastPairAt < 10000) return json(res, 429, {error: 'Wait a few seconds and try again'});
     if (live(now).length >= MAX_SESSIONS) return json(res, 409, {error: FULL});
     lastPairAt = now;
     body(req, function (p) {
+        // Checked again once the body is in (#230): another request may have put its code on the TV while this body was still
+        // arriving (a body may take up to 10 s, as long as the wait between two pairings).
+        if (codeWaiting(req, res, Date.now())) return;
         var name = String(p.name || 'Browser').replace(PAIR_NAME_CHARS_RE, '').slice(0, 40) || 'Browser';
         pending = {id: crypto.randomBytes(16).toString('hex'), code: String(1000000 + crypto.randomBytes(4).readUInt32BE(0) % 1000000).slice(1),
             name: name, expires: now + CODE_MS, tries: 0};
@@ -321,8 +354,8 @@ function gate(req, res, url, options) {
     if (options.open) return hostOk(req) ? false : (json(res, 403, {error: 'Use an IP address or localhost'}), true);
     // The TV-app bypass needs an IP or localhost Host: a rebound hostname on loopback must still pair.
     var local = tvApp(req) && hostOk(req), self = selfTv(req, url);
-    // Only the TV app sends the opaque Origin from the TV's own address; a program on the TV with no Origin does not count.
-    if (local && WIDGET_ROUTES[url] && (req.headers || {}).origin === 'null') markTvSeen();
+    // Only the TV app counts (tvAppSeen): a program on the TV with no Origin and no fetch metadata does not.
+    if (tvAppSeen(req, url, local)) markTvSeen();
 
     if ((url === '/auth/pair' || url === '/auth/confirm') && req.method === 'POST') {
         // Both pages that pair (sign-in, dashboard) send their own origin and scripts send none: an opaque "null" is a
@@ -338,8 +371,8 @@ function gate(req, res, url, options) {
     if (url === '/auth/pending' && req.method === 'GET') {
         if (!local) return refuse(req, res, url, 403, {error: 'TV apps only: this request did not come from the TV itself',
             pending: !!(pending && pending.expires > Date.now())});
-        var live = pending && pending.expires > Date.now();
-        return json(res, 200, live ? {code: pending.code, name: pending.name, expiresIn: Math.round((pending.expires - Date.now()) / 1000)} : {code: null},
+        var waiting = pending && pending.expires > Date.now();
+        return json(res, 200, waiting ? {code: pending.code, name: pending.name, expiresIn: Math.round((pending.expires - Date.now()) / 1000)} : {code: null},
             {'Access-Control-Allow-Origin': 'null'}), true;
     }
 
@@ -374,7 +407,8 @@ function gate(req, res, url, options) {
     if (url === '/auth/signout' && req.method === 'POST') return signOut(res, false, s), true;
     if (url === '/auth/signout-all' && req.method === 'POST') return signOut(res, true), true;
     if (url === '/auth/devices' && req.method === 'GET') {
-        return json(res, 200, {devices: sessions.map(function (x) { return {name: x.name, created: x.created, seen: x.seen, current: x === s}; })}), true;
+        // Only keys that still work: an expired one stays in the file until the next pairing tidies it (#230).
+        return json(res, 200, {devices: live(Date.now()).map(function (x) { return {name: x.name, created: x.created, seen: x.seen, current: x === s}; })}), true;
     }
     return false;
 }

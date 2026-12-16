@@ -63,7 +63,7 @@ const decode = cmd => Buffer.from(cmd.split(' ')[1], 'base64').toString();
     assert.deepEqual((await f.tuner.status()).clientVersions, []);
 
     // This TV cannot run it: refused with the reason, nothing started, nothing saved, and Samsung's tuner is left alone.
-    for (const [opt, re] of [[{client: false}, /TV service client/], [{tvs: false}, /tvs-daemon/], [{dotnet: false}, /\.NET runtime/]]) {
+    for (const [opt, re] of [[{client: false}, /part of Samsung’s live TV/], [{tvs: false}, /tuner is not running/], [{dotnet: false}, /This TV cannot run Vetro’s tuner\.(?: |$)/]]) {
         f = fixture(opt);
         s = await f.tuner.status();
         assert.equal(s.supported, false); assert.match(s.unsupportedReason, re);
@@ -253,6 +253,8 @@ const decode = cmd => Buffer.from(cmd.split(' ')[1], 'base64').toString();
     // A start that replaces a running tuner (an update, another build) is quiet: its Banner does not come up by itself over
     // the programme. A start asked for from the dashboard, or of a tuner that was not running, shows it as ever.
     f = fixture();
+    assert.match(f.tuner.startScript(), /DOTNET_EnableDiagnostics=0/);
+    assert.match(f.tuner.startScript(), /COMPlus_EnableDiagnostics=0/);
     assert.ok(!f.tuner.startScript().includes('--quiet'));
     assert.ok(f.tuner.startScript(true).endsWith(' --quiet </dev/null >/dev/null 2>&1 & }\necho started'), 'on both ways of starting it');
     assert.equal(f.tuner.startScript(true).split(' --quiet').length, 3);

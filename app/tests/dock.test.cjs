@@ -106,6 +106,23 @@ function fixture(options) {
     assert.equal((await f.dock.setNameLabels(false)).nameLabels, false);
     assert.ok(!f.tv.started.includes(' --name-labels'), 'and without it once it is off');
     await assert.rejects(f.dock.setNameLabels('true'), /Invalid value/);
+    assert.equal(f.dock.readState().sourcesPage, true, 'the Sources page is on by default');
+    assert.ok(!f.tv.started.includes('--no-sources'));
+    assert.equal((await f.dock.setSourcesPage(false)).sourcesPage, false);
+    assert.ok(f.tv.started.includes(' --no-sources'), 'off: the dock is started without its Sources page');
+    assert.equal((await f.dock.setSourcesPage(true)).sourcesPage, true);
+    assert.ok(!f.tv.started.includes('--no-sources'));
+    await assert.rejects(f.dock.setSourcesPage(1), /Invalid value/);
+    assert.equal(f.dock.readState().controlCenterHint, true, 'the Control center name is under the bar by default');
+    assert.equal((await f.dock.setClock('12')).clock, '12');
+    assert.ok(f.tv.started.includes(' --clock 12'), 'the clock: the dock is started with --clock 12');
+    assert.equal((await f.dock.setClock('off')).clock, 'off');
+    assert.ok(!f.tv.started.includes('--clock'), 'off: no --clock');
+    await assert.rejects(f.dock.setClock('25'), /Invalid value/);
+    assert.equal((await f.dock.setControlCenterHint(false)).controlCenterHint, false);
+    assert.ok(f.tv.started.includes(' --no-cards-hint'), 'off: the dock is started without it');
+    assert.equal((await f.dock.setControlCenterHint(true)).controlCenterHint, true);
+    assert.ok(!f.tv.started.includes('--no-cards-hint'));
     f.tv.neverStarts = true;
     await assert.rejects(f.dock.setNameLabels(true), /did not start/);
     assert.equal(f.dock.readState().nameLabels, false, 'failed restart restores the choice');
@@ -307,16 +324,19 @@ function fixture(options) {
     fs.writeFileSync(path.join(f.tmp, 'dock', 'res', 'icons', 'settings.png'), webp);
     assert.ok(f.dock.iconFile('settings').equals(webp), 'a WebP icon is served');
 
-    // Source switches persist like other launcher options and revert failed changes.
+    // Source switches persist like other launcher options and revert failed changes. Samsung's Home-row HDMI tiles are no longer a
+    // switch: they always arrive. Samsung's HDMI pictures are on unless turned off with the switch (an old stored off was a default).
     f = fixture();
-    assert.equal(f.dock.readState().showHomeSources,false);
+    assert.equal(f.dock.readState().showHomeSources,true);
+    assert.equal(f.dock.readState().useSourceImages,true,'Samsung pictures on by default');
     await f.dock.writeCatalog();
-    assert.equal(JSON.parse(fs.readFileSync(f.dock.stateFile)).showHomeSources,false,'fresh defaults persist before creating generated lists');
+    assert.equal(JSON.parse(fs.readFileSync(f.dock.stateFile)).useSourceImages,true,'fresh defaults persist before creating generated lists');
     await assert.rejects(f.dock.setSourceOption('other',true),/Invalid source option/);
-    await assert.rejects(f.dock.setSourceOption('showHomeSources','yes'),/Invalid source option/);
-    await f.dock.setSourceOption('showHomeSources',true);
-    await f.dock.setSourceOption('showHomeSources',false);
-    assert.equal(f.dock.readState().showHomeSources,false);
+    await assert.rejects(f.dock.setSourceOption('showHomeSources',false),/Invalid source option/,'Home-row HDMI tiles are not a switch any more');
+    await assert.rejects(f.dock.setSourceOption('useSourceImages','yes'),/Invalid source option/);
+    await f.dock.setSourceOption('useSourceImages',false);
+    await f.dock.setSourceOption('useSourceImages',true);
+    assert.equal(f.dock.readState().useSourceImages,true);
     await f.dock.enable();
     const previousCatalog=fs.readFileSync(f.dock.appsFile,'utf8'), exec=f.dock.execute;
     let failOnce=true;
@@ -326,44 +346,22 @@ function fixture(options) {
         }
         return exec(cmd);
     };
-    await assert.rejects(f.dock.setSourceOption('showHomeSources',true),/read failed/);
-    assert.equal(f.dock.readState().showHomeSources,false,'failed changes restore persisted state');
+    await assert.rejects(f.dock.setSourceOption('useSourceImages',false),/read failed/);
+    assert.equal(f.dock.readState().useSourceImages,true,'failed changes restore persisted state');
     assert.equal(fs.readFileSync(f.dock.appsFile,'utf8'),previousCatalog,'failed changes restore the generated catalog');
     assert.equal(f.tv.running,true,'previous launcher relaunched after failed change');
-    // An old installation with HDMI tiles retains its visible behavior during migration.
-    f=fixture(); fs.writeFileSync(f.dock.appsFile,'in-hdmi1\tConsole\tsource:13\n');
-    const migrated=new Dock({execute:f.dock.execute,dir:f.dock.dir,stateFile:f.dock.stateFile,appsFile:f.dock.appsFile});
-    assert.equal(migrated.readState().showHomeSources,true);
-    await migrated.writeCatalog();
-    assert.equal(JSON.parse(fs.readFileSync(migrated.stateFile)).showHomeSources,true);
 
-    // Both choices are independent and remain explicit across restarts.
+    // The choice stays across restarts; an off stored by an older Vetro (its default, written into the state) reads as on.
     f=fixture();
-    assert.equal(f.dock.readState().useSourceImages,false);
-    await f.dock.setSourceOption('useSourceImages',true);
-    assert.equal(f.dock.readState().showHomeSources,false);
-    await f.dock.setSourceOption('showHomeSources',true);
     await f.dock.setSourceOption('useSourceImages',false);
-    assert.equal(f.dock.readState().showHomeSources,true);
-    await f.dock.setSourceOption('showHomeSources',false);
     const reloaded=new Dock({execute:f.dock.execute,dir:f.dock.dir,stateFile:f.dock.stateFile,appsFile:f.dock.appsFile});
-    assert.equal(reloaded.readState().showHomeSources,false);
-    assert.equal(reloaded.readState().useSourceImages,false);
-    // Old artwork on the generated Sources page migrates on, even if Home has no HDMI tiles.
-    f=fixture(); fs.writeFileSync(f.dock.inputsFile,'in-hdmi1\tConsole\tsource:13\t\t/opt/usr/apps/a/source.png\n');
-    const legacyArt=new Dock({execute:f.dock.execute,dir:f.dock.dir,stateFile:f.dock.stateFile,appsFile:f.dock.appsFile});
-    assert.equal(legacyArt.readState().showHomeSources,false);
-    assert.equal(legacyArt.readState().useSourceImages,true);
-    await legacyArt.writeCatalog();
-    assert.equal(JSON.parse(fs.readFileSync(legacyArt.stateFile)).useSourceImages,true);
-
-    f=fixture(); fs.writeFileSync(f.dock.stateFile,JSON.stringify({showHomeSources:false,sourceOptionOriginal:{showHomeSources:true}}));
-    await f.dock.setSourceOption('showHomeSources',true);
-    assert.equal(f.dock.readState().showHomeSources,true);
-    assert.ok(!('sourceOptionOriginal' in JSON.parse(fs.readFileSync(f.dock.stateFile))),'obsolete original-choice metadata is removed when settings are saved');
+    assert.equal(reloaded.readState().useSourceImages,false,'an off chosen with the switch stays off');
+    f=fixture(); fs.writeFileSync(f.dock.stateFile,JSON.stringify({showHomeSources:false,useSourceImages:false}));
+    assert.equal(f.dock.readState().useSourceImages,true,'an older stored off was a default: on');
+    assert.equal(f.dock.readState().showHomeSources,true,'an older stored Home-sources off: the tiles arrive');
 
     f=fixture(); fs.writeFileSync(f.dock.stateFile,'broken existing state');
-    await assert.rejects(f.dock.setSourceOption('showHomeSources',true),/Cannot read launcher preferences/);
+    await assert.rejects(f.dock.setSourceOption('useSourceImages',false),/Cannot read launcher preferences/);
     await assert.rejects(f.dock.writeCatalog(),/Cannot read launcher preferences/);
     assert.equal(fs.readFileSync(f.dock.stateFile,'utf8'),'broken existing state','migration never overwrites malformed state');
 
@@ -431,6 +429,7 @@ function fixture(options) {
         assert.equal(g.tv.csfs, false, 'closed at the next round once it is in the background');
         assert.equal(g.dock.homeClosed, true);
         assert.match(g.dock.startScript(), /DOTNET_EnableDiagnostics=0/);
+        assert.match(g.dock.startScript(), /COMPlus_EnableDiagnostics=0/);
         const all = g.tv.scripts.map(c => /^echo \S+ \| base64 -d \| sh$/.test(c) ? Buffer.from(c.split(' ')[1], 'base64').toString() : c).join('\n');
         assert.ok(all.includes('app_launcher -k com.samsung.tv.home.media') && all.includes('app_launcher -k com.samsung.tv.home.sidebar'), 'Home\'s media hub and sidebar too (the Home of 2022 and later TVs)');
         assert.match(all, /grep -qE "\(\^\|\[\._\]\)\(csfs\|home\\\.media\|home\\\.sidebar\)\$"/, 'the probe counts the media hub and the sidebar as Samsung Home');
@@ -699,7 +698,81 @@ function fixture(options) {
         assert.equal(idleKills, 2, 'disabled closeIdleHome skips sweeps');
         await ih.dock.setCloseIdleHome(true);
         assert.equal((await ih.dock.status()).closeIdleHome, true);
+    }
 
+    // #41: a TV that starts Samsung Home again within seconds of every close (a 2024 Frame, Tizen 8). Before, Vetro closed it every
+    // ~12 minutes for ever. Now a close the next check finds undone doubles the wait (10, then 20 min), and after two in a row Vetro
+    // stops: no closes and no checks, idle or after a wake, until the switch is turned off and on. A close that holds resets the count.
+    for (const scenario of ['give-up', 'reset-and-wake']) {
+        const rb = fixture({running: true});
+        rb.dock.patchState({enabled: true});
+        rb.dock.serviceStart = 50; rb.dock.uptime = () => 1000;
+        let mode = 'bg:csfs', checks = 0, kills = 0;
+        const orig = rb.dock.execute;
+        rb.dock.execute = async cmd => {
+            if (/^echo (\S+) \| base64 -d \| sh$/.test(cmd)) {
+                const sh = Buffer.from(cmd.split(' ')[1], 'base64').toString();
+                if (sh.includes('current_fullscreen_appid') && sh.includes('preview-updater')) {
+                    checks++;
+                    if (sh.includes('app_launcher -k') && mode === 'bg:csfs') { kills++; return {exit_code: 0, stdout: 'closed:csfs\n'}; }
+                    return {exit_code: 0, stdout: mode + '\n'};
+                }
+            }
+            return orig(cmd);
+        };
+        const tick = async ms => { rb.tv.clock += ms; await rb.dock.supervise(true); };
+        await rb.dock.supervise(true);   // the boot close is done (closeHomeOnce, not counted), the first poll time is set
+        kills = 0;
+        await tick(120000);              // Samsung Home seen in the background: the 10 minute wait starts
+        await tick(600000);
+        assert.equal(kills, 1, scenario + ': first close after 10 minutes in the background');
+        if (scenario === 'give-up') {
+            await tick(120000);          // the next check finds it running again (Samsung started it about 20 s after the close)
+            await tick(600000);
+            assert.equal(kills, 1, 'after a close Samsung undid, 10 minutes are not enough');
+            assert.equal(rb.dock.idleHomeReturns, 1);
+            await tick(600000);
+            assert.equal(kills, 2, 'the next close comes after 20 minutes');
+            await tick(120000);          // running again: two in a row, Vetro gives up
+            assert.equal(rb.dock.idleHomeStopped, true);
+            const st = await rb.dock.status();
+            assert.deepEqual([st.idleHomeClears, st.idleHomeReturns, st.idleHomeStopped], [2, 2, true], 'the status says it gave up');
+            checks = 0;
+            await tick(3600000);
+            rb.dock.noteWake();
+            await tick(30000);
+            await tick(3600000);
+            assert.equal(kills, 2, 'no more closes once given up, idle or after a wake');
+            assert.equal(checks, 0, 'and no more checks either');
+            assert.equal(rb.dock.wakeHomePending, false);
+            await rb.dock.setCloseIdleHome(false);
+            await rb.dock.setCloseIdleHome(true);
+            assert.deepEqual([rb.dock.idleHomeStopped, rb.dock.idleHomeReturns], [false, 0], 'the switch turned off and on tries again');
+            await tick(120000);          // the switch restarts the poll clock
+            await tick(120000);          // Home in the background: the 10 minute wait starts
+            await tick(600000);
+            assert.equal(kills, 3, 'closing again after 10 minutes');
+        } else {
+            await tick(120000);
+            assert.equal(rb.dock.idleHomeReturns, 1, 'running again at the first check after the close');
+            await tick(600000); await tick(600000);
+            assert.equal(kills, 2, 'the second close after 20 minutes');
+            mode = 'off';                // this time the close holds: the count starts again
+            await tick(120000);
+            assert.equal(rb.dock.idleHomeReturns, 0, 'a close that held resets the count');
+            mode = 'bg:csfs';
+            await tick(120000);
+            await tick(600000);
+            assert.equal(kills, 3, 'back to 10 minutes');
+            rb.dock.noteWake();          // a wake sweep that finds Home running again right after a close counts as well
+            await tick(30000);
+            assert.deepEqual([kills, rb.dock.idleHomeReturns], [4, 1]);
+            await tick(120000);
+            assert.equal(rb.dock.idleHomeStopped, true, 'two closes in a row undone, one of them by the wake sweep');
+        }
+    }
+
+    {
         // plugin-launcher forwards standby wake edges to noteWake() only after initial connect, and accepts closeIdleHome actions.
         const plMod = require('../service/plugin-launcher.js');
         let agentUp = true, tickFn = null, notes = 0;

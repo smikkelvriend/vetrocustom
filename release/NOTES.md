@@ -1,4 +1,4 @@
-Vetro 0.7.12 (eigen versie, op basis van de officiële Vetro 0.7.5) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.13 (eigen versie, op basis van de officiële Vetro 0.7.6) en Arn0 Launcher 0.6.12 met eigen app-namen. Beide pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -9,6 +9,13 @@ Vetro 0.7.12 (eigen versie, op basis van de officiële Vetro 0.7.5) en Arn0 Laun
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.13
+
+- **De officiële Vetro 0.7.6 zit erin.** De launcher-pagina in het dashboard is vernieuwd en heeft nu vier tabbladen: *Row* (de rij zoals op de tv, met eigen tegels, eigen namen en plaatjes voor elke tegel, en iconen uit de Vetro-iconenbibliotheek), *All apps* (apps verbergen, winkel kiezen), *Control center* (nu tot 4 kaarten) en *Home and sources* (wat de Home-knop opent, bronnen, problemen oplossen). Verder: een klok boven de balk, de *Sources*-pagina kan uit, USB-sticks verschijnen bij Sources, Live TV en Samsung TV Plus via de tuner, teletekst wordt doorgegeven aan Samsung, *Double press* en *Hold* op de app-knoppen van de afstandsbediening, root-commando's komen ongewijzigd door, en het dashboard is zuiniger met geheugen en processor. De volledige lijst staat in de CHANGELOG.
+- **Jouw aanpassingen blijven:** *Open at power-on* en *Arn0 in front when the TV goes off* staan boven de nieuwe launcher-tabbladen; het gegroepeerde dashboard kent de nieuwe launcher-instellingen (zoeken werkt ook voor *Clock*, *Sources page* enz.); updates via jouw GitHub en Arn0-updates werken zoals voorheen.
+- **Weg:** de switch *HDMI sources on Home*. De HDMI-tegels van Samsung Home komen nu altijd mee (officiële wijziging).
+- **Let op:** de officiële 0.7.6 vraagt één extra recht (`application.launch`) voor tv's waarop de Vetro-service niet wil starten (Q60A, Tizen 6.0). Een update vanuit Vetro voegt dat recht niet toe. Werkt Vetro bij jou al, dan hoef je niets te doen; alleen als het tv-scherm *Service: Not answering* blijft zeggen, installeer je deze `.wgt` één keer opnieuw met Apps2Samsung.
 
 ## Nieuw in 0.7.12
 

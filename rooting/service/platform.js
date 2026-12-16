@@ -115,6 +115,7 @@ var state = {
     prepared: false,
     running: false,
     unsupported: false,
+    vdProfile: null,
     rooting: { backend: ROOT_BACKEND, phase: 'stopped', failure: null },
     sdbTunnel: { listening: false },
     agent: { connected: false }
@@ -181,7 +182,7 @@ function prepareHostBootstrap(agentPort) {
     var agentDir = STAGE + '/' + pkg;
     fs.writeFileSync(agentDir + '/root-agent.token', secretB64 + '\n', { mode: 384 /* 0o600 */ });
     var agentLaunch = '#!/bin/sh\n' +
-        '/usr/bin/dotnet ' + agentDir + '/SamsungTvRootAgent.dll ' +
+        'DOTNET_EnableDiagnostics=0 COMPlus_EnableDiagnostics=0 /usr/bin/dotnet ' + agentDir + '/SamsungTvRootAgent.dll ' +
         '127.0.0.1 ' + agentPort + ' ' +
         agentDir + '/root-agent.token ' + agentDir +
         ' </dev/null >/dev/null 2>&1 &\n' +
@@ -197,7 +198,7 @@ function prepareHostBootstrap(agentPort) {
 function buildLaunchScript(agentPort) {
     var staging = STAGE + '/' + pkg;
     return '#!/bin/sh\n' +
-        '/usr/bin/dotnet ' + staging + '/SamsungTvRootAgent.dll ' +
+        'DOTNET_EnableDiagnostics=0 COMPlus_EnableDiagnostics=0 /usr/bin/dotnet ' + staging + '/SamsungTvRootAgent.dll ' +
         '127.0.0.1 ' + agentPort + ' ' +
         staging + '/root-agent.token ' +
         staging + ' </dev/null >' + staging + '/root-agent.log 2>&1 &\n';
@@ -311,7 +312,10 @@ var agentConnected = false;
 var launchClient = null;   // temporary SDB connection during launch
 var launching = false;
 var backendFallback = false;   // the archive route failed once (preflight or .NET gate): the vddebugmenu fallback has been tried
+var vdProfileNext = null;      // use this profile for the next vddebugmenu attempt (archive fallback only)
+var vdGenericTried = false;    // the fallback already tried the one-shot profile after the paced one
 var relaunchTimer = null;
+var callbackTimer = null;
 var launchGen = 0;        // invalidates stale retry timers
 var launchFailures = 0;   // consecutive failed launches since the agent last connected: drives the retry delay
 
@@ -369,13 +373,19 @@ function rootPhase(phase) { if (state.rooting.phase !== phase) phaseAt = Date.no
 // backoff waiting minutes, and root then connected "suddenly" when the timer fired. Only a relaunch that waits (for its backoff
 // timer, or for an agent that has not called back for a minute) starts at once, at most every 20 s: a launch in progress is
 // never cut, and the failure count is kept, so a TV that can never get root still backs off.
+function clearCallbackTimer() {
+    if (callbackTimer) { clearTimeout(callbackTimer); callbackTimer = null; }
+}
 var RETRY_NOW_MS = 20000, STALE_CALLBACK_MS = 60000, retryNowAt = 0, phaseAt = 0;
+// The launch command's own timeout is 60 s; the guard that releases the launch lock if it never settles (relaunch).
+var DISPATCH_GUARD_MS = 75000;
 function retryNow() {
     if (!state.running || state.unsupported || agentConnected || launching || !agentServer) return false;
     var waiting = !!relaunchTimer || (state.rooting.phase === 'agent-callback' && Date.now() - phaseAt > STALE_CALLBACK_MS);
     if (!waiting || Date.now() - retryNowAt < RETRY_NOW_MS) return false;
     retryNowAt = Date.now();
     if (relaunchTimer) { clearTimeout(relaunchTimer); relaunchTimer = null; }
+    clearCallbackTimer();
     relaunch();
     return true;
 }
@@ -386,7 +396,8 @@ function transportCode(error) {
     // The vddebugmenu route's own three (vddebugmenu.js) are kept apart too: folded into sdbError, a report from a firmware that blocks the
     // archive route (1722.x) could not tell a closed menu stream from a timeout or a stream error (#389).
     var codes = ['sdbRefused', 'sdbTimeout', 'sdbReset', 'sdbAuthRequired', 'sdbError',
-        'sdbClosed', 'sdbStreamFailed', 'sdbStreamError', 'vddebugClosed', 'vddebugTimeout', 'vddebugStreamError', 'vddebugDesync'];
+        'sdbClosed', 'sdbStreamFailed', 'sdbStreamError', 'vddebugClosed', 'vddebugTimeout', 'vddebugStreamError', 'vddebugDesync',
+        'vddebugTaskRefused'];
     return error && codes.indexOf(error.code) >= 0 ? error.code : 'sdbError';
 }
 
@@ -477,27 +488,50 @@ function startTunnel(cb) {
     });
 }
 
+// A start whose agent listener could not open is tried again every LISTEN_RETRY_MS, at most LISTEN_RETRIES times in a row
+// (the same two minutes the tunnel waits for its port): stop() cancels it, a listener that opens refills the count.
+var LISTEN_RETRY_MS = 5000, LISTEN_RETRIES = 24, listenRetries = LISTEN_RETRIES, listenRetryTimer = null;
+function retryListen() {
+    if (listenRetryTimer || listenRetries <= 0) return;
+    listenRetries--;
+    listenRetryTimer = setTimeout(function () {
+        listenRetryTimer = null;
+        startAgent(false);
+    }, LISTEN_RETRY_MS);
+}
+
 function startAgent(resetFallback) {
     if (state.running) return;
+    if (listenRetryTimer) { clearTimeout(listenRetryTimer); listenRetryTimer = null; }
     state.running = true;
     if (resetFallback !== false) backendFallback = false;
     // Regenerate launch.sh for the current listener port on each lifecycle.
     state.prepared = false;
     state.unsupported = false;
+    state.agentPort = null;
+    var serverListening = false;
+    vdGenericTried = false;
+    vdProfileNext = null;
+    state.vdProfile = null;
     state.rooting = { backend: ROOT_BACKEND, phase: 'preparing', failure: null };
     bootstrapLog('service-start', 'backend=' + ROOT_BACKEND + ' agentPort=' + VDDEBUG_AGENT_PORT);
     bootstrapStep('service', 'started', 'pid=' + process.pid + ' node=' + process.version);
-    agentServer = new RootAgentServer({
+    var server = new RootAgentServer({
         port: ROOT_BACKEND === 'vddebugmenu' ? VDDEBUG_AGENT_PORT : 0,
         secret: secret,
         onConnect: function (conn) {
-            if (!state.running) { conn._socket.destroy(); return; }
+            if (agentServer !== server || !state.running) { conn._socket.destroy(); return; }
             if (relaunchTimer) { clearTimeout(relaunchTimer); relaunchTimer = null; }
+            clearCallbackTimer();
+            ++launchGen;
             agentConnected = true;
             // A connected agent ends any launch still in flight (it would otherwise keep `launching` set and
             // block every later relaunch), and the next outage starts again from the short retry delay.
             launching = false;
             launchFailures = 0;
+            vdGenericTried = false;
+            vdProfileNext = null;
+            state.vdProfile = null;
             var stages = attemptTimes ? Object.assign({}, attemptTimes.ms, attemptTimes.dispatchHr ? {callbackMs: hrMs(attemptTimes.dispatchHr)} : {}) : null;
             if (loss) timing.reconnect = {lostAt: loss.at, connectedFor: loss.connectedFor, awakeMs: hrMs(loss.hr), wallMs: Date.now() - loss.at, attempts: loss.attempts, stages: stages};
             else if (!timing.firstConnect && startHr) timing.firstConnect = {ms: hrMs(startHr), stages: stages};
@@ -522,7 +556,16 @@ function startAgent(resetFallback) {
             notifyAgent(true);
         },
         onClose: function () {
-            if (!state.running) return;
+            if (agentServer !== server || !state.running) return;
+            if (!serverListening) {
+                // The listener never opened (its fixed port still held, e.g. by an older Vetro on its way out): a launch
+                // now would give the helper an address nobody listens on. This lifecycle ends and starts again later.
+                stop();
+                rootFailure('agent-connection', 'agent-disconnected');
+                persist();
+                retryListen();
+                return;
+            }
             var connectedFor = state.agent && state.agent.at ? Date.now() - state.agent.at : 0;
             agentConnected = false;
             state.agent = { connected: false };
@@ -538,11 +581,14 @@ function startAgent(resetFallback) {
             scheduleRelaunch();
         }
     });
+    agentServer = server;
 
     startTunnel(function () {
-        if (!state.running || !agentServer) return;
-        agentServer.start(function (port) {
-            if (!state.running) return;
+        if (agentServer !== server || !state.running) return;
+        server.start(function (port) {
+            if (agentServer !== server || !state.running) return;
+            serverListening = true;
+            listenRetries = LISTEN_RETRIES;
             if (!startHr) startHr = process.hrtime();
             state.agentPort = port;
             bootstrapStep('agent-listener', 'listening', '127.0.0.1:' + port);
@@ -614,6 +660,20 @@ function tryVddebugFallback(reason, detail) {
     return true;
 }
 
+// Firmware 1722.x / 1740.x (#223 #319 #389 #397 #411): the debug menu refuses the task name (vddebugmenu.js TASK_REFUSED), so
+// this route can never start the agent on this TV, and on Tizen 6-9 the archive route had already failed before the fallback
+// chose it. The same line gets the same answer every time: Vetro stops trying until the service starts again (the next boot),
+// reports the fixed code and lets go of the TV's single SDB connection. Nothing is saved: a later start costs one attempt.
+function refuseRoute() {
+    state.unsupported = true;
+    rootFailure('launch-command', 'vddebugTaskRefused');
+    rootPhase('unsupported');
+    clearCallbackTimer();
+    if (relaunchTimer) { clearTimeout(relaunchTimer); relaunchTimer = null; }
+    if (launchClient) { try { sdb.close(launchClient); } catch (e) {} launchClient = null; }
+    bootstrapStep('vddebugmenu', 'refused', 'the debug menu refuses the task name on this firmware; not tried again until the service restarts');
+}
+
 function scheduleRelaunch() {
     if (!state.running || state.unsupported || relaunchTimer) return;
     rootPhase('retrying');
@@ -626,6 +686,7 @@ function scheduleRelaunch() {
 function relaunch() {
     if (launching || agentConnected || !agentServer || !state.running || state.unsupported) return;
     launching = true;
+    clearCallbackTimer();
     rootPhase('preparing');
     var gen = ++launchGen;
 
@@ -706,6 +767,8 @@ function relaunch() {
                 // this, the shell running l.sh can keep the vddebugmenu
                 // transaction open and the TV never emits END/DONE.
                 ? 'cat /tmp/vetro/l.sh|/bin/sh'
+                // No .NET diagnostics variables here (unlike l.sh and the launch script): this line travels base64-encoded inside the
+                // appinstall package name, whose length limits on the TVs' sdbd are not known, and the process is short-lived anyway.
                 : '/usr/bin/dotnet ' + STAGE + '/' + pkg + '/SamsungTvArchiveRoot.dll ' + pkg;
             var injection = buildInjection(launchCmd);
             entry.connect = 'ok';
@@ -713,6 +776,49 @@ function relaunch() {
             bootstrapLog('launch-dispatch', launchCmd);
             // The launch script returns independently of the agent lifetime.
             // Release this connection on agent connect as an additional safeguard.
+            // Keep launching=true until dispatch settles so a 30s callback timer
+            // cannot start a second attempt while a 60s dispatch is still in flight.
+            var callbackExpired = false;
+            function retryAfterTimeout() {
+                if (ROOT_BACKEND === 'vddebugmenu' && state.vdProfile === 'paced' && !vdGenericTried
+                    && /^archive-/.test(state.rootBackendDetection.source || '') && !entry.err) {
+                    vdGenericTried = true;
+                    vdProfileNext = 'generic';
+                    bootstrapLog('vddebug-profile', 'paced did not connect; next attempt uses generic');
+                }
+                // Keep a more specific error from this launch when available.
+                if (!entry.err) rootFailure('agent-callback', 'agent-timeout');
+                launchFailures++;
+                relaunch();
+            }
+            // Runs once, whichever way the dispatch ends: answer, error, its own 60 s timeout, or the guard below.
+            var dispatchSettled = false, dispatchGuard = null;
+            function finishDispatch() {
+                if (dispatchSettled) return;
+                dispatchSettled = true;
+                clearTimeout(dispatchGuard);
+                if (gen !== launchGen) return;
+                launching = false;
+                if (callbackExpired && state.running && !agentConnected) {
+                    callbackExpired = false;
+                    retryAfterTimeout();
+                }
+            }
+            // The launch command ends by its own 60 s timeout (sdb.exec, vddebugmenu.run). Should one never settle, the lock
+            // above would block every later attempt for good: past DISPATCH_GUARD_MS the attempt is given up, its SDB
+            // connection closed (which ends the stream) and the lock released.
+            dispatchGuard = setTimeout(function () {
+                if (dispatchSettled || gen !== launchGen) return;
+                entry.err = entry.err || 'launch command did not settle';
+                bootstrapLog('launch-error', entry.err);
+                if (launchClient) { try { sdb.close(launchClient); } catch (e) {} launchClient = null; }
+                if (state.running && !agentConnected) {
+                    rootFailure('launch-command', ROOT_BACKEND === 'vddebugmenu' ? 'vddebugTimeout' : 'sdbTimeout');
+                    rootPhase('agent-callback');
+                    persist();
+                }
+                finishDispatch();
+            }, DISPATCH_GUARD_MS);
             Promise.resolve().then(function () {
                 if (!state.running || gen !== launchGen || agentConnected) return;
                 if (ROOT_BACKEND === 'vddebugmenu') {
@@ -722,9 +828,11 @@ function relaunch() {
                     // the batch and exiting, so there we send one line per prompt.
                     var fallback = state.rootBackendDetection.source === 'archive-fallback'
                         || state.rootBackendDetection.source === 'archive-gate';
-                    var vdProfile = fallback ? 'paced' : 'generic';
+                    var vdProfile = fallback ? (vdProfileNext || 'paced') : 'generic';
+                    if (fallback) vdProfileNext = null;
+                    state.vdProfile = vdProfile;
                     bootstrapStep('vddebugmenu', 'dispatching', 'profile=' + vdProfile + ' submitted over local SDB');
-                    return vddebugmenu.run(client, launchCmd, { timeout: 60000, profile: vdProfile, paced: fallback, log: function (event, detail) {
+                    return vddebugmenu.run(client, launchCmd, { timeout: 60000, profile: vdProfile, paced: vdProfile === 'paced', log: function (event, detail) {
                         bootstrapLog('vddebug-' + event, detail);
                     }});
                 }
@@ -742,23 +850,42 @@ function relaunch() {
             }).catch(function (e) {
                 entry.err = String(e.message || e);
                 bootstrapLog('launch-error', entry.err);
+                if (e.code === 'vddebugTaskRefused' && state.running && gen === launchGen && !agentConnected) {
+                    callbackExpired = false;
+                    refuseRoute();
+                    return;
+                }
+                // The 1722.x/1740 archive fallback tries the paced menu first. If
+                // that fails, the next attempt uses the published one-shot profile
+                // once; a report then says which one the TV accepted.
+                if (ROOT_BACKEND === 'vddebugmenu' && state.vdProfile === 'paced' && !vdGenericTried
+                    && /^archive-/.test(state.rootBackendDetection.source || '')
+                    && /^vddebug/.test(e.code || '')) {
+                    vdGenericTried = true;
+                    vdProfileNext = 'generic';
+                    bootstrapLog('vddebug-profile', 'paced failed (' + (e.code || 'error') + '); next attempt uses generic');
+                }
                 if (state.running && gen === launchGen && !agentConnected) {
                     rootFailure('launch-command', transportCode(e));
                     rootPhase('agent-callback');
                     persist();
                 }
-            });
-            launching = false;
-            // if the agent has not connected within 30s, retry — but only if
-            // this launch is still the current one (no newer relaunch started)
-            setTimeout(function () {
-                if (state.running && gen === launchGen && !agentConnected && !launching) {
-                    // Keep a more specific error from this launch when available.
-                    if (!entry.err) rootFailure('agent-callback', 'agent-timeout');
-                    launchFailures++;
-                    relaunch();
+            }).then(finishDispatch, finishDispatch);
+            // if the agent has not connected within callbackWait, retry once
+            // dispatch has settled — tracked in callbackTimer so stop(),
+            // onConnect(), retryNow(), and relaunch() always clear it.
+            clearCallbackTimer();
+            var cbTimer = setTimeout(function () {
+                if (callbackTimer !== cbTimer) return;
+                callbackTimer = null;
+                if (!state.running || gen !== launchGen || agentConnected) return;
+                if (launching) {
+                    callbackExpired = true;
+                    return;
                 }
+                retryAfterTimeout();
             }, retryPolicy.callbackWait(launchFailures));
+            callbackTimer = cbTimer;
         })
         .catch(function (e) {
             // This attempt is over whatever happened around it. Leaving the flag set when the agent connected
@@ -811,10 +938,13 @@ function status() {
 function onAgent(fn) { if (typeof fn === 'function') agentListeners.push(fn); }
 function stop() {
     state.running = false;
+    state.agentPort = null;
     rootPhase('stopped');
     ++launchGen;
     if (relaunchTimer) clearTimeout(relaunchTimer);
     relaunchTimer = null;
+    clearCallbackTimer();
+    if (listenRetryTimer) { clearTimeout(listenRetryTimer); listenRetryTimer = null; }
     if (launchClient) sdb.close(launchClient);
     launchClient = null;
     if (agentServer) agentServer.close();
@@ -827,6 +957,9 @@ function stop() {
     state.sdbTunnel = { listening: false };
     launching = false;
     launchFailures = 0;
+    vdGenericTried = false;
+    vdProfileNext = null;
+    state.vdProfile = null;
     lossHr = null; lastFailure = null; loss = null; attemptTimes = null;
     state.agent = {connected: false};
 }

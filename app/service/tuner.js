@@ -208,9 +208,9 @@ Tuner.prototype.runningNow = function () {
 
 // The reason this TV cannot run the tuner, or null when it can.
 function unsupportedReason(p) {
-    if (!p.dotnet) return 'This TV has no .NET runtime for Vetro to use.';
-    if (!p.client) return 'Samsung’s TV service client was not found on this TV.';
-    if (!p.tvs) return 'The TV’s tuner service (tvs-daemon) is not running.';
+    if (!p.dotnet) return 'This TV cannot run Vetro’s tuner.';   // no .NET runtime (the report's tuner.prerequisites says which part is missing)
+    if (!p.client) return 'This TV cannot run Vetro’s tuner: the part of Samsung’s live TV it uses is missing.';
+    if (!p.tvs) return 'The TV’s tuner is not running.';
     return null;
 }
 
@@ -238,7 +238,7 @@ Tuner.prototype.status = function () {
 // or refuses, the old detached start is used. Never in this line: --seconds (auto exit), --hold, --backdrop (test options).
 // quiet: this start replaces a tuner that was running (an update, another build), so its Banner does not come up by itself.
 Tuner.prototype.startScript = function (quiet) {
-    var env = 'HOME=/home/owner XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0';
+    var env = 'HOME=/home/owner XDG_RUNTIME_DIR=/run WAYLAND_DISPLAY=wayland-0 DOTNET_EnableDiagnostics=0 COMPlus_EnableDiagnostics=0';
     var state = this.readState();
     var args = DLL + ' --resident --notif --control ' + CONTROL + ' --log ' + LOG_FILE + ' --pid-file ' + PID_FILE +
         ' --takeover ' + TARGET_APP + ' --features ' + q(this.featuresFile) + (quiet ? ' --quiet' : '');

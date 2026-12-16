@@ -58,7 +58,7 @@ const tick = async (n) => { for (let i = 0; i < (n || 4); i++) await new Promise
     assert.match(over, /drawn by the launcher/); assert.match(over, /which Vetro UI turns on for you/); assert.match(over, /Vetro UI comes first/);
     // The slideshow beside the switches: the launcher rising, the guide scrolling, the bar, the pad, the task manager.
     assert.match(over, /data-show="overview"/); assert.equal((over.match(/class="tuner-shot tshow-slide/g) || []).length, 5);
-    assert.match(over, /class="lp[^"]* lp-rise"/); assert.match(over, /Up opens Sources/); assert.match(over, /Up, while watching live TV/); assert.match(over, /class="tg-scroll"/); assert.match(over, /tshow-slide is-on/);
+    assert.match(over, /class="lp[^"]* lp-rise"/); assert.match(over, /Up opens Sources/); assert.match(over, /<span>On live TV\.<\/span>/); assert.doesNotMatch(over, /<span><\/span>/, "a slide with nothing to add has no empty caption line"); assert.match(over, /class="tg-scroll"/); assert.match(over, /tshow-slide is-on/);
     assert.match(over, /data-show-pause aria-pressed="false"/);
 
     // The displays: what they need, their switches, the bar's position and a preview that follows it.
@@ -67,7 +67,7 @@ const tick = async (n) => { for (let i = 0; i < (n || 4); i++) await new Promise
     assert.match(osd, /The remote interception is off/);
     assert.match(osd, /data-osd="volumePill"/); assert.match(osd, /data-osd-edge/);
     assert.match(osd, /aria-label="The volume bar on the left edge/);
-    assert.doesNotMatch(el('dockBody').innerHTML, /Volume bar|Number pad/, 'no longer on the Launcher tab');
+    assert.doesNotMatch(el('dockRow').innerHTML + el('dockSettings').innerHTML, /Volume bar|Number pad/, 'no longer on the Launcher tab');
     assert.doesNotMatch(el('tunerBody').innerHTML, /data-tuner-dock/, 'nor among the tuner’s switches');
 
     // Turning the bar on while a shortcut of the user's is on Vol +: a question that names it, nothing sent before the answer.
@@ -133,9 +133,9 @@ const tick = async (n) => { for (let i = 0; i < (n || 4); i++) await new Promise
     // Samsung's Home on the Home key with the bar switched on: turning the Vetro launcher on names the shortcut it will override.
     sandbox.uiRules = [{id: 'physical_68', enabled: true, trigger: {type: 'physical', value: '68'}, actions: [{type: 'launch', appId: 'org.example.app'}]},
         {id: 'physical_88', enabled: true, trigger: {type: 'physical', value: '88'}, actions: [{type: 'launch', appId: 'org.example.ch'}]}];
-    sandbox.dockData = Object.assign({}, dock, {enabled: false, mode: 'off', volumePill: true}); sandbox.dockConfirm = true; sandbox.renderDock();
-    assert.match(el('dockBody').innerHTML, /One of your shortcuts stops running\.<\/strong> Key Vol \+ \(68\) opens org\.example\.app: the volume bar is on/);
-    sandbox.dockConfirm = false; sandbox.dockData = Object.assign({}, dock, {enabled: true, mode: 'vetro'}); sandbox.renderDock();
+    sandbox.dockData = Object.assign({}, dock, {enabled: false, mode: 'off', volumePill: true}); sandbox.homePick = 'vetro'; sandbox.renderDock();
+    assert.match(el('dockSettings').innerHTML, /One of your shortcuts stops running\.<\/strong> Key Vol \+ \(68\) opens org\.example\.app: the volume bar is on/);
+    sandbox.homePick = null; sandbox.dockData = Object.assign({}, dock, {enabled: true, mode: 'vetro'}); sandbox.renderDock();
     // A shortcut on a tuner key: the Live TV tab says the tuner never gets it, the Remapper marks it.
     sandbox.tunerData = Object.assign({}, tuner, {enabled: true, running: true}); sandbox.renderTuner();
     assert.match(el('tunerBody').innerHTML, /A shortcut of yours uses a key of the tuner: CH \+ \(88\) opens org\.example\.ch\. While the remote interception is on, that key goes to the shortcut/);
@@ -145,16 +145,16 @@ const tick = async (n) => { for (let i = 0; i < (n || 4); i++) await new Promise
     // The Control center: one switch per card on the Launcher tab, one for the whole in the overview, the hint under the bar in the preview,
     // the panel's preview, and a note when a shortcut of the user's holds Down or OK. An older service's Task manager switch reads as that card.
     sandbox.dockData = Object.assign({}, dock, {enabled: true, mode: 'vetro', taskManager: false, cards: [], cardChoices: ['tasks', 'audio'], maxCards: 3}); sandbox.renderDock();
-    let launcher = el('dockBody').innerHTML, cards = el('dockCards').innerHTML;
+    let launcher = el('dockRow').innerHTML, cards = el('dockCards').innerHTML;
     assert.match(cards, /data-quick-item="control-center"/); assert.match(cards, /data-dock-card="tasks"/); assert.match(cards, /data-dock-card="audio"/); assert.match(cards, /By zabique/);
     assert.doesNotMatch(launcher, /data-dock-card|data-quick-item="control-center"/, 'the Control center has its own sub-tab, apart from the customization');
     assert.doesNotMatch(launcher, /lp-hint-below/, 'off: the bar has no hint under it');
     assert.match(cards, /aria-label="The launcher’s Control center/);
     sandbox.dockData = Object.assign({}, sandbox.dockData, {taskManager: true, cards: ['tasks']}); sandbox.renderDock();
-    launcher = el('dockBody').innerHTML;
-    assert.match(launcher, /class="lp lp-tasks"/); assert.match(launcher, /Task manager ˅/, 'one card: its own name under the bar');
+    launcher = el('dockRow').innerHTML;
+    assert.match(launcher, /Running apps<svg/, 'one card: its title on the TV under the bar');
     sandbox.dockData = Object.assign({}, sandbox.dockData, {cards: ['tasks', 'audio']}); sandbox.renderDock();
-    assert.match(el('dockBody').innerHTML, /Control center ˅/, 'two cards: Control center under the bar');
+    assert.match(el('dockRow').innerHTML, /Control center<svg/, 'two cards: Control center under the bar');
     assert.deepEqual(Array.from(sandbox.cardsWith({cards: ['audio'], cardChoices: ['tasks', 'audio']}, 'tasks', true)), ['audio', 'tasks'], 'a card turned on joins on the right, keeping existing order');
     assert.deepEqual(Array.from(sandbox.cardsWith({cards: ['tasks', 'audio'], cardChoices: ['tasks', 'audio']}, 'tasks', false)), ['audio'], 'and off leaves the others');
     assert.deepEqual(Array.from(sandbox.cardsWith({cards: ['picture', 'sleep', 'tasks'], cardChoices: ['tasks', 'audio', 'picture', 'sleep']}, 'sleep', false)), ['picture', 'tasks'], 'toggling off preserves custom order');
@@ -167,14 +167,15 @@ const tick = async (n) => { for (let i = 0; i < (n || 4); i++) await new Promise
     assert.deepEqual(Array.from(sandbox.dockCards({taskManager: true})), ['tasks'], 'an older service: the Task manager switch is that card');
     // A Shard's card: a switch of its own, named by the Shard, off until chosen; a saved one whose Shard is off is shown as paused (and keeps the choice).
     const ha = {cardShards: {'shard:home-assistant': 'Home Assistant'}, cardChoices: ['tasks', 'audio', 'picture', 'sleep', 'shard:home-assistant']};
-    sandbox.dockData = Object.assign({}, dock, ha, {enabled: true, mode: 'vetro', cards: ['tasks'], maxCards: 3, cardsPaused: []}); sandbox.renderDock();
+    sandbox.dockData = Object.assign({}, dock, ha, {enabled: true, mode: 'vetro', cards: ['tasks'], maxCards: 4, visibleCards: 3, cardsPaused: []}); sandbox.renderDock();
+    assert.match(el('dockCards').innerHTML, /up to 4 cards, 3 at a time; Left and Right move between them/, 'Control center describes 3 visible cards at once');
     assert.match(el('dockCards').innerHTML, /data-quick-item="card-shard:home-assistant"[\s\S]*Home Assistant[\s\S]*A Shard adds this card[\s\S]*data-dock-card="shard:home-assistant"/);
     assert.deepEqual(Array.from(sandbox.cardsWith(sandbox.dockData, 'shard:home-assistant', true)), ['tasks', 'shard:home-assistant'], 'turned on, it joins the others');
     sandbox.dockData = Object.assign({}, sandbox.dockData, {cards: ['tasks', 'shard:home-assistant']}); sandbox.renderDock();
-    assert.match(el('dockBody').innerHTML, /Control center ˅/);
+    assert.match(el('dockRow').innerHTML, /Control center<svg/);
     sandbox.dockData = Object.assign({}, sandbox.dockData, {cards: ['shard:home-assistant']}); sandbox.renderDock();
-    assert.match(el('dockBody').innerHTML, /Home Assistant ˅/, 'one card: the Shard\'s label under the bar');
-    sandbox.dockData = Object.assign({}, dock, {enabled: true, mode: 'vetro', cards: ['tasks'], cardChoices: ['tasks', 'audio', 'picture', 'sleep'], cardShards: {}, maxCards: 3,
+    assert.match(el('dockRow').innerHTML, /Home Assistant<svg/, 'one card: the Shard\'s label under the bar');
+    sandbox.dockData = Object.assign({}, dock, {enabled: true, mode: 'vetro', cards: ['tasks'], cardChoices: ['tasks', 'audio', 'picture', 'sleep'], cardShards: {}, maxCards: 4, visibleCards: 3,
         cardsPaused: [{card: 'shard:home-assistant', label: 'Home Assistant', why: 'The Shard is switched off'}]}); sandbox.renderDock();
     assert.match(el('dockCards').innerHTML, /card-paused-shard:home-assistant[\s\S]*Home Assistant[\s\S]*The Shard is switched off\. Your choice is kept[\s\S]*Paused/);
     assert.doesNotMatch(el('dockCards').innerHTML, /data-dock-card="shard:home-assistant"/, 'no switch for a card that is not there');

@@ -1,6 +1,7 @@
 'use strict';
 var path = require('path');
 var control = require('./control.js');
+var tvState = require('./tv-state.js');
 var SOURCE_HELPER = path.join(__dirname, '..', 'native', 'dock', 'tvlauncher-dotnet.dll');
 
 // The monitor's physical inputs come from Samsung Home's source inventory. A
@@ -163,12 +164,17 @@ function normalize(caches) {
             present: row.family === 'tv' || (!row.filler && meta.ConnectionState !== false)};
     });
 }
+// The number first; when it holds no input (-1 on HDMI 2-4 of the Frame 2023, #422) the same command reads the text key and the app
+// on screen, which count only while tv-viewer is in front (tv-state.js). vconftool alone (no buxton2ctl) reads the number only.
 function readCurrentCommand() {
-    return 'buxton2ctl get memory memory/system/source_type 2>/dev/null || vconftool get memory/system/source_type 2>/dev/null';
+    return tvState.sourceRead('buxton2ctl') + '; [ -n "$S" ] || vconftool get memory/system/source_type 2>/dev/null';
 }
 function parseCurrent(text) {
     var m = CURRENT_RE.exec(String(text || ''));
-    return m && integer(+m[1]) ? +m[1] : null;
+    var n = m && integer(+m[1]) ? +m[1] : null;
+    if (n !== null && n >= 0) return n;
+    var d = tvState.decodeVconf(text);
+    return d && d.sourceFromText ? d.sourceType : n;
 }
 function resultOk(r, message) {
     if (!r || r.exit_code || r.timed_out) throw new Error(message);
@@ -231,7 +237,7 @@ function command(item) {
     var n = String(item.sourceType);
     // Use the same app-control API as the launcher. This one-shot mode runs
     // before the dock's instance lock or window setup and works with the dock off.
-    return 'HOME=/home/owner XDG_RUNTIME_DIR=/run /usr/bin/dotnet ' + q(SOURCE_HELPER) +
+    return 'HOME=/home/owner XDG_RUNTIME_DIR=/run DOTNET_EnableDiagnostics=0 COMPlus_EnableDiagnostics=0 /usr/bin/dotnet ' + q(SOURCE_HELPER) +
         ' --switch-source ' + n + ' ' + q(item.label) + ' ' + q(item.sourceIcon);
 }
 function select(execute, type, options) {
@@ -245,22 +251,40 @@ function select(execute, type, options) {
         // icon is there, and the Remapper's tv-viewer command (#303) when it is not.
         var legacy = !inventory.monitor && item.key && (item.family !== 'displayport' || !item.sourceIcon) && control.injectCommand(control.nativeKey(item.key));
         if (!legacy && !item.sourceIcon) throw new Error('The input icon is missing on this firmware');
-        return execute(legacy || command(item), 10000).then(function (r) {
-            resultOk(r, 'Input selection failed');
-            var attempts = 0;
-            function verify() {
-                return readCurrent(execute).then(function (selected) {
-                    if (selected === type) return {ok: true, changed: true, sourceType: type, previousSourceType: inventory.currentSourceType,
-                        currentSourceType: selected, selected: item, items: inventory.items};
-                    if (++attempts >= 6) throw new Error('The display did not confirm the selected input');
-                    return new Promise(function (resolve) { setTimeout(resolve, 250); }).then(verify);
-                });
-            }
-            return verify();
+        function attempt(cmd) {
+            return execute(cmd, 10000).then(function (r) {
+                resultOk(r, 'Input selection failed');
+                var attempts = 0;
+                function verify() {
+                    return readCurrent(execute).then(function (selected) {
+                        if (selected === type) return {ok: true, changed: true, sourceType: type, previousSourceType: inventory.currentSourceType,
+                            currentSourceType: selected, selected: item, items: inventory.items};
+                        if (++attempts >= 6) throw new Error('The display did not confirm the selected input');
+                        return new Promise(function (resolve) { setTimeout(resolve, 250); }).then(verify);
+                    });
+                }
+                return verify();
+            });
+        }
+        // The TV's own key goes to the app that has the keys: with an app such as YouTube in front, the Q80A ignores it and the input does
+        // not change (2026-12-13). The launcher's request (the one its Live TV and input tiles use) works there, so it is tried once when
+        // the key was not confirmed and the input has its icon.
+        // The diagnostic report says how the last switch went (lastSelection): by the TV's key, by the launcher's request, or by the
+        // launcher's request after the key was not confirmed; whether it was confirmed and how long it took. No input names.
+        var started = Date.now();
+        function note(via, ok) { last = {via: via, ok: ok, ms: Date.now() - started, at: Date.now()}; }
+        function done(via) { return function (v) { note(via, true); return v; }; }
+        function failed(via) { return function (e) { note(via, false); throw e; }; }
+        if (legacy && item.sourceIcon) return attempt(legacy).then(done('key'), function () {
+            return attempt(command(item)).then(done('key-then-launcher'), failed('key-then-launcher'));
         });
+        var via = legacy ? 'key' : 'launcher';
+        return attempt(legacy || command(item)).then(done(via), failed(via));
     });
 }
+var last = null;
+function lastSelection() { return last; }
 function typeForKey(key) { var m = INPUT_KEY_RE.exec(String(key || '')); return m ? +m[1] : null; }
 module.exports = {deviceTwins: deviceTwins, normalize: normalize, mergeCaches: mergeCaches, newestWins: newestWins, isMonitor: isMonitor, sourceIconOk: sourceIconOk,
     read: read, select: select, readCurrent: readCurrent, parseCurrent: parseCurrent, readCommand: readCommand, parseRead: parseRead,
-    command: command, typeForKey: typeForKey};
+    command: command, typeForKey: typeForKey, lastSelection: lastSelection};

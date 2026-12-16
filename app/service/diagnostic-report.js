@@ -95,7 +95,14 @@ function inputTurn(e){
     var w=e.why, word=e.kind==='connected'?choice(w,['filter','observe']):e.kind==='lost'||e.kind==='ended'||e.kind==='failed'?inputErrorCode(w)||'other'
         :e.kind==='stop'?choice(w,INPUT_STOPS):e.kind==='agent'?choice(w,['up','down']):e.kind==='request'?choice(w,['filter','observe','off']):e.kind==='restore'?'':null;
     return word===null?null:{secondsAgo:e.secondsAgo,event:e.kind+(word?' '+word:'')};}
-function inputErrorCode(v){return typeof v==='string'&&v?(Object.prototype.hasOwnProperty.call(INPUT_ERRORS,v)?INPUT_ERRORS[v]:'other'):null;}
+// With one helper per remote the errors of several remotes come joined with "; " (main.js fillFilter): the first one names them.
+// The first is matched as a whole known message, since one of them has "; " of its own.
+function inputErrorCode(v){
+    if(typeof v!=='string'||!v)return null;
+    if(Object.prototype.hasOwnProperty.call(INPUT_ERRORS,v))return INPUT_ERRORS[v];
+    var first=Object.keys(INPUT_ERRORS).filter(function(k){return v.indexOf(k+'; ')===0;})[0];
+    return first?INPUT_ERRORS[first]:'other';
+}
 function helperError(text){var lines=String(text||'').split('\n').map(function(l){return l.replace(/\/dev\/input\/[A-Za-z0-9_-]{1,32}/g,'<node>').trim();}).filter(function(l){return HELPER_ERROR_RE.test(l);});
     return lines.length?lines[lines.length-1]:null;}
 var HELPER_ERROR_RE=/^[A-Za-z]{1,40}Exception: [A-Za-z0-9_ .,<>:-]{1,100}$/;   // a comma too: "write returned -1, expected 16
@@ -129,11 +136,20 @@ var TUNER_EVENT_RES=[/^start pid=\d{1,7}(?: [a-z]{1,12})?$/,/^elm_init (?:start|
     // The programme lookup found nothing on that try (a line with a title is never kept: the title is what the user watches).
     /^programme try \d: none$/,
     // The guide's reads: a channel with no programmes, a read that failed, or its exception's type (the message is cut), with the count so far.
-    /^schedule: (?:empty reply|the TV service gave no schedule) \(\d{1,7} so far\)$/,/^schedule: [A-Za-z][A-Za-z0-9_.]{0,80}Exception$/];
+    /^schedule: (?:empty reply|the TV service gave no schedule) \(\d{1,7} so far\)$/,/^schedule: [A-Za-z][A-Za-z0-9_.]{0,80}Exception$/,
+    // Since 0.7.6. Teletext (#369): the tuner stepping aside, whether it passed TTX on to Samsung's live TV because no page had opened (with
+    // the return code), or why not (the teletext mode, the app in front as a kind), CH left to the page, the page closing. Subtitles: the
+    // tuner stepping aside and coming back (the lines with a channel or a track are not kept).
+    /^teletext: (?:stepping aside for the TV's own teletext|CH left to Samsung \(page up\/down\)|page closed, resuming live TV|no page after the press, XF86TTXMIX passed on to Samsung's app rc=-?\d{1,6}|not passed on \(mode (?:-?\d{1,3}|unknown), front (?:Unknown|Own|Tv|Other)(?:, tuner shown)?\))$/,
+    /^subtitles: (?:stepping aside for the TV's own subtitles|off again, resuming live TV|active selection unavailable \([A-Za-z][A-Za-z0-9_.]{0,80}Exception\))$/,
+    // The launcher's TV Plus tile through the tuner: waiting, what it tuned (a number, as the live lines), or why nothing was tuned.
+    /^tvplus: (?:the launcher's TV Plus tile, waiting for Samsung's app in front|no takeover or no front reading here, live TV as before|the current channel cannot be read|the TV is on \d{1,6} \((?:TV Plus|antenna)\)|no TV Plus channel in the list, live TV as before|the TV is already on TV Plus \d{1,6}, showing the tuner without a tune|tuning \d{1,6} \(the (?:last TV Plus channel on screen|first TV Plus channel of the list)\) and showing the tuner|(?:key \d{1,3}|hide|resume|live|tune) came first, nothing tuned|(?:no live TV within \d{1,3}(?:\.\d{1,3})? s|the input is -?\d{1,3}, not the TV|another app came in front), nothing tuned)$/,
+    // Which window has the keys while the tuner shows (on the Q80A the tuner keeps them, so a key meant for Samsung's app reaches only the tuner).
+    /^focus: (?:the tuner has the keys|another window has the keys|cannot be read \([A-Za-z][A-Za-z0-9_.]{0,80}Exception\), keys not gated)$/];
 function tunerEvents(text){return String(text||'').split('\n').map(function(l){
         var m=/^\+(\d{1,7})ms (.*)$/.exec(l.trim());if(!m)return null;
         var body=m[2].replace(/^(tvs: .*?) -> .*$/,'$1').replace(/^(tvs worker: [A-Za-z][A-Za-z0-9_.]{0,80}Exception)[:\s].*$/,'$1').replace(/^(schedule: [A-Za-z][A-Za-z0-9_.]{0,80}Exception)[:\s].*$/,'$1').trim();
-        return TUNER_EVENT_RES.some(function(re){return re.test(body);})?{ms:+m[1],line:body}:null;}).filter(Boolean).slice(0,40);}
+        return TUNER_EVENT_RES.some(function(re){return re.test(body);})?{ms:+m[1],line:body}:null;}).filter(Boolean).slice(0,50);}
 // The tuner's threads, one "name|state|wait|stack" line each (main.js): the thread's name, its state letter, the kernel function it waits
 // in, and for a thread stuck in D the function names of its kernel stack. Kernel and thread names only, nothing of the user's.
 function tunerThreads(text){return String(text||'').split('\n').map(function(l){var f=l.split('|');if(f.length<3)return null;
@@ -141,7 +157,8 @@ function tunerThreads(text){return String(text||'').split('\n').map(function(l){
         if(!/^[A-Za-z0-9 ._:#()-]{1,16}$/.test(name)||!/^[RSDTtZXIKWP]$/.test(state))return null;
         return {name:name,state:state,wait:/^[A-Za-z_][A-Za-z0-9_.]{0,63}$/.test(wait)?wait:null,stack:stack.length?stack:null};}).filter(Boolean).slice(0,64);}
 // The firmware section: each item as the TV said it, cut down to what it may be. Numbers in a range, yes/no, or a word from a fixed list.
-function intIn(v,min,max){var n=/^-?\d{1,9}$/.test(String(v||''))?+v:NaN;return Number.isFinite(n)&&n>=min&&n<=max?n:null;}
+// A count of 0 from the service is a number, not a missing value: only null and undefined read as nothing.
+function intIn(v,min,max){var n=/^-?\d{1,9}$/.test(v==null?'':String(v))?+v:NaN;return Number.isFinite(n)&&n>=min&&n<=max?n:null;}
 function bit(v){return v==='1'||v==='true'||v==='True'?true:v==='0'||v==='false'||v==='False'?false:null;}
 function frontKind(v){if(typeof v!=='string'||!v)return null;if(/^com\.samsung\.tv\.(?:csfs|home\.media|home\.sidebar|coba\.)/.test(v))return 'samsung-home';
     if(v==='org.tizen.tv-viewer')return 'tv-viewer';if(/^vetrotvapp(?:\.|$)/.test(v))return 'vetro';return 'other';}
@@ -185,7 +202,7 @@ function TYPED_KEY(c){return (c>=2&&c<=11)||(c>=16&&c<=25)||(c>=30&&c<=38)||(c>=
 var ROOT_CODES=['platformUnsupported','prepare-failed','token-write-failed','preflight-failed','runtime-unsupported','runtime-probe-failed',
     'capabilities-probe-failed','dotnet-capabilities-missing','launcher-capabilities-missing','tar-probe-failed','tar-unsupported','agent-disconnected','agent-timeout',
     'sdbRefused','sdbTimeout','sdbReset','sdbAuthRequired','sdbError','sdbClosed','sdbStreamFailed','sdbStreamError',
-    'vddebugClosed','vddebugTimeout','vddebugStreamError','vddebugDesync','error'];
+    'vddebugClosed','vddebugTimeout','vddebugStreamError','vddebugDesync','vddebugTaskRefused','error'];
 function rooting(d) {
     var r=d.rooting||{}, f=r.failure||{};
     return {backend:choice(r.backend,['sdb-archive','vddebugmenu']),
@@ -207,8 +224,22 @@ function channel(d){var c=d.channel||{},secs=function(ms){return typeof ms==='nu
     return {losses:Number.isInteger((d.timing||{}).losses)?d.timing.losses:null,lateAnswers:Number.isInteger(c.lateAnswers)?c.lateAnswers:null,lateMaxSeconds:secs(c.lateMaxMs),
         busyRefusals:Number.isInteger(c.busyRefusals)?c.busyRefusals:null,
         drops:list(c.drops,6).map(function(x){return {reason:choice(x&&x.reason,['closed','command-timeout','frame-too-large','bad-frame','bad-result','send-failed']),agoSeconds:x&&typeof x.at==='number'?Math.max(0,Math.round((Date.now()-x.at)/1000)):null,timeoutSeconds:secs(x&&x.timeoutMs)};})};}
+// The user's choices, as the Settings file saves them (settings-backup.js build()): a yes/no stays, a word from CHOICE_WORDS stays, a list
+// becomes how many it has, any other value (a name, a host, an id, a port) becomes only whether it is set. So a switch added to the Settings
+// file shows up here by itself, and no free text leaves (app/tests/settings-diagnostics.test.cjs).
+var CHOICE_WORDS={'launcher.mode':['off','vetro','custom'],'launcher.volumeEdge':['left','right','top','bottom','hidden'],'launcher.appStore':['tvstore','samsung'],
+    'mqtt.keyEvents.mode':['off','selected','all']};
+// How many tiles have a name (or a picture) of the user's own (dock.js looks): a count, nothing of what they are.
+function looksCount(o,f){return o&&typeof o==='object'?Object.keys(o).filter(function(k){return o[k]&&typeof o[k]==='object'&&!!o[k][f];}).length:null;}
+function choices(o,at){var out={};Object.keys(o&&typeof o==='object'?o:{}).slice(0,64).forEach(function(k){var v=o[k],p=at?at+'.'+k:k;
+    out[k]=v===null||v===undefined?null:typeof v==='boolean'?v:Array.isArray(v)?Math.min(v.length,9999):typeof v==='object'?choices(v,p):
+        CHOICE_WORDS[p]&&CHOICE_WORDS[p].indexOf(v)>=0?v:v!=='';});return out;}
 var projectors = {
-    platform:function(d){return {mode:token(d.mode),running:boolean(d.running),prepared:boolean(d.prepared),rootAgent:{connected:boolean((d.agent||{}).connected),uid:numeric((d.agent||{}).uid)},rooting:rooting(d),rootAttempts:attempts(d),rootChannel:channel(d),rootRuntime:choice((d.preflight||{}).runtime,['3.1','6.0']),runtime:token((d.self||{}).node),persistence:'unknown',backgroundExecution:'unknown',serviceMetadata:choice(d.serviceMetadata,['unsupported','unregistered','present','added','failed'])};},
+    choices:function(d){return choices(d,'');},
+    platform:function(d){return {mode:token(d.mode),running:boolean(d.running),prepared:boolean(d.prepared),rootAgent:{connected:boolean((d.agent||{}).connected),uid:numeric((d.agent||{}).uid)},rooting:rooting(d),rootAttempts:attempts(d),rootChannel:channel(d),rootRuntime:choice((d.preflight||{}).runtime,['3.1','6.0']),runtime:token((d.self||{}).node),persistence:'unknown',backgroundExecution:'unknown',serviceMetadata:choice(d.serviceMetadata,['unsupported','unregistered','present','added','failed']),
+        bootstrap:d.bootstrap?{step:token(d.bootstrap.step),status:token(d.bootstrap.status)}:null,
+        rootBackendDetection:d.rootBackendDetection?{source:choice(d.rootBackendDetection.source,['environment','stored-probe','tizen-release','legacy-default','widget-platform-capability','archive-fallback','archive-gate'])}:null,
+        vdProfile:choice(d.vdProfile,['paced','generic'])};},
     device:function(d){var out={};['model','realModel','modelCode','firmware'].forEach(function(k){out[k]=token((d||{})[k]);});out.source='widget-probe';out.probeAgeMinutes=ageMinutes((d||{}).receivedAt);out.firmwareSource=out.firmware===null?null:(d||{}).firmwareSource==='service-read'?'service-read':'widget-probe';out.modelSource=out.realModel===null&&out.model===null?null:(d||{}).modelSource==='service-api'?'service-api':'widget-probe';out.tizenVersion=require('./device-info.js').version((d||{}).tizenVersion);out.tizenVersionSource=out.tizenVersion===null?'unknown':(d||{}).tizenVersionSource==='widget-capability'?'widget-capability':'service-read';return out;},
     inventory:function(d){return {source:token(d.source),registryAvailable:!d.registryError,dependenciesAvailable:boolean(d.dependenciesAvailable),apps:list(d.apps).map(function(a){return Object.assign({appId:token(a.appId),packageId:token(a.packageId),version:token(a.version),type:token(a.type),component:token(a.component),category:token(a.category),origin:token(a.origin),size:numeric(a.size),dependencies:dependencies(a.dependencies),dependents:dependencies(a.dependents)},flags(a,['disabled','onboot','autorestart','show','system','removable','protected']));})};},
     settings:function(d){return {items:list(d.items).filter(function(x){return settings.some(function(s){return s.id===x.id;});}).map(function(x){return {id:x.id,value:typeof x.value==='boolean'?x.value:numeric(x.value),writable:boolean(x.writable),access:x.access==='verified'?'implemented':token(x.access),probe:token(x.probe),available:!x.error};}),api:d.api&&typeof d.api==='object'?{status:token(d.api.status),methods:numeric(d.api.methods)}:null};},
@@ -234,14 +265,22 @@ var projectors = {
     launcher:function(d){return Object.assign({entryCount:Array.isArray(d.entries)?d.entries.length:null,inputCount:Array.isArray(d.inputs)?d.inputs.length:null,inputTypes:inputTypes(d.inputs),monitorInputLayout:Array.isArray(d.inputs)?inputTypes(d.inputs).indexOf(41)>=0:null,
         appCount:numeric((d.apps||{}).count),rowFrom:choice((d.apps||{}).rowFrom,['csfs','media']),homeStores:homeStores((d.apps||{}).homeStores),skippedCount:Array.isArray((d.apps||{}).skipped)?d.apps.skipped.length:null,failures:numeric(d.failures),hasError:boolean(d.hasError),
         tizenTubeTile:Array.isArray(d.entries)?d.entries.some(function(e){return LAUNCHER_RE.test(String(e.appId));}):null},
-        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','nameLabels','autorunSwitchedOff','customHomeDisabled','openAtPowerOn','parkAtStandby']),
+        flags(d,['installed','enabled','running','samsungHome','busy','fixTizenTube','noMotion','nameLabels','sourcesPage','controlCenterHint','autorunSwitchedOff','customHomeDisabled','openAtPowerOn','parkAtStandby']),
         {powerOnLast:d.powerOnLast&&typeof d.powerOnLast==='object'?{kind:choice(d.powerOnLast.kind,['boot','wake']),result:choice(d.powerOnLast.result,POWER_ON_RESULTS),agoSeconds:numeric(d.powerOnLast.agoSeconds)}:null,
          homeHelper:d.homeHelper&&typeof d.homeHelper==='object'?{foreignCount:Array.isArray(d.homeHelper.foreign)?d.homeHelper.foreign.length:null,arn0:boolean(d.homeHelper.arn0)}:null,
          lastWake:d.lastWake&&typeof d.lastWake==='object'?{how:choice(d.lastWake.how,['screen','agent','gap']),agoSeconds:numeric(d.lastWake.agoSeconds)}:null},
-        {mode:['off','vetro','custom'].indexOf(d.mode)>=0?d.mode:null,customApp:boolean(!!d.customApp),volumeBar:boolean(d.volumePill),numberPad:boolean(d.numberPad),
-         cardCount:Array.isArray(d.cards)?d.cards.length:null,homePictureClears:numeric(d.homePictureClears),homePictureAgoSeconds:numeric(d.homePictureAgoSeconds),appStore:choice(d.appStore,['samsung','tvstore']),events:dockEvents(d.keyLog),
+        {mode:['off','vetro','custom'].indexOf(d.mode)>=0?d.mode:null,clock:choice(d.clock,['off','12','24']),customApp:boolean(!!d.customApp),volumeBar:boolean(d.volumePill),numberPad:boolean(d.numberPad),
+         cardCount:Array.isArray(d.cards)?d.cards.length:null,
+         // Custom tiles and the names and pictures given to tiles (#290): counts only, never a name, an action or a picture.
+         tileCount:Array.isArray(d.tiles)?d.tiles.length:null,tileNames:looksCount(d.looks,'name'),tilePictures:looksCount(d.looks,'picture'),lastTilePressFailed:d.lastTilePress&&typeof d.lastTilePress==='object'?!!d.lastTilePress.error:null,homePictureClears:numeric(d.homePictureClears),homePictureAgoSeconds:numeric(d.homePictureAgoSeconds),
+         // Close idle Samsung Home (#41): how often it closed Home, how many closes in a row Samsung undid at once, and whether Vetro gave up.
+         idleHomeClears:numeric(d.idleHomeClears),idleHomeReturns:numeric(d.idleHomeReturns),idleHomeStopped:boolean(d.idleHomeStopped),appStore:choice(d.appStore,['samsung','tvstore']),events:dockEvents(d.keyLog),
          bootTimeline:d.bootTimeline&&typeof d.bootTimeline==='object'?numbers(d.bootTimeline,['serviceStart','agentSeen','shownAtPowerOn','openedAtPowerOn','openedAtWake']):null,
-         openings:dockOpenings(d.openLog)});},
+         openings:dockOpenings(d.openLog),
+         // The last input switch asked through Vetro (dashboard, Remapper, a custom tile; input-sources.js): by the TV's key, by the launcher's
+         // request, or by that request after the key was not confirmed (an app in front, 0.7.6), whether it was confirmed, its time and age.
+         inputSwitch:d.inputSwitch&&typeof d.inputSwitch==='object'?{via:choice(d.inputSwitch.via,['key','launcher','key-then-launcher']),ok:boolean(d.inputSwitch.ok),
+             ms:intIn(d.inputSwitch.ms,0,999999),ageSeconds:numeric(d.inputSwitch.at)===null?null:Math.min(9999999,Math.max(0,Math.round((Date.now()-d.inputSwitch.at)/1000)))}:null});},
     // Vetro TV Tuner: states and counts only. The error text and the log tail stay out. `prerequisites` says which of the four things
     // the tuner needs exist on this TV (the firmware's dotnet, Samsung's TV client, tvs-daemon, Samsung's live TV app) and `clientVersions`
     // the version folders of that client (numbers only), so a report from another TV shows what is different there.
@@ -264,7 +303,10 @@ var projectors = {
             legacyParts:Array.isArray(d.legacy)?Math.min(d.legacy.length,9):null,idleMinutes:count(d.idleMinutes,999)};},
     quickWins:function(d){var w=d.wins||{},out={};['firmware','quickboot','multiscreen','ambient','telemetry','airplay','keyguides','tvstoreboot'].forEach(function(k){out[k]=Object.assign({status:['on','off','partial','unknown'].indexOf((w[k]||{}).status)>=0?w[k].status:null},flags(w[k],['running','chosen']));});
         var f=w.firmware||{};function count(v){return Number.isInteger(v)&&v>=0&&v<=99?v:null;}
-        Object.assign(out.firmware,{units:count(f.units),masked:count(f.masked),searchDays:searchDays(f.lastSearch)},flags(f,['guard','standalone','standaloneOtn','dnsBlocked']));return out;},
+        Object.assign(out.firmware,{units:count(f.units),masked:count(f.masked),searchDays:searchDays(f.lastSearch)},flags(f,['guard','standalone','standaloneOtn','dnsBlocked']));
+        // The switches that only mask services (quick-wins.js MASK_WINS, since 0.7.1): unavailable when the TV has none of their services.
+        ['remotesupport','delivery','wifipresence'].forEach(function(k){var m=w[k]||{};out[k]={status:choice(m.status,['on','off','partial','unavailable','unknown']),
+            units:count(m.units),masked:count(m.masked),running:count(m.running),apps:count(m.apps),appsOff:count(m.appsOff)};});return out;},
     probe:function(d){var out={source:'widget-probe',probeAgeMinutes:ageMinutes(d.receivedAt)};['tizenObject','webapisObject','supportedKeys','apps','packages','productinfo','systeminfoBattery','remoteApi8001','serviceReach'].forEach(function(k){var p=(d.probe||{})[k];out[k]={available:p?boolean(p.ok):null};if(p&&k==='supportedKeys')out[k].keys=list(p.value,256).map(token).filter(Boolean);if(p&&(k==='tizenObject'||k==='webapisObject'))out[k].present=boolean(p.value);});out.screen=screenProgress(d);return out;},
     // Only when the user asks for it (see component-facts.js): manifest facts for the components the catalog does not know.
     components:function(d){return {requested:true,complete:boolean(d.complete),packageCount:numeric(d.packageCount),totalUnknown:numeric(d.totalUnknown),truncated:boolean(d.truncated),
@@ -284,13 +326,26 @@ var projectors = {
     // failure: the service's last reason for not holding the remote, as a fixed word; helperError: the input helper's last exception, its type
     // and the operation that failed with the errno ("IOException: EVIOCGRAB failed with errno 16"), device paths cut out; prevHelperError: the
     // same for the helper before it (why a helper that held the remote ended).
+    // heldNodes: how many input nodes the interception holds (one helper per remote node). heldBus: their kind, as the kernel's bus word
+    // (bluetooth, usb; the Q80A's IR receiver nodes are virtual and host), "mixed" for more than one kind. unheldKeyNodes /
+    // unheldBluetoothNodes / unheldPointerNodes: the input nodes that report keys and are not held (not remotes: one can have two), how
+    // many are Bluetooth and how many are left to the TV because they move a pointer. A node not held still shows Samsung's volume bar
+    // and opens Samsung's guide over Vetro's.
     input:function(d){return Object.assign(flags(d,['enabled','auto','connected','savedPresent','savedNodePresent','volumeKeys','padKey','problem']),numbers(d,['sameNameCount','keyedSameNameCount','selectableCount']),
+        {heldNodes:intIn(d.heldNodes,0,99),heldBus:choice(d.heldBus,['bluetooth','usb','virtual','host','other','mixed']),unheldKeyNodes:intIn(d.unheldKeyNodes,0,99),
+            unheldBluetoothNodes:intIn(d.unheldBluetoothNodes,0,99),unheldPointerNodes:intIn(d.unheldPointerNodes,0,99)},
         {failure:inputErrorCode(d.failure),helperError:helperError(d.helperLog),prevHelperError:helperError(d.prevHelperLog),
             // remoconSubtype: whether the helper made its copy of the remote a Remocon on the TV (set, refused, no tool, no node, failed).
             remoconSubtype:(function(m){return m?m[1].replace(' ','-'):null;})(/^remocon subtype: (set|unsupported|refused|no tool|no node|failed)$/.exec(String(d.remoconSubtype||'').trim())),
             // remoconNode: how the helper found its copy's input node (by the sysfs name uinput gave it, by its Phys, not at all); null from a
             // helper older than preview23 or one that never got that far.
-            remoconNode:(function(m){return m?m[1]:null;})(/^remocon node: (sysname|phys|none)$/.exec(String(d.remoconNode||'').trim()))},
+            remoconNode:(function(m){return m?m[1]:null;})(/^remocon node: (sysname|phys|none)$/.exec(String(d.remoconNode||'').trim())),
+            // remoconPhys: whether the helper gave its copy the Phys that tells it from the real remote: set, set with the request number of
+            // the other pointer size, or unset (then remoconPhysErrno is the kernel's errno; a QE65QN900A refused it with 22, #417).
+            // remoconCopy: for a copy without that Phys, whether the helper marked it as Vetro's by a file. null from a helper older than 0.7.6.
+            remoconPhys:(function(m){return m?(m[1]==='set other size'?'set-other-size':m[1]):null;})(/^remocon phys: (set|set other size|unset)(?: errno \d{1,4})?$/.exec(String(d.remoconPhys||'').trim())),
+            remoconPhysErrno:(function(m){return m?+m[1]:null;})(/^remocon phys: unset errno (\d{1,4})$/.exec(String(d.remoconPhys||'').trim())),
+            remoconCopy:(function(m){return m?m[1]:null;})(/^remocon copy: (marked|unmarked)$/.exec(String(d.remoconCopy||'').trim()))},
         // loop: what the 5 s restore loop is waiting on; history: the bridge's last turns (connected, lost, ended before connecting, a restore
         // tried or failed, a stop and who asked, the root agent up or down, a Remapper request), newest last.
         {loop:d.loop&&typeof d.loop==='object'?Object.assign(flags(d.loop,['paused','lifecycle','restoring']),numbers(d.loop,['faultPauseSeconds','retryWaitSeconds','retryFailures','tokenCount']),{mode:choice(d.loop.mode,['off','filter','observe'])}):null,
@@ -307,6 +362,11 @@ var projectors = {
             screenOffRules:Number.isInteger(d.screenOffRules)&&d.screenOffRules>=0?Math.min(d.screenOffRules,50):null,
             // screenGuardRules: enabled rules with an "only when the screen is on / off" condition; screenGuard: how the last one was decided.
             screenGuardRules:Number.isInteger(d.screenGuardRules)&&d.screenGuardRules>=0?Math.min(d.screenGuardRules,50):null,
+            // Double press and Hold (0.7.6): enabled rules of each kind, and the last rules the gesture detector ran (single: the key's own
+            // Single press, held back while it waited for a second press) and how long ago. Never the key or the action.
+            doubleRules:intIn(d.doubleRules,0,50),holdRules:intIn(d.holdRules,0,50),
+            lastGesture:d.lastGesture&&typeof d.lastGesture==='object'?{type:(function(t){return t==='physical'?'single':t;})(choice(d.lastGesture.type,['double','hold','physical'])),
+                ageSeconds:Number.isInteger(d.lastGesture.ageSeconds)&&d.lastGesture.ageSeconds>=0?Math.min(d.lastGesture.ageSeconds,9999999):null}:null,
             screenGuard:d.screenGuard&&typeof d.screenGuard==='object'?{result:choice(d.screenGuard.result,['met','notMet','unreadable']),ageSeconds:Number.isInteger(d.screenGuard.ageSeconds)&&d.screenGuard.ageSeconds>=0?Math.min(d.screenGuard.ageSeconds,9999999):null}:null,
             screenOff:d.screenOff&&typeof d.screenOff==='object'?{result:choice(d.screenOff.result,['ok','refused','failed']),ageSeconds:Number.isInteger(d.screenOff.ageSeconds)&&d.screenOff.ageSeconds>=0?Math.min(d.screenOff.ageSeconds,9999999):null}:null,
             volumeRoute:d.volumeRoute&&typeof d.volumeRoute==='object'?{route:choice(d.volumeRoute.route,['dock','agent','native']),

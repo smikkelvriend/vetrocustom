@@ -105,9 +105,11 @@ would vanish on it.
 | CH+ / CH- | 88 / 87 | next / previous channel |
 | OK | 28 | opens the channel list. In the list it tunes, on the pad it presses the key, and in the Audio toast it changes the focused row |
 | Up / Down / Left / Right | 103 / 108 / 105 / 106 | list, pad and guide movement. In the Audio toast, Up and Down select a row. With nothing open, Up opens the guide, Right opens the pad, and Left opens the Audio toast |
-| Guide / EPG | 130 / 362 / 365 | opens (and closes) the guide on remotes that have the key (130 is Samsung's own Channel Guide key, read on a QN74F's Smart Control 2016); the Q80A's Smart Control has none |
+| Guide / EPG | 130 / 362 / 365 | opens (and closes) the guide on remotes that have the key (130 is Samsung's own Channel Guide key, read on a QN74F's Smart Control 2016); the Q80A's Smart Control has none. With the remote interception on, the service holds 130 back and sends it on release; held for 1 s it becomes Samsung's channel list key (XF86ChannelList, the firmware's own Guide hold) after a `hide` on the pipe (app/service/volume-keys.js) |
 | Back | 1 (ESC) | closes the list/pad/guide/info panel, then clears the banner, then goes to the channel watched before (and back again on the next Back), as Samsung's tuner does; the tuner stays up and keeps the focus, so Samsung's app never sees the key (a hidden tuner hands the focus over and Samsung answers Back with its own "previous channel" and banner) |
 | Home | 63 | the tuner steps aside (hides/exits) and the system's Home handles the key; also 172 (HOMEPAGE), 139 (MENU), 116 (POWER) |
+| Teletext | 192 (XF86TTXMIX) | the tuner steps aside for Samsung's teletext. While `memory/ttx/ttx_mode` is 1 (a page) CH+/- are left to the page, no TV key wakes the tuner, the takeover poll keeps it away and clears `.tv` (the osd 123 then sends its digits by name, as page numbers); when the mode goes back to 0 or 2 it comes back without a channel key (#392) |
+| Subtitles | 207 (XF86Subtitle), 213 (XF86Caption, the Frame's AD.SUBT) | the tuner steps aside for Samsung's subtitle menu; after that press it stays away while `db/menu/subtitle/subtitle` is on and comes back when it goes off. CH+/- still zap and wake it, and any other way back on screen ends the handoff (#421) |
 | "123" | 140 | Samsung's own pad opens whatever we do (owner confirmed 2026-11-07), so it is not used: our pad is on Right |
 | ? | 67 (F9) | unknown, no effect |
 
@@ -130,7 +132,16 @@ opened read-write so it never reports end-of-file). One command per line:
 ```
 show | hide | toggle | banner | list | pad | guide | info | quit | tune N (channel number, shows the tuner) | audio | key CODE (acts as that remote key: for tests, and for a Remapper shortcut while the tuner is on screen)
 resume (the launcher closed without opening anything: back if live TV is on screen) | rescan (watch the remote bridge's new forwarding node now) | reload (read the channel list again now, instead of after 10 minutes)
+tvplus (the launcher's Samsung TV Plus tile opened Samsung's live TV app: within 8 s, once that app is in front, tune a TV Plus channel of the list and show)
 ```
+
+`tvplus` comes only from the TV Plus tile Vetro marks for the tuner (twelfth column of the dock's list): TV Plus supported, TV Plus channels, no
+standalone TV Plus app and the Quick settings TV Plus group not disabled. The daemon's current channel is read first: a TV Plus channel already on
+air is kept and shown without a tune. Otherwise the channel is the last TV Plus channel the tuner had on screen while it is still in the list, else
+the first TV Plus channel in list order; nothing is fixed and nothing is saved. While the request waits the takeover does not show the tuner on the
+channel Samsung's app resumed. The request is dropped after 8 s, on HDMI, when another app comes in front after Samsung's app, and on `live`,
+`resume`, `tune`, `hide` or any key; with no TV Plus channel in the list, or on a TV without the takeover or the front reading, the tuner only
+resumes, and a `live` channel check that was still running is not acted on. Not tried on a TV yet.
 
 `--quiet` (added by the service when the start replaces a tuner that was running: an update, another build of Vetro): for the first 15 s the Banner
 does not come up by itself when the tuner takes the screen back, so a restart nobody asked for draws nothing over the programme. A key shows it as ever.

@@ -6,7 +6,7 @@ const assert = require('assert').strict, EventEmitter = require('events'), path 
 const b = require('../service/settings-backup.js');
 
 const dock = {enabled: true, customApp: null, fixTizenTube: true, noMotion: true, nameLabels: true, closeIdleHome: false, volumePill: true, volumeEdge: 'right', numberPad: false,
-    cards: ['tasks', 'shard:clock'], showHomeSources: true, useSourceImages: false, appStore: 'samsung',
+    cards: ['tasks', 'shard:clock'], useSourceImages: false, appStore: 'samsung', clock: '24',
     // recorded about this TV: never in the file
     autorunWas: 1, customHomeDisabled: true, since: 123, build: 'x', row: {order: ['app:secret.row'], hidden: [], labels: {}}, lastCards: ['audio']};
 const src = {appVersion: '0.7.1', now: '2026-11-23T10:00:00.000Z', root: true, dock, tuner: {enabled: true, since: 5, buildPid: 9},
@@ -63,8 +63,13 @@ const p = b.plan(b.parse(withSamsungHome), curOf(fresh, {shards: {}, quick: {ale
 const at = label => p.steps.findIndex(s => s.label === label);
 assert.equal(p.steps[0].label, 'Extra performance mode off', 'turning Performance mode off comes first: it undoes what it turned on');
 assert.ok(at('Reduce motion on') < at('Turn on the Vetro launcher'), 'switches before the launcher starts with them');
-assert.ok(at('Names under icons on') < at('Turn on the Vetro launcher'), 'the names option too, so the launcher starts once');
-assert.equal(file.sections.launcher.nameLabels, true, 'the Settings file keeps Names under icons');
+assert.ok(at('Name of the selected tile on') < at('Turn on the Vetro launcher'), 'the names option too, so the launcher starts once');
+assert.equal(file.sections.launcher.nameLabels, true, 'the Settings file keeps the name of the selected tile');
+assert.equal(file.sections.launcher.sourcesPage, true, 'and the Sources page, on unless it was turned off');
+assert.equal(file.sections.launcher.clock, '24', 'and the clock above the bar');
+assert.deepEqual(p.steps.find(s => s.label === 'Clock: 24-hour').body, {action: 'clock', clock: '24'}, 'loading sets the clock');
+assert.equal(b.build(Object.assign({}, src, {dock: Object.assign({}, dock, {clock: 'sundial'})})).sections.launcher.clock, 'off', 'an unknown clock is saved as off');
+{ const bad = JSON.parse(text); bad.sections.launcher.clock = '13'; assert.ok(!b.parse(bad).launcher, 'a file with an unknown clock drops the launcher section'); }
 assert.ok(at('Turn on Vetro TV Tuner') > at('Turn on the Vetro launcher'));
 assert.deepEqual(p.steps.filter(s => s.section === 'quickSettings').map(s => [s.body.id, s.confirm]), [['alexa', true], ['tvplus', true]], 'partial groups are switched off again, each needs the confirmation');
 assert.ok(!p.steps.some(s => s.path === '/quick' && s.body.off !== true), 'loading never switches a group back on');
@@ -87,9 +92,33 @@ assert.deepEqual(backToVetro, ['disableCustom', 'enable']);
 // 5. Without root: what needs it is blocked, the rest still loads
 const q = b.plan(b.parse(text), Object.assign(curOf(Object.assign({}, fresh, {root: false, quickOff: undefined, dns: undefined, multiscreen: undefined})), {root: false, hbbtvValue: null}));
 assert.ok(q.steps.length && q.steps.every(s => !s.root));
-['Turn on the Vetro launcher', 'Block firmware and software updates on', 'HbbTV off', 'Quick settings', 'DNS blocking', 'Disable Multi View autostart off', 'HDMI sources on Home on']
+['Turn on the Vetro launcher', 'Block firmware and software updates on', 'HbbTV off', 'Quick settings', 'DNS blocking', 'Disable Multi View autostart off', 'Samsung’s pictures for HDMI tiles off']
     .forEach(l => assert.ok(q.blocked.some(x => x.label === l), 'blocked without root: ' + l));
 assert.ok(q.steps.some(s => s.path === '/remap') && q.steps.some(s => s.path === '/mqtt') && q.steps.some(s => s.label === 'Fix TizenTube on'));
+
+// A file saved by 0.7.5 still has HDMI sources on Home (no longer a switch in 0.7.6): it loads, and the key is ignored
+{
+    const old = JSON.parse(text); Object.assign(old.sections.launcher, {showHomeSources: false});
+    const parsed = b.parse(old);
+    assert.ok(parsed.sections ? parsed.sections.launcher : parsed.launcher || parsed, 'the launcher section is kept');
+    const steps = b.plan(parsed, curOf(src)).steps;
+    assert.ok(!steps.some(s => s.body && s.body.action === 'showHomeSources'), 'no step for the old switch');
+}
+
+// 4-card Control center round-trip + plan emission, and 5-card rejection
+{
+    const card4Src = Object.assign({}, src, {dock: Object.assign({}, dock, {cards: ['picture', 'shard:clock', 'sleep', 'tasks']})});
+    const card4File = b.build(card4Src);
+    assert.deepEqual(card4File.sections.launcher.cards, ['picture', 'shard:clock', 'sleep', 'tasks']);
+    const card4Parsed = b.parse(JSON.stringify(card4File));
+    assert.deepEqual(card4Parsed.dropped, [], '4 Control center cards must not drop launcher section');
+    const card4Plan = b.plan(card4Parsed, curOf(src));
+    assert.ok(card4Plan.steps.some(s => s.path === '/dock' && s.body.action === 'cards' && s.body.cards.length === 4));
+
+    const tooManyCards = JSON.parse(JSON.stringify(card4File));
+    tooManyCards.sections.launcher.cards.push('audio');
+    assert.deepEqual(b.parse(JSON.stringify(tooManyCards)).dropped, ['launcher'], '5 cards must drop launcher section');
+}
 
 // 6. The routes (service harness: no root agent, empty files)
 const {router} = require('./service-harness.cjs')(path.resolve(__dirname, '..'));

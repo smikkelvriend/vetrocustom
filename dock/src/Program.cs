@@ -38,6 +38,10 @@ namespace Launcher
         // Where the three lists were read from, to read them again when Vetro says "reload"; _allAppsWatch is the All apps list Vetro wrote
         // (--all-apps), whose date says whether it is older than the package database (ListWatch). Null when Vetro passed none.
         private static string _appsPath, _inputsPath, _allAppsPath, _allAppsWatch;
+        // The TV's mount table and the kernel's disks, where the USB drives on Sources come from (UsbSources); the preview passes its own.
+        private static string _mountsPath = "/proc/mounts", _usbSysPath = "/sys/block";
+        // The Sources list as Vetro wrote it, its USB line (if any) still in place: the drives plugged in now are put there each time Sources opens.
+        private static AppEntry[] _inputsListed;
         private static bool _reloadPending;
         private static DateTime _listsAskedFor = DateTime.MinValue;
         private static double _listsAskedAt;
@@ -50,13 +54,22 @@ namespace Launcher
         private static IntPtr _clockTimer;
         private static readonly Efl.TaskCb ClockCb = OnClock;
 
-        // The Control center (Down from the apps row): up to three cards side by side (the Task manager, the Audio output), its own page,
+        // The Control center (Down from the apps row): up to four cards (3 visible at once, scrollable) side by side, its own page,
         // drawn in a taller window while it is open. _tasksOn: the Control center is the page on screen. Every card has its own controller
         // (selection, scroll); they open, fade and close together. _cardFocus is the card Left and Right have moved to.
         private static DockLayout _appsLayout;
         private static TaskLayout _taskLayout;
         private static CardSpec[] _cards = new CardSpec[0];
         private static int _cardFocus;
+        // 0: the Control center's carousel moves at once, with the focus (DESIGN.md). Sliding showed the cards cut by straight edges
+        // through their round corners, and the focus capsule on a half-cut card.
+        private const double CardScrollSeconds = 0;
+        private static float _cardScroll, _cardScrollFrom;
+        private static int _cardScrollTarget;
+        private static double _cardScrollT;
+        private static IntPtr _carouselLeftCue, _carouselRightCue;
+        private static int _carouselLeftW, _carouselLeftH, _carouselRightW, _carouselRightH;
+        private static int _carouselCueKey = -1, _carouselCueSlide = int.MinValue;
         // The controller of the card at each position; the Task manager's and the Audio output's are also kept by name (their own code uses them).
         private static TaskController[] _cardCtl = new TaskController[0];
         private static TaskController _tasksCtl, _audioCtl;
@@ -524,6 +537,46 @@ namespace Launcher
 
         private static AppEntry[] LoadApps(string path) { return LoadList(path, Catalog.BuiltIn); }
 
+        /// <summary>The Sources list, with a tile for each USB drive plugged in now where Vetro wrote its USB line.</summary>
+        private static AppEntry[] LoadInputs()
+        {
+            _inputsListed = LoadList(_inputsPath, Catalog.BuiltInInputs);
+            return WithUsbDrives(_inputsListed);
+        }
+
+        /// <summary>
+        /// The list with its USB line replaced by the drives the mount table holds now (one small read, plus the drive's vendor and model
+        /// from the kernel); a list without the USB line (an older Vetro, no My Contents) is not touched and nothing is read.
+        /// </summary>
+        private static AppEntry[] WithUsbDrives(AppEntry[] listed)
+        {
+            bool usb = false;
+            foreach (AppEntry e in listed) if (e.UsbTemplate) { usb = true; break; }
+            if (!usb) return listed;
+            List<UsbDrive> drives;
+            try { drives = UsbSources.ParseMounts(File.ReadAllText(_mountsPath)); }
+            catch (Exception ex) { Log("usb: mount table unreadable: " + ex.Message); drives = new List<UsbDrive>(); }
+            return UsbSources.Expand(listed, drives, UsbName, Catalog.BuiltInInputs);
+        }
+
+        /// <summary>A drive's vendor and model as the kernel reports them (/sys/block/sda/device), or null.</summary>
+        private static string UsbName(string device)
+        {
+            string disk = UsbSources.BlockName(device);
+            if (disk == null) return null;
+            string dir = Path.Combine(_usbSysPath, disk, "device");
+            string vendor = File.Exists(Path.Combine(dir, "vendor")) ? File.ReadAllText(Path.Combine(dir, "vendor")) : "";
+            string model = File.Exists(Path.Combine(dir, "model")) ? File.ReadAllText(Path.Combine(dir, "model")) : "";
+            return UsbSources.CleanName(vendor, model);
+        }
+
+        /// <summary>True when the drive is still in the mount table.</summary>
+        private static bool UsbMounted(string mountPath)
+        {
+            try { return UsbSources.Mounted(File.ReadAllText(_mountsPath), mountPath); }
+            catch (Exception) { return false; }
+        }
+
         private static AppEntry[] LoadList(string path, Func<AppEntry[]> builtIn)
         {
             try
@@ -560,13 +613,96 @@ namespace Launcher
         private static void OpenCards(float pop) { foreach (TaskController c in _cardCtl) c.Open(pop); }
         private static bool HideCards() { bool any = false; foreach (TaskController c in _cardCtl) any |= c.Hide(); return any; }
         private static void DropCards() { foreach (TaskController c in _cardCtl) c.Drop(); }
-        private static bool TickCards(double dt) { bool more = false; foreach (TaskController c in _cardCtl) more |= c.Tick(dt); return more; }
+        private static bool TickCards(double dt)
+        {
+            bool more = false;
+            foreach (TaskController c in _cardCtl) more |= c.Tick(dt);
+            if (_cardScroll != _cardScrollTarget)
+            {
+                if (Controller.Instant || CardScrollSeconds <= 0)
+                {
+                    _cardScroll = _cardScrollTarget;
+                    _cardScrollFrom = _cardScrollTarget;
+                    _cardScrollT = 0;
+                }
+                else
+                {
+                    double step = dt < 0 ? 0 : (dt > 0.1 ? 0.1 : dt);
+                    _cardScrollT += step;
+                    float u = (float)(_cardScrollT / CardScrollSeconds);
+                    if (u >= 1f) { _cardScroll = _cardScrollTarget; _cardScrollFrom = _cardScrollTarget; _cardScrollT = 0; }
+                    else { _cardScroll = _cardScrollFrom + (_cardScrollTarget - _cardScrollFrom) * Controller.Ease(u); more = true; }
+                }
+            }
+            return more;
+        }
 
         private static void ShowCards(bool on)
         {
-            if (HasCard(CardKind.Tasks)) _taskPanel.SetVisible(on);
-            if (HasCard(CardKind.Audio)) _audioCard.SetVisible(on);
-            foreach (ChoiceCard c in _choiceCards) if (c != null) c.SetVisible(on);
+            if (HasCard(CardKind.Tasks) && _taskPanel != null) _taskPanel.SetVisible(on && _taskPanel.IsInViewport());
+            if (HasCard(CardKind.Audio) && _audioCard != null) _audioCard.SetVisible(on && _audioCard.IsInViewport());
+            foreach (ChoiceCard c in _choiceCards) if (c != null) c.SetVisible(on && c.IsInViewport());
+            if (!on)
+            {
+                if (_carouselLeftCue != IntPtr.Zero) Efl.evas_object_hide(_carouselLeftCue);
+                if (_carouselRightCue != IntPtr.Zero) Efl.evas_object_hide(_carouselRightCue);
+                _carouselCueKey = -1;
+            }
+        }
+
+        /// <summary>
+        /// A carousel cue: the dock's drawn chevron (chev_left / chev_right, chev_up turned a quarter), 24 px like the hints' chevrons.
+        /// It was the text "‹" / "›", thinner and smaller than every other arrow of the launcher (preview, 2026-12-10).
+        /// </summary>
+        private static IntPtr MakeCarouselCue(IntPtr evas, string picture, out int w, out int h)
+        {
+            IntPtr img = Efl.evas_object_image_add(evas);
+            Efl.evas_object_image_file_set(img, Path.Combine(_res, picture + ".png"), null);
+            if (Efl.evas_object_image_load_error_get(img) != Efl.EvasLoadErrorNone) Log("asset missing: " + picture);
+            Efl.evas_object_image_filled_set(img, true);
+            Efl.evas_object_image_smooth_scale_set(img, true);
+            w = h = CarouselCueSide;
+            Efl.evas_object_resize(img, w, h);
+            Efl.evas_object_color_set(img, 0, 0, 0, 0);
+            Efl.evas_object_hide(img);
+            return img;
+        }
+        private const int CarouselCueSide = 24;
+
+        private static void ApplyCarouselCues(bool showVisible)
+        {
+            if (_carouselLeftCue == IntPtr.Zero || _carouselRightCue == IntPtr.Zero || _taskLayout == null || LeadCtl == null) return;
+            int maxScroll = Math.Max(0, _cards.Length - TaskLayout.VisibleCards);
+            bool showLeft = showVisible && maxScroll > 0 && _cardScroll > 0.01f;
+            bool showRight = showVisible && maxScroll > 0 && _cardScroll < maxScroll - 0.01f;
+            int slide = LeadCtl.Slide;
+            if (slide != _carouselCueSlide)
+            {
+                _carouselCueSlide = slide;
+                Box pb = _taskLayout.Panel(TaskLayout.MaxRows, slide);
+                int midY = pb.Y + pb.H / 2;
+                int leftSlot = Math.Max(4, _taskLayout.ViewportLeft - 36);
+                int rightSlot = Math.Min(_taskLayout.WinW - 34, _taskLayout.ViewportLeft + _taskLayout.ViewportW + 6);
+                Efl.evas_object_move(_carouselLeftCue, leftSlot + (30 - _carouselLeftW) / 2, midY - _carouselLeftH / 2);
+                Efl.evas_object_move(_carouselRightCue, rightSlot + (30 - _carouselRightW) / 2, midY - _carouselRightH / 2);
+            }
+            int a = (int)Math.Round(255f * LeadCtl.Presence);
+            int ca = a * 70 / 100;
+            int key = ca * 4 + (showLeft ? 1 : 0) + (showRight ? 2 : 0);
+            if (key == _carouselCueKey) return;
+            _carouselCueKey = key;
+            if (showLeft)
+            {
+                Efl.evas_object_color_set(_carouselLeftCue, ca, ca, ca, ca);
+                Efl.evas_object_show(_carouselLeftCue);
+            }
+            else Efl.evas_object_hide(_carouselLeftCue);
+            if (showRight)
+            {
+                Efl.evas_object_color_set(_carouselRightCue, ca, ca, ca, ca);
+                Efl.evas_object_show(_carouselRightCue);
+            }
+            else Efl.evas_object_hide(_carouselRightCue);
         }
 
         /// <summary>
@@ -579,13 +715,33 @@ namespace Launcher
             if (_cards.Length > 1)
             {
                 const int rows = TaskLayout.MaxRows;
-                if (HasCard(CardKind.Tasks)) _taskPanel.Layout.ShowRows = rows;
-                if (HasCard(CardKind.Audio)) _audioCard.Layout.ShowRows = rows;
+                if (HasCard(CardKind.Tasks) && _taskPanel != null) _taskPanel.Layout.ShowRows = rows;
+                if (HasCard(CardKind.Audio) && _audioCard != null) _audioCard.Layout.ShowRows = rows;
                 foreach (ChoiceCard c in _choiceCards) if (c != null) c.Layout.ShowRows = rows;
             }
-            if (HasCard(CardKind.Tasks)) _taskPanel.Apply(_tasksCtl, FocusedCard == CardKind.Tasks);
-            if (HasCard(CardKind.Audio)) _audioCard.Apply(_audioCtl, FocusedCard == CardKind.Audio);
-            for (int i = 0; i < _choiceCards.Length; i++) if (_choiceCards[i] != null) _choiceCards[i].Apply(_cardCtl[i], i == _cardFocus);
+            int shiftX = (int)Math.Round(_cardScroll * TaskLayout.CardPitch);
+            bool showVisible = _tasksOn && LeadCtl != null && LeadCtl.Presence > 0f;
+            if (HasCard(CardKind.Tasks) && _taskPanel != null)
+            {
+                _taskPanel.SetShiftX(shiftX);
+                _taskPanel.Apply(_tasksCtl, FocusedCard == CardKind.Tasks);
+                if (showVisible) _taskPanel.SetVisible(_taskPanel.IsInViewport());
+            }
+            if (HasCard(CardKind.Audio) && _audioCard != null)
+            {
+                _audioCard.SetShiftX(shiftX);
+                _audioCard.Apply(_audioCtl, FocusedCard == CardKind.Audio);
+                if (showVisible) _audioCard.SetVisible(_audioCard.IsInViewport());
+            }
+            for (int i = 0; i < _choiceCards.Length; i++)
+            {
+                ChoiceCard c = _choiceCards[i];
+                if (c == null) continue;
+                c.SetShiftX(shiftX);
+                c.Apply(_cardCtl[i], i == _cardFocus);
+                if (showVisible) c.SetVisible(c.IsInViewport());
+            }
+            ApplyCarouselCues(showVisible);
         }
 
         // The window is mapped for the Dock or the Task manager (not for the start-up pre-map): its flag (OverlayFlag) tells the tuner the keys
@@ -616,20 +772,33 @@ namespace Launcher
         /// Without this, Home then Back left Samsung's own live TV app answering the remote until a CH key. Never sent while a window of ours
         /// is still on screen. A plain non-blocking write: nothing happens when the tuner is not running.
         /// </summary>
-        /// <param name="live">The TV input was chosen (Live TV tile, Sources): "live", so that the tuner also leaves a Samsung TV Plus channel
-        /// that Samsung's app resumed (the TV input alone keeps it).</param>
-        private static void ResumeTuner(string why, bool live = false)
+        /// <param name="word">What to ask (Launcher.Core.TunerWord): "resume"; "live" when the TV input was chosen (Live TV tile, Sources), so that the
+        /// tuner also leaves a Samsung TV Plus channel that Samsung's app resumed (the TV input alone keeps it); "tvplus" for the Samsung TV Plus tile
+        /// Vetro marked for the tuner, which then lands on a TV Plus channel.</param>
+        private static void ResumeTuner(string why, string word = TunerWord.Resume)
         {
             if (_dockMapped || (_pad != null && _pad.IsOnScreen)) return;
             int fd = Libc.open(TunerPipe, Libc.O_WRONLY | Libc.O_NONBLOCK);
             if (fd < 0) return;
             try
             {
-                byte[] b = System.Text.Encoding.ASCII.GetBytes(live ? "live\n" : "resume\n");
+                byte[] b = System.Text.Encoding.ASCII.GetBytes(word + "\n");
                 Libc.write(fd, b, (UIntPtr)b.Length);
-                Log("tuner: " + (live ? "live" : "resume") + " (" + why + ")");
+                Log("tuner: " + word + " (" + why + ")");
             }
             finally { Libc.close(fd); }
+        }
+
+        /// <summary>
+        /// Vetro TV Tuner is running: it keeps its control pipe open, so a writer can open it (with no reader the open fails at once).
+        /// Nothing is written, and the tuner, which holds the pipe read-write, never sees an end of file from this.
+        /// </summary>
+        private static bool TunerListening()
+        {
+            int fd = Libc.open(TunerPipe, Libc.O_WRONLY | Libc.O_NONBLOCK);
+            if (fd < 0) return false;
+            Libc.close(fd);
+            return true;
         }
 
         /// <summary>A launch that leaves the viewer on live TV: the TV input, or Samsung's live TV app itself.</summary>
@@ -661,7 +830,7 @@ namespace Launcher
             Efl.elm_win_raise(_win);
             Efl.elm_win_activate(_win);
             ClaimHome();   // once, on the window a real Home press brings up (the claim needs a mapped window)
-            StartClock();
+            StartClock(true);
             StartAnimator();
             ResetIdle();
             AskForLists();   // after the dock is on its way in: an app installed since the lists were written
@@ -740,7 +909,7 @@ namespace Launcher
         }
 
         /// <summary>What an entry of a page is known by across a reload: its row key, or its slug.</summary>
-        private static string EntryKey(AppEntry e) { return e.RowKey ?? "slug:" + e.Slug; }
+        private static string EntryKey(AppEntry e) { return e.RowKey ?? (e.UsbPath != null ? "usb:" + e.UsbPath : "slug:" + e.Slug); }
 
         /// <summary>
         /// Vetro wrote the three lists again (see <see cref="ListWatch"/>): they are read again and the pages whose list differs from what
@@ -750,9 +919,9 @@ namespace Launcher
         private static void ReloadLists()
         {
             if (_homeLaunch != null || _appsDock == null) return;
-            if (_moveIndex >= 0 || _rowOkTimer != IntPtr.Zero || _tasksOn) { _reloadPending = true; Log("lists: reload waits until the dock is free"); return; }
+            if (_moveIndex >= 0 || _rowOkTimer != IntPtr.Zero || _tasksOn || _toApps.Pending) { _reloadPending = true; Log("lists: reload waits until the dock is free"); return; }
             _reloadPending = false;
-            AppEntry[] apps = LoadApps(_appsPath), inputs = LoadList(_inputsPath, Catalog.BuiltInInputs), all = LoadList(_allAppsPath, Catalog.BuiltInAllApps);
+            AppEntry[] apps = LoadApps(_appsPath), inputs = LoadInputs(), all = LoadList(_allAppsPath, Catalog.BuiltInAllApps);
             bool sameApps = ListWatch.Same(apps, _apps), sameInputs = ListWatch.Same(inputs, _inputs), sameAll = ListWatch.Same(all, _allApps);
             if (sameApps && sameInputs && sameAll) { Log("lists: read again, nothing changed"); return; }
             ProbeBegin("lists reload");
@@ -853,16 +1022,53 @@ namespace Launcher
             Efl.evas_object_resize(_win, w, h);
         }
 
+        // Back from the Control center (#433): the window keeps the cards' size until the frame without them has been sent, then takes the
+        // dock's size (Core/WindowSwap.cs). The flush is watched only while a change waits; nothing runs at rest.
+        private static readonly WindowSwap _toApps = new WindowSwap();
+        private static readonly Efl.CanvasCb FlushedCb = OnFlushed;
+        private static bool _watchingFlush;
+
+        private static void OnFlushed(IntPtr data, IntPtr evas, IntPtr eventInfo) { _toApps.Flushed(); }
+
+        private static void WatchFlush(bool on)
+        {
+            if (on == _watchingFlush) return;
+            _watchingFlush = on;
+            IntPtr evas = Efl.evas_object_evas_get(_win);
+            if (on) Efl.evas_event_callback_add(evas, Efl.EvasCallbackRenderFlushPost, FlushedCb, IntPtr.Zero);
+            else Efl.evas_event_callback_del_full(evas, Efl.EvasCallbackRenderFlushPost, FlushedCb, IntPtr.Zero);
+        }
+
+        /// <summary>The window in the dock's size, the dock's page shown in it.</summary>
+        private static void AppsWindow()
+        {
+            MoveWindow(_appsLayout.WinX, _appsLayout.WinY, _appsLayout.WinW, _appsLayout.WinH);
+            _dock.SetVisible(true);
+        }
+
+        /// <summary>Ends a wait for the dock's size: the change is made now (<paramref name="apply"/>), or dropped when the cards come back.</summary>
+        private static void EndAppsWait(bool apply)
+        {
+            if (!_toApps.Take()) return;
+            WatchFlush(false);
+            if (apply) AppsWindow();
+        }
+
         /// <summary>Down on the apps row: the Control center's cards rise where the bar was, in a window grown upwards for them.</summary>
         private static void OpenTasks()
         {
             ProbeBegin("control center");
+            EndAppsWait(false);   // Down again before the dock came back: the window still has the cards' size
             float pop = Math.Min(_ctl.Presence, 0.55f);
             _ctl.Vanish();
             _dock.SetVisible(false);
             MoveWindow(_taskLayout.WinX, _taskLayout.WinY, _taskLayout.WinW, _taskLayout.WinH);
             _tasksOn = true;
             _cardFocus = 0;
+            _cardScroll = 0f;
+            _cardScrollFrom = 0f;
+            _cardScrollTarget = 0;
+            _cardScrollT = 0;
             OpenCards(pop);
             if (HasCard(CardKind.Tasks))
             {
@@ -894,8 +1100,8 @@ namespace Launcher
                 _choiceSrcs[i].Request();
             }
             StartChoicePoll();
-            ShowCards(true);
             ApplyCards();
+            ShowCards(true);
             StartAnimator();
             ResetIdle();
             Log("control center: " + string.Join(",", Array.ConvertAll(_cards, k => k.ToString())));
@@ -912,8 +1118,10 @@ namespace Launcher
             _tasksOn = false;
             DropCards();
             ShowCards(false);
-            MoveWindow(_appsLayout.WinX, _appsLayout.WinY, _appsLayout.WinW, _appsLayout.WinH);
-            _dock.SetVisible(true);
+            // On screen, the window changes size only once the frame without the cards has been sent: moved in this same pass, the
+            // compositor could show the last frame with the cards at the dock's place (#433). Not on screen, it changes at once.
+            if (_toApps.Request(_dockMapped)) { WatchFlush(false); AppsWindow(); }
+            else { WatchFlush(true); StartAnimator(); }
             if (rise)
             {
                 _ctl.Rise(pop);
@@ -1031,6 +1239,13 @@ namespace Launcher
                     {
                         if (card == CardKind.Tasks) CancelTaskOk();
                         _cardFocus = next;
+                        int nextScroll = TaskLayout.CardScrollFor(_cardFocus, _cardScrollTarget, _cards.Length);
+                        if (nextScroll != _cardScrollTarget)
+                        {
+                            _cardScrollTarget = nextScroll;
+                            if (Controller.Instant || CardScrollSeconds <= 0) { _cardScroll = nextScroll; _cardScrollFrom = nextScroll; _cardScrollT = 0; }
+                            else { _cardScrollFrom = _cardScroll; _cardScrollT = 0; }
+                        }
                         ApplyCards();
                         StartAnimator();
                     }
@@ -1079,9 +1294,20 @@ namespace Launcher
         {
             if (TaskOk.Release() != HoldResult.Tap) return;
             if (_taskOkTimer != IntPtr.Zero) { Efl.ecore_timer_del(_taskOkTimer); _taskOkTimer = IntPtr.Zero; }
-            RunningApp app = _taskOkApp;
+            RunningApp app = OkTarget();
             _taskOkApp = null;
-            if (_tasksOn && _tasksCtl.IsActive) OpenTaskApp(app);
+            if (app != null) OpenTaskApp(app);
+        }
+
+        /// <summary>
+        /// The app a tap or hold of OK acts on: the selected row of the open Task manager, when it is still the one OK went
+        /// down on. A move while OK is down does not cancel the press: the hold still fires and acts on nothing, so OK's
+        /// auto-repeat cannot start a new hold on the row the cursor moved to.
+        /// </summary>
+        private static RunningApp OkTarget()
+        {
+            if (!_tasksOn || !_tasksCtl.IsActive || FocusedCard != CardKind.Tasks || _taskPanel == null) return null;
+            return Tasks.OkTarget(_taskOkApp, _taskPanel.AppAt(_tasksCtl.Selected));
         }
 
         private static byte OnTaskOkHold(IntPtr data)
@@ -1089,7 +1315,7 @@ namespace Launcher
             _taskOkTimer = IntPtr.Zero;   // returning 0 makes ecore free the timer
             try
             {
-                if (TaskOk.Fire() == HoldResult.Hold && _tasksOn && _tasksCtl.IsActive) CloseTaskApp(_taskOkApp);
+                if (TaskOk.Fire() == HoldResult.Hold) CloseTaskApp(OkTarget());
             }
             catch (Exception ex) { Log("tasks hold: " + ex); }
             return 0;
@@ -1155,7 +1381,7 @@ namespace Launcher
         {
             if (ctl == _ctl) return;
             _dock.SetVisible(false);
-            dock.SetVisible(true);
+            if (!_toApps.Pending) dock.SetVisible(true);   // otherwise it shows with the window's new size (AppsWindow)
             _ctl = ctl;
             _dock = dock;
         }
@@ -1171,11 +1397,20 @@ namespace Launcher
             ResetIdle();
         }
 
+        /// <summary>Where the firmware keeps the active input (Vetro's TV state sensor reads the same key).</summary>
+        private const string SourceTypeKey = "memory/system/source_type";
+
         private static void OpenInputs()
         {
+            // A USB drive plugged in or pulled out since the page was made: Sources is made again first (only then, and only when the list
+            // has a USB line; ReloadLists keeps the page on screen and the other pages as they are).
+            if (_inputsListed != null && _inputsListed != _inputs && !ListWatch.Same(WithUsbDrives(_inputsListed), _inputs))
+            {
+                Log("usb: drives changed, Sources made again");
+                ReloadLists();
+            }
             int current = -1, type;
-            // The firmware keeps the active input here (Vetro's TV state sensor reads the same key).
-            if (Efl.vconf_get_int("memory/system/source_type", out type) == 0)
+            if (Efl.vconf_get_int(SourceTypeKey, out type) == 0)
                 for (int i = 0; i < _inputs.Length; i++) if (_inputs[i].SourceType == type) { current = i; break; }
             _inputsDock.CurrentIndex = current;
             if (_sourcesEditable) MarkSources();
@@ -1187,19 +1422,25 @@ namespace Launcher
         // ------------------------------------------------------------------ the three pages, and the user's own row
 
         private static DockLayout _inputsLayout, _allLayout;
-        // The hint of All apps, and of Sources when its inputs can be put in the row (a Sources list of an older Vetro has no row keys: only
-        // the way back), drawn with the remote's keys like the Control center cards' footer (Dock.KeyHint).
+        // The hint of All apps, and of Sources when its inputs can be put in the row (hold OK; a Sources list of an older Vetro has no row
+        // keys: only the way back), drawn with the remote's keys like the Control center cards' footer (Dock.KeyHint).
         private static bool _sourcesEditable;
+        /// <summary>--no-sources: the launcher has no Sources page (the dashboard's "Sources page" switch off). Up does nothing on the row.</summary>
+        private static bool _noSources;
+
+        /// <summary>--no-cards-hint: the Control center's name is not written under the bar (the dashboard's switch off). Down still opens it.</summary>
+        private static bool _noCardsHint;
 
         /// <summary>The three pages' layouts for the current lists (one window, as wide as the widest page); the controllers start on them.</summary>
         private static DockLayout PageLayouts()
         {
-            bool band = _cards.Length > 0;
+            // The band under the bar holds the name (bottom left) and the hints (bottom right): there whenever one of them is.
+            bool band = (_cards.Length > 0 && !_noCardsHint) || !_noSources || DockLayout.NameLabels;
             DockLayout apps;
             DockLayout.Pages(_apps.Length, Catalog.GroupStart(_apps), _inputs.Length, _allApps.Length, Catalog.GroupStart(_allApps), _screenW, _screenH, band,
                 out apps, out _inputsLayout, out _allLayout);
             _appsLayout = apps;
-            _appsCtl = new Controller(apps) { PanelEnabled = true, TasksEnabled = band };
+            _appsCtl = new Controller(apps) { PanelEnabled = !_noSources, TasksEnabled = _cards.Length > 0 };
             _inputsCtl = new Controller(_inputsLayout, PageKind.Panel);
             _allCtl = new Controller(_allLayout, PageKind.Panel);
             _ctl = _appsCtl;
@@ -1218,7 +1459,9 @@ namespace Launcher
         /// <summary>The apps row's objects, shown (a new Dock is visible until hidden).</summary>
         private static void BuildAppsPage()
         {
-            _appsDock = new Dock(_win, _appsLayout, _apps, _res, Log, Design.HintText, true, ControlCenter.HintText(_cards));
+            // Sources off (--no-sources): no "Source" word, but the hint stays, empty, for the words said while a tile moves.
+            _appsDock = new Dock(_win, _appsLayout, _apps, _res, Log, _noSources ? "" : Design.HintText, true, _noCardsHint ? "" : ControlCenter.HintText(_cards));
+            _appsDock.MoveHint = RowEdit.MoveKeys;
             _appsDock.Build();
         }
 
@@ -1369,7 +1612,6 @@ namespace Launcher
         }
 
         // Moving a tile: Left / Right carry it, Down takes it out of the row, OK keeps it there, Back puts the row back as it was.
-        private const string MoveHint = "\u2039 \u203a move  \u00b7  Down take out  \u00b7  OK done";
         private static int _moveIndex = -1;
         private static AppEntry[] _moveBefore;
 
@@ -1380,7 +1622,7 @@ namespace Launcher
             _moveIndex = index;
             _moveBefore = (AppEntry[])_apps.Clone();
             _appsDock.MovingIndex = index;
-            _appsDock.SetHints(MoveHint, "Take out", false);   // Down takes the tile out now, not to the Control center
+            _appsDock.SetMoving(true);   // keys as pictures; Down takes the tile out now, not to the Control center
             Log("row: moving " + _apps[index].RowKey);
             StartAnimator();
             ResetIdle();
@@ -1447,7 +1689,7 @@ namespace Launcher
             _moveIndex = -1;
             _moveBefore = null;
             _appsDock.MovingIndex = -1;
-            _appsDock.SetHints(null, null, true);
+            _appsDock.SetMoving(false);
             StartAnimator();
             if (changed) SendRow();
         }
@@ -1507,15 +1749,21 @@ namespace Launcher
 
         // ------------------------------------------------------------------ clock
 
-        private static string ClockText() { return DateTime.Now.ToString("HH:mm"); }
+        /// <summary>The time as the clock writes it: "21:05", or "9:05 PM" with --clock 12. Invariant culture: the TV's own may leave AM/PM empty.</summary>
+        private static string ClockText() { return ClockFormat.Text(DateTime.Now, DockLayout.ClockMode); }
 
         /// <summary>
         /// Shows the time and arms one timer for the next minute change. It runs only while the dock
         /// is on screen: nothing ticks while the dock is hidden.
         /// </summary>
-        private static void StartClock()
+        private static void StartClock() { StartClock(false); }
+
+        /// <param name="shown">True when the dock has just been shown: the time zone is read again (summer time, or a launcher started
+        /// before the TV knew its zone; the launcher lives for weeks), as the tuner does. Not on every minute.</param>
+        private static void StartClock(bool shown)
         {
-            if (!Design.ShowClock) return;   // no clock is drawn in this look: no timer for it either
+            if (!Design.ShowClock && DockLayout.ClockMode == 0) return;   // no clock is drawn: no timer for it either
+            if (shown) { try { TimeZoneInfo.ClearCachedData(); } catch (Exception) { } }
             string t = ClockText();
             _appsDock.SetClock(t);
             _inputsDock.SetClock(t);
@@ -1609,6 +1857,12 @@ namespace Launcher
                 double dt = now - _lastFrame;
                 bool more;
                 _lastFrame = now;
+                if (_toApps.Due())   // the frame without the cards has gone out (#433)
+                {
+                    WatchFlush(false);
+                    AppsWindow();
+                    Log("control center: dock size after " + (_toApps.ByFlush ? "the flush" : "no flush") + ", tick " + _toApps.Waited);
+                }
                 if (_tasksOn)
                 {
                     more = TickCards(dt);
@@ -1623,7 +1877,7 @@ namespace Launcher
                         _pendingLaunch = null;
                         if (chosen != null) Launch(chosen);
                         if (_hideFor123) _hideFor123 = false;
-                        else if (StaysOnLiveTv(chosen)) ResumeTuner(chosen == null ? "control center closed" : "opened " + chosen.AppId);
+                        else if (StaysOnLiveTv(chosen)) ResumeTuner(chosen == null ? "control center closed" : "opened " + chosen.AppId, TunerWord.For(chosen, false));
                         ReloadWhenHidden();
                         HomePictureOff();
                     }
@@ -1639,16 +1893,18 @@ namespace Launcher
                 {
                     Efl.evas_object_hide(_win);
                     MarkDock(false);
+                    EndAppsWait(true);   // gone before the dock's size came (Back, then Back or Home at once): the next Home opens in it
                     // The fade has already rendered on earlier frames; a slow platform launch cannot freeze it.
                     AppEntry pending = _pendingLaunch;
                     _pendingLaunch = null;
                     if (pending != null) { if (pending.SourceType >= 0) SwitchSource(pending); else Launch(pending); }
                     if (_hideFor123) _hideFor123 = false;
-                    else if (StaysOnLiveTv(pending)) ResumeTuner(pending == null ? "dock closed" : pending.SourceType == 0 ? "TV input chosen" : "opened " + pending.AppId, pending != null && pending.SourceType == 0);
+                    else if (StaysOnLiveTv(pending)) ResumeTuner(pending == null ? "dock closed" : pending.SourceType == 0 ? "TV input chosen" : "opened " + pending.AppId, TunerWord.For(pending, true));
                     ReloadWhenHidden();
                     HomePictureOff();
                 }
-                else if (_ctl.Phase == Phase.Hidden) Efl.evas_object_hide(_win);
+                else if (_ctl.Phase == Phase.Hidden) { Efl.evas_object_hide(_win); EndAppsWait(true); }
+                more |= _toApps.Pending;   // the animator keeps ticking until the window has the dock's size
                 if (_perf) PerfSample(dt, (Stopwatch.GetTimestamp() - t0) * 1000.0 / Stopwatch.Frequency, !more);
                 ProbeTick(now, !more);
                 if (more) return 1;
@@ -2644,10 +2900,25 @@ namespace Launcher
                     Log("source " + e.SourceType + ": no icon, key " + key + " rc=" + krc);
                     return;
                 }
-                int rc = Launcher.Core.SourceSwitch.Send(e.SourceType, e.Label, icon, File.Exists, new SourceControl());
-                Log("source " + e.SourceType + ": request with icon rc=" + rc);
+                // A TV-source tile while the TV is already on the TV source: Samsung's app ignores that request (it is the "same source"
+                // to it), which is what left the Live TV tile dead on a Samsung TV Plus channel. Then, and only then, the request also
+                // names the antenna channel to tune (SourceSwitch.TuneTo); everything else sends exactly what it always sent. Not while
+                // Vetro TV Tuner runs: told "live" (ResumeTuner), it leaves TV Plus itself for the last antenna channel it showed, and
+                // two tunes at once could land on two different channels.
+                string tune = Launcher.Core.SourceSwitch.TuneTo(e, CurrentSourceType());
+                if (tune != null && TunerListening()) { Log("source 0: Vetro TV Tuner leaves TV Plus itself, no svcid"); tune = null; }
+                int rc = Launcher.Core.SourceSwitch.Send(e.SourceType, e.Label, icon, File.Exists, new SourceControl(), tune);
+                Log("source " + e.SourceType + ": request with icon" + (tune != null ? " and svcid " + tune : "") + " rc=" + rc);
             }
             catch (Exception ex) { Log("source error: " + ex.Message); }
+        }
+
+        /// <summary>The input the firmware says is on screen (Samsung's source_type: 0 the TV source, 13-16 HDMI, -1 an app), or -1 when it cannot be read.</summary>
+        private static int CurrentSourceType()
+        {
+            int type;
+            try { return Efl.vconf_get_int(SourceTypeKey, out type) == 0 ? type : -1; }
+            catch (Exception ex) { Log("source_type: " + ex.Message); return -1; }
         }
 
         private const string KeyTool = "/usr/bin/input_keyevent ";
@@ -2695,6 +2966,19 @@ namespace Launcher
         {
             try
             {
+                if (e.Tile != null)
+                {
+                    string tileCmd = ShardLaunch.TileCommand(e, ShardLaunch.ServicePort);
+                    Log("tile " + e.Tile + (tileCmd != null ? " handed to Vetro rc=" + Libc.system(tileCmd) : ": bad id"));
+                    return;
+                }
+                if (e.UsbPath != null)
+                {
+                    int urc = UsbSources.Send(e, UsbMounted, new SourceControl());
+                    Log("usb " + e.UsbPath + ": " + e.AppId + " request rc=" + urc);
+                    if (urc == -2) _reloadPending = true;   // the drive was pulled out: Sources is made again once the dock has gone
+                    return;
+                }
                 if (e.ViaShard)
                 {
                     string viaService = ShardLaunch.Command(e, ShardLaunch.ServicePort);
@@ -2822,6 +3106,10 @@ namespace Launcher
             if (Flag(args, "--no-motion")) { Controller.Instant = true; DockLayout.Grow = false; DockLayout.GlowFromIcon = false; PadMotion.Instant = true; VolumeFade.Instant = true; }
             // --name-labels (Names under icons): the focused tile's name is written under it, and the bar is one row taller.
             if (Flag(args, "--name-labels")) DockLayout.NameLabels = true;
+            if (Flag(args, "--no-sources")) _noSources = true;
+            if (Flag(args, "--no-cards-hint")) _noCardsHint = true;
+            // --clock 12|24 (the dashboard's Clock): the time in the band above the bar, at its top left.
+            DockLayout.ClockMode = ClockFormat.ParseMode(Arg(args, "--clock"));
             _dir = ResolveDir(args);
             _logPath = Path.Combine(_dir, "tvlauncher.log");
             _pidPath = Path.Combine(_dir, "tvlauncher.pid");
@@ -2861,19 +3149,20 @@ namespace Launcher
                 _allAppsWatch = Arg(args, "--all-apps");
                 _allAppsPath = _allAppsWatch ?? Path.Combine(AppContext.BaseDirectory, "res", "allapps.tsv");
                 _apps = LoadApps(_appsPath);
-                _inputs = LoadList(_inputsPath, Catalog.BuiltInInputs);
+                _mountsPath = Arg(args, "--mounts") ?? _mountsPath;
+                _usbSysPath = Arg(args, "--usb-sys") ?? _usbSysPath;
+                _inputs = LoadInputs();
                 // One window for both pages: as wide as the wider of the two, the other is centred in it.
-                // With the task manager on, the apps page also shows a "Task manager" hint under the bar: both pages
-                // get the extra band so the shared window keeps one height, and the task panel ends where the bar does.
+                // The line under the bar (the selected name at the left, Source and the Control center at the right) is on every page
+                // when anything is written on it, so the shared window keeps one height and the task panel ends where the bar does.
                 // --cards tasks,audio: the Control center's cards, in that order (Vetro writes it from the dashboard); without it the older
                 // switch: the Task manager alone unless --no-tasks. No cards: Down does nothing and there is no hint under the bar.
                 _cards = ControlCenter.Parse(Arg(args, "--cards"), Flag(args, "--no-tasks"));
-                bool tasks = _cards.Length > 0;
                 _allApps = LoadList(_allAppsPath, Catalog.BuiltInAllApps);
                 _screenW = screenW; _screenH = screenH;
                 _res = Path.Combine(AppContext.BaseDirectory, "res");
                 DockLayout layout = PageLayouts();
-                int band = tasks ? DockLayout.HintH : 0;
+                int band = layout.BelowBand ? DockLayout.HintH : 0;
                 _taskLayout = new TaskLayout(screenW, screenH, layout.WinW, band, Math.Max(1, _cards.Length), 0);
                 _tasksCtl = new TaskController();
                 _audioCtl = new TaskController();
@@ -2949,6 +3238,14 @@ namespace Launcher
                     string reading = spec.Kind == CardKind.Picture ? "Reading the picture modes…" : spec.Kind == CardKind.Sleep ? "Reading the sleep timer…" : "Reading…";
                     _choiceCards[i] = new ChoiceCard(_win, new TaskLayout(screenW, screenH, layout.WinW, band, cardsN, i), res, Log, tag, ControlCenter.Title(spec), reading);
                     _choiceCards[i].Build();
+                }
+                if (_cards.Length > TaskLayout.VisibleCards)
+                {
+                    IntPtr evas = Efl.evas_object_evas_get(_win);
+                    _carouselLeftCue = MakeCarouselCue(evas, "chev_left", out _carouselLeftW, out _carouselLeftH);
+                    _carouselRightCue = MakeCarouselCue(evas, "chev_right", out _carouselRightW, out _carouselRightH);
+                    _carouselCueKey = -1;
+                    _carouselCueSlide = int.MinValue;
                 }
                 _dock = _appsDock;
                 // The flags the tuner reads are cleared now (one left by a launcher that was killed), which also runs their first

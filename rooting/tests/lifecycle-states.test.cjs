@@ -251,7 +251,7 @@ function settle() { return new Promise(r => setImmediate(r)); }
     // --- callback timeouts back off, and the counter resets on connect and on stop ------------------------
     {
         const t = load();
-        Object.assign(t.sdb, {connect: () => Promise.resolve({}), exec: () => new Promise(() => {})});
+        Object.assign(t.sdb, {connect: () => Promise.resolve({}), exec: () => Promise.resolve('')});
         t.provider.start();
         const waits = [];
         for (let i = 0; i < 7; i++) {
@@ -347,6 +347,32 @@ function settle() { return new Promise(r => setImmediate(r)); }
         console.log('PASS the .NET dev gate falls back to vddebugmenu once');
     }
 
+    // --- the debug-menu fallback tries the one-shot profile after paced fails on Tizen 6-9 ---------------
+    {
+        const calls = [];
+        const t = load({
+            './root-preflight.js': {checkTarget: () => Promise.resolve({runtime: '3.1', source: 'detected'})},
+            './sdb.js': {connect: () => Promise.resolve({}), close: () => {}, exec: () => Promise.resolve('')},
+            './vddebugmenu.js': {run: (_client, _cmd, options) => {
+                calls.push(!!options.paced);
+                const e = new Error('menu desync'); e.code = 'vddebugDesync';
+                return Promise.reject(e);
+            }}
+        });
+        t.provider.setRootBackend('vddebugmenu', '6.5');
+        t.context.state.rootBackendDetection = {backend: 'vddebugmenu', source: 'archive-fallback', platformVersion: '6.5'};
+        t.provider.start();
+        for (let i = 0; i < 5; i++) await settle();
+        assert.deepEqual(calls, [true], 'the fallback starts with the paced profile');
+        const wait = t.timers.filter(x => !x.cleared && !x.fired && x.ms >= 30000).pop();
+        assert.ok(wait, 'a callback wait is armed after the menu failure');
+        wait.fired = true; wait.cleared = true; wait.fn();
+        for (let i = 0; i < 5; i++) await settle();
+        assert.deepEqual(calls.slice(0, 2), [true, false], 'after a vddebug failure the next attempt uses generic');
+        t.provider.stop();
+        console.log('PASS the debug-menu fallback tries the generic profile after a paced failure');
+    }
+
     // Package installation rejects parent-directory segments before opening SDB and closes a dispatched session.
     {
         const client = {};
@@ -368,6 +394,268 @@ function settle() { return new Promise(r => setImmediate(r)); }
         await assert.rejects(t.provider.install('vetrotvapp', '/tmp/failed.wgt'), error => error === failed && error.submitted === null);
         assert.equal(closed, 2);
         console.log('PASS package install rejects path traversal and closes SDB after success or failure');
+    }
+
+    // --- slow dispatch pending past callbackWait never starts a concurrent attempt -----------------------
+    {
+        let connects = 0, execs = 0, resolveFirstExec;
+        const t = load({
+            './sdb.js': {
+                connect: () => { connects++; return Promise.resolve({}); },
+                close: () => {},
+                exec: () => {
+                    execs++;
+                    return execs === 1 ? new Promise(resolve => { resolveFirstExec = resolve; }) : new Promise(() => {});
+                }
+            }
+        });
+        t.provider.start();
+        for (let i = 0; i < 6; i++) await settle();
+        assert.equal(connects, 1);
+        assert.equal(execs, 1);
+        assert.equal(t.context.launching, true, 'launching stays true while dispatch is pending');
+        const timer = t.timers.filter(x => !x.cleared && !x.fired && x.ms >= 30000).pop();
+        assert(timer, 'callback timer is armed');
+        timer.fired = true;
+        timer.fn();
+        await settle();
+        assert.equal(t.context.launching, true, 'callback timeout must not clear launching while dispatch is still pending');
+        assert.equal(connects, 1, 'no second SDB connect while first dispatch is in flight');
+        assert.equal(execs, 1, 'no second dispatch while first dispatch is in flight');
+        assert.equal(t.context.launchFailures, 0, 'failure counter waits until the in-flight dispatch settles');
+        assert.equal(t.provider.retryNow(), false, 'retryNow refuses to overlap an in-flight dispatch');
+        // Once the slow dispatch finally settles without an agent callback, the deferred timeout retry runs.
+        resolveFirstExec('late');
+        for (let i = 0; i < 6; i++) await settle();
+        assert.equal(t.context.launchFailures, 1, 'deferred callback timeout counts once dispatch settles');
+        assert.equal(connects, 2, 'retry starts after the first dispatch settles');
+        assert.equal(execs, 2, 'second dispatch runs only after the first settled');
+        const secondTimer = t.context.callbackTimer;
+        assert.ok(secondTimer && !secondTimer.cleared, 'callbackTimer is tracked for the new attempt');
+        t.provider.stop();
+        assert.equal(secondTimer.cleared, true, 'stop() cancels callbackTimer');
+        assert.equal(t.context.callbackTimer, null);
+        console.log('PASS slow dispatch pending past callbackWait holds launching lock until dispatch settles');
+    }
+
+    // --- callbackTimer cleared on onConnect and pre-listen agentServer error resets state.running --------
+    {
+        const t = load({
+            './sdb.js': { connect: () => Promise.resolve({}), close: () => {}, exec: () => Promise.resolve('ok') }
+        });
+        t.provider.start();
+        for (let i = 0; i < 6; i++) await settle();
+        const cbTimer = t.context.callbackTimer;
+        assert.ok(cbTimer && !cbTimer.cleared, 'callbackTimer tracked while awaiting callback');
+        t.agentOptions().onConnect({identity: {pid: 1, uid: 0, gid: 0, cap_eff: '0', smack: ''}, _socket: {destroy() {}}});
+        assert.equal(cbTimer.cleared, true, 'onConnect cancels callbackTimer');
+        assert.equal(t.context.callbackTimer, null);
+        t.provider.stop();
+
+        // Pre-listen server error (e.g. EADDRINUSE before listen callback) must not leave state.running stuck true.
+        let starts = 0;
+        const u = load({
+            './root-agent.js': { RootAgentServer: function (o) {
+                this.start = function (cb) {
+                    starts++;
+                    if (starts === 1) { o.onClose(new Error('listen EADDRINUSE')); return; }
+                    cb(4321);
+                };
+                this.close = function () {};
+                this.log = [];
+            }}
+        });
+        u.provider.start();
+        await settle();
+        assert.equal(u.provider.status().running, false, 'pre-listen error resets state.running to false');
+        assert.equal(u.provider.status().rooting.failure.code, 'agent-disconnected');
+        u.provider.start();
+        await settle();
+        assert.equal(starts, 2, 'a subsequent start() can proceed after a pre-listen error');
+        assert.equal(u.provider.status().running, true);
+        u.provider.stop();
+        console.log('PASS callbackTimer cancels on connect and pre-listen server errors reset state.running');
+    }
+
+    // --- the launch lock is released on every way a dispatch can end ----------------------------------------
+    // Answer, error, the dispatch's own timeout after the callback wait expired, and a dispatch that never settles at all (the
+    // guard): each frees the lock, and a callback wait that expired meanwhile retries exactly once, after the dispatch.
+    {
+        const connected = () => ({identity: {pid: 1, uid: 0, gid: 0, cap_eff: '0', smack: ''}, _socket: {destroy() {}}});
+        const cases = {
+            answer: () => Promise.resolve('done'),
+            error: () => { const e = new Error('stream error'); e.code = 'sdbStreamError'; return Promise.reject(e); },
+        };
+        for (const name of Object.keys(cases)) {
+            const t = load({'./sdb.js': {connect: () => Promise.resolve({}), close: () => {}, exec: cases[name]}});
+            t.provider.start();
+            for (let i = 0; i < 6; i++) await settle();
+            assert.equal(t.context.launching, false, name + ': the lock is released when the dispatch ends');
+            assert.ok(t.context.callbackTimer, name + ': the callback wait is armed');
+            t.provider.stop();
+        }
+        // The dispatch's own timeout fires after the callback wait expired: one retry, after it.
+        {
+            let connects = 0, execs = 0, rejectFirst;
+            const t = load({'./sdb.js': {connect: () => { connects++; return Promise.resolve({}); }, close: () => {},
+                exec: () => { execs++; return execs === 1 ? new Promise((_, reject) => { rejectFirst = reject; }) : new Promise(() => {}); }}});
+            t.provider.start();
+            for (let i = 0; i < 6; i++) await settle();
+            const wait = t.context.callbackTimer;
+            wait.fired = true; wait.fn();
+            assert.equal(connects, 1, 'the expired wait does not start a launch while the dispatch runs');
+            const e = new Error('timeout: appinstall'); e.code = 'sdbTimeout';
+            rejectFirst(e);
+            for (let i = 0; i < 8; i++) await settle();
+            assert.equal(connects, 2, 'one retry once the dispatch timed out');
+            assert.equal(t.context.launchFailures, 1);
+            assert.equal(t.provider.status().rooting.failure.code, 'sdbTimeout', 'the dispatch error is kept, not replaced by agent-timeout');
+            t.provider.stop();
+        }
+        // A dispatch that never settles: the guard gives it up, closes its SDB connection and releases the lock.
+        {
+            let connects = 0, closed = 0;
+            const t = load({'./sdb.js': {connect: () => { connects++; return Promise.resolve({id: connects}); }, close: () => { closed++; },
+                exec: () => new Promise(() => {})}});
+            t.provider.start();
+            for (let i = 0; i < 6; i++) await settle();
+            const guard = t.timers.filter(x => !x.cleared && !x.fired && x.ms === t.context.DISPATCH_GUARD_MS).pop();
+            assert.ok(guard, 'a guard is armed for the dispatch');
+            assert.ok(guard.ms > 60000, 'after the dispatch\'s own 60 s timeout');
+            const wait = t.context.callbackTimer;
+            wait.fired = true; wait.fn();
+            assert.equal(t.context.launching, true);
+            const before = closed;
+            guard.fired = true; guard.fn();
+            for (let i = 0; i < 8; i++) await settle();
+            assert.ok(closed > before, 'the hung SDB connection is closed');
+            assert.equal(connects, 2, 'the deferred retry runs once the guard released the lock');
+            assert.equal(t.context.launchFailures, 1);
+            assert.equal(t.provider.status().rooting.failure.code, 'sdbTimeout');
+            assert.equal(t.provider.retryNow(), false, 'and the new attempt holds the lock in turn');
+            t.provider.stop();
+        }
+        // A guard that fires after the agent connected, or after a stop, does nothing.
+        {
+            const t = load({'./sdb.js': {connect: () => Promise.resolve({}), close: () => {}, exec: () => new Promise(() => {})}});
+            t.provider.start();
+            for (let i = 0; i < 6; i++) await settle();
+            const guard = t.timers.filter(x => !x.cleared && !x.fired && x.ms === t.context.DISPATCH_GUARD_MS).pop();
+            t.agentOptions().onConnect(connected());
+            guard.fn();
+            assert.equal(t.provider.status().rooting.failure, null, 'a connected agent is not reported as a failed launch');
+            t.provider.stop();
+        }
+        console.log('PASS the launch lock is released on answer, error, timeout and a dispatch that never settles, with one retry after it');
+    }
+
+    // --- an agent listener that cannot open is tried again, and stop() cancels that -------------------------
+    {
+        let starts = 0, fail = 3;
+        const t = load({'./root-agent.js': {RootAgentServer: function (o) {
+            this.start = function (cb) { starts++; if (fail-- > 0) { o.onClose(new Error('listen EADDRINUSE')); return; } cb(26202); };
+            this.close = function () {}; this.log = [];
+        }}});
+        t.provider.start();
+        await settle();
+        assert.equal(t.provider.status().running, false);
+        for (let i = 0; i < 3; i++) {
+            const retry = t.timers.filter(x => !x.cleared && !x.fired && x.ms === 5000).pop();
+            assert.ok(retry, 'a new start is armed after the listener failed (' + (i + 1) + ')');
+            retry.fired = true; retry.fn();
+            await settle();
+        }
+        assert.equal(starts, 4, 'the listener is opened again until it works');
+        assert.equal(t.provider.status().running, true);
+        assert.equal(t.provider.status().agentPort, 26202, 'the launch uses the port that opened');
+        t.provider.stop();
+        // stop() cancels a pending retry.
+        const u = load({'./root-agent.js': {RootAgentServer: function (o) {
+            this.start = function () { o.onClose(new Error('listen EADDRINUSE')); }; this.close = function () {}; this.log = [];
+        }}});
+        u.provider.start();
+        await settle();
+        const pending = u.timers.filter(x => !x.cleared && !x.fired && x.ms === 5000).pop();
+        assert.ok(pending);
+        u.provider.stop();
+        assert.equal(pending.cleared, true, 'stop() cancels the retry');
+        // A listener that never opens is not tried for ever.
+        u.provider.start();
+        await settle();
+        let tries = 0;
+        for (;;) {
+            const next = u.timers.filter(x => !x.cleared && !x.fired && x.ms === 5000).pop();
+            if (!next) break;
+            next.fired = true; next.fn(); await settle();
+            if (++tries > 100) break;
+        }
+        assert.ok(tries <= 24, 'the retries stop after two minutes: ' + tries);
+        console.log('PASS an agent listener that cannot open is tried again for two minutes; stop() cancels it');
+    }
+
+    // --- 1722.x / 1740.x: the debug menu refuses the task name, so that route is not retried ------------------
+    // (#223 #319 #389 #397 #411) The archive preflight fails, the fallback opens the menu, the menu answers "Invalid Task Name
+    // (contains forbidden characters)". Every attempt gets the same answer: one attempt, a fixed code, no timer left, the TV's
+    // SDB connection let go, and the TV screen cannot start another. A new service start tries once more.
+    {
+        const refused = () => { const e = new Error('vddebugmenu refused the task name'); e.code = 'vddebugTaskRefused'; return Promise.reject(e); };
+        for (const setup of ['fallback', 'tizen10']) {
+            let runs = 0, connects = 0, closes = 0;
+            const t = load({
+                './root-preflight.js': {checkTarget: () => { const e = new Error('preflight capture failed'); e.code = 'preflight-failed'; return Promise.reject(e); }},
+                './sdb.js': {connect: () => { connects++; return Promise.resolve({id: connects}); }, close: () => { closes++; }, exec: () => Promise.resolve('')},
+                './vddebugmenu.js': {run: () => { runs++; return refused(); }}
+            });
+            if (setup === 'fallback') t.context.state.rootBackendDetection = {backend: 'sdb-archive', source: 'stored-probe', platformVersion: '6.5'};
+            else t.provider.setRootBackend('vddebugmenu', '10.0');
+            t.provider.start();
+            for (let i = 0; i < 12; i++) await settle();
+            const status = t.provider.status();
+            assert.equal(runs, 1, setup + ': the menu is opened once');
+            assert.equal(status.rooting.backend, 'vddebugmenu');
+            assert.equal(status.unsupported, true, setup + ': the route is marked unusable');
+            assert.equal(status.rooting.phase, 'unsupported');
+            assert.deepEqual(JSON.parse(JSON.stringify(status.rooting.failure)), {stage: 'launch-command', code: 'vddebugTaskRefused'});
+            assert.equal(status.bootstrap.step, 'vddebugmenu');
+            assert.equal(status.bootstrap.status, 'refused');
+            assert.equal(t.context.launching, false);
+            assert.equal(t.context.callbackTimer, null, setup + ': no callback wait left');
+            assert.equal(t.context.relaunchTimer, null, setup + ': no relaunch armed');
+            assert.equal(t.context.launchClient, null, setup + ': the SDB connection is let go');
+            assert.equal(t.provider.retryNow(), false, setup + ': the TV screen cannot start another attempt');
+            // Whatever timer is still pending (the tunnel's, a guard) starts no attempt.
+            t.timers.filter(x => !x.cleared && !x.fired).forEach(x => { x.fired = true; x.fn(); });
+            for (let i = 0; i < 6; i++) await settle();
+            assert.equal(runs, 1, setup + ': still one attempt after every timer fired');
+            // A new start of the service (the next boot) tries once more.
+            t.provider.stop();
+            t.provider.start();
+            for (let i = 0; i < 12; i++) await settle();
+            assert.equal(runs, 2, setup + ': a new start tries again once');
+            assert.equal(t.provider.status().rooting.failure.code, 'vddebugTaskRefused');
+            t.provider.stop();
+        }
+        // The refusal arrives after the callback wait expired while the menu was still open: no deferred retry either.
+        {
+            let runs = 0, rejectRun;
+            const t = load({
+                './sdb.js': {connect: () => Promise.resolve({}), close: () => {}, exec: () => Promise.resolve('')},
+                './vddebugmenu.js': {run: () => { runs++; return new Promise((_, reject) => { rejectRun = reject; }); }}
+            });
+            t.provider.setRootBackend('vddebugmenu', '10.0');
+            t.provider.start();
+            for (let i = 0; i < 8; i++) await settle();
+            const wait = t.context.callbackTimer;
+            wait.fired = true; wait.fn();
+            const e = new Error('vddebugmenu refused the task name'); e.code = 'vddebugTaskRefused';
+            rejectRun(e);
+            for (let i = 0; i < 8; i++) await settle();
+            assert.equal(runs, 1, 'the expired wait does not retry a refused route');
+            assert.equal(t.provider.status().rooting.failure.code, 'vddebugTaskRefused');
+            assert.equal(t.context.launchFailures, 0);
+            t.provider.stop();
+        }
+        console.log('PASS 1722/1740: a refused task name stops the debug-menu route after one attempt, with a fixed code and no timer left');
     }
 
 })().catch(e => { console.error(e); process.exit(1); });
