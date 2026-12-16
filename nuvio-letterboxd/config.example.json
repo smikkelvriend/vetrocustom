@@ -1,0 +1,16 @@
+{
+  "trakt": {
+    "clientId": "",
+    "clientSecret": ""
+  },
+  "letterboxd": {
+    "username": "",
+    "password": "",
+    "authenticationCode": ""
+  },
+  "timezone": "Europe/Amsterdam",
+  "intervalMinutes": 10,
+  "port": 7000,
+  "tags": [],
+  "dryRun": false
+}
