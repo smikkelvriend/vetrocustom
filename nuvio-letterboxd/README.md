@@ -45,6 +45,22 @@ Nuvio ──(ingebouwde Trakt-scrobble)──▶ Trakt ──(deze addon, elke 1
 
 Laat de addon blijvend draaien, bijvoorbeeld met `pm2 start index.js --name letterboxd-sync` of een systemd-service.
 
+## Volautomatisch met een eigen Letterboxd-API-sleutel
+
+Heb je van Letterboxd een API-sleutel en -secret gekregen (aanvragen via api@letterboxd.com)? Zet ze in `config.json`:
+
+```json
+"letterboxd": {
+  "apiKey": "jouw sleutel",
+  "apiSecret": "jouw secret",
+  "username": "jouwgebruikersnaam",
+  "password": "jouwwachtwoord"
+},
+"mode": "auto",
+```
+
+Draai `npm run setup` en daarna `pm2 restart letterboxd-sync`. De addon gebruikt dan de officiële API op `api.letterboxd.com`, zonder Cloudflare-problemen, en elke film komt vanzelf in je dagboek.
+
 ## CSV-modus (als Letterboxd de addon blokkeert)
 
 Letterboxd zit achter Cloudflare, en dat kan het inloggen door de addon weigeren, ook vanaf je eigen internetverbinding. Zet dan in `config.json`:
@@ -65,7 +81,7 @@ In deze modus zijn je Letterboxd-gebruikersnaam en -wachtwoord niet nodig.
 
 | Sleutel | Betekenis |
 |---|---|
-| `mode` | `direct` logt automatisch, `csv` zet films klaar voor import (zie hierboven) |
+| `mode` | `auto`: met `apiKey` via de officiële API, anders via de website; `csv`: films klaarzetten voor import |
 | `timezone` | Tijdzone voor de kijkdatum (standaard `Europe/Amsterdam`) |
 | `intervalMinutes` | Hoe vaak Trakt wordt gecontroleerd (standaard 10) |
 | `port` | Poort van de addon (standaard 7000) |

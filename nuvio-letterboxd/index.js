@@ -1,14 +1,13 @@
-import { loadConfig } from './lib/config.js';
+import { loadConfig, makeLetterboxd } from './lib/config.js';
 import { Store } from './lib/store.js';
 import { Trakt } from './lib/trakt.js';
-import { Letterboxd } from './lib/letterboxd.js';
 import { syncOnce } from './lib/sync.js';
 import { createServer } from './lib/addon.js';
 
 const cfg = loadConfig();
 const store = new Store(cfg.dataDir);
 const trakt = new Trakt(cfg.trakt, store);
-const letterboxd = new Letterboxd(cfg.letterboxd);
+const letterboxd = await makeLetterboxd(cfg, store);
 const status = { lastRun: null, lastResult: null };
 const log = (msg) => console.log(`[${new Date().toISOString()}] ${msg}`);
 
