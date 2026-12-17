@@ -1,7 +1,8 @@
 // Eenmalige installatie: Trakt koppelen, Letterboxd-login testen, startmoment vastleggen.
-import { loadConfig, makeLetterboxd } from './lib/config.js';
+import { loadConfig } from './lib/config.js';
 import { Store } from './lib/store.js';
 import { Trakt } from './lib/trakt.js';
+import { Letterboxd } from './lib/letterboxd.js';
 import readline from 'node:readline/promises';
 
 async function pkceLogin(trakt) {
@@ -49,19 +50,11 @@ if (cfg.mode === 'csv') {
 } else {
   console.log('Letterboxd-login testen…');
   try {
-    const lb = await makeLetterboxd(cfg, store);
-    await lb.login();
-    if (cfg.mode === 'api') {
-      const me = await lb.me();
-      console.log(`Ingelogd via de Letterboxd-API als ${me?.username || cfg.letterboxd.username}.`);
-    } else {
-      console.log(`Ingelogd op Letterboxd als ${cfg.letterboxd.username}.`);
-    }
+    await new Letterboxd(cfg.letterboxd).login();
+    console.log(`Ingelogd op Letterboxd als ${cfg.letterboxd.username}.`);
   } catch (e) {
     console.log(`\nLetterboxd-login mislukt: ${e.message}`);
-    console.log(cfg.mode === 'api'
-      ? 'Controleer apiKey, apiSecret, gebruikersnaam en wachtwoord in config.json.'
-      : 'Gebruik dan de CSV-modus: zet  "mode": "csv"  in config.json (zie README).');
+    console.log('Gebruik dan de CSV-modus: zet  "mode": "csv"  in config.json (zie README).');
     process.exitCode = 1;
   }
 }

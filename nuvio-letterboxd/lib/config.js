@@ -14,14 +14,10 @@ export function loadConfig() {
   cfg.intervalMinutes = Math.max(1, Number(cfg.intervalMinutes) || 10);
   cfg.port = Number(process.env.PORT || cfg.port || 7000);
   cfg.tags ||= [];
-  // api: eigen Letterboxd-API-sleutel; csv: handmatig importeren; direct: via de website.
-  cfg.mode = cfg.mode === 'csv' ? 'csv' : cfg.letterboxd?.apiKey ? 'api' : 'direct';
+  cfg.mode = cfg.mode === 'csv' ? 'csv' : 'direct';
   cfg.dataDir = process.env.DATA_DIR || path.join(root, 'data');
   for (const [k, v] of Object.entries({
     'trakt.clientId': cfg.trakt?.clientId,
-    ...(cfg.mode === 'api' ? {
-      'letterboxd.apiSecret': cfg.letterboxd?.apiSecret,
-    } : {}),
     ...(cfg.mode === 'csv' ? {} : {
       'letterboxd.username': cfg.letterboxd?.username,
       'letterboxd.password': cfg.letterboxd?.password,
@@ -30,13 +26,4 @@ export function loadConfig() {
     if (!v) throw new Error(`config.json: ${k} ontbreekt`);
   }
   return cfg;
-}
-
-export async function makeLetterboxd(cfg, store) {
-  if (cfg.mode === 'api') {
-    const { LetterboxdApi } = await import('./letterboxd-api.js');
-    return new LetterboxdApi(cfg.letterboxd, store);
-  }
-  const { Letterboxd } = await import('./letterboxd.js');
-  return new Letterboxd(cfg.letterboxd);
 }
