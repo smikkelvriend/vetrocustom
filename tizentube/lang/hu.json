@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Vissza"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Videóminőség",
+        "subtitle": "Felbontás, kodekek és képkockasebesség"
+      },
+      "playback": {
+        "title": "Lejátszás és lejátszó",
+        "subtitle": "Sebesség, tekerés, folytatás és a lejátszó képernyője"
+      },
+      "captions": {
+        "title": "Feliratok",
+        "subtitle": "Mely feliratok jelenjenek meg, és hogyan nézzenek ki"
+      },
+      "feed": {
+        "title": "Kezdőlap, hírfolyamok és oldalsáv",
+        "subtitle": "Mi jelenik meg, mi van elrejtve, és hol indul az alkalmazás"
+      },
+      "appearance": {
+        "title": "Megjelenés",
+        "subtitle": "Színek, óra, miniatűrök és a képernyő kímélése"
+      },
+      "security": {
+        "title": "Adatvédelem és hozzáférés",
+        "subtitle": "PIN-zár, ki nézi és bejelentkezési emlékeztetők"
+      },
+      "device": {
+        "title": "Ez a tévé",
+        "subtitle": "Alvásidőzítő, beállítások mentése és üdvözlőüzenet"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "A tube névjegye",
+        "subtitle": "{{version}} verzió",
+        "fork": "A tube a TizenTube karbantartott elágazása, készítette: Reis Can (reisxd), https://github.com/reisxd/TizenTube. Köszönjük az eredeti munkát.",
+        "license": "Szabad szoftver a GNU General Public License v3.0 alatt. Az eredeti szerzői jogi közlemények megmaradtak, lásd: LICENSE és NOTICE.",
+        "source": "Forráskód és hibajelentések: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Támogasd a karbantartást: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Hivatkozások és támogatás",
+        "qrCodeScanMessage": "A(z) {{name}} oldalát az alábbi QR-kód beolvasásával érheted el.",
+        "announcements": "Közlemények",
+        "group": "Csoport",
+        "website": "Weboldal",
+        "githubSponsors": "Támogatás a GitHubon",
+        "issues": "Hiba jelentése",
+        "original": "Az eredeti TizenTube, készítette: Reis Can"
+      },
+      "language": {
+        "title": "Nyelv",
+        "subtitle": "A tube saját menüinek és üzeneteinek nyelve. A YouTube a YouTube-fiókod beállítását követi.",
+        "auto": "Automatikus",
+        "current": "Jelenleg: {{name}}",
+        "recache": {
+          "title": "Fordítások gyorsítótárának frissítése",
+          "subtitle": "A nyelv újbóli letöltése, és a mentett másolat lecserélése.",
+          "lastUpdated": "Mentve: {{date}}",
+          "never": "Még nincs mentve ezen az eszközön"
+        }
+      },
+      "adBlock": "Hirdetésblokkoló",
+      "sponsorblock": {
+        "title": "SponsorBlock beállításai",
+        "options": {
+          "enableSB": "SponsorBlock engedélyezése",
+          "manualSkip": "SponsorBlock-szakaszok kézi átugrása",
+          "segments": "Szakaszok",
+          "categories": {
+            "sponsor": "Szponzorált szakaszok átugrása",
+            "intro": "Bevezető szakaszok átugrása",
+            "outro": "Zárórész szakaszok átugrása",
+            "interaction": "Interakcióra felkérő szakaszok átugrása",
+            "selfpromo": "Önreklám szakaszok átugrása",
+            "preview": "Előzetes/összefoglaló szakaszok átugrása",
+            "filler": "Kitérők/viccek szakaszainak átugrása",
+            "music_offtopic": "Témán kívüli zenei szakaszok átugrása",
+            "highlights": "Kiemelések engedélyezése"
+          },
+          "showSBToasts": "SponsorBlock-értesítések megjelenítése",
+          "minSegmentLength": {
+            "title": "Rövid szakaszok figyelmen kívül hagyása",
+            "subtitle": "Ennél rövidebb szakaszokat ne ugorjon át",
+            "off": "Ki (mind átugrása)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow beállításai",
+        "options": {
+          "enableDA": "DeArrow engedélyezése",
+          "enableDAThumbnails": "DeArrow-miniatűrök engedélyezése"
+        }
+      },
+      "misc": {
+        "title": "Egyéb beállítások",
+        "options": {
+          "endScreenCards": "Záróképernyő-kártyák elrejtése",
+          "youThereRenderer": "A „Még nézed?” üzenet engedélyezése",
+          "paidPromoOverlay": "A „Fizetett promóciót tartalmaz” átfedés engedélyezése",
+          "whosWatching": {
+            "title": "„Ki nézi?” menü",
+            "options": {
+              "enableWW": "„Ki nézi?” menü engedélyezése",
+              "permaEnableWW": "„Ki nézi?” menü végleges engedélyezése",
+              "enableWWOnExit": "„Ki nézi?” menü engedélyezése az alkalmazásból való kilépéskor"
+            }
+          },
+          "fixUI": "Kezelőfelület javítása",
+          "hqThumbnails": "Jó minőségű miniatűrök engedélyezése",
+          "longPress": "Hosszú megnyomásos műveletek engedélyezése",
+          "shorts": "Shorts engedélyezése",
+          "videoPreviews": "Videóelőnézetek engedélyezése",
+          "showVideoEndTime": "Annak megjelenítése, hogy mikor ér véget a videó",
+          "showDislikes": "Tetszik és nem tetszik számok megjelenítése",
+          "hideYouTubeLogo": "A YouTube-logó elrejtése",
+          "sleepTimer": {
+            "title": "Alvásidőzítő",
+            "subtitle": "Egy idő után szünetelteti a lejátszást. Samsung és Android TV készüléken működik.",
+            "off": "Ki"
+          },
+          "ttWelcomeMsg": "Üdvözlőüzenet megjelenítése",
+          "guestSignInReminder": "Vendég bejelentkezési emlékeztető megjelenítése",
+          "reloadHomeOnStartup": "Kezdőlap újratöltése indításkor"
+        }
+      },
+      "subtitles": {
+        "title": "Felirat beállításai",
+        "options": {
+          "showLocalSubtitle": "Helyi felirat megjelenítése",
+          "showHiddenSubtitles": "Rejtett feliratok megjelenítése",
+          "persistCaptionStyle": "Feliratstílus megjegyzése"
+        }
+      },
+      "videoPlayer": {
+        "title": "Videólejátszó beállításai",
+        "subtitle": "A videólejátszó funkcióinak testreszabása",
+        "options": {
+          "patching": {
+            "title": "Videólejátszó felületének módosítása",
+            "options": {
+              "enableVPUIPatching": "Videólejátszó felület módosításának engedélyezése",
+              "previousNextBtns": "Előző és Következő gombok engedélyezése",
+              "showSuperThxBtn": "Super Thanks gomb megjelenítése",
+              "showAIAskBtn": "Kérdezés gomb megjelenítése",
+              "showSpeedCtrlBtn": "Sebességvezérlő gomb megjelenítése",
+              "showBlockChannelBtn": "Csatornatiltó gomb megjelenítése",
+              "addMPBtn": "Minilejátszó gomb megjelenítése",
+              "swapMPWithPIP": "Minilejátszó gomb felcserélése a Kép a képben gombbal"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Előnyben részesített videóminőség",
+            "subtitle": "Válaszd ki az előnyben részesített vagy a következő legjobb videóminőséget, amelyet a lejátszás indulásakor használ"
+          },
+          "speedSettings": {
+            "title": "Sebesség lépésköze",
+            "subtitle": "Állítsd be a videólejátszás sebességének lépésközét"
+          },
+          "preferredVideoCodec": {
+            "title": "Előnyben részesített videókodek",
+            "subtitle": "Válaszd ki a lejátszáshoz előnyben részesített videókodeket"
+          },
+          "preferredAudioCodec": {
+            "title": "Előnyben részesített hangkodek",
+            "subtitle": "Válaszd ki az előnyben részesített hangkodeket. Automatikusan visszavált, ha a videó nem kínálja"
+          },
+          "preferredAudioQuality": {
+            "title": "Hangminőség",
+            "subtitle": "A „Legmagasabb” csak a legjobb bitrátájú hangsávot játssza le, és soha nem vált lejjebb",
+            "auto": "Automatikus",
+            "highest": "Legmagasabb"
+          },
+          "maxVideoResolution": {
+            "title": "Maximális felbontás",
+            "subtitle": "Korlátozza a lejátszónak felkínált legmagasabb felbontást. Figyelmen kívül marad, ha nincs alacsonyabb felbontás",
+            "auto": "Nincs korlát"
+          },
+          "formatPriority": {
+            "title": "Először kodek vagy felbontás",
+            "subtitle": "Válaszd ki, mi élvez elsőbbséget, ha a legmagasabb felbontásnál hiányzik az előnyben részesített videókodek",
+            "codec": "Először a kodek",
+            "resolution": "Először a felbontás"
+          },
+          "preferHighFrameRate": "60 FPS előnyben részesítése",
+          "afr": "Automatikus képkockasebesség",
+          "afrPauseDuration": {
+            "title": "Automatikus képkockasebesség szüneteltetési ideje",
+            "subtitle": "Add meg, mennyi ideig (másodpercben) álljon a lejátszás a képkockasebesség átállításakor"
+          },
+          "codecAny": "Bármelyik",
+          "qualityAuto": "Automatikus",
+          "hideRelatedVideosPlayer": "Kapcsolódó videók elrejtése"
+        }
+      },
+      "time": {
+        "second": "{{count}} másodperc",
+        "seconds": "{{count}} másodperc",
+        "minute": "{{count}} perc",
+        "minutes": "{{count}} perc"
+      },
+      "uiSettings": {
+        "title": "Felhasználói felület beállításai",
+        "subtitle": "Szabd testre a felületet az ízlésed szerint",
+        "options": {
+          "blockedChannels": {
+            "title": "Letiltott csatornák",
+            "subtitle": "A bejelölt csatornák el vannak rejtve. Töröld a jelölést a csatorna feloldásához.",
+            "none": "Nincs letiltott csatorna. Hozzáadáshoz használd a „Csatorna letiltása” lehetőséget a videó menüjében."
+          },
+          "blockedKeywords": {
+            "title": "Letiltott szavak",
+            "subtitle": "Azok a videók el vannak rejtve, amelyek címében bejelölt szó szerepel. Töröld a jelölést a szó eltávolításához.",
+            "none": "Nincs letiltott szó. Hozzáadáshoz írd a keresőmezőbe: „ttblock szó!”."
+          },
+          "hiddenVideos": {
+            "title": "Elrejtett videók",
+            "subtitle": "A „Nem érdekel” opcióval elrejtett videókat egy helyi lista őrzi.",
+            "count_one": "{{count}} videó elrejtve",
+            "count_other": "{{count}} videó elrejtve",
+            "clear": "Az összes elrejtett videó újbóli megjelenítése"
+          },
+          "hideWatchedVideos": "Megnézett videók elrejtése",
+          "longPressExtras": "További hosszú megnyomásos lehetőségek",
+          "hideShortsOnHome": "Shorts elrejtése csak a kezdőlapon",
+          "resumeLocally": "Videók folytatása ott, ahol abbahagytam (ezen a tévén)",
+          "speedCycleKey": "A sárga gomb váltja a lejátszási sebességet",
+          "seekButtons": {
+            "title": "Visszatekerés és előretekerés gombok",
+            "subtitle": "Mennyit ugrik a távirányító visszatekerés és előretekerés gombja.",
+            "off": "Alapértelmezett"
+          },
+          "pauseWhenHidden": "Szünet, ha az alkalmazás a háttérbe kerül",
+          "hideLiveVideos": "Élő közvetítések elrejtése",
+          "hideShortVideos": "4 percnél rövidebb videók elrejtése",
+          "sidebarRefresh": "Frissítés gomb az oldalsávon",
+          "autoRemoveWatchLater": "Befejezett videók eltávolítása a Megnézendők közül",
+          "trueBlackBackground": "Valódi fekete háttér",
+          "resetSpeedEachVideo": "Sebesség visszaállítása minden videónál",
+          "rememberSpeedPerChannel": "Sebesség megjegyzése csatornánként",
+          "progressBarColor": {
+            "title": "Folyamatjelző sáv színe",
+            "subtitle": "Válaszd ki a videó folyamatjelző sávjának színét",
+            "colors": {
+              "default": "Alapértelmezett",
+              "red": "Piros",
+              "orange": "Narancssárga",
+              "yellow": "Sárga",
+              "green": "Zöld",
+              "cyan": "Ciánkék",
+              "blue": "Kék",
+              "purple": "Lila",
+              "pink": "Rózsaszín",
+              "white": "Fehér"
+            }
+          },
+          "screenDimming": {
+            "title": "Képernyő elsötétítése",
+            "options": {
+              "enableScreenDimming": "Képernyő elsötétítésének engedélyezése",
+              "dimmingTimeout": {
+                "title": "Elsötétítés időzítése",
+                "subtitle": "Add meg a tétlenségi időt (másodpercben), mielőtt a képernyő elsötétül"
+              },
+              "dimmingOpacity": {
+                "title": "Elsötétítés átlátszatlansága",
+                "subtitle": "Add meg a képernyő elsötétítésének átlátszatlansági szintjét"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Oldalsáv tartalmainak letiltása",
+            "subtitle": "Válaszd ki a letiltandó oldalsáv-tartalmakat"
+          },
+          "sortSidebarContents": {
+            "title": "Oldalsáv tartalmainak rendezése",
+            "subtitle": "Rendezd át az oldalsáv tartalmait tetszés szerint",
+            "moveUp": {
+              "title": "Feljebb",
+              "subtitle": "Az elem feljebb helyezése az oldalsávon"
+            },
+            "moveDown": {
+              "title": "Lejjebb",
+              "subtitle": "Az elem lejjebb helyezése az oldalsávon"
+            },
+            "addToSidebar": "Csatorna hozzáadása az oldalsávhoz",
+            "removeFromSidebar": "Csatorna eltávolítása az oldalsávról"
+          },
+          "launchToOnStartup": {
+            "title": "Indításkor megnyíló oldal",
+            "subtitle": "Válaszd ki az alapértelmezett oldalt, amelyet a tube indításkor megnyit"
+          },
+          "categories": {
+            "search": "Keresés",
+            "home": "Kezdőlap",
+            "sports": "Sport",
+            "news": "Hírek",
+            "music": "Zene",
+            "podcasts": "Podcastok",
+            "moviesAndTv": "Filmek és TV",
+            "live": "Élő",
+            "gaming": "Játékok",
+            "subscriptions": "Feliratkozások",
+            "library": "Könyvtár",
+            "more": "Továbbiak",
+            "shorts": "Shorts",
+            "searchResults": "Keresési találatok"
+          },
+          "sortSubscriptionsByAlphabet": "Feliratkozások rendezése ábécésorrendbe",
+          "disableChannelsOnSidebar": "Csatornák letiltása az oldalsávon",
+          "clock": {
+            "title": "Óra",
+            "subtitle": "Óra megjelenítése a képernyőn",
+            "options": {
+              "enableClock": "Óra engedélyezése",
+              "isClock12HourFormat": "12 órás formátum használata az órán",
+              "clockShowSeconds": "Másodpercek megjelenítése az órán",
+              "clockHideWhenVideoPlaying": "Óra elrejtése videólejátszás közben",
+              "clockBurnInShift": "Óra eltolása az OLED-beégés csökkentéséhez"
+            }
+          },
+          "disableEnlargingThumbnails": "Miniatűrök nagyításának tiltása fókuszáláskor",
+          "enableShrinkingThumbnails": "Miniatűrök kicsinyítése"
+        }
+      },
+      "updater": {
+        "title": "tube frissítő",
+        "menuSubtitle": "A tube új verzióinak keresése",
+        "versionSubtitle": "Jelenlegi verzió: {{version}}",
+        "options": {
+          "checkForUpdates": "Frissítések keresése",
+          "checkForUpdatesOnStartup": "Frissítések keresése indításkor"
+        },
+        "updateAvailable": {
+          "title": "Frissítés érhető el",
+          "subtitle": "A tube új verziója érhető el: {{latestVersion}}, jelenlegi: {{currentVersion}}"
+        },
+        "releaseDate": "Kiadás dátuma: {{date}}",
+        "updateNow": {
+          "title": "Frissítés most",
+          "subtitle": "Az új verzió letöltése és telepítése.",
+          "subtitleSize": "Az új verzió ({{size}}) letöltése és telepítése."
+        },
+        "skipVersion": {
+          "title": "A(z) {{version}} verzió kihagyása",
+          "subtitle": "Ne kérdezzen többé erről a verzióról. Egy újabbat továbbra is jelezni fog."
+        },
+        "howTo": {
+          "restart": "Zárd be a tube-ot, és nyisd meg újra. Ha ez a képernyő visszatér, a tévé még mindig a régi verzió mentett másolatát használja.",
+          "pin": "Ha azonnal meg szeretnéd kapni, távolítsd el a modult a TizenBrew-ban, és add hozzá újra whoisjayd/TizenTube@v{{version}} néven. A mentett másolat 12 órán belül magától lejár."
+        },
+        "remindLater": {
+          "title": "Emlékeztess később",
+          "subtitle": "Frissítések keresése később."
+        },
+        "upToDate": {
+          "title": "A tube naprakész",
+          "subtitle": "A tube legújabb verzióját ({{version}}) használod."
+        },
+        "noCompatibleApk": "Ehhez az eszközhöz nem érhető el kompatibilis frissítési APK.",
+        "checkFailed": {
+          "title": "A tube frissítéskeresése sikertelen",
+          "subtitle": "Nem sikerült frissítéseket keresni."
+        },
+        "downloading": {
+          "title": "Frissítés előkészítése",
+          "subtitle": "A letöltési és telepítési kezelő megnyitása."
+        },
+        "startFailed": {
+          "title": "Nem sikerült elindítani a frissítést",
+          "subtitle": "Próbáld újra."
+        }
+      },
+      "backup": {
+        "title": "Beállítások mentése",
+        "subtitle": "Olyan kód megjelenítése, amely bármely tévén visszaállítja a beállításaidat",
+        "instructions": "Olvasd be a QR-kódot, vagy írd fel az alábbi kódot. A visszaállításhoz írd be a keresőmezőbe, és keress rá. A szóközöket figyelmen kívül hagyja. Beírhatod azt is, hogy ttrestore, majd egy szöveges fájl hivatkozását, amely tartalmazza.",
+        "instructionsNoQr": "A beállításaid túl nagyok egyetlen QR-kódhoz. Írd fel az alábbi kódot. A visszaállításhoz írd be a keresőmezőbe, és keress rá. A szóközöket figyelmen kívül hagyja. Beírhatod azt is, hogy ttrestore, majd egy szöveges fájl hivatkozását, amely tartalmazza."
+      }
+    },
+    "ttSettings": {
+      "title": "tube beállítások",
+      "madeByText": "{{version}} verzió. A TizenTube karbantartott elágazása, készítette: Reis Can.",
+      "summary": "tube beállítások megnyitása"
+    },
+    "supportTT": {
+      "title": "A tube támogatása",
+      "subtitle": "A tube ingyenes és nyílt forráskódú",
+      "content": {
+        "1": "A tube ingyenes, nyílt forráskódú és nincsenek benne hirdetések. A TizenTube karbantartott elágazása, készítette: Reis Can (reisxd).",
+        "2": "1. Csillagozd meg a projektet: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Oszd meg a tube-ot másokkal, és jelentsd a hibákat a GitHubon.",
+        "4": "Ha támogatnád a karbantartást, szponzorálhatod:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Köszönjük. Az eredeti szerző munkáját a Névjegy képernyő említi."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Feliratszabályok",
+    "auto": "Feliratok automatikus bekapcsolása",
+    "languages": "Feliratnyelvek (elsőbbségi sorrendben)",
+    "languagesSubtitle": "Válaszd ki a nyelveket a kívánt sorrendben",
+    "allowAuto": "Automatikusan létrehozott feliratok használata",
+    "translate": "Fordítás, ha semmi sem egyezik",
+    "offWhenNative": "Feliratok kikapcsolása, ha a hang az én nyelvemen van",
+    "skipMusic": "Zenei témájú csatornák kihagyása",
+    "skipShorts": "1 percnél rövidebb videók kihagyása"
+  },
+  "pin": {
+    "enter": "Add meg a PIN-kódot",
+    "wrong": "Hibás PIN-kód",
+    "wait": "Túl sok próbálkozás. Várj {{seconds}} másodpercet.",
+    "choose": "Válassz egy 4 számjegyű PIN-kódot",
+    "repeat": "Ismételd meg a PIN-kódot",
+    "mismatch": "A PIN-kódok nem egyeznek. Semmi sem változott.",
+    "saved": "PIN-kód beállítva. Az alkalmazás minden indításakor el fogja kérni.",
+    "removed": "PIN-kód eltávolítva.",
+    "current": "Add meg a jelenlegi PIN-kódot",
+    "set": {
+      "title": "PIN-kód beállítása",
+      "subtitle": "4 számjegyű PIN-kód kérése az alkalmazás minden indításakor"
+    },
+    "remove": {
+      "title": "PIN-kód eltávolítása",
+      "subtitle": "A PIN-kód kérésének leállítása"
+    }
+  },
+  "sidebar": {
+    "refresh": "Frissítés"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "{{version}} verzió. Bármi módosításához nyisd meg a tube beállításait.",
+    "tunedTitle": "A tévédre hangolva",
+    "tunedSubtitle": "A videóelőnézetek ki vannak kapcsolva, hogy a tévé gördülékeny maradjon. A tube beállításaiban bekapcsolhatod őket."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "szponzorált szakasz",
+      "intro": "bevezető",
+      "outro": "zárórész",
+      "interaction": "interakcióra felkérés",
+      "selfpromo": "önreklám",
+      "preview": "összefoglaló vagy előzetes",
+      "filler": "kitérők",
+      "music_offtopic": "nem zenei rész",
+      "poi_highlight": "kiemelés"
+    },
+    "toasts": {
+      "skipping": "Átugrás: {{segment}}",
+      "notSkipping": "Nem kerül átugrásra: {{segment}} ({{count}}× átugorva)",
+      "skip": "{{segment}} átugrása",
+      "skipToHighlight": "Ugrás a kiemelésre"
+    }
+  },
+  "player": {
+    "blockChannel": "Csatorna letiltása",
+    "playbackSpeed": {
+      "title": "Lejátszási sebesség",
+      "button": "Sebességvezérlők",
+      "fixStuttering": "Akadozás javítása (1.0001x)"
+    },
+    "miniPlayer": "Minilejátszó",
+    "pictureInPicture": "Kép a képben",
+    "previous": "Előző",
+    "next": "Következő",
+    "withTizenTube": "tube-bal",
+    "share": {
+      "title": "Megosztás",
+      "button": "Megosztás",
+      "qrCodeScanMessage": "Olvasd be az alábbi QR-kódot a videó megosztásához."
+    },
+    "screenOff": "Képernyő kikapcsolása",
+    "endsAt": "Vége: {{time}}",
+    "likes": "{{likes}} tetszik, {{dislikes}} nem tetszik",
+    "queue": {
+      "title": "Várólistán lévő videók",
+      "clear": "Várólista törlése"
+    },
+    "subtitles": {
+      "otherLanguages": "Más nyelvek"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Nem érdekel",
+    "dontRecommendChannel": "A csatorna ne legyen ajánlva",
+    "blockChannel": "Csatorna letiltása",
+    "playNext": "Lejátszás következőként",
+    "shareQr": "Hivatkozás megosztása (QR-kód)",
+    "hideVideo": "Videó elrejtése",
+    "removeFromHistory": "Eltávolítás az előzményekből",
+    "subscribe": "Feliratkozás a csatornára",
+    "unsubscribe": "Leiratkozás a csatornáról",
+    "play": "Lejátszás",
+    "saveToWatchLater": "Mentés a Megnézendők közé",
+    "removeFromWatchLater": "Eltávolítás a Megnézendők közül",
+    "saveToPlaylist": "Mentés lejátszási listába",
+    "addToQueue": "Hozzáadás a várólistához",
+    "goToChannel": "Ugrás a csatornához",
+    "videoOptions": "Videó beállításai"
+  },
+  "toasts": {
+    "staleBuild": "Megjelent a tube {{latest}}, de ez a tévé még a(z) {{current}} verziót futtatja. A modul gyorsítótára akár 12 órán át is megmaradhat. Indítsd újra a TizenBrew-t, vagy add hozzá a modult whoisjayd/TizenTube@v{{latest}} néven az azonnali frissítéshez.",
+    "languageRecached": "A(z) {{name}} fordításai frissítve ({{count}} szöveg).",
+    "languageRecacheFailed": "A(z) {{name}} letöltése nem sikerült. Ellenőrizd a kapcsolatot. A mentett másolat továbbra is használatban van.",
+    "languageEnglish": "Az angol beépített, ezért nincs mit letölteni.",
+    "videoAddedToQueue": "A videó hozzáadva a várólistához.",
+    "videoHidden": "Videó elrejtve. Az oldal frissítése után eltűnik.",
+    "channelNotRecommended": "A csatorna többé nem lesz ajánlva.",
+    "hiddenVideosCleared": "Az elrejtett videók törölve. Az oldal frissítése után újra megjelennek.",
+    "channelBlocked": "{{name}} letiltva. A videói az oldal frissítése után eltűnnek.",
+    "removedFromHistory": "Eltávolítva az előzményekből.",
+    "removeFromHistoryFailed": "Nem sikerült eltávolítani az előzményekből.",
+    "subscribed": "Feliratkozás: {{name}}.",
+    "unsubscribed": "Leiratkozás: {{name}}.",
+    "subscriptionFailed": "Nem sikerült módosítani a feliratkozást. Be vagy jelentkezve?",
+    "speedChanged": "Lejátszási sebesség: {{speed}}x",
+    "playNextAdded": "Ez a videó következőként lesz lejátszva.",
+    "keywordBlocked": "A(z) „{{word}}” szót a címben tartalmazó videók az oldal frissítése után el lesznek rejtve.",
+    "keywordUnblocked": "A(z) „{{word}}” már nincs letiltva.",
+    "videoQueueCleared": "Videó-várólista törölve.",
+    "removedFromWatchLater": "Eltávolítva a Megnézendők közül.",
+    "sleepTimerDone": "Az alvásidőzítő lejárt. A lejátszás szünetel.",
+    "feedbackSent": "Visszajelzés elküldve.",
+    "sidebarContentsUpdated": {
+      "title": "Oldalsáv tartalma frissítve",
+      "subtitle": "Az oldalsáv tartalma frissítve lett."
+    },
+    "settingsRestored": {
+      "title": "Beállítások visszaállítva",
+      "subtitle": "{{count}} beállítás alkalmazva. Indítsd újra, hogy mindenhol érvényesüljenek."
+    },
+    "settingsRestoreFailed": {
+      "title": "A visszaállítás sikertelen",
+      "subtitle": "Ez a mentési kód vagy hivatkozás nem olvasható."
+    }
+  }
+}

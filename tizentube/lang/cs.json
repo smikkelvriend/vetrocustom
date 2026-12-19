@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Zpět"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Kvalita videa",
+        "subtitle": "Rozlišení, kodeky a snímková frekvence"
+      },
+      "playback": {
+        "title": "Přehrávání a přehrávač",
+        "subtitle": "Rychlost, posun, pokračování a obrazovka přehrávače"
+      },
+      "captions": {
+        "title": "Titulky",
+        "subtitle": "Které titulky zobrazit a jak vypadají"
+      },
+      "feed": {
+        "title": "Domů, kanály a postranní panel",
+        "subtitle": "Co se zobrazuje, co je skryté a kde se aplikace spouští"
+      },
+      "appearance": {
+        "title": "Vzhled",
+        "subtitle": "Barvy, hodiny, náhledy a ochrana obrazovky"
+      },
+      "security": {
+        "title": "Soukromí a přístup",
+        "subtitle": "Zámek PIN, kdo se dívá a připomínky přihlášení"
+      },
+      "device": {
+        "title": "Tato televize",
+        "subtitle": "Časovač vypnutí, záloha nastavení a uvítací zpráva"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "O aplikaci tube",
+        "subtitle": "Verze {{version}}",
+        "fork": "tube je udržovaný fork aplikace TizenTube od Reis Can (reisxd), https://github.com/reisxd/TizenTube. Děkujeme za původní práci.",
+        "license": "Svobodný software pod licencí GNU General Public License v3.0. Původní upozornění o autorských právech jsou zachována, viz LICENSE a NOTICE.",
+        "source": "Zdrojový kód a hlášení problémů: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Podpořte údržbu: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Odkazy a podpora",
+        "qrCodeScanMessage": "Stránku {{name}} otevřete naskenováním QR kódu níže.",
+        "announcements": "Oznámení",
+        "group": "Skupina",
+        "website": "Web",
+        "githubSponsors": "Podpořit na GitHubu",
+        "issues": "Nahlásit problém",
+        "original": "Původní TizenTube od Reis Can"
+      },
+      "language": {
+        "title": "Jazyk",
+        "subtitle": "Jazyk vlastních nabídek a zpráv aplikace tube. YouTube se řídí vaším účtem YouTube.",
+        "auto": "Automaticky",
+        "current": "Nyní: {{name}}",
+        "recache": {
+          "title": "Znovu uložit překlady do mezipaměti",
+          "subtitle": "Stáhnout tento jazyk znovu a nahradit uloženou kopii.",
+          "lastUpdated": "Uloženo {{date}}",
+          "never": "V tomto zařízení zatím neuloženo"
+        }
+      },
+      "adBlock": "Blokování reklam",
+      "sponsorblock": {
+        "title": "Nastavení SponsorBlock",
+        "options": {
+          "enableSB": "Povolit SponsorBlock",
+          "manualSkip": "Ruční přeskakování segmentů SponsorBlock",
+          "segments": "Segmenty",
+          "categories": {
+            "sponsor": "Přeskakovat sponzorované segmenty",
+            "intro": "Přeskakovat úvody",
+            "outro": "Přeskakovat závěry",
+            "interaction": "Přeskakovat segmenty s výzvou k interakci",
+            "selfpromo": "Přeskakovat segmenty vlastní propagace",
+            "preview": "Přeskakovat náhledy a rekapitulace",
+            "filler": "Přeskakovat odbočky a vtipy",
+            "music_offtopic": "Přeskakovat hudební segmenty mimo téma",
+            "highlights": "Povolit nejzajímavější momenty"
+          },
+          "showSBToasts": "Zobrazovat oznámení SponsorBlock",
+          "minSegmentLength": {
+            "title": "Ignorovat krátké segmenty",
+            "subtitle": "Nepřeskakovat segmenty kratší než tato hodnota",
+            "off": "Vypnuto (přeskakovat vše)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Nastavení DeArrow",
+        "options": {
+          "enableDA": "Povolit DeArrow",
+          "enableDAThumbnails": "Povolit náhledy DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Různá nastavení",
+        "options": {
+          "endScreenCards": "Skrýt karty na konci videa",
+          "youThereRenderer": "Povolit zobrazení „Stále se díváte?“",
+          "paidPromoOverlay": "Povolit překryv „Obsahuje placenou propagaci“",
+          "whosWatching": {
+            "title": "Nabídka „Kdo se dívá“",
+            "options": {
+              "enableWW": "Povolit nabídku „Kdo se dívá“",
+              "permaEnableWW": "Trvale povolit nabídku „Kdo se dívá“",
+              "enableWWOnExit": "Povolit nabídku „Kdo se dívá“ při ukončení aplikace"
+            }
+          },
+          "fixUI": "Opravit uživatelské rozhraní",
+          "hqThumbnails": "Povolit náhledy ve vysoké kvalitě",
+          "longPress": "Povolit akce dlouhým stisknutím",
+          "shorts": "Povolit Shorts",
+          "videoPreviews": "Povolit náhledy videí",
+          "showVideoEndTime": "Zobrazit, v kolik hodin video skončí",
+          "showDislikes": "Zobrazit počty líbí se a nelíbí se",
+          "hideYouTubeLogo": "Skrýt logo YouTube",
+          "sleepTimer": {
+            "title": "Časovač vypnutí",
+            "subtitle": "Po určité době pozastaví přehrávání. Funguje na Samsung a Android TV.",
+            "off": "Vypnuto"
+          },
+          "ttWelcomeMsg": "Zobrazit uvítací zprávu",
+          "guestSignInReminder": "Zobrazit připomínku přihlášení hosta",
+          "reloadHomeOnStartup": "Znovu načíst domovskou stránku při spuštění"
+        }
+      },
+      "subtitles": {
+        "title": "Nastavení titulků",
+        "options": {
+          "showLocalSubtitle": "Zobrazit místní titulky",
+          "showHiddenSubtitles": "Zobrazit skryté titulky",
+          "persistCaptionStyle": "Pamatovat si styl titulků"
+        }
+      },
+      "videoPlayer": {
+        "title": "Nastavení přehrávače videa",
+        "subtitle": "Přizpůsobte funkce přehrávače videa",
+        "options": {
+          "patching": {
+            "title": "Upravit rozhraní přehrávače videa",
+            "options": {
+              "enableVPUIPatching": "Povolit úpravy rozhraní přehrávače videa",
+              "previousNextBtns": "Povolit tlačítka Předchozí a Další",
+              "showSuperThxBtn": "Zobrazit tlačítko Super Thanks",
+              "showAIAskBtn": "Zobrazit tlačítko Zeptat se",
+              "showSpeedCtrlBtn": "Zobrazit tlačítko ovládání rychlosti",
+              "showBlockChannelBtn": "Zobrazit tlačítko blokování kanálu",
+              "addMPBtn": "Zobrazit tlačítko minipřehrávače",
+              "swapMPWithPIP": "Zaměnit tlačítko minipřehrávače za tlačítko obraz v obraze"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Preferovaná kvalita videa",
+            "subtitle": "Vyberte preferovanou nebo nejbližší nižší kvalitu videa použitou při spuštění přehrávání"
+          },
+          "speedSettings": {
+            "title": "Kroky nastavení rychlosti",
+            "subtitle": "Nastavte kroky pro úpravu rychlosti přehrávání videa"
+          },
+          "preferredVideoCodec": {
+            "title": "Preferovaný videokodek",
+            "subtitle": "Vyberte preferovaný videokodek pro přehrávání"
+          },
+          "preferredAudioCodec": {
+            "title": "Preferovaný zvukový kodek",
+            "subtitle": "Vyberte preferovaný zvukový kodek. Pokud ho video nenabízí, použije se automaticky jiný"
+          },
+          "preferredAudioQuality": {
+            "title": "Kvalita zvuku",
+            "subtitle": "Možnost Nejvyšší přehrává jen zvukovou stopu s nejvyšším datovým tokem a nikdy nepřepíná na nižší",
+            "auto": "Automaticky",
+            "highest": "Nejvyšší"
+          },
+          "maxVideoResolution": {
+            "title": "Maximální rozlišení",
+            "subtitle": "Omezit nejvyšší rozlišení nabízené přehrávači. Ignoruje se, pokud neexistuje nižší rozlišení",
+            "auto": "Bez omezení"
+          },
+          "formatPriority": {
+            "title": "Nejdřív kodek, nebo rozlišení",
+            "subtitle": "Vyberte, co má přednost, když preferovaný videokodek není dostupný v nejvyšším rozlišení",
+            "codec": "Nejdřív kodek",
+            "resolution": "Nejdřív rozlišení"
+          },
+          "preferHighFrameRate": "Preferovat 60 snímků/s",
+          "afr": "Automatická snímková frekvence",
+          "afrPauseDuration": {
+            "title": "Délka pauzy při automatické snímkové frekvenci",
+            "subtitle": "Nastavte délku pauzy přehrávání videa (v sekundách) při změně snímkové frekvence"
+          },
+          "codecAny": "Jakýkoli",
+          "qualityAuto": "Automaticky",
+          "hideRelatedVideosPlayer": "Skrýt související videa"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekunda",
+        "seconds": "{{count}} sekund",
+        "minute": "{{count}} minuta",
+        "minutes": "{{count}} minut"
+      },
+      "uiSettings": {
+        "title": "Nastavení uživatelského rozhraní",
+        "subtitle": "Přizpůsobte si rozhraní podle sebe",
+        "options": {
+          "blockedChannels": {
+            "title": "Blokované kanály",
+            "subtitle": "Zaškrtnuté kanály jsou skryté. Odškrtnutím kanál odblokujete.",
+            "none": "Žádné kanály nejsou blokované. Kanál přidáte pomocí „Blokovat kanál“ v nabídce videa."
+          },
+          "blockedKeywords": {
+            "title": "Blokovaná slova",
+            "subtitle": "Videa se zaškrtnutým slovem v názvu jsou skrytá. Odškrtnutím slovo odeberete.",
+            "none": "Žádná slova nejsou blokovaná. Slovo přidáte zadáním „ttblock slovo!“ do vyhledávacího pole."
+          },
+          "hiddenVideos": {
+            "title": "Skrytá videa",
+            "subtitle": "Videa skrytá pomocí „Nezajímá mě to“ se uchovávají v místním seznamu.",
+            "count_one": "{{count}} skryté video",
+            "count_other": "{{count}} skrytých videí",
+            "clear": "Znovu zobrazit všechna skrytá videa"
+          },
+          "hideWatchedVideos": "Skrýt zhlédnutá videa",
+          "longPressExtras": "Další možnosti dlouhého stisknutí",
+          "hideShortsOnHome": "Skrýt Shorts pouze na domovské stránce",
+          "resumeLocally": "Pokračovat ve videích tam, kde jsem skončil (na této televizi)",
+          "speedCycleKey": "Žluté tlačítko přepíná rychlost přehrávání",
+          "seekButtons": {
+            "title": "Tlačítka přetáčení zpět a vpřed",
+            "subtitle": "O kolik přeskočí tlačítka přetáčení zpět a vpřed na ovladači.",
+            "off": "Výchozí"
+          },
+          "pauseWhenHidden": "Pozastavit, když aplikace přejde na pozadí",
+          "hideLiveVideos": "Skrýt živé přenosy",
+          "hideShortVideos": "Skrýt videa kratší než 4 minuty",
+          "sidebarRefresh": "Tlačítko obnovení v postranním panelu",
+          "autoRemoveWatchLater": "Odebírat dokončená videa ze seznamu Podívám se později",
+          "trueBlackBackground": "Čistě černé pozadí",
+          "resetSpeedEachVideo": "Obnovit rychlost pro každé video",
+          "rememberSpeedPerChannel": "Pamatovat si rychlost pro každý kanál",
+          "progressBarColor": {
+            "title": "Barva ukazatele průběhu",
+            "subtitle": "Vyberte barvu ukazatele průběhu videa",
+            "colors": {
+              "default": "Výchozí",
+              "red": "Červená",
+              "orange": "Oranžová",
+              "yellow": "Žlutá",
+              "green": "Zelená",
+              "cyan": "Azurová",
+              "blue": "Modrá",
+              "purple": "Fialová",
+              "pink": "Růžová",
+              "white": "Bílá"
+            }
+          },
+          "screenDimming": {
+            "title": "Ztlumení obrazovky",
+            "options": {
+              "enableScreenDimming": "Povolit ztlumení obrazovky",
+              "dimmingTimeout": {
+                "title": "Časový limit ztlumení",
+                "subtitle": "Nastavte dobu nečinnosti (v sekundách), po které se obrazovka ztlumí"
+              },
+              "dimmingOpacity": {
+                "title": "Průhlednost ztlumení",
+                "subtitle": "Nastavte úroveň průhlednosti ztlumení obrazovky"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Zakázat obsah postranního panelu",
+            "subtitle": "Vyberte obsah postranního panelu, který se má zakázat"
+          },
+          "sortSidebarContents": {
+            "title": "Seřadit obsah postranního panelu",
+            "subtitle": "Změňte pořadí obsahu postranního panelu podle svých představ",
+            "moveUp": {
+              "title": "Posunout nahoru",
+              "subtitle": "Posunout tuto položku v postranním panelu nahoru"
+            },
+            "moveDown": {
+              "title": "Posunout dolů",
+              "subtitle": "Posunout tuto položku v postranním panelu dolů"
+            },
+            "addToSidebar": "Přidat kanál do postranního panelu",
+            "removeFromSidebar": "Odebrat kanál z postranního panelu"
+          },
+          "launchToOnStartup": {
+            "title": "Úvodní stránka při spuštění",
+            "subtitle": "Vyberte výchozí stránku, kterou tube při spuštění otevře"
+          },
+          "categories": {
+            "search": "Hledání",
+            "home": "Domů",
+            "sports": "Sport",
+            "news": "Zprávy",
+            "music": "Hudba",
+            "podcasts": "Podcasty",
+            "moviesAndTv": "Filmy a seriály",
+            "live": "Živě",
+            "gaming": "Hry",
+            "subscriptions": "Odběry",
+            "library": "Knihovna",
+            "more": "Více",
+            "shorts": "Shorts",
+            "searchResults": "Výsledky hledání"
+          },
+          "sortSubscriptionsByAlphabet": "Řadit odběry abecedně",
+          "disableChannelsOnSidebar": "Zakázat kanály v postranním panelu",
+          "clock": {
+            "title": "Hodiny",
+            "subtitle": "Zobrazit na obrazovce hodiny",
+            "options": {
+              "enableClock": "Povolit hodiny",
+              "isClock12HourFormat": "Použít 12hodinový formát hodin",
+              "clockShowSeconds": "Zobrazit sekundy na hodinách",
+              "clockHideWhenVideoPlaying": "Skrýt hodiny během přehrávání videa",
+              "clockBurnInShift": "Posouvat hodiny pro omezení vypalování OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "Nezvětšovat náhledy po zaměření",
+          "enableShrinkingThumbnails": "Zmenšit náhledy"
+        }
+      },
+      "updater": {
+        "title": "Aktualizace tube",
+        "menuSubtitle": "Zkontrolovat nové verze tube",
+        "versionSubtitle": "Aktuální verze: {{version}}",
+        "options": {
+          "checkForUpdates": "Zkontrolovat aktualizace",
+          "checkForUpdatesOnStartup": "Kontrolovat aktualizace při spuštění"
+        },
+        "updateAvailable": {
+          "title": "Aktualizace je k dispozici",
+          "subtitle": "Je k dispozici nová verze tube: {{latestVersion}}, aktuální: {{currentVersion}}"
+        },
+        "releaseDate": "Datum vydání: {{date}}",
+        "updateNow": {
+          "title": "Aktualizovat nyní",
+          "subtitle": "Stáhnout novou verzi a nainstalovat ji.",
+          "subtitleSize": "Stáhnout novou verzi ({{size}}) a nainstalovat ji."
+        },
+        "skipVersion": {
+          "title": "Přeskočit verzi {{version}}",
+          "subtitle": "Na tuto verzi se již neptat. Novější verze bude stále oznámena."
+        },
+        "howTo": {
+          "restart": "Zavřete tube a otevřete jej znovu. Pokud se tato obrazovka vrátí, televize stále používá uloženou kopii staré verze.",
+          "pin": "Chcete-li ji získat hned, odeberte modul v TizenBrew a přidejte jej znovu jako whoisjayd/TizenTube@v{{version}}. Uložená kopie sama vyprší do 12 hodin."
+        },
+        "remindLater": {
+          "title": "Připomenout později",
+          "subtitle": "Zkontrolovat aktualizace později."
+        },
+        "upToDate": {
+          "title": "tube je aktuální",
+          "subtitle": "Používáte nejnovější verzi ({{version}}) aplikace tube."
+        },
+        "noCompatibleApk": "Pro toto zařízení není k dispozici žádný kompatibilní aktualizační APK.",
+        "checkFailed": {
+          "title": "Kontrola aktualizací tube selhala",
+          "subtitle": "Nepodařilo se zkontrolovat aktualizace."
+        },
+        "downloading": {
+          "title": "Příprava aktualizace",
+          "subtitle": "Otevírá se správce stahování a instalace."
+        },
+        "startFailed": {
+          "title": "Aktualizaci se nepodařilo spustit",
+          "subtitle": "Zkuste to prosím znovu."
+        }
+      },
+      "backup": {
+        "title": "Zálohovat nastavení",
+        "subtitle": "Zobrazit kód, který obnoví vaše nastavení na jakékoli televizi",
+        "instructions": "Naskenujte QR kód, nebo si zapište kód níže. Pro obnovení jej zadejte do vyhledávacího pole a vyhledejte. Mezery se ignorují. Můžete také zadat ttrestore a odkaz na textový soubor, který kód obsahuje.",
+        "instructionsNoQr": "Vaše nastavení je příliš velké pro jeden QR kód. Zapište si kód níže. Pro obnovení jej zadejte do vyhledávacího pole a vyhledejte. Mezery se ignorují. Můžete také zadat ttrestore a odkaz na textový soubor, který kód obsahuje."
+      }
+    },
+    "ttSettings": {
+      "title": "Nastavení tube",
+      "madeByText": "Verze {{version}}. Udržovaný fork aplikace TizenTube od Reis Can.",
+      "summary": "Otevřít nastavení tube"
+    },
+    "supportTT": {
+      "title": "Podpořit tube",
+      "subtitle": "tube je zdarma a open source",
+      "content": {
+        "1": "tube je zdarma, open source a bez reklam. Je to udržovaný fork aplikace TizenTube od Reis Can (reisxd).",
+        "2": "1. Dejte projektu hvězdičku: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Sdílejte tube s ostatními a hlaste problémy na GitHubu.",
+        "4": "Pokud chcete podpořit údržbu, můžete ji sponzorovat:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Děkujeme. Práce původního autora je uvedena na obrazovce O aplikaci."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Pravidla titulků",
+    "auto": "Zapínat titulky automaticky",
+    "languages": "Jazyky titulků (podle priority)",
+    "languagesSubtitle": "Vyberte jazyky v pořadí, v jakém je preferujete",
+    "allowAuto": "Používat automaticky generované titulky",
+    "translate": "Přeložit, když nic nevyhovuje",
+    "offWhenNative": "Vypnout titulky, když je zvuk v mém jazyce",
+    "skipMusic": "Přeskakovat hudební tematické kanály",
+    "skipShorts": "Přeskakovat videa kratší než 1 minuta"
+  },
+  "pin": {
+    "enter": "Zadejte PIN",
+    "wrong": "Nesprávný PIN",
+    "wait": "Příliš mnoho pokusů. Počkejte {{seconds}} s.",
+    "choose": "Zvolte čtyřmístný PIN",
+    "repeat": "Zopakujte PIN",
+    "mismatch": "PINy se neshodují. Nic se nezměnilo.",
+    "saved": "PIN je nastaven. Vyžaduje se při každém spuštění aplikace.",
+    "removed": "PIN byl odstraněn.",
+    "current": "Zadejte aktuální PIN",
+    "set": {
+      "title": "Nastavit PIN",
+      "subtitle": "Vyžadovat čtyřmístný PIN při každém spuštění aplikace"
+    },
+    "remove": {
+      "title": "Odstranit PIN",
+      "subtitle": "Přestat vyžadovat PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "Obnovit"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Verze {{version}}. Cokoli změníte v nastavení tube.",
+    "tunedTitle": "Přizpůsobeno vaší televizi",
+    "tunedSubtitle": "Náhledy videí jsou vypnuté, aby televize běžela plynule. Můžete je zapnout v nastavení tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "sponzorovaný segment",
+      "intro": "úvod",
+      "outro": "závěr",
+      "interaction": "výzva k interakci",
+      "selfpromo": "vlastní propagace",
+      "preview": "rekapitulace nebo upoutávka",
+      "filler": "odbočky",
+      "music_offtopic": "nehudební část",
+      "poi_highlight": "nejzajímavější moment"
+    },
+    "toasts": {
+      "skipping": "Přeskakuje se: {{segment}}",
+      "notSkipping": "Nepřeskakuje se: {{segment}} (přeskočeno {{count}}krát)",
+      "skip": "Přeskočit: {{segment}}",
+      "skipToHighlight": "Přeskočit na nejzajímavější moment"
+    }
+  },
+  "player": {
+    "blockChannel": "Blokovat kanál",
+    "playbackSpeed": {
+      "title": "Rychlost přehrávání",
+      "button": "Ovládání rychlosti",
+      "fixStuttering": "Opravit zasekávání (1,0001x)"
+    },
+    "miniPlayer": "Minipřehrávač",
+    "pictureInPicture": "Obraz v obraze",
+    "previous": "Předchozí",
+    "next": "Další",
+    "withTizenTube": "s tube",
+    "share": {
+      "title": "Sdílet",
+      "button": "Sdílet",
+      "qrCodeScanMessage": "Naskenujte QR kód níže a sdílejte toto video."
+    },
+    "screenOff": "Vypnout obrazovku",
+    "endsAt": "Končí {{time}}",
+    "likes": "{{likes}} líbí se, {{dislikes}} nelíbí se",
+    "queue": {
+      "title": "Videa ve frontě",
+      "clear": "Vymazat frontu"
+    },
+    "subtitles": {
+      "otherLanguages": "Další jazyky"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Nezajímá mě to",
+    "dontRecommendChannel": "Nedoporučovat kanál",
+    "blockChannel": "Blokovat kanál",
+    "playNext": "Přehrát jako další",
+    "shareQr": "Sdílet odkaz (QR kód)",
+    "hideVideo": "Skrýt toto video",
+    "removeFromHistory": "Odebrat z historie",
+    "subscribe": "Odebírat kanál",
+    "unsubscribe": "Přestat odebírat kanál",
+    "play": "Přehrát",
+    "saveToWatchLater": "Uložit do Podívám se později",
+    "removeFromWatchLater": "Odebrat ze seznamu Podívám se později",
+    "saveToPlaylist": "Uložit do playlistu",
+    "addToQueue": "Přidat do fronty",
+    "goToChannel": "Přejít na kanál",
+    "videoOptions": "Možnosti videa"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} je venku, ale tato televize stále používá {{current}}. Mezipaměť modulu může trvat až 12 hodin. Restartujte TizenBrew, nebo přidejte modul jako whoisjayd/TizenTube@v{{latest}} a aktualizujte hned.",
+    "languageRecached": "Překlady {{name}} aktualizovány ({{count}} řetězců).",
+    "languageRecacheFailed": "Nepodařilo se stáhnout {{name}}. Zkontrolujte připojení. Uložená kopie se stále používá.",
+    "languageEnglish": "Angličtina je zabudovaná, není co stahovat.",
+    "videoAddedToQueue": "Video přidáno do fronty.",
+    "videoHidden": "Video je skryté. Zmizí po obnovení stránky.",
+    "channelNotRecommended": "Kanál již nebude doporučován.",
+    "hiddenVideosCleared": "Skrytá videa vymazána. Znovu se objeví po obnovení stránky.",
+    "channelBlocked": "Kanál {{name}} zablokován. Jeho videa zmizí po obnovení stránky.",
+    "removedFromHistory": "Odebráno z historie.",
+    "removeFromHistoryFailed": "Nepodařilo se odebrat z historie.",
+    "subscribed": "Odebíráte kanál {{name}}.",
+    "unsubscribed": "Odběr kanálu {{name}} zrušen.",
+    "subscriptionFailed": "Odběr se nepodařilo změnit. Jste přihlášeni?",
+    "speedChanged": "Rychlost přehrávání {{speed}}x",
+    "playNextAdded": "Toto video se přehraje jako další.",
+    "keywordBlocked": "Videa se slovem „{{word}}“ v názvu budou po obnovení stránky skrytá.",
+    "keywordUnblocked": "Slovo „{{word}}“ již není blokované.",
+    "videoQueueCleared": "Fronta videí vymazána.",
+    "removedFromWatchLater": "Odebráno ze seznamu Podívám se později.",
+    "sleepTimerDone": "Časovač vypnutí skončil. Přehrávání je pozastaveno.",
+    "feedbackSent": "Zpětná vazba odeslána.",
+    "sidebarContentsUpdated": {
+      "title": "Obsah postranního panelu aktualizován",
+      "subtitle": "Obsah postranního panelu byl aktualizován."
+    },
+    "settingsRestored": {
+      "title": "Nastavení obnovena",
+      "subtitle": "Použito nastavení: {{count}}. Restartujte, aby se projevila všude."
+    },
+    "settingsRestoreFailed": {
+      "title": "Obnovení selhalo",
+      "subtitle": "Tento záložní kód nebo odkaz se nepodařilo přečíst."
+    }
+  }
+}

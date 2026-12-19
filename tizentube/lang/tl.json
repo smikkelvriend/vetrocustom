@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Bumalik"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Kalidad ng video",
+        "subtitle": "Resolusyon, mga codec at frame rate"
+      },
+      "playback": {
+        "title": "Pag-play at player",
+        "subtitle": "Bilis, pag-seek, pagpapatuloy at screen ng player"
+      },
+      "captions": {
+        "title": "Mga caption",
+        "subtitle": "Aling mga caption ang ipapakita at kung ano ang itsura nila"
+      },
+      "feed": {
+        "title": "Home, mga feed at sidebar",
+        "subtitle": "Ano ang lumalabas, ano ang nakatago at saan magsisimula ang app"
+      },
+      "appearance": {
+        "title": "Hitsura",
+        "subtitle": "Mga kulay, orasan, mga thumbnail at pangangalaga sa screen"
+      },
+      "security": {
+        "title": "Privacy at access",
+        "subtitle": "PIN lock, sino ang nanonood at mga paalala sa pag-sign in"
+      },
+      "device": {
+        "title": "Ang TV na ito",
+        "subtitle": "Sleep timer, backup ng mga setting at mensahe ng pagbati"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Tungkol sa tube",
+        "subtitle": "Bersyon {{version}}",
+        "fork": "Ang tube ay isang fork ng TizenTube ni Reis Can (reisxd) na patuloy na minementena, https://github.com/reisxd/TizenTube. Salamat sa orihinal na gawa.",
+        "license": "Libreng software sa ilalim ng GNU General Public License v3.0. Pinapanatili ang mga orihinal na abiso ng copyright, tingnan ang LICENSE at NOTICE.",
+        "source": "Source code at mga isyu: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Suportahan ang pagpapanatili: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Mga link at sponsor",
+        "qrCodeScanMessage": "Mabibisita mo ang pahina ng {{name}} sa pag-scan ng QR code sa ibaba.",
+        "announcements": "Mga anunsyo",
+        "group": "Grupo",
+        "website": "Website",
+        "githubSponsors": "Mag-sponsor sa GitHub",
+        "issues": "Mag-ulat ng isyu",
+        "original": "Orihinal na TizenTube ni Reis Can"
+      },
+      "language": {
+        "title": "Wika",
+        "subtitle": "Wika para sa sariling mga menu at mensahe ng tube. Sinusunod ng YouTube ang iyong YouTube account.",
+        "auto": "Awtomatiko",
+        "current": "Ngayon: {{name}}",
+        "recache": {
+          "title": "I-cache muli ang mga salin",
+          "subtitle": "I-download muli ang wikang ito at palitan ang naka-save na kopya.",
+          "lastUpdated": "Na-save noong {{date}}",
+          "never": "Hindi pa naka-save sa device na ito"
+        }
+      },
+      "adBlock": "Ad Block",
+      "sponsorblock": {
+        "title": "Mga setting ng SponsorBlock",
+        "options": {
+          "enableSB": "I-enable ang SponsorBlock",
+          "manualSkip": "Manu-manong laktawan ang mga segment ng SponsorBlock",
+          "segments": "Mga segment",
+          "categories": {
+            "sponsor": "Laktawan ang mga segment ng sponsor",
+            "intro": "Laktawan ang mga segment ng intro",
+            "outro": "Laktawan ang mga segment ng outro",
+            "interaction": "Laktawan ang mga segment ng paalala sa interaksyon",
+            "selfpromo": "Laktawan ang mga segment ng pag-promote sa sarili",
+            "preview": "Laktawan ang mga segment ng preview/recap",
+            "filler": "Laktawan ang mga segment ng paglihis sa usapan/biro",
+            "music_offtopic": "Laktawan ang mga segment ng musikang wala sa paksa",
+            "highlights": "I-enable ang mga highlight"
+          },
+          "showSBToasts": "Ipakita ang mga toast ng SponsorBlock",
+          "minSegmentLength": {
+            "title": "Huwag pansinin ang maiikling segment",
+            "subtitle": "Huwag laktawan ang mga segment na mas maikli rito",
+            "off": "Naka-off (laktawan lahat)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Mga setting ng DeArrow",
+        "options": {
+          "enableDA": "I-enable ang DeArrow",
+          "enableDAThumbnails": "I-enable ang mga thumbnail ng DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Iba pang mga setting",
+        "options": {
+          "endScreenCards": "Itago ang mga card sa end screen",
+          "youThereRenderer": "I-enable ang dialog na 'Nanonood ka pa ba?'",
+          "paidPromoOverlay": "I-enable ang overlay na 'May bayad na promosyon'",
+          "whosWatching": {
+            "title": "Menu ng Sino ang Nanonood",
+            "options": {
+              "enableWW": "I-enable ang menu ng Sino ang Nanonood",
+              "permaEnableWW": "Permanenteng i-enable ang menu ng Sino ang Nanonood",
+              "enableWWOnExit": "I-enable ang menu ng Sino ang Nanonood sa paglabas sa app"
+            }
+          },
+          "fixUI": "Ayusin ang UI",
+          "hqThumbnails": "I-enable ang mga thumbnail na mataas ang kalidad",
+          "longPress": "I-enable ang mga aksyon sa matagal na pagpindot",
+          "shorts": "I-enable ang Shorts",
+          "videoPreviews": "I-enable ang mga preview ng video",
+          "showVideoEndTime": "Ipakita kung anong oras matatapos ang video",
+          "showDislikes": "Ipakita ang bilang ng like at dislike",
+          "hideYouTubeLogo": "Itago ang logo ng YouTube",
+          "sleepTimer": {
+            "title": "Sleep timer",
+            "subtitle": "I-pause ang pag-play pagkatapos ng ilang sandali. Gumagana sa Samsung at Android TV.",
+            "off": "Naka-off"
+          },
+          "ttWelcomeMsg": "Ipakita ang mensahe ng pagbati",
+          "guestSignInReminder": "Ipakita ang paalala sa pag-sign in ng bisita",
+          "reloadHomeOnStartup": "I-reload ang Home sa pagsisimula"
+        }
+      },
+      "subtitles": {
+        "title": "Mga setting ng subtitle",
+        "options": {
+          "showLocalSubtitle": "Ipakita ang lokal na subtitle",
+          "showHiddenSubtitles": "Ipakita ang mga nakatagong subtitle",
+          "persistCaptionStyle": "Tandaan ang istilo ng caption"
+        }
+      },
+      "videoPlayer": {
+        "title": "Mga setting ng video player",
+        "subtitle": "I-customize ang mga feature ng video player",
+        "options": {
+          "patching": {
+            "title": "I-patch ang UI ng video player",
+            "options": {
+              "enableVPUIPatching": "I-enable ang pag-patch ng UI ng video player",
+              "previousNextBtns": "I-enable ang mga button na Nakaraan at Susunod",
+              "showSuperThxBtn": "Ipakita ang button na Super Thanks",
+              "showAIAskBtn": "Ipakita ang button na Magtanong",
+              "showSpeedCtrlBtn": "Ipakita ang button ng mga kontrol sa bilis",
+              "showBlockChannelBtn": "Ipakita ang button na I-block ang channel",
+              "addMPBtn": "Ipakita ang button ng mini player",
+              "swapMPWithPIP": "Palitan ang button ng mini player ng button na PiP"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Gustong kalidad ng video",
+            "subtitle": "Piliin ang gustong kalidad ng video o ang susunod na pinakamahusay na ilalapat sa pagsisimula ng pag-play"
+          },
+          "speedSettings": {
+            "title": "Hakbang ng pagbabago sa bilis",
+            "subtitle": "Itakda ang hakbang para sa pagsasaayos ng bilis ng pag-play ng video"
+          },
+          "preferredVideoCodec": {
+            "title": "Gustong video codec",
+            "subtitle": "Piliin ang gustong video codec para sa pag-play"
+          },
+          "preferredAudioCodec": {
+            "title": "Gustong audio codec",
+            "subtitle": "Piliin ang gustong audio codec. Awtomatikong lilipat kung hindi ito iniaalok ng video"
+          },
+          "preferredAudioQuality": {
+            "title": "Kalidad ng audio",
+            "subtitle": "Ang Pinakamataas ay ipe-play lang ang audio track na may pinakamahusay na bitrate at hindi kailanman bababa",
+            "auto": "Awtomatiko",
+            "highest": "Pinakamataas"
+          },
+          "maxVideoResolution": {
+            "title": "Pinakamataas na resolusyon",
+            "subtitle": "Limitahan ang pinakamataas na resolusyong iaalok sa player. Hindi papansinin kung walang mas mababang resolusyon",
+            "auto": "Walang limitasyon"
+          },
+          "formatPriority": {
+            "title": "Codec o resolusyon muna",
+            "subtitle": "Piliin kung ano ang uunahin kapag wala ang gustong video codec sa pinakamataas na resolusyon",
+            "codec": "Codec muna",
+            "resolution": "Resolusyon muna"
+          },
+          "preferHighFrameRate": "Mas gusto ang 60 FPS",
+          "afr": "Awtomatikong frame rate",
+          "afrPauseDuration": {
+            "title": "Tagal ng pag-pause ng awtomatikong frame rate",
+            "subtitle": "Itakda ang tagal (sa segundo) ng pag-pause ng video habang inaayos ang frame rate"
+          },
+          "codecAny": "Alinman",
+          "qualityAuto": "Awtomatiko",
+          "hideRelatedVideosPlayer": "Itago ang mga kaugnay na video"
+        }
+      },
+      "time": {
+        "second": "{{count}} segundo",
+        "seconds": "{{count}} segundo",
+        "minute": "{{count}} minuto",
+        "minutes": "{{count}} minuto"
+      },
+      "uiSettings": {
+        "title": "Mga setting ng user interface",
+        "subtitle": "I-customize ang UI ayon sa gusto mo",
+        "options": {
+          "blockedChannels": {
+            "title": "Mga na-block na channel",
+            "subtitle": "Nakatago ang mga naka-check na channel. Alisin ang check sa channel para i-unblock ito.",
+            "none": "Walang na-block na channel. Gamitin ang \"I-block ang channel\" sa menu ng video para magdagdag."
+          },
+          "blockedKeywords": {
+            "title": "Mga na-block na salita",
+            "subtitle": "Nakatago ang mga video na may naka-check na salita sa pamagat. Alisin ang check sa salita para alisin ito.",
+            "none": "Walang na-block na salita. I-type ang \"ttblock salita!\" sa search box para magdagdag."
+          },
+          "hiddenVideos": {
+            "title": "Mga nakatagong video",
+            "subtitle": "Ang mga video na itinago gamit ang \"Hindi interesado\" ay itinatabi sa lokal na listahan.",
+            "count_one": "{{count}} video ang nakatago",
+            "count_other": "{{count}} video ang nakatago",
+            "clear": "Ipakitang muli ang lahat ng nakatagong video"
+          },
+          "hideWatchedVideos": "Itago ang mga napanood na video",
+          "longPressExtras": "Higit pang opsyon sa matagal na pagpindot",
+          "hideShortsOnHome": "Itago ang Shorts sa Home page lang",
+          "resumeLocally": "Ituloy ang mga video kung saan ako huminto (sa TV na ito)",
+          "speedCycleKey": "Pinapalit-palit ng dilaw na button ang bilis ng pag-play",
+          "seekButtons": {
+            "title": "Mga button na Rewind at Fast-Forward",
+            "subtitle": "Gaano kalayo ang lalaktawan ng mga button na rewind at fast-forward ng remote.",
+            "off": "Default"
+          },
+          "pauseWhenHidden": "I-pause kapag napunta sa background ang app",
+          "hideLiveVideos": "Itago ang mga live stream",
+          "hideShortVideos": "Itago ang mga video na wala pang 4 na minuto",
+          "sidebarRefresh": "Button na Refresh sa sidebar",
+          "autoRemoveWatchLater": "Alisin ang mga natapos na video sa Panoorin Mamaya",
+          "trueBlackBackground": "Tunay na itim na background",
+          "resetSpeedEachVideo": "I-reset ang bilis sa bawat video",
+          "rememberSpeedPerChannel": "Tandaan ang bilis sa bawat channel",
+          "progressBarColor": {
+            "title": "Kulay ng progress bar",
+            "subtitle": "Piliin ang kulay ng progress bar ng video",
+            "colors": {
+              "default": "Default",
+              "red": "Pula",
+              "orange": "Kahel",
+              "yellow": "Dilaw",
+              "green": "Berde",
+              "cyan": "Cyan",
+              "blue": "Asul",
+              "purple": "Lila",
+              "pink": "Rosas",
+              "white": "Puti"
+            }
+          },
+          "screenDimming": {
+            "title": "Pagdilim ng screen",
+            "options": {
+              "enableScreenDimming": "I-enable ang pagdilim ng screen",
+              "dimmingTimeout": {
+                "title": "Timeout ng pagdilim",
+                "subtitle": "Itakda ang timeout ng kawalan ng aktibidad (sa segundo) bago dumilim ang screen"
+              },
+              "dimmingOpacity": {
+                "title": "Opacity ng pagdilim",
+                "subtitle": "Itakda ang antas ng opacity para sa pagdilim ng screen"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "I-disable ang nilalaman ng sidebar",
+            "subtitle": "Piliin ang nilalaman ng sidebar na ide-disable"
+          },
+          "sortSidebarContents": {
+            "title": "Ayusin ang nilalaman ng sidebar",
+            "subtitle": "Muling ayusin ang nilalaman ng sidebar ayon sa gusto mo",
+            "moveUp": {
+              "title": "Ilipat pataas",
+              "subtitle": "Ilipat pataas ang item na ito sa sidebar"
+            },
+            "moveDown": {
+              "title": "Ilipat pababa",
+              "subtitle": "Ilipat pababa ang item na ito sa sidebar"
+            },
+            "addToSidebar": "Magdagdag ng channel sa sidebar",
+            "removeFromSidebar": "Alisin ang channel sa sidebar"
+          },
+          "launchToOnStartup": {
+            "title": "Buksan sa pagsisimula",
+            "subtitle": "Piliin ang default na pahinang bubuksan ng tube sa pagsisimula"
+          },
+          "categories": {
+            "search": "Hanapin",
+            "home": "Home",
+            "sports": "Sports",
+            "news": "Balita",
+            "music": "Musika",
+            "podcasts": "Mga podcast",
+            "moviesAndTv": "Mga pelikula at TV",
+            "live": "Live",
+            "gaming": "Gaming",
+            "subscriptions": "Mga subscription",
+            "library": "Library",
+            "more": "Higit pa",
+            "shorts": "Shorts",
+            "searchResults": "Mga resulta ng paghahanap"
+          },
+          "sortSubscriptionsByAlphabet": "Ayusin ang mga subscription ayon sa alpabeto",
+          "disableChannelsOnSidebar": "I-disable ang mga channel sa sidebar",
+          "clock": {
+            "title": "Orasan",
+            "subtitle": "Magpakita ng orasan sa screen",
+            "options": {
+              "enableClock": "I-enable ang orasan",
+              "isClock12HourFormat": "Gamitin ang 12-oras na format para sa orasan",
+              "clockShowSeconds": "Ipakita ang mga segundo sa orasan",
+              "clockHideWhenVideoPlaying": "Itago ang orasan habang nagpe-play ang video",
+              "clockBurnInShift": "Ilipat-lipat ang orasan para bawasan ang OLED burn-in"
+            }
+          },
+          "disableEnlargingThumbnails": "Huwag palakihin ang mga thumbnail kapag naka-focus",
+          "enableShrinkingThumbnails": "Paliitin ang mga thumbnail"
+        }
+      },
+      "updater": {
+        "title": "Updater ng tube",
+        "menuSubtitle": "Tingnan kung may bagong bersyon ng tube",
+        "versionSubtitle": "Kasalukuyang bersyon: {{version}}",
+        "options": {
+          "checkForUpdates": "Tingnan kung may update",
+          "checkForUpdatesOnStartup": "Tingnan kung may update sa pagsisimula"
+        },
+        "updateAvailable": {
+          "title": "May available na update",
+          "subtitle": "May bagong bersyon ng tube: {{latestVersion}}, kasalukuyan: {{currentVersion}}"
+        },
+        "releaseDate": "Petsa ng release: {{date}}",
+        "updateNow": {
+          "title": "I-update ngayon",
+          "subtitle": "I-download ang bagong bersyon at i-install ito.",
+          "subtitleSize": "I-download ang bagong bersyon ({{size}}) at i-install ito."
+        },
+        "skipVersion": {
+          "title": "Laktawan ang bersyon {{version}}",
+          "subtitle": "Huwag nang magtanong tungkol sa bersyong ito. Aanunsyo pa rin ang mas bago."
+        },
+        "howTo": {
+          "restart": "Isara ang tube at buksan itong muli. Kung bumalik ang screen na ito, gumagamit pa rin ang TV ng naka-save na kopya ng lumang bersyon.",
+          "pin": "Para makuha ito ngayon, alisin ang module sa TizenBrew at idagdag itong muli bilang whoisjayd/TizenTube@v{{version}}. Mag-e-expire ang naka-save na kopya nang kusa sa loob ng 12 oras."
+        },
+        "remindLater": {
+          "title": "Paalalahanan ako mamaya",
+          "subtitle": "Tingnan kung may update mamaya."
+        },
+        "upToDate": {
+          "title": "Updated na ang tube",
+          "subtitle": "Ginagamit mo ang pinakabagong bersyon ({{version}}) ng tube."
+        },
+        "noCompatibleApk": "Walang compatible na update APK para sa device na ito.",
+        "checkFailed": {
+          "title": "Nabigo ang pagsusuri ng update ng tube",
+          "subtitle": "Hindi matingnan kung may update."
+        },
+        "downloading": {
+          "title": "Inihahanda ang update",
+          "subtitle": "Binubuksan ang download at installation manager."
+        },
+        "startFailed": {
+          "title": "Hindi masimulan ang update",
+          "subtitle": "Pakisubukang muli."
+        }
+      },
+      "backup": {
+        "title": "I-back up ang mga setting",
+        "subtitle": "Magpakita ng code na nagbabalik ng iyong mga setting sa anumang TV",
+        "instructions": "I-scan ang QR code, o isulat ang code sa ibaba. Para ibalik, i-type ito sa search box at maghanap. Hindi pinapansin ang mga espasyo. Maaari mo ring i-type ang ttrestore at link sa text file na naglalaman nito.",
+        "instructionsNoQr": "Masyadong malaki ang iyong mga setting para sa isang QR code. Isulat ang code sa ibaba. Para ibalik, i-type ito sa search box at maghanap. Hindi pinapansin ang mga espasyo. Maaari mo ring i-type ang ttrestore at link sa text file na naglalaman nito."
+      }
+    },
+    "ttSettings": {
+      "title": "Mga setting ng tube",
+      "madeByText": "Bersyon {{version}}. Isang fork ng TizenTube ni Reis Can na patuloy na minementena.",
+      "summary": "Buksan ang mga setting ng tube"
+    },
+    "supportTT": {
+      "title": "Suportahan ang tube",
+      "subtitle": "Libre at open source ang tube",
+      "content": {
+        "1": "Libre, open source at walang ad ang tube. Isa itong fork ng TizenTube ni Reis Can (reisxd) na patuloy na minementena.",
+        "2": "1. I-star ang proyekto: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Ibahagi ang tube sa iba, at mag-ulat ng mga problema sa GitHub.",
+        "4": "Kung nais mong suportahan ang pagpapanatili, maaari kang mag-sponsor:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Salamat. Kinikilala ang gawa ng orihinal na may-akda sa screen na Tungkol."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Mga patakaran ng caption",
+    "auto": "Awtomatikong i-on ang mga caption",
+    "languages": "Mga wika ng caption (ayon sa priyoridad)",
+    "languagesSubtitle": "Piliin ang mga wika ayon sa pagkakasunod-sunod na gusto mo",
+    "allowAuto": "Gamitin ang awtomatikong nabuong mga caption",
+    "translate": "Isalin kapag walang tumugma",
+    "offWhenNative": "I-off ang mga caption kapag nasa wika ko ang audio",
+    "skipMusic": "Laktawan ang mga channel ng paksang musika",
+    "skipShorts": "Laktawan ang mga video na wala pang 1 minuto"
+  },
+  "pin": {
+    "enter": "Ilagay ang PIN",
+    "wrong": "Maling PIN",
+    "wait": "Masyadong maraming subok. Maghintay ng {{seconds}} segundo.",
+    "choose": "Pumili ng 4-digit na PIN",
+    "repeat": "Ulitin ang PIN",
+    "mismatch": "Hindi nagtugma ang mga PIN. Walang nagbago.",
+    "saved": "Naitakda ang PIN. Hihingin ito sa bawat pagsisimula ng app.",
+    "removed": "Naalis ang PIN.",
+    "current": "Ilagay ang kasalukuyang PIN",
+    "set": {
+      "title": "Magtakda ng PIN",
+      "subtitle": "Humingi ng 4-digit na PIN sa bawat pagsisimula ng app"
+    },
+    "remove": {
+      "title": "Alisin ang PIN",
+      "subtitle": "Huwag nang humingi ng PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "I-refresh"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Bersyon {{version}}. Buksan ang mga setting ng tube para baguhin ang anuman.",
+    "tunedTitle": "Inayos para sa iyong TV",
+    "tunedSubtitle": "Naka-off ang mga preview ng video para manatiling maayos ang TV na ito. Maaari mo silang i-on sa mga setting ng tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "segment ng sponsor",
+      "intro": "intro",
+      "outro": "outro",
+      "interaction": "paalala sa interaksyon",
+      "selfpromo": "pag-promote sa sarili",
+      "preview": "recap o preview",
+      "filler": "paglihis sa usapan",
+      "music_offtopic": "bahaging hindi musika",
+      "poi_highlight": "highlight"
+    },
+    "toasts": {
+      "skipping": "Nilalaktawan ang {{segment}}",
+      "notSkipping": "Hindi nilalaktawan ang {{segment}} (nalaktawan na ng {{count}} beses)",
+      "skip": "Laktawan ang {{segment}}",
+      "skipToHighlight": "Lumaktaw sa highlight"
+    }
+  },
+  "player": {
+    "blockChannel": "I-block ang channel",
+    "playbackSpeed": {
+      "title": "Bilis ng pag-play",
+      "button": "Mga kontrol sa bilis",
+      "fixStuttering": "Ayusin ang pag-lag (1.0001x)"
+    },
+    "miniPlayer": "Mini player",
+    "pictureInPicture": "Picture in Picture",
+    "previous": "Nakaraan",
+    "next": "Susunod",
+    "withTizenTube": "gamit ang tube",
+    "share": {
+      "title": "Ibahagi",
+      "button": "Ibahagi",
+      "qrCodeScanMessage": "I-scan ang QR code sa ibaba para ibahagi ang video na ito."
+    },
+    "screenOff": "I-off ang screen",
+    "endsAt": "Matatapos {{time}}",
+    "likes": "{{likes}} like, {{dislikes}} dislike",
+    "queue": {
+      "title": "Mga video sa pila",
+      "clear": "I-clear ang pila"
+    },
+    "subtitles": {
+      "otherLanguages": "Iba pang wika"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Hindi interesado",
+    "dontRecommendChannel": "Huwag irekomenda ang channel",
+    "blockChannel": "I-block ang channel",
+    "playNext": "I-play ang susunod",
+    "shareQr": "Ibahagi ang link (QR code)",
+    "hideVideo": "Itago ang video na ito",
+    "removeFromHistory": "Alisin sa history",
+    "subscribe": "Mag-subscribe sa channel",
+    "unsubscribe": "Mag-unsubscribe sa channel",
+    "play": "I-play",
+    "saveToWatchLater": "I-save sa Panoorin Mamaya",
+    "removeFromWatchLater": "Alisin sa Panoorin Mamaya",
+    "saveToPlaylist": "I-save sa playlist",
+    "addToQueue": "Idagdag sa pila",
+    "goToChannel": "Pumunta sa channel",
+    "videoOptions": "Mga opsyon ng video"
+  },
+  "toasts": {
+    "staleBuild": "Inilabas na ang tube {{latest}}, pero {{current}} pa rin ang tumatakbo sa TV na ito. Maaaring abutin ng hanggang 12 oras ang cache ng module. I-restart ang TizenBrew, o idagdag ang module bilang whoisjayd/TizenTube@v{{latest}} para mag-update ngayon.",
+    "languageRecached": "Na-update ang mga salin sa {{name}} ({{count}} string).",
+    "languageRecacheFailed": "Hindi ma-download ang {{name}}. Tingnan ang iyong koneksyon. Ginagamit pa rin ang naka-save na kopya.",
+    "languageEnglish": "Built-in ang Ingles, kaya walang ida-download.",
+    "videoAddedToQueue": "Naidagdag ang video sa pila.",
+    "videoHidden": "Naitago ang video. Mawawala ito pagkatapos mag-refresh ng pahina.",
+    "channelNotRecommended": "Hindi na irerekomenda ang channel.",
+    "hiddenVideosCleared": "Na-clear ang mga nakatagong video. Lalabas silang muli pagkatapos mag-refresh ng pahina.",
+    "channelBlocked": "Na-block ang {{name}}. Mawawala ang mga video nito pagkatapos mag-refresh ng pahina.",
+    "removedFromHistory": "Naalis sa history.",
+    "removeFromHistoryFailed": "Hindi maalis sa history.",
+    "subscribed": "Naka-subscribe na sa {{name}}.",
+    "unsubscribed": "Hindi na naka-subscribe sa {{name}}.",
+    "subscriptionFailed": "Hindi mabago ang subscription. Naka-sign in ka ba?",
+    "speedChanged": "Bilis ng pag-play {{speed}}x",
+    "playNextAdded": "Ang video na ito ang susunod na ipe-play.",
+    "keywordBlocked": "Itatago ang mga video na may \"{{word}}\" sa pamagat pagkatapos mag-refresh ng pahina.",
+    "keywordUnblocked": "Hindi na naka-block ang \"{{word}}\".",
+    "videoQueueCleared": "Na-clear ang pila ng video.",
+    "removedFromWatchLater": "Naalis sa Panoorin Mamaya.",
+    "sleepTimerDone": "Tapos na ang sleep timer. Naka-pause ang pag-play.",
+    "feedbackSent": "Naipadala ang feedback.",
+    "sidebarContentsUpdated": {
+      "title": "Na-update ang nilalaman ng sidebar",
+      "subtitle": "Na-update ang nilalaman ng sidebar."
+    },
+    "settingsRestored": {
+      "title": "Naibalik ang mga setting",
+      "subtitle": "{{count}} setting ang inilapat. I-restart para magamit ang mga ito saanman."
+    },
+    "settingsRestoreFailed": {
+      "title": "Nabigo ang pagbabalik",
+      "subtitle": "Hindi mabasa ang backup code o link na iyon."
+    }
+  }
+}

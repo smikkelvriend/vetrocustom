@@ -11,17 +11,16 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "adbhost": "^0.0.2",
-    "chrome-remote-interface": "^0.25.7",
-    "express": "^4.22.2",
-    "node-fetch": "^2.7.0",
-    "node-forge": "^1.4.0"
+    "adbhost": "0.0.2",
+    "chrome-remote-interface": "0.25.7",
+    "express": "4.22.2",
+    "node-forge": "1.4.5"
   },
   "devDependencies": {
-    "@babel/cli": "^8.0.4",
-    "@babel/core": "^8.0.1",
-    "@babel/preset-env": "^8.0.2",
-    "@vercel/ncc": "^0.44.1",
-    "fast-xml-parser": "^5.11.1"
+    "@babel/cli": "8.1.8",
+    "@babel/core": "8.1.8",
+    "@babel/preset-env": "8.1.5",
+    "@vercel/ncc": "0.45.1",
+    "fast-xml-parser": "5.12.1"
   }
 }

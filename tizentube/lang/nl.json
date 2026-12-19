@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Terug"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Videokwaliteit",
+        "subtitle": "Resolutie, codecs en framerate"
+      },
+      "playback": {
+        "title": "Afspelen en speler",
+        "subtitle": "Snelheid, spoelen, hervatten en het spelerscherm"
+      },
+      "captions": {
+        "title": "Ondertiteling",
+        "subtitle": "Welke ondertitels worden getoond en hoe ze eruitzien"
+      },
+      "feed": {
+        "title": "Start, feeds en zijbalk",
+        "subtitle": "Wat er verschijnt, wat verborgen is en waar de app start"
+      },
+      "appearance": {
+        "title": "Weergave",
+        "subtitle": "Kleuren, klok, thumbnails en schermbescherming"
+      },
+      "security": {
+        "title": "Privacy en toegang",
+        "subtitle": "Pincode, wie er kijkt en herinneringen om in te loggen"
+      },
+      "device": {
+        "title": "Deze tv",
+        "subtitle": "Slaaptimer, back-up van instellingen en welkomstbericht"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Over tube",
+        "subtitle": "Versie {{version}}",
+        "fork": "tube is een onderhouden fork van TizenTube van Reis Can (reisxd), https://github.com/reisxd/TizenTube. Bedankt voor het oorspronkelijke werk.",
+        "license": "Vrije software onder de GNU General Public License v3.0. De oorspronkelijke auteursrechtvermeldingen blijven behouden, zie LICENSE en NOTICE.",
+        "source": "Broncode en problemen: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Steun het onderhoud: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Links en steun",
+        "qrCodeScanMessage": "Je kunt de pagina van {{name}} bezoeken door de onderstaande QR-code te scannen.",
+        "announcements": "Aankondigingen",
+        "group": "Groep",
+        "website": "Website",
+        "githubSponsors": "Steunen op GitHub",
+        "issues": "Een probleem melden",
+        "original": "Oorspronkelijke TizenTube van Reis Can"
+      },
+      "language": {
+        "title": "Taal",
+        "subtitle": "Taal voor de menu's en berichten van tube. YouTube volgt je YouTube-account.",
+        "auto": "Automatisch",
+        "current": "Nu: {{name}}",
+        "recache": {
+          "title": "Vertalingen vernieuwen",
+          "subtitle": "Download deze taal opnieuw en vervang de opgeslagen kopie.",
+          "lastUpdated": "Opgeslagen op {{date}}",
+          "never": "Nog niet opgeslagen op dit apparaat"
+        }
+      },
+      "adBlock": "Advertentieblokkering",
+      "sponsorblock": {
+        "title": "SponsorBlock-instellingen",
+        "options": {
+          "enableSB": "SponsorBlock inschakelen",
+          "manualSkip": "SponsorBlock-segmenten handmatig overslaan",
+          "segments": "Segmenten",
+          "categories": {
+            "sponsor": "Gesponsorde segmenten overslaan",
+            "intro": "Intro's overslaan",
+            "outro": "Outro's overslaan",
+            "interaction": "Interactieherinneringen overslaan",
+            "selfpromo": "Zelfpromotie overslaan",
+            "preview": "Previews en terugblikken overslaan",
+            "filler": "Uitweidingen en grappen overslaan",
+            "music_offtopic": "Muziek die niet bij het onderwerp past overslaan",
+            "highlights": "Hoogtepunten inschakelen"
+          },
+          "showSBToasts": "SponsorBlock-meldingen tonen",
+          "minSegmentLength": {
+            "title": "Korte segmenten negeren",
+            "subtitle": "Segmenten korter dan dit niet overslaan",
+            "off": "Uit (alles overslaan)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow-instellingen",
+        "options": {
+          "enableDA": "DeArrow inschakelen",
+          "enableDAThumbnails": "DeArrow-thumbnails inschakelen"
+        }
+      },
+      "misc": {
+        "title": "Overige instellingen",
+        "options": {
+          "endScreenCards": "Eindschermkaarten verbergen",
+          "youThereRenderer": "De vraag 'Kijk je nog?' inschakelen",
+          "paidPromoOverlay": "De melding 'Bevat betaalde promotie' inschakelen",
+          "whosWatching": {
+            "title": "Menu 'Wie kijkt er?'",
+            "options": {
+              "enableWW": "Menu 'Wie kijkt er?' inschakelen",
+              "permaEnableWW": "Menu 'Wie kijkt er?' permanent inschakelen",
+              "enableWWOnExit": "Menu 'Wie kijkt er?' inschakelen bij het afsluiten van de app"
+            }
+          },
+          "fixUI": "Interface repareren",
+          "hqThumbnails": "Thumbnails van hoge kwaliteit inschakelen",
+          "longPress": "Acties bij lang indrukken inschakelen",
+          "shorts": "Shorts inschakelen",
+          "videoPreviews": "Videovoorbeelden inschakelen",
+          "showVideoEndTime": "Tonen hoe laat de video eindigt",
+          "showDislikes": "Aantal likes en dislikes tonen",
+          "hideYouTubeLogo": "Het YouTube-logo verbergen",
+          "sleepTimer": {
+            "title": "Slaaptimer",
+            "subtitle": "Pauzeert het afspelen na een tijd. Werkt op Samsung en Android TV.",
+            "off": "Uit"
+          },
+          "ttWelcomeMsg": "Welkomstbericht tonen",
+          "guestSignInReminder": "Herinnering om in te loggen voor gasten tonen",
+          "reloadHomeOnStartup": "Startpagina opnieuw laden bij het opstarten"
+        }
+      },
+      "subtitles": {
+        "title": "Ondertitelinstellingen",
+        "options": {
+          "showLocalSubtitle": "Lokale ondertitels tonen",
+          "showHiddenSubtitles": "Verborgen ondertitels tonen",
+          "persistCaptionStyle": "Ondertitelstijl onthouden"
+        }
+      },
+      "videoPlayer": {
+        "title": "Instellingen voor de videospeler",
+        "subtitle": "Functies van de videospeler aanpassen",
+        "options": {
+          "patching": {
+            "title": "Interface van de speler aanpassen",
+            "options": {
+              "enableVPUIPatching": "Aanpassing van de spelerinterface inschakelen",
+              "previousNextBtns": "Knoppen Vorige en Volgende inschakelen",
+              "showSuperThxBtn": "Super Thanks-knop tonen",
+              "showAIAskBtn": "Knop Vragen tonen",
+              "showSpeedCtrlBtn": "Knop voor snelheidsregeling tonen",
+              "showBlockChannelBtn": "Knop Kanaal blokkeren tonen",
+              "addMPBtn": "Minispeler-knop tonen",
+              "swapMPWithPIP": "Minispeler-knop vervangen door de Beeld-in-beeld-knop"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Gewenste videokwaliteit",
+            "subtitle": "Kies de gewenste of eerstvolgende beste videokwaliteit die bij het starten van het afspelen wordt gebruikt"
+          },
+          "speedSettings": {
+            "title": "Stappen voor snelheid",
+            "subtitle": "Stel de stappen in voor het aanpassen van de afspeelsnelheid"
+          },
+          "preferredVideoCodec": {
+            "title": "Gewenste videocodec",
+            "subtitle": "Kies de gewenste videocodec voor het afspelen"
+          },
+          "preferredAudioCodec": {
+            "title": "Gewenste audiocodec",
+            "subtitle": "Kies de gewenste audiocodec. Er wordt automatisch een andere gebruikt als een video die niet biedt"
+          },
+          "preferredAudioQuality": {
+            "title": "Audiokwaliteit",
+            "subtitle": "Met 'Hoogste' wordt altijd het audiospoor met de beste bitrate afgespeeld en nooit lager geschakeld",
+            "auto": "Automatisch",
+            "highest": "Hoogste"
+          },
+          "maxVideoResolution": {
+            "title": "Maximale resolutie",
+            "subtitle": "Beperk de hoogste resolutie die aan de speler wordt aangeboden. Genegeerd als er geen lagere resolutie bestaat",
+            "auto": "Geen limiet"
+          },
+          "formatPriority": {
+            "title": "Eerst codec of resolutie",
+            "subtitle": "Kies wat voorrang krijgt als de gewenste videocodec bij de hoogste resolutie ontbreekt",
+            "codec": "Eerst codec",
+            "resolution": "Eerst resolutie"
+          },
+          "preferHighFrameRate": "60 beelden per seconde voorkeur geven",
+          "afr": "Automatische framerate",
+          "afrPauseDuration": {
+            "title": "Pauzeduur voor automatische framerate",
+            "subtitle": "Stel de duur (in seconden) in dat het afspelen pauzeert bij het aanpassen van de framerate"
+          },
+          "codecAny": "Elke",
+          "qualityAuto": "Automatisch",
+          "hideRelatedVideosPlayer": "Gerelateerde video's verbergen"
+        }
+      },
+      "time": {
+        "second": "{{count}} seconde",
+        "seconds": "{{count}} seconden",
+        "minute": "{{count}} minuut",
+        "minutes": "{{count}} minuten"
+      },
+      "uiSettings": {
+        "title": "Interface-instellingen",
+        "subtitle": "Pas de interface aan naar je wensen",
+        "options": {
+          "blockedChannels": {
+            "title": "Geblokkeerde kanalen",
+            "subtitle": "Aangevinkte kanalen zijn verborgen. Vink een kanaal uit om het te deblokkeren.",
+            "none": "Er zijn geen kanalen geblokkeerd. Gebruik 'Kanaal blokkeren' in het menu van een video om er een toe te voegen."
+          },
+          "blockedKeywords": {
+            "title": "Geblokkeerde woorden",
+            "subtitle": "Video's met een aangevinkt woord in de titel zijn verborgen. Vink een woord uit om het te verwijderen.",
+            "none": "Er zijn geen woorden geblokkeerd. Typ 'ttblock woord!' in het zoekvak om er een toe te voegen."
+          },
+          "hiddenVideos": {
+            "title": "Verborgen video's",
+            "subtitle": "Video's die met 'Niet geïnteresseerd' zijn verborgen, staan in een lokale lijst.",
+            "count_one": "{{count}} video verborgen",
+            "count_other": "{{count}} video's verborgen",
+            "clear": "Alle verborgen video's weer tonen"
+          },
+          "hideWatchedVideos": "Bekeken video's verbergen",
+          "longPressExtras": "Meer opties bij lang indrukken",
+          "hideShortsOnHome": "Shorts alleen op de startpagina verbergen",
+          "resumeLocally": "Video's hervatten waar ik gebleven was (op deze tv)",
+          "speedCycleKey": "Gele knop wisselt de afspeelsnelheid",
+          "seekButtons": {
+            "title": "Knoppen voor terug- en vooruitspoelen",
+            "subtitle": "Hoe ver de knoppen voor terug- en vooruitspoelen op de afstandsbediening springen.",
+            "off": "Standaard"
+          },
+          "pauseWhenHidden": "Pauzeren wanneer de app naar de achtergrond gaat",
+          "hideLiveVideos": "Livestreams verbergen",
+          "hideShortVideos": "Video's korter dan 4 minuten verbergen",
+          "sidebarRefresh": "Vernieuwknop in de zijbalk",
+          "autoRemoveWatchLater": "Bekeken video's uit Later bekijken verwijderen",
+          "trueBlackBackground": "Zuiver zwarte achtergrond",
+          "resetSpeedEachVideo": "Snelheid voor elke video terugzetten",
+          "rememberSpeedPerChannel": "Snelheid per kanaal onthouden",
+          "progressBarColor": {
+            "title": "Kleur van de voortgangsbalk",
+            "subtitle": "Kies de kleur van de voortgangsbalk van de video",
+            "colors": {
+              "default": "Standaard",
+              "red": "Rood",
+              "orange": "Oranje",
+              "yellow": "Geel",
+              "green": "Groen",
+              "cyan": "Cyaan",
+              "blue": "Blauw",
+              "purple": "Paars",
+              "pink": "Roze",
+              "white": "Wit"
+            }
+          },
+          "screenDimming": {
+            "title": "Scherm dimmen",
+            "options": {
+              "enableScreenDimming": "Scherm dimmen inschakelen",
+              "dimmingTimeout": {
+                "title": "Wachttijd voor dimmen",
+                "subtitle": "Stel in na hoeveel seconden inactiviteit het scherm dimt"
+              },
+              "dimmingOpacity": {
+                "title": "Dimsterkte",
+                "subtitle": "Stel de dekking voor het dimmen van het scherm in"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Inhoud van de zijbalk uitschakelen",
+            "subtitle": "Kies welke inhoud van de zijbalk wordt uitgeschakeld"
+          },
+          "sortSidebarContents": {
+            "title": "Inhoud van de zijbalk sorteren",
+            "subtitle": "Zet de inhoud van de zijbalk in de volgorde die je wilt",
+            "moveUp": {
+              "title": "Omhoog",
+              "subtitle": "Dit item omhoog verplaatsen in de zijbalk"
+            },
+            "moveDown": {
+              "title": "Omlaag",
+              "subtitle": "Dit item omlaag verplaatsen in de zijbalk"
+            },
+            "addToSidebar": "Kanaal aan zijbalk toevoegen",
+            "removeFromSidebar": "Kanaal uit zijbalk verwijderen"
+          },
+          "launchToOnStartup": {
+            "title": "Startpagina bij het opstarten",
+            "subtitle": "Kies de pagina die tube standaard opent bij het opstarten"
+          },
+          "categories": {
+            "search": "Zoeken",
+            "home": "Start",
+            "sports": "Sport",
+            "news": "Nieuws",
+            "music": "Muziek",
+            "podcasts": "Podcasts",
+            "moviesAndTv": "Films en tv",
+            "live": "Live",
+            "gaming": "Games",
+            "subscriptions": "Abonnementen",
+            "library": "Bibliotheek",
+            "more": "Meer",
+            "shorts": "Shorts",
+            "searchResults": "Zoekresultaten"
+          },
+          "sortSubscriptionsByAlphabet": "Abonnementen alfabetisch sorteren",
+          "disableChannelsOnSidebar": "Kanalen in de zijbalk uitschakelen",
+          "clock": {
+            "title": "Klok",
+            "subtitle": "Een klok op het scherm tonen",
+            "options": {
+              "enableClock": "Klok inschakelen",
+              "isClock12HourFormat": "12-uursnotatie voor de klok gebruiken",
+              "clockShowSeconds": "Seconden op de klok tonen",
+              "clockHideWhenVideoPlaying": "Klok verbergen tijdens het afspelen van een video",
+              "clockBurnInShift": "Klok verschuiven om OLED-inbranding te verminderen"
+            }
+          },
+          "disableEnlargingThumbnails": "Thumbnails niet vergroten bij focus",
+          "enableShrinkingThumbnails": "Thumbnails verkleinen"
+        }
+      },
+      "updater": {
+        "title": "tube-updater",
+        "menuSubtitle": "Controleren op nieuwe versies van tube",
+        "versionSubtitle": "Huidige versie: {{version}}",
+        "options": {
+          "checkForUpdates": "Controleren op updates",
+          "checkForUpdatesOnStartup": "Bij het opstarten controleren op updates"
+        },
+        "updateAvailable": {
+          "title": "Update beschikbaar",
+          "subtitle": "Er is een nieuwe versie van tube beschikbaar: {{latestVersion}}, huidig: {{currentVersion}}"
+        },
+        "releaseDate": "Releasedatum: {{date}}",
+        "updateNow": {
+          "title": "Nu bijwerken",
+          "subtitle": "De nieuwe versie downloaden en installeren.",
+          "subtitleSize": "De nieuwe versie ({{size}}) downloaden en installeren."
+        },
+        "skipVersion": {
+          "title": "Versie {{version}} overslaan",
+          "subtitle": "Niet meer vragen over deze versie. Een nieuwere versie wordt nog wel aangekondigd."
+        },
+        "howTo": {
+          "restart": "Sluit tube af en open het opnieuw. Als dit scherm terugkomt, gebruikt de tv nog een opgeslagen kopie van de oude versie.",
+          "pin": "Om hem nu te krijgen, verwijder je de module in TizenBrew en voeg je hem opnieuw toe als whoisjayd/TizenTube@v{{version}}. Een opgeslagen kopie verloopt vanzelf binnen 12 uur."
+        },
+        "remindLater": {
+          "title": "Herinner me later",
+          "subtitle": "Later controleren op updates."
+        },
+        "upToDate": {
+          "title": "tube is up-to-date",
+          "subtitle": "Je gebruikt de nieuwste versie ({{version}}) van tube."
+        },
+        "noCompatibleApk": "Er is geen compatibele update-APK beschikbaar voor dit apparaat.",
+        "checkFailed": {
+          "title": "Controle op tube-updates mislukt",
+          "subtitle": "Kon niet controleren op updates."
+        },
+        "downloading": {
+          "title": "Update voorbereiden",
+          "subtitle": "De download- en installatiebeheerder wordt geopend."
+        },
+        "startFailed": {
+          "title": "Kon de update niet starten",
+          "subtitle": "Probeer het opnieuw."
+        }
+      },
+      "backup": {
+        "title": "Back-up van instellingen",
+        "subtitle": "Toont een code waarmee je je instellingen op elke tv herstelt",
+        "instructions": "Scan de QR-code of schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen.",
+        "instructionsNoQr": "Je instellingen zijn te groot voor één QR-code. Schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen."
+      }
+    },
+    "ttSettings": {
+      "title": "tube-instellingen",
+      "madeByText": "Versie {{version}}. Een onderhouden fork van TizenTube van Reis Can.",
+      "summary": "tube-instellingen openen"
+    },
+    "supportTT": {
+      "title": "tube steunen",
+      "subtitle": "tube is gratis en open source",
+      "content": {
+        "1": "tube is gratis, open source en zonder advertenties. Het is een onderhouden fork van TizenTube van Reis Can (reisxd).",
+        "2": "1. Geef het project een ster: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Vertel anderen over tube en meld problemen op GitHub.",
+        "4": "Wil je het onderhoud steunen, dan kun je het sponsoren:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Bedankt. Het werk van de oorspronkelijke auteur wordt vermeld in het scherm Over."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Ondertitelregels",
+    "auto": "Ondertitels automatisch inschakelen",
+    "languages": "Ondertiteltalen (in volgorde van voorkeur)",
+    "languagesSubtitle": "Kies talen in de volgorde waarin je ze het liefst hebt",
+    "allowAuto": "Automatisch gegenereerde ondertitels gebruiken",
+    "translate": "Vertalen als niets overeenkomt",
+    "offWhenNative": "Ondertitels uitschakelen als de audio in mijn taal is",
+    "skipMusic": "Kanalen met muziekonderwerp overslaan",
+    "skipShorts": "Video's korter dan 1 minuut overslaan"
+  },
+  "pin": {
+    "enter": "Voer de pincode in",
+    "wrong": "Onjuiste pincode",
+    "wait": "Te veel pogingen. Wacht {{seconds}} seconden.",
+    "choose": "Kies een pincode van 4 cijfers",
+    "repeat": "Herhaal de pincode",
+    "mismatch": "De pincodes kwamen niet overeen. Er is niets gewijzigd.",
+    "saved": "Pincode ingesteld. Hij wordt bij elke start van de app gevraagd.",
+    "removed": "Pincode verwijderd.",
+    "current": "Voer de huidige pincode in",
+    "set": {
+      "title": "Pincode instellen",
+      "subtitle": "Bij elke start van de app om een pincode van 4 cijfers vragen"
+    },
+    "remove": {
+      "title": "Pincode verwijderen",
+      "subtitle": "Niet meer om een pincode vragen"
+    }
+  },
+  "sidebar": {
+    "refresh": "Vernieuwen"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versie {{version}}. Open de tube-instellingen om alles aan te passen.",
+    "tunedTitle": "Afgestemd op je tv",
+    "tunedSubtitle": "Videovoorbeelden staan uit om deze tv soepel te houden. Je kunt ze aanzetten in de tube-instellingen."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "gesponsord segment",
+      "intro": "intro",
+      "outro": "outro",
+      "interaction": "interactieherinnering",
+      "selfpromo": "zelfpromotie",
+      "preview": "terugblik of preview",
+      "filler": "uitweiding",
+      "music_offtopic": "deel zonder muziek",
+      "poi_highlight": "hoogtepunt"
+    },
+    "toasts": {
+      "skipping": "Overslaan: {{segment}}",
+      "notSkipping": "{{segment}} niet overgeslagen (is al {{count}} keer overgeslagen)",
+      "skip": "Overslaan: {{segment}}",
+      "skipToHighlight": "Naar het hoogtepunt"
+    }
+  },
+  "player": {
+    "blockChannel": "Kanaal blokkeren",
+    "playbackSpeed": {
+      "title": "Afspeelsnelheid",
+      "button": "Snelheidsregeling",
+      "fixStuttering": "Haperingen verhelpen (1,0001x)"
+    },
+    "miniPlayer": "Mini-speler",
+    "pictureInPicture": "Beeld-in-beeld",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "withTizenTube": "met tube",
+    "share": {
+      "title": "Delen",
+      "button": "Delen",
+      "qrCodeScanMessage": "Scan de onderstaande QR-code om deze video te delen."
+    },
+    "screenOff": "Scherm uitschakelen",
+    "endsAt": "Eindigt om {{time}}",
+    "likes": "{{likes}} likes, {{dislikes}} dislikes",
+    "queue": {
+      "title": "Video's in de wachtrij",
+      "clear": "Wachtrij wissen"
+    },
+    "subtitles": {
+      "otherLanguages": "Andere talen"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Niet geïnteresseerd",
+    "dontRecommendChannel": "Kanaal niet aanbevelen",
+    "blockChannel": "Kanaal blokkeren",
+    "playNext": "Hierna afspelen",
+    "shareQr": "Link delen (QR-code)",
+    "hideVideo": "Deze video verbergen",
+    "removeFromHistory": "Uit geschiedenis verwijderen",
+    "subscribe": "Abonneren op kanaal",
+    "unsubscribe": "Abonnement op kanaal opzeggen",
+    "play": "Afspelen",
+    "saveToWatchLater": "Opslaan in Later bekijken",
+    "removeFromWatchLater": "Verwijderen uit Later bekijken",
+    "saveToPlaylist": "Opslaan in afspeellijst",
+    "addToQueue": "Aan wachtrij toevoegen",
+    "goToChannel": "Naar kanaal",
+    "videoOptions": "Video-opties"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} is uit, maar deze tv draait nog {{current}}. De modulecache kan tot 12 uur blijven staan. Start TizenBrew opnieuw op of voeg de module toe als whoisjayd/TizenTube@v{{latest}} om nu bij te werken.",
+    "languageRecached": "Vertalingen voor {{name}} bijgewerkt ({{count}} teksten).",
+    "languageRecacheFailed": "Kon {{name}} niet downloaden. Controleer je verbinding. De opgeslagen kopie blijft in gebruik.",
+    "languageEnglish": "Engels is ingebouwd, dus er valt niets te downloaden.",
+    "videoAddedToQueue": "Video aan wachtrij toegevoegd.",
+    "videoHidden": "Video verborgen. Hij verdwijnt nadat de pagina is vernieuwd.",
+    "channelNotRecommended": "Het kanaal wordt niet meer aanbevolen.",
+    "hiddenVideosCleared": "Verborgen video's gewist. Ze verschijnen weer nadat de pagina is vernieuwd.",
+    "channelBlocked": "{{name}} geblokkeerd. De video's verdwijnen nadat de pagina is vernieuwd.",
+    "removedFromHistory": "Uit geschiedenis verwijderd.",
+    "removeFromHistoryFailed": "Kon niet uit de geschiedenis worden verwijderd.",
+    "subscribed": "Geabonneerd op {{name}}.",
+    "unsubscribed": "Abonnement op {{name}} opgezegd.",
+    "subscriptionFailed": "Kon het abonnement niet wijzigen. Ben je ingelogd?",
+    "speedChanged": "Afspeelsnelheid {{speed}}x",
+    "playNextAdded": "Deze video wordt hierna afgespeeld.",
+    "keywordBlocked": "Video's met '{{word}}' in de titel worden verborgen nadat de pagina is vernieuwd.",
+    "keywordUnblocked": "'{{word}}' is niet meer geblokkeerd.",
+    "videoQueueCleared": "Videowachtrij gewist.",
+    "removedFromWatchLater": "Uit Later bekijken verwijderd.",
+    "sleepTimerDone": "Slaaptimer afgelopen. Het afspelen is gepauzeerd.",
+    "feedbackSent": "Feedback verzonden.",
+    "sidebarContentsUpdated": {
+      "title": "Zijbalk bijgewerkt",
+      "subtitle": "De inhoud van de zijbalk is bijgewerkt."
+    },
+    "settingsRestored": {
+      "title": "Instellingen hersteld",
+      "subtitle": "{{count}} instellingen toegepast. Start opnieuw op om ze overal te gebruiken."
+    },
+    "settingsRestoreFailed": {
+      "title": "Herstellen mislukt",
+      "subtitle": "Die back-upcode of link kon niet worden gelezen."
+    }
+  }
+}

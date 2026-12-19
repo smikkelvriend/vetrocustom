@@ -1,0 +1,194 @@
+{
+  "version": "2.3.0",
+  "enHash": "c4c7df14",
+  "languages": [
+    {
+      "code": "ar",
+      "strings": 352
+    },
+    {
+      "code": "az",
+      "strings": 352
+    },
+    {
+      "code": "bg",
+      "strings": 352
+    },
+    {
+      "code": "bn",
+      "strings": 352
+    },
+    {
+      "code": "ca",
+      "strings": 352
+    },
+    {
+      "code": "cs",
+      "strings": 352
+    },
+    {
+      "code": "da",
+      "strings": 352
+    },
+    {
+      "code": "de",
+      "strings": 352
+    },
+    {
+      "code": "el",
+      "strings": 352
+    },
+    {
+      "code": "es",
+      "strings": 352
+    },
+    {
+      "code": "et",
+      "strings": 352
+    },
+    {
+      "code": "eu",
+      "strings": 352
+    },
+    {
+      "code": "fa",
+      "strings": 352
+    },
+    {
+      "code": "fi",
+      "strings": 352
+    },
+    {
+      "code": "fr",
+      "strings": 352
+    },
+    {
+      "code": "ga",
+      "strings": 352
+    },
+    {
+      "code": "gl",
+      "strings": 352
+    },
+    {
+      "code": "he",
+      "strings": 352
+    },
+    {
+      "code": "hi",
+      "strings": 352
+    },
+    {
+      "code": "hu",
+      "strings": 352
+    },
+    {
+      "code": "id",
+      "strings": 352
+    },
+    {
+      "code": "it",
+      "strings": 352
+    },
+    {
+      "code": "ja",
+      "strings": 352
+    },
+    {
+      "code": "ko",
+      "strings": 352
+    },
+    {
+      "code": "lt",
+      "strings": 352
+    },
+    {
+      "code": "lv",
+      "strings": 352
+    },
+    {
+      "code": "ms",
+      "strings": 352
+    },
+    {
+      "code": "nb",
+      "strings": 352
+    },
+    {
+      "code": "nl",
+      "strings": 352
+    },
+    {
+      "code": "pl",
+      "strings": 352
+    },
+    {
+      "code": "pb",
+      "strings": 352
+    },
+    {
+      "code": "pt",
+      "strings": 352
+    },
+    {
+      "code": "ro",
+      "strings": 352
+    },
+    {
+      "code": "ru",
+      "strings": 352
+    },
+    {
+      "code": "sk",
+      "strings": 352
+    },
+    {
+      "code": "sl",
+      "strings": 352
+    },
+    {
+      "code": "sq",
+      "strings": 352
+    },
+    {
+      "code": "sv",
+      "strings": 352
+    },
+    {
+      "code": "sw",
+      "strings": 352
+    },
+    {
+      "code": "th",
+      "strings": 352
+    },
+    {
+      "code": "tl",
+      "strings": 352
+    },
+    {
+      "code": "tr",
+      "strings": 352
+    },
+    {
+      "code": "uk",
+      "strings": 352
+    },
+    {
+      "code": "ur",
+      "strings": 352
+    },
+    {
+      "code": "vi",
+      "strings": 352
+    },
+    {
+      "code": "zh",
+      "strings": 352
+    },
+    {
+      "code": "zt",
+      "strings": 352
+    }
+  ]
+}

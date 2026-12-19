@@ -1,5 +1,5 @@
 const { writeFileSync, readFileSync, existsSync, statSync, mkdirSync, readdirSync } = require('fs');
-const { pki, md, asn1 } = require('node-forge');
+const { pki, md, asn1 } = require('./forge');
 const { createHash } = require('crypto');
 const { join } = require('path');
 const ogPath = '/usr/apps/com.samsung.tv.cobalt/content/app/cobalt/content';

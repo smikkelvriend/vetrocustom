@@ -1,8 +1,12 @@
 packets/
 node_modules/
 *.wgt
-dist/
+*.apk
 .sign
+.claude/worktrees/
+# vetrocustom build output (tizentube/build.sh)
+dist/
 out/
+standalone/service/dist/
 standalone/service/transpiled/
-config.xml.bak
+standalone/config.xml.bak

@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "ফিরে যান"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "ভিডিওর মান",
+        "subtitle": "রেজোলিউশন, কোডেক ও ফ্রেম রেট"
+      },
+      "playback": {
+        "title": "প্লেব্যাক ও প্লেয়ার",
+        "subtitle": "গতি, এগোনো-পিছোনো, পুনরায় শুরু ও প্লেয়ার স্ক্রিন"
+      },
+      "captions": {
+        "title": "ক্যাপশন",
+        "subtitle": "কোন ক্যাপশন দেখানো হবে এবং সেগুলো কেমন দেখাবে"
+      },
+      "feed": {
+        "title": "হোম, ফিড ও সাইডবার",
+        "subtitle": "কী দেখা যাবে, কী লুকানো থাকবে এবং অ্যাপ কোথা থেকে শুরু হবে"
+      },
+      "appearance": {
+        "title": "চেহারা",
+        "subtitle": "রং, ঘড়ি, থাম্বনেইল ও স্ক্রিনের যত্ন"
+      },
+      "security": {
+        "title": "গোপনীয়তা ও অ্যাক্সেস",
+        "subtitle": "পিন লক, কে দেখছে এবং সাইন-ইন রিমাইন্ডার"
+      },
+      "device": {
+        "title": "এই টিভি",
+        "subtitle": "স্লিপ টাইমার, সেটিংসের ব্যাকআপ ও স্বাগত বার্তা"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "tube সম্পর্কে",
+        "subtitle": "সংস্করণ {{version}}",
+        "fork": "tube হলো Reis Can (reisxd)-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক, https://github.com/reisxd/TizenTube। মূল কাজের জন্য ধন্যবাদ।",
+        "license": "GNU General Public License v3.0-এর অধীনে মুক্ত সফটওয়্যার। মূল কপিরাইট নোটিস অক্ষুণ্ণ রাখা হয়েছে, LICENSE ও NOTICE দেখুন।",
+        "source": "সোর্স কোড ও সমস্যা: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "রক্ষণাবেক্ষণে স্পনসর করুন: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "লিংক ও স্পনসর",
+        "qrCodeScanMessage": "নিচের QR কোড স্ক্যান করে আপনি {{name}} পেজে যেতে পারেন।",
+        "announcements": "ঘোষণা",
+        "group": "গ্রুপ",
+        "website": "ওয়েবসাইট",
+        "githubSponsors": "GitHub-এ স্পনসর করুন",
+        "issues": "সমস্যা জানান",
+        "original": "Reis Can-এর মূল TizenTube"
+      },
+      "language": {
+        "title": "ভাষা",
+        "subtitle": "tube-এর নিজস্ব মেনু ও বার্তার ভাষা। YouTube আপনার YouTube অ্যাকাউন্ট অনুসরণ করে।",
+        "auto": "স্বয়ংক্রিয়",
+        "current": "এখন: {{name}}",
+        "recache": {
+          "title": "অনুবাদ আবার ক্যাশ করুন",
+          "subtitle": "এই ভাষা আবার ডাউনলোড করে সংরক্ষিত কপি প্রতিস্থাপন করুন।",
+          "lastUpdated": "সংরক্ষিত {{date}}",
+          "never": "এই ডিভাইসে এখনও সংরক্ষিত নেই"
+        }
+      },
+      "adBlock": "বিজ্ঞাপন ব্লক",
+      "sponsorblock": {
+        "title": "SponsorBlock সেটিংস",
+        "options": {
+          "enableSB": "SponsorBlock চালু করুন",
+          "manualSkip": "SponsorBlock সেগমেন্ট ম্যানুয়ালি স্কিপ করুন",
+          "segments": "সেগমেন্ট",
+          "categories": {
+            "sponsor": "স্পনসর সেগমেন্ট স্কিপ করুন",
+            "intro": "ইন্ট্রো সেগমেন্ট স্কিপ করুন",
+            "outro": "আউট্রো সেগমেন্ট স্কিপ করুন",
+            "interaction": "ইন্টারঅ্যাকশন রিমাইন্ডার সেগমেন্ট স্কিপ করুন",
+            "selfpromo": "নিজের প্রচার সেগমেন্ট স্কিপ করুন",
+            "preview": "প্রিভিউ/রিক্যাপ সেগমেন্ট স্কিপ করুন",
+            "filler": "অপ্রাসঙ্গিক/রসিকতার সেগমেন্ট স্কিপ করুন",
+            "music_offtopic": "বিষয়বহির্ভূত গানের সেগমেন্ট স্কিপ করুন",
+            "highlights": "হাইলাইট চালু করুন"
+          },
+          "showSBToasts": "SponsorBlock বিজ্ঞপ্তি দেখান",
+          "minSegmentLength": {
+            "title": "ছোট সেগমেন্ট উপেক্ষা করুন",
+            "subtitle": "এর চেয়ে ছোট সেগমেন্ট স্কিপ করবেন না",
+            "off": "বন্ধ (সব স্কিপ করুন)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow সেটিংস",
+        "options": {
+          "enableDA": "DeArrow চালু করুন",
+          "enableDAThumbnails": "DeArrow থাম্বনেইল চালু করুন"
+        }
+      },
+      "misc": {
+        "title": "বিবিধ সেটিংস",
+        "options": {
+          "endScreenCards": "এন্ড স্ক্রিন কার্ড লুকান",
+          "youThereRenderer": "'আপনি কি এখনও দেখছেন?' বার্তা চালু করুন",
+          "paidPromoOverlay": "'পেইড প্রমোশন অন্তর্ভুক্ত' ওভারলে চালু করুন",
+          "whosWatching": {
+            "title": "কে দেখছে মেনু",
+            "options": {
+              "enableWW": "কে দেখছে মেনু চালু করুন",
+              "permaEnableWW": "কে দেখছে মেনু স্থায়ীভাবে চালু করুন",
+              "enableWWOnExit": "অ্যাপ থেকে বের হওয়ার সময় কে দেখছে মেনু চালু করুন"
+            }
+          },
+          "fixUI": "UI ঠিক করুন",
+          "hqThumbnails": "উচ্চ মানের থাম্বনেইল চালু করুন",
+          "longPress": "দীর্ঘ চাপের অ্যাকশন চালু করুন",
+          "shorts": "Shorts চালু করুন",
+          "videoPreviews": "ভিডিও প্রিভিউ চালু করুন",
+          "showVideoEndTime": "ভিডিও কখন শেষ হবে তা দেখান",
+          "showDislikes": "লাইক ও ডিসলাইকের সংখ্যা দেখান",
+          "hideYouTubeLogo": "YouTube লোগো লুকান",
+          "sleepTimer": {
+            "title": "স্লিপ টাইমার",
+            "subtitle": "কিছুক্ষণ পর প্লেব্যাক থামিয়ে দিন। Samsung ও Android TV-তে কাজ করে।",
+            "off": "বন্ধ"
+          },
+          "ttWelcomeMsg": "স্বাগত বার্তা দেখান",
+          "guestSignInReminder": "অতিথি সাইন-ইন রিমাইন্ডার দেখান",
+          "reloadHomeOnStartup": "চালুর সময় হোম রিলোড করুন"
+        }
+      },
+      "subtitles": {
+        "title": "সাবটাইটেল সেটিংস",
+        "options": {
+          "showLocalSubtitle": "স্থানীয় সাবটাইটেল দেখান",
+          "showHiddenSubtitles": "লুকানো সাবটাইটেল দেখান",
+          "persistCaptionStyle": "ক্যাপশনের স্টাইল মনে রাখুন"
+        }
+      },
+      "videoPlayer": {
+        "title": "ভিডিও প্লেয়ার সেটিংস",
+        "subtitle": "ভিডিও প্লেয়ারের ফিচার নিজের মতো সাজান",
+        "options": {
+          "patching": {
+            "title": "ভিডিও প্লেয়ার UI প্যাচ করুন",
+            "options": {
+              "enableVPUIPatching": "ভিডিও প্লেয়ার UI প্যাচিং চালু করুন",
+              "previousNextBtns": "আগের ও পরের বোতাম চালু করুন",
+              "showSuperThxBtn": "Super Thanks বোতাম দেখান",
+              "showAIAskBtn": "জিজ্ঞাসা বোতাম দেখান",
+              "showSpeedCtrlBtn": "গতি নিয়ন্ত্রণ বোতাম দেখান",
+              "showBlockChannelBtn": "চ্যানেল ব্লক বোতাম দেখান",
+              "addMPBtn": "মিনি প্লেয়ার বোতাম দেখান",
+              "swapMPWithPIP": "মিনি প্লেয়ার বোতামের বদলে PiP বোতাম ব্যবহার করুন"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "পছন্দের ভিডিও মান",
+            "subtitle": "প্লেব্যাক শুরুর সময় প্রয়োগ হবে এমন পছন্দের বা তার কাছাকাছি সেরা ভিডিও মান বেছে নিন"
+          },
+          "speedSettings": {
+            "title": "গতি সেটিংসের ধাপ",
+            "subtitle": "ভিডিও প্লেব্যাকের গতি বদলানোর ধাপ ঠিক করুন"
+          },
+          "preferredVideoCodec": {
+            "title": "পছন্দের ভিডিও কোডেক",
+            "subtitle": "প্লেব্যাকের জন্য পছন্দের ভিডিও কোডেক বেছে নিন"
+          },
+          "preferredAudioCodec": {
+            "title": "পছন্দের অডিও কোডেক",
+            "subtitle": "পছন্দের অডিও কোডেক বেছে নিন। কোনো ভিডিওতে না থাকলে নিজে থেকেই অন্যটিতে চলে যায়"
+          },
+          "preferredAudioQuality": {
+            "title": "অডিওর মান",
+            "subtitle": "সর্বোচ্চ বেছে নিলে শুধু সেরা বিটরেটের অডিও ট্র্যাক চলে এবং কখনও নিচে নামে না",
+            "auto": "স্বয়ংক্রিয়",
+            "highest": "সর্বোচ্চ"
+          },
+          "maxVideoResolution": {
+            "title": "সর্বোচ্চ রেজোলিউশন",
+            "subtitle": "প্লেয়ারকে দেওয়া সর্বোচ্চ রেজোলিউশন সীমিত করুন। কম রেজোলিউশন না থাকলে এটি উপেক্ষা করা হয়",
+            "auto": "কোনো সীমা নেই"
+          },
+          "formatPriority": {
+            "title": "আগে কোডেক নাকি রেজোলিউশন",
+            "subtitle": "সর্বোচ্চ রেজোলিউশনে পছন্দের ভিডিও কোডেক না থাকলে কোনটি অগ্রাধিকার পাবে তা বেছে নিন",
+            "codec": "আগে কোডেক",
+            "resolution": "আগে রেজোলিউশন"
+          },
+          "preferHighFrameRate": "৬০ FPS-কে অগ্রাধিকার দিন",
+          "afr": "স্বয়ংক্রিয় ফ্রেম রেট",
+          "afrPauseDuration": {
+            "title": "স্বয়ংক্রিয় ফ্রেম রেটের বিরতির সময়",
+            "subtitle": "ফ্রেম রেট বদলানোর সময় ভিডিও প্লেব্যাক কত সেকেন্ড থামবে তা ঠিক করুন"
+          },
+          "codecAny": "যেকোনো",
+          "qualityAuto": "স্বয়ংক্রিয়",
+          "hideRelatedVideosPlayer": "সম্পর্কিত ভিডিও লুকান"
+        }
+      },
+      "time": {
+        "second": "{{count}} সেকেন্ড",
+        "seconds": "{{count}} সেকেন্ড",
+        "minute": "{{count}} মিনিট",
+        "minutes": "{{count}} মিনিট"
+      },
+      "uiSettings": {
+        "title": "ইউজার ইন্টারফেস সেটিংস",
+        "subtitle": "UI নিজের পছন্দমতো সাজান",
+        "options": {
+          "blockedChannels": {
+            "title": "ব্লক করা চ্যানেল",
+            "subtitle": "টিক দেওয়া চ্যানেল লুকানো থাকে। আনব্লক করতে চ্যানেলের টিক তুলে দিন।",
+            "none": "কোনো চ্যানেল ব্লক করা নেই। যোগ করতে ভিডিওর মেনুতে \"চ্যানেল ব্লক করুন\" ব্যবহার করুন।"
+          },
+          "blockedKeywords": {
+            "title": "ব্লক করা শব্দ",
+            "subtitle": "শিরোনামে টিক দেওয়া শব্দ থাকা ভিডিও লুকানো থাকে। সরাতে শব্দের টিক তুলে দিন।",
+            "none": "কোনো শব্দ ব্লক করা নেই। যোগ করতে সার্চ বক্সে \"ttblock শব্দ!\" লিখুন।"
+          },
+          "hiddenVideos": {
+            "title": "লুকানো ভিডিও",
+            "subtitle": "\"আগ্রহী নই\" দিয়ে লুকানো ভিডিও একটি স্থানীয় তালিকায় রাখা হয়।",
+            "count_one": "{{count}}টি ভিডিও লুকানো",
+            "count_other": "{{count}}টি ভিডিও লুকানো",
+            "clear": "লুকানো সব ভিডিও আবার দেখান"
+          },
+          "hideWatchedVideos": "দেখা ভিডিও লুকান",
+          "longPressExtras": "আরও দীর্ঘ চাপের বিকল্প",
+          "hideShortsOnHome": "শুধু হোম পেজে Shorts লুকান",
+          "resumeLocally": "ভিডিও যেখানে ছেড়েছিলাম সেখান থেকে চালান (এই টিভিতে)",
+          "speedCycleKey": "হলুদ বোতাম প্লেব্যাকের গতি বদলায়",
+          "seekButtons": {
+            "title": "রিওয়াইন্ড ও ফাস্ট-ফরওয়ার্ড বোতাম",
+            "subtitle": "রিমোটের রিওয়াইন্ড ও ফাস্ট-ফরওয়ার্ড বোতাম কতটা এগোবে বা পিছোবে।",
+            "off": "ডিফল্ট"
+          },
+          "pauseWhenHidden": "অ্যাপ ব্যাকগ্রাউন্ডে গেলে থামান",
+          "hideLiveVideos": "লাইভ স্ট্রিম লুকান",
+          "hideShortVideos": "৪ মিনিটের কম ভিডিও লুকান",
+          "sidebarRefresh": "সাইডবারে রিফ্রেশ বোতাম",
+          "autoRemoveWatchLater": "দেখা শেষ ভিডিও পরে দেখুন থেকে সরান",
+          "trueBlackBackground": "নিখুঁত কালো ব্যাকগ্রাউন্ড",
+          "resetSpeedEachVideo": "প্রতিটি ভিডিওতে গতি রিসেট করুন",
+          "rememberSpeedPerChannel": "প্রতিটি চ্যানেলের জন্য গতি মনে রাখুন",
+          "progressBarColor": {
+            "title": "প্রগ্রেস বারের রং",
+            "subtitle": "ভিডিও প্রগ্রেস বারের রং বেছে নিন",
+            "colors": {
+              "default": "ডিফল্ট",
+              "red": "লাল",
+              "orange": "কমলা",
+              "yellow": "হলুদ",
+              "green": "সবুজ",
+              "cyan": "সায়ান",
+              "blue": "নীল",
+              "purple": "বেগুনি",
+              "pink": "গোলাপি",
+              "white": "সাদা"
+            }
+          },
+          "screenDimming": {
+            "title": "স্ক্রিন ডিমিং",
+            "options": {
+              "enableScreenDimming": "স্ক্রিন ডিমিং চালু করুন",
+              "dimmingTimeout": {
+                "title": "ডিমিং টাইমআউট",
+                "subtitle": "স্ক্রিন ম্লান হওয়ার আগে নিষ্ক্রিয়তার সময় (সেকেন্ডে) ঠিক করুন"
+              },
+              "dimmingOpacity": {
+                "title": "ডিমিং অস্বচ্ছতা",
+                "subtitle": "স্ক্রিন ডিমিংয়ের অস্বচ্ছতার মাত্রা ঠিক করুন"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "সাইডবারের বিষয়বস্তু বন্ধ করুন",
+            "subtitle": "বন্ধ করার জন্য সাইডবারের বিষয়বস্তু বেছে নিন"
+          },
+          "sortSidebarContents": {
+            "title": "সাইডবারের বিষয়বস্তু সাজান",
+            "subtitle": "সাইডবারের বিষয়বস্তু নিজের পছন্দমতো পুনর্বিন্যাস করুন",
+            "moveUp": {
+              "title": "উপরে সরান",
+              "subtitle": "সাইডবারে এই আইটেমটি উপরে সরান"
+            },
+            "moveDown": {
+              "title": "নিচে সরান",
+              "subtitle": "সাইডবারে এই আইটেমটি নিচে সরান"
+            },
+            "addToSidebar": "সাইডবারে চ্যানেল যোগ করুন",
+            "removeFromSidebar": "সাইডবার থেকে চ্যানেল সরান"
+          },
+          "launchToOnStartup": {
+            "title": "চালুর সময় যে পেজ খুলবে",
+            "subtitle": "চালুর সময় tube ডিফল্টভাবে কোন পেজ খুলবে তা বেছে নিন"
+          },
+          "categories": {
+            "search": "সার্চ",
+            "home": "হোম",
+            "sports": "খেলাধুলা",
+            "news": "সংবাদ",
+            "music": "সংগীত",
+            "podcasts": "পডকাস্ট",
+            "moviesAndTv": "সিনেমা ও টিভি",
+            "live": "লাইভ",
+            "gaming": "গেমিং",
+            "subscriptions": "সাবস্ক্রিপশন",
+            "library": "লাইব্রেরি",
+            "more": "আরও",
+            "shorts": "Shorts",
+            "searchResults": "সার্চের ফলাফল"
+          },
+          "sortSubscriptionsByAlphabet": "সাবস্ক্রিপশন বর্ণানুক্রমে সাজান",
+          "disableChannelsOnSidebar": "সাইডবারে চ্যানেল বন্ধ করুন",
+          "clock": {
+            "title": "ঘড়ি",
+            "subtitle": "স্ক্রিনে একটি ঘড়ি দেখান",
+            "options": {
+              "enableClock": "ঘড়ি চালু করুন",
+              "isClock12HourFormat": "ঘড়িতে ১২ ঘণ্টার ফরম্যাট ব্যবহার করুন",
+              "clockShowSeconds": "ঘড়িতে সেকেন্ড দেখান",
+              "clockHideWhenVideoPlaying": "ভিডিও চলার সময় ঘড়ি লুকান",
+              "clockBurnInShift": "OLED বার্ন-ইন কমাতে ঘড়ি সরিয়ে দিন"
+            }
+          },
+          "disableEnlargingThumbnails": "ফোকাসের সময় থাম্বনেইল বড় করবেন না",
+          "enableShrinkingThumbnails": "থাম্বনেইল ছোট করুন"
+        }
+      },
+      "updater": {
+        "title": "tube আপডেটার",
+        "menuSubtitle": "tube-এর নতুন সংস্করণ আছে কিনা দেখুন",
+        "versionSubtitle": "বর্তমান সংস্করণ: {{version}}",
+        "options": {
+          "checkForUpdates": "আপডেট খুঁজুন",
+          "checkForUpdatesOnStartup": "চালুর সময় আপডেট খুঁজুন"
+        },
+        "updateAvailable": {
+          "title": "আপডেট পাওয়া যাচ্ছে",
+          "subtitle": "tube-এর একটি নতুন সংস্করণ পাওয়া যাচ্ছে: {{latestVersion}}, বর্তমান: {{currentVersion}}"
+        },
+        "releaseDate": "প্রকাশের তারিখ: {{date}}",
+        "updateNow": {
+          "title": "এখনই আপডেট করুন",
+          "subtitle": "নতুন সংস্করণ ডাউনলোড করে ইনস্টল করুন।",
+          "subtitleSize": "নতুন সংস্করণ ({{size}}) ডাউনলোড করে ইনস্টল করুন।"
+        },
+        "skipVersion": {
+          "title": "সংস্করণ {{version}} বাদ দিন",
+          "subtitle": "এই সংস্করণ নিয়ে আর জিজ্ঞাসা করবেন না। নতুন সংস্করণ এলে তবুও জানানো হবে।"
+        },
+        "howTo": {
+          "restart": "tube বন্ধ করে আবার খুলুন। এই স্ক্রিন ফিরে এলে টিভি এখনও পুরোনো সংস্করণের সংরক্ষিত কপি ব্যবহার করছে।",
+          "pin": "এখনই পেতে TizenBrew-তে মডিউলটি সরিয়ে whoisjayd/TizenTube@v{{version}} হিসেবে আবার যোগ করুন। সংরক্ষিত কপি ১২ ঘণ্টার মধ্যে নিজে থেকেই মেয়াদোত্তীর্ণ হয়।"
+        },
+        "remindLater": {
+          "title": "পরে মনে করিয়ে দিন",
+          "subtitle": "পরে আপডেট খুঁজুন।"
+        },
+        "upToDate": {
+          "title": "tube আপ টু ডেট আছে",
+          "subtitle": "আপনি tube-এর সর্বশেষ সংস্করণ ({{version}}) ব্যবহার করছেন।"
+        },
+        "noCompatibleApk": "এই ডিভাইসের জন্য কোনো উপযুক্ত আপডেট APK নেই।",
+        "checkFailed": {
+          "title": "tube আপডেট যাচাই ব্যর্থ হয়েছে",
+          "subtitle": "আপডেট যাচাই করা যায়নি।"
+        },
+        "downloading": {
+          "title": "আপডেট প্রস্তুত করা হচ্ছে",
+          "subtitle": "ডাউনলোড ও ইনস্টলেশন ম্যানেজার খোলা হচ্ছে।"
+        },
+        "startFailed": {
+          "title": "আপডেট শুরু করা যায়নি",
+          "subtitle": "অনুগ্রহ করে আবার চেষ্টা করুন।"
+        }
+      },
+      "backup": {
+        "title": "সেটিংসের ব্যাকআপ",
+        "subtitle": "এমন একটি কোড দেখান যা যেকোনো টিভিতে আপনার সেটিংস ফিরিয়ে আনে",
+        "instructions": "QR কোড স্ক্যান করুন, অথবা নিচের কোডটি লিখে রাখুন। ফিরিয়ে আনতে এটি সার্চ বক্সে লিখে সার্চ করুন। ফাঁকা জায়গা উপেক্ষা করা হয়। আপনি ttrestore এবং কোডটি আছে এমন একটি টেক্সট ফাইলের লিংকও লিখতে পারেন।",
+        "instructionsNoQr": "আপনার সেটিংস একটি QR কোডের জন্য অনেক বড়। নিচের কোডটি লিখে রাখুন। ফিরিয়ে আনতে এটি সার্চ বক্সে লিখে সার্চ করুন। ফাঁকা জায়গা উপেক্ষা করা হয়। আপনি ttrestore এবং কোডটি আছে এমন একটি টেক্সট ফাইলের লিংকও লিখতে পারেন।"
+      }
+    },
+    "ttSettings": {
+      "title": "tube সেটিংস",
+      "madeByText": "সংস্করণ {{version}}। Reis Can-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক।",
+      "summary": "tube সেটিংস খুলুন"
+    },
+    "supportTT": {
+      "title": "tube-কে সমর্থন করুন",
+      "subtitle": "tube বিনামূল্যে ও ওপেন সোর্স",
+      "content": {
+        "1": "tube বিনামূল্যে, ওপেন সোর্স এবং বিজ্ঞাপনমুক্ত। এটি Reis Can (reisxd)-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক।",
+        "2": "১. প্রজেক্টে স্টার দিন: https://github.com/whoisjayd/TizenTube",
+        "3": "২. tube অন্যদের সাথে শেয়ার করুন এবং GitHub-এ সমস্যা জানান।",
+        "4": "রক্ষণাবেক্ষণে সহায়তা করতে চাইলে আপনি স্পনসর করতে পারেন:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "ধন্যবাদ। মূল লেখকের কাজের স্বীকৃতি \"tube সম্পর্কে\" স্ক্রিনে দেওয়া আছে।"
+      }
+    }
+  },
+  "captionRules": {
+    "title": "ক্যাপশনের নিয়ম",
+    "auto": "ক্যাপশন নিজে থেকে চালু করুন",
+    "languages": "ক্যাপশনের ভাষা (অগ্রাধিকার অনুযায়ী)",
+    "languagesSubtitle": "আপনার পছন্দের ক্রমে ভাষা বেছে নিন",
+    "allowAuto": "স্বয়ংক্রিয়ভাবে তৈরি ক্যাপশন ব্যবহার করুন",
+    "translate": "কিছু না মিললে অনুবাদ করুন",
+    "offWhenNative": "অডিও আমার ভাষায় হলে ক্যাপশন বন্ধ করুন",
+    "skipMusic": "সংগীত বিষয়ক চ্যানেল বাদ দিন",
+    "skipShorts": "১ মিনিটের কম ভিডিও বাদ দিন"
+  },
+  "pin": {
+    "enter": "পিন লিখুন",
+    "wrong": "ভুল পিন",
+    "wait": "অনেকবার চেষ্টা করা হয়েছে। {{seconds}} সেকেন্ড অপেক্ষা করুন।",
+    "choose": "৪ অঙ্কের একটি পিন বেছে নিন",
+    "repeat": "পিনটি আবার লিখুন",
+    "mismatch": "পিন মেলেনি। কিছুই বদলায়নি।",
+    "saved": "পিন সেট হয়েছে। অ্যাপ প্রতিবার চালুর সময় এটি চাইবে।",
+    "removed": "পিন সরানো হয়েছে।",
+    "current": "বর্তমান পিন লিখুন",
+    "set": {
+      "title": "পিন সেট করুন",
+      "subtitle": "অ্যাপ প্রতিবার চালুর সময় ৪ অঙ্কের পিন চান"
+    },
+    "remove": {
+      "title": "পিন সরান",
+      "subtitle": "পিন চাওয়া বন্ধ করুন"
+    }
+  },
+  "sidebar": {
+    "refresh": "রিফ্রেশ"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "সংস্করণ {{version}}। কিছু বদলাতে tube সেটিংস খুলুন।",
+    "tunedTitle": "আপনার টিভির জন্য অপটিমাইজ করা",
+    "tunedSubtitle": "টিভি মসৃণ রাখতে ভিডিও প্রিভিউ বন্ধ আছে। আপনি tube সেটিংসে এটি চালু করতে পারেন।"
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "স্পনসর করা সেগমেন্ট",
+      "intro": "ইন্ট্রো",
+      "outro": "আউট্রো",
+      "interaction": "ইন্টারঅ্যাকশন রিমাইন্ডার",
+      "selfpromo": "নিজের প্রচার",
+      "preview": "রিক্যাপ বা প্রিভিউ",
+      "filler": "অপ্রাসঙ্গিক অংশ",
+      "music_offtopic": "গান নয় এমন অংশ",
+      "poi_highlight": "হাইলাইট"
+    },
+    "toasts": {
+      "skipping": "{{segment}} স্কিপ করা হচ্ছে",
+      "notSkipping": "{{segment}} স্কিপ করা হচ্ছে না ({{count}} বার স্কিপ করা হয়েছিল)",
+      "skip": "{{segment}} স্কিপ করুন",
+      "skipToHighlight": "হাইলাইটে যান"
+    }
+  },
+  "player": {
+    "blockChannel": "চ্যানেল ব্লক করুন",
+    "playbackSpeed": {
+      "title": "প্লেব্যাকের গতি",
+      "button": "গতি নিয়ন্ত্রণ",
+      "fixStuttering": "আটকে আটকে চলা ঠিক করুন (1.0001x)"
+    },
+    "miniPlayer": "মিনি প্লেয়ার",
+    "pictureInPicture": "পিকচার ইন পিকচার",
+    "previous": "আগের",
+    "next": "পরের",
+    "withTizenTube": "tube দিয়ে",
+    "share": {
+      "title": "শেয়ার",
+      "button": "শেয়ার",
+      "qrCodeScanMessage": "এই ভিডিও শেয়ার করতে নিচের QR কোড স্ক্যান করুন।"
+    },
+    "screenOff": "স্ক্রিন বন্ধ করুন",
+    "endsAt": "শেষ হবে {{time}}",
+    "likes": "{{likes}} লাইক, {{dislikes}} ডিসলাইক",
+    "queue": {
+      "title": "সারিতে থাকা ভিডিও",
+      "clear": "সারি পরিষ্কার করুন"
+    },
+    "subtitles": {
+      "otherLanguages": "অন্যান্য ভাষা"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "আগ্রহী নই",
+    "dontRecommendChannel": "চ্যানেল সুপারিশ করবেন না",
+    "blockChannel": "চ্যানেল ব্লক করুন",
+    "playNext": "এরপর চালান",
+    "shareQr": "লিংক শেয়ার করুন (QR কোড)",
+    "hideVideo": "এই ভিডিও লুকান",
+    "removeFromHistory": "ইতিহাস থেকে সরান",
+    "subscribe": "চ্যানেল সাবস্ক্রাইব করুন",
+    "unsubscribe": "চ্যানেল আনসাবস্ক্রাইব করুন",
+    "play": "চালান",
+    "saveToWatchLater": "\"পরে দেখুন\"-এ সংরক্ষণ করুন",
+    "removeFromWatchLater": "পরে দেখুন থেকে সরান",
+    "saveToPlaylist": "প্লেলিস্টে সংরক্ষণ করুন",
+    "addToQueue": "সারিতে যোগ করুন",
+    "goToChannel": "চ্যানেলে যান",
+    "videoOptions": "ভিডিওর বিকল্প"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} প্রকাশিত হয়েছে, কিন্তু এই টিভি এখনও {{current}} চালাচ্ছে। মডিউল ক্যাশ হতে ১২ ঘণ্টা পর্যন্ত লাগতে পারে। TizenBrew আবার চালু করুন, অথবা এখনই আপডেট করতে মডিউলটি whoisjayd/TizenTube@v{{latest}} হিসেবে যোগ করুন।",
+    "languageRecached": "{{name}} অনুবাদ আপডেট হয়েছে ({{count}}টি স্ট্রিং)।",
+    "languageRecacheFailed": "{{name}} ডাউনলোড করা যায়নি। আপনার সংযোগ পরীক্ষা করুন। সংরক্ষিত কপিটিই এখনও ব্যবহার হচ্ছে।",
+    "languageEnglish": "ইংরেজি আগে থেকেই অন্তর্নির্মিত, তাই ডাউনলোড করার কিছু নেই।",
+    "videoAddedToQueue": "ভিডিও সারিতে যোগ হয়েছে।",
+    "videoHidden": "ভিডিও লুকানো হয়েছে। পেজ রিফ্রেশ হলে এটি মিলিয়ে যাবে।",
+    "channelNotRecommended": "চ্যানেলটি আর সুপারিশ করা হবে না।",
+    "hiddenVideosCleared": "লুকানো ভিডিও মুছে ফেলা হয়েছে। পেজ রিফ্রেশ হলে সেগুলো আবার দেখা যাবে।",
+    "channelBlocked": "{{name}} ব্লক করা হয়েছে। পেজ রিফ্রেশ হলে এর ভিডিও মিলিয়ে যাবে।",
+    "removedFromHistory": "ইতিহাস থেকে সরানো হয়েছে।",
+    "removeFromHistoryFailed": "ইতিহাস থেকে সরানো যায়নি।",
+    "subscribed": "{{name}} সাবস্ক্রাইব করা হয়েছে।",
+    "unsubscribed": "{{name}} আনসাবস্ক্রাইব করা হয়েছে।",
+    "subscriptionFailed": "সাবস্ক্রিপশন বদলানো যায়নি। আপনি কি সাইন ইন করেছেন?",
+    "speedChanged": "প্লেব্যাকের গতি {{speed}}x",
+    "playNextAdded": "এই ভিডিওটি পরে চলবে।",
+    "keywordBlocked": "শিরোনামে \"{{word}}\" থাকা ভিডিও পেজ রিফ্রেশ হলে লুকানো হবে।",
+    "keywordUnblocked": "\"{{word}}\" আর ব্লক করা নেই।",
+    "videoQueueCleared": "ভিডিও সারি পরিষ্কার করা হয়েছে।",
+    "removedFromWatchLater": "পরে দেখুন থেকে সরানো হয়েছে।",
+    "sleepTimerDone": "স্লিপ টাইমার শেষ হয়েছে। প্লেব্যাক থামানো হয়েছে।",
+    "feedbackSent": "প্রতিক্রিয়া পাঠানো হয়েছে।",
+    "sidebarContentsUpdated": {
+      "title": "সাইডবারের বিষয়বস্তু আপডেট হয়েছে",
+      "subtitle": "সাইডবারের বিষয়বস্তু আপডেট করা হয়েছে।"
+    },
+    "settingsRestored": {
+      "title": "সেটিংস ফিরিয়ে আনা হয়েছে",
+      "subtitle": "{{count}}টি সেটিংস প্রয়োগ হয়েছে। সবখানে ব্যবহার করতে রিস্টার্ট করুন।"
+    },
+    "settingsRestoreFailed": {
+      "title": "ফিরিয়ে আনা ব্যর্থ হয়েছে",
+      "subtitle": "সেই ব্যাকআপ কোড বা লিংক পড়া যায়নি।"
+    }
+  }
+}

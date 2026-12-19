@@ -32,8 +32,8 @@ const apps = {
                     [
                         new tizen.ApplicationControlData("module", [JSON.stringify(
                             {
-                                moduleName: '@foxreis/tizentube',
-                                moduleType: 'npm',
+                                moduleName: 'whoisjayd/TizenTube',
+                                moduleType: 'gh',
                                 args: launchData
                             }
                         )])
@@ -47,7 +47,7 @@ const dialServer = new dial.Server({
     expressApp: app,
     port: PORT,
     prefix: "/dial",
-    manufacturer: 'Reis Can',
+    manufacturer: 'whoisjayd (fork of TizenTube by Reis Can)',
     modelName: 'TizenBrew',
     friendlyName: `TizenTube (${tizen.systeminfo.getCapability('http://tizen.org/system/model_name')})`,
     uuid: uuid.v5(tizen.systeminfo.getCapability('http://tizen.org/system/tizenid'), '4bcbc514-bdd6-4163-8215-316526fd1d9b'),
@@ -62,13 +62,10 @@ const dialServer = new dial.Server({
                 const parsedData = launchData.split('&').reduce((acc, cur) => {
                     const parts = cur.split('=');
                     const key = parts[0];
-                    const value = parts[1];
-                
-                    if (typeof value !== 'undefined') {
-                        acc[key] = value;
-                    } else {
-                        acc[key] = '';
-                    }
+                    // Keep values that themselves contain '=' (e.g. base64 or URL args).
+                    const value = parts.slice(1).join('=');
+
+                    acc[key] = value;
                 
                     return acc;
                 }, {});
@@ -84,7 +81,7 @@ const dialServer = new dial.Server({
                 app.launch(launchData);
                 app.state = "running";
             }
-            callback(app.pid);
+            callback(app ? app.pid : null);
         },
         stopApp(appName, pid, callback) {
             console.log(`Got request to stop ${appName} with pid: ${pid}`);

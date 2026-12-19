@@ -44,8 +44,8 @@ function requestNextAndNavigateChannel(params) {
                     if (navigation) resolveCommand(navigation);
                 }
             }
-        });
-    });
+        }, (e) => console.warn('Failed to resolve channel from video:', e));
+    }).catch((e) => console.warn('Failed to get identity for channel lookup:', e));
 }
 
 function getGuide() {
@@ -56,10 +56,10 @@ function getGuide() {
         path: '/youtubei/v1/guide'
     };
 
-    return new Promise((resolve, _) => {
+    return new Promise((resolve, reject) => {
         KabukiInnerTubeClient.fetch(request).subscribe((response) => {
            resolve(response);
-        });
+        }, reject);
     });
 }
 
@@ -108,28 +108,37 @@ function getFeedbackPanelTokens(panelId, params) {
     });
 }
 
+// POST to an InnerTube path through the app's own client, so the signed-in session is used.
+function innerTubePost(path, payload) {
+    const mappings = Object.values(window._yttv).find(a => a && a.mappings);
+    const KabukiInnerTubeClient = mappings.get('KabukiInnerTubeClient');
+    return new Promise((resolve, reject) => {
+        KabukiInnerTubeClient.fetch({ path, payload }).subscribe(resolve, reject);
+    });
+}
+
 // Send a feedback token (e.g. "Not interested" / "Don't recommend channel") to YouTube.
 // The response may contain a followUpDialog with dismissal reasons that should be
 // presented to the user (see markFeedback in resolveCommand.js).
 function sendFeedbackToken(feedbackToken) {
-    const mappings = Object.values(window._yttv).find(a => a && a.mappings);
-    const KabukiInnerTubeClient = mappings.get('KabukiInnerTubeClient');
+    return innerTubePost('/youtubei/v1/feedback', { feedbackTokens: [feedbackToken] });
+}
 
-    const request = {
-        path: '/youtubei/v1/feedback',
-        payload: {
-            feedbackTokens: [feedbackToken]
-        }
-    };
-
-    return new Promise((resolve, reject) => {
-        KabukiInnerTubeClient.fetch(request).subscribe((response) => {
-            resolve(response);
-        }, reject);
+// Take one video out of the signed-in user's Watch Later playlist ("WL").
+function removeFromWatchLater(videoId) {
+    return innerTubePost('/youtubei/v1/browse/edit_playlist', {
+        playlistId: 'WL',
+        actions: [{ action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID', removedVideoId: videoId }]
     });
 }
 
+function setSubscription(channelId, subscribe) {
+    return innerTubePost(`/youtubei/v1/subscription/${subscribe ? 'subscribe' : 'unsubscribe'}`, { channelIds: [channelId] });
+}
+
 export {
+    setSubscription,
+    removeFromWatchLater,
     requestNextAndNavigateChannel,
     getGuide,
     findFeedbackToken,

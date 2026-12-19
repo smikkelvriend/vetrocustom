@@ -1,0 +1,352 @@
+common.back|Terug
+settings.groups.quality.title|Videokwaliteit
+settings.groups.quality.subtitle|Resolutie, codecs en framerate
+settings.groups.playback.title|Afspelen en speler
+settings.groups.playback.subtitle|Snelheid, spoelen, hervatten en het spelerscherm
+settings.groups.captions.title|Ondertiteling
+settings.groups.captions.subtitle|Welke ondertitels worden getoond en hoe ze eruitzien
+settings.groups.feed.title|Start, feeds en zijbalk
+settings.groups.feed.subtitle|Wat er verschijnt, wat verborgen is en waar de app start
+settings.groups.appearance.title|Weergave
+settings.groups.appearance.subtitle|Kleuren, klok, thumbnails en schermbescherming
+settings.groups.security.title|Privacy en toegang
+settings.groups.security.subtitle|Pincode, wie er kijkt en herinneringen om in te loggen
+settings.groups.device.title|Deze tv
+settings.groups.device.subtitle|Slaaptimer, back-up van instellingen en welkomstbericht
+settings.options.about.title|Over tube
+settings.options.about.subtitle|Versie {{version}}
+settings.options.about.fork|tube is een onderhouden fork van TizenTube van Reis Can (reisxd), https://github.com/reisxd/TizenTube. Bedankt voor het oorspronkelijke werk.
+settings.options.about.license|Vrije software onder de GNU General Public License v3.0. De oorspronkelijke auteursrechtvermeldingen blijven behouden, zie LICENSE en NOTICE.
+settings.options.about.source|Broncode en problemen: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Steun het onderhoud: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Links en steun
+settings.options.socialMedia.qrCodeScanMessage|Je kunt de pagina van {{name}} bezoeken door de onderstaande QR-code te scannen.
+settings.options.socialMedia.announcements|Aankondigingen
+settings.options.socialMedia.group|Groep
+settings.options.socialMedia.website|Website
+settings.options.socialMedia.githubSponsors|Steunen op GitHub
+settings.options.socialMedia.issues|Een probleem melden
+settings.options.socialMedia.original|Oorspronkelijke TizenTube van Reis Can
+settings.options.language.title|Taal
+settings.options.language.subtitle|Taal voor de menu's en berichten van tube. YouTube volgt je YouTube-account.
+settings.options.language.auto|Automatisch
+settings.options.language.current|Nu: {{name}}
+settings.options.language.recache.title|Vertalingen vernieuwen
+settings.options.language.recache.subtitle|Download deze taal opnieuw en vervang de opgeslagen kopie.
+settings.options.language.recache.lastUpdated|Opgeslagen op {{date}}
+settings.options.language.recache.never|Nog niet opgeslagen op dit apparaat
+settings.options.adBlock|Advertentieblokkering
+settings.options.sponsorblock.title|SponsorBlock-instellingen
+settings.options.sponsorblock.options.enableSB|SponsorBlock inschakelen
+settings.options.sponsorblock.options.manualSkip|SponsorBlock-segmenten handmatig overslaan
+settings.options.sponsorblock.options.segments|Segmenten
+settings.options.sponsorblock.options.categories.sponsor|Gesponsorde segmenten overslaan
+settings.options.sponsorblock.options.categories.intro|Intro's overslaan
+settings.options.sponsorblock.options.categories.outro|Outro's overslaan
+settings.options.sponsorblock.options.categories.interaction|Interactieherinneringen overslaan
+settings.options.sponsorblock.options.categories.selfpromo|Zelfpromotie overslaan
+settings.options.sponsorblock.options.categories.preview|Previews en terugblikken overslaan
+settings.options.sponsorblock.options.categories.filler|Uitweidingen en grappen overslaan
+settings.options.sponsorblock.options.categories.music_offtopic|Muziek die niet bij het onderwerp past overslaan
+settings.options.sponsorblock.options.categories.highlights|Hoogtepunten inschakelen
+settings.options.sponsorblock.options.showSBToasts|SponsorBlock-meldingen tonen
+settings.options.sponsorblock.options.minSegmentLength.title|Korte segmenten negeren
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Segmenten korter dan dit niet overslaan
+settings.options.sponsorblock.options.minSegmentLength.off|Uit (alles overslaan)
+settings.options.dearrow.title|DeArrow-instellingen
+settings.options.dearrow.options.enableDA|DeArrow inschakelen
+settings.options.dearrow.options.enableDAThumbnails|DeArrow-thumbnails inschakelen
+settings.options.misc.title|Overige instellingen
+settings.options.misc.options.endScreenCards|Eindschermkaarten verbergen
+settings.options.misc.options.youThereRenderer|De vraag 'Kijk je nog?' inschakelen
+settings.options.misc.options.paidPromoOverlay|De melding 'Bevat betaalde promotie' inschakelen
+settings.options.misc.options.whosWatching.title|Menu 'Wie kijkt er?'
+settings.options.misc.options.whosWatching.options.enableWW|Menu 'Wie kijkt er?' inschakelen
+settings.options.misc.options.whosWatching.options.permaEnableWW|Menu 'Wie kijkt er?' permanent inschakelen
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Menu 'Wie kijkt er?' inschakelen bij het afsluiten van de app
+settings.options.misc.options.fixUI|Interface repareren
+settings.options.misc.options.hqThumbnails|Thumbnails van hoge kwaliteit inschakelen
+settings.options.misc.options.longPress|Acties bij lang indrukken inschakelen
+settings.options.misc.options.shorts|Shorts inschakelen
+settings.options.misc.options.videoPreviews|Videovoorbeelden inschakelen
+settings.options.misc.options.showVideoEndTime|Tonen hoe laat de video eindigt
+settings.options.misc.options.showDislikes|Aantal likes en dislikes tonen
+settings.options.misc.options.hideYouTubeLogo|Het YouTube-logo verbergen
+settings.options.misc.options.sleepTimer.title|Slaaptimer
+settings.options.misc.options.sleepTimer.subtitle|Pauzeert het afspelen na een tijd. Werkt op Samsung en Android TV.
+settings.options.misc.options.sleepTimer.off|Uit
+settings.options.misc.options.ttWelcomeMsg|Welkomstbericht tonen
+settings.options.misc.options.guestSignInReminder|Herinnering om in te loggen voor gasten tonen
+settings.options.misc.options.reloadHomeOnStartup|Startpagina opnieuw laden bij het opstarten
+settings.options.subtitles.title|Ondertitelinstellingen
+settings.options.subtitles.options.showLocalSubtitle|Lokale ondertitels tonen
+settings.options.subtitles.options.showHiddenSubtitles|Verborgen ondertitels tonen
+settings.options.subtitles.options.persistCaptionStyle|Ondertitelstijl onthouden
+settings.options.videoPlayer.title|Instellingen voor de videospeler
+settings.options.videoPlayer.subtitle|Functies van de videospeler aanpassen
+settings.options.videoPlayer.options.patching.title|Interface van de speler aanpassen
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Aanpassing van de spelerinterface inschakelen
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Knoppen Vorige en Volgende inschakelen
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Super Thanks-knop tonen
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Knop Vragen tonen
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Knop voor snelheidsregeling tonen
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Knop Kanaal blokkeren tonen
+settings.options.videoPlayer.options.patching.options.addMPBtn|Minispeler-knop tonen
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Minispeler-knop vervangen door de Beeld-in-beeld-knop
+settings.options.videoPlayer.options.preferredVideoQuality.title|Gewenste videokwaliteit
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Kies de gewenste of eerstvolgende beste videokwaliteit die bij het starten van het afspelen wordt gebruikt
+settings.options.videoPlayer.options.speedSettings.title|Stappen voor snelheid
+settings.options.videoPlayer.options.speedSettings.subtitle|Stel de stappen in voor het aanpassen van de afspeelsnelheid
+settings.options.videoPlayer.options.preferredVideoCodec.title|Gewenste videocodec
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Kies de gewenste videocodec voor het afspelen
+settings.options.videoPlayer.options.preferredAudioCodec.title|Gewenste audiocodec
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Kies de gewenste audiocodec. Er wordt automatisch een andere gebruikt als een video die niet biedt
+settings.options.videoPlayer.options.preferredAudioQuality.title|Audiokwaliteit
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Met 'Hoogste' wordt altijd het audiospoor met de beste bitrate afgespeeld en nooit lager geschakeld
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automatisch
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Hoogste
+settings.options.videoPlayer.options.maxVideoResolution.title|Maximale resolutie
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Beperk de hoogste resolutie die aan de speler wordt aangeboden. Genegeerd als er geen lagere resolutie bestaat
+settings.options.videoPlayer.options.maxVideoResolution.auto|Geen limiet
+settings.options.videoPlayer.options.formatPriority.title|Eerst codec of resolutie
+settings.options.videoPlayer.options.formatPriority.subtitle|Kies wat voorrang krijgt als de gewenste videocodec bij de hoogste resolutie ontbreekt
+settings.options.videoPlayer.options.formatPriority.codec|Eerst codec
+settings.options.videoPlayer.options.formatPriority.resolution|Eerst resolutie
+settings.options.videoPlayer.options.preferHighFrameRate|60 beelden per seconde voorkeur geven
+settings.options.videoPlayer.options.afr|Automatische framerate
+settings.options.videoPlayer.options.afrPauseDuration.title|Pauzeduur voor automatische framerate
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Stel de duur (in seconden) in dat het afspelen pauzeert bij het aanpassen van de framerate
+settings.options.videoPlayer.options.codecAny|Elke
+settings.options.videoPlayer.options.qualityAuto|Automatisch
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Gerelateerde video's verbergen
+settings.options.time.second|{{count}} seconde
+settings.options.time.seconds|{{count}} seconden
+settings.options.time.minute|{{count}} minuut
+settings.options.time.minutes|{{count}} minuten
+settings.options.uiSettings.title|Interface-instellingen
+settings.options.uiSettings.subtitle|Pas de interface aan naar je wensen
+settings.options.uiSettings.options.blockedChannels.title|Geblokkeerde kanalen
+settings.options.uiSettings.options.blockedChannels.subtitle|Aangevinkte kanalen zijn verborgen. Vink een kanaal uit om het te deblokkeren.
+settings.options.uiSettings.options.blockedChannels.none|Er zijn geen kanalen geblokkeerd. Gebruik 'Kanaal blokkeren' in het menu van een video om er een toe te voegen.
+settings.options.uiSettings.options.blockedKeywords.title|Geblokkeerde woorden
+settings.options.uiSettings.options.blockedKeywords.subtitle|Video's met een aangevinkt woord in de titel zijn verborgen. Vink een woord uit om het te verwijderen.
+settings.options.uiSettings.options.blockedKeywords.none|Er zijn geen woorden geblokkeerd. Typ 'ttblock woord!' in het zoekvak om er een toe te voegen.
+settings.options.uiSettings.options.hiddenVideos.title|Verborgen video's
+settings.options.uiSettings.options.hiddenVideos.subtitle|Video's die met 'Niet geïnteresseerd' zijn verborgen, staan in een lokale lijst.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video verborgen
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} video's verborgen
+settings.options.uiSettings.options.hiddenVideos.clear|Alle verborgen video's weer tonen
+settings.options.uiSettings.options.hideWatchedVideos|Bekeken video's verbergen
+settings.options.uiSettings.options.longPressExtras|Meer opties bij lang indrukken
+settings.options.uiSettings.options.hideShortsOnHome|Shorts alleen op de startpagina verbergen
+settings.options.uiSettings.options.resumeLocally|Video's hervatten waar ik gebleven was (op deze tv)
+settings.options.uiSettings.options.speedCycleKey|Gele knop wisselt de afspeelsnelheid
+settings.options.uiSettings.options.seekButtons.title|Knoppen voor terug- en vooruitspoelen
+settings.options.uiSettings.options.seekButtons.subtitle|Hoe ver de knoppen voor terug- en vooruitspoelen op de afstandsbediening springen.
+settings.options.uiSettings.options.seekButtons.off|Standaard
+settings.options.uiSettings.options.pauseWhenHidden|Pauzeren wanneer de app naar de achtergrond gaat
+settings.options.uiSettings.options.hideLiveVideos|Livestreams verbergen
+settings.options.uiSettings.options.hideShortVideos|Video's korter dan 4 minuten verbergen
+settings.options.uiSettings.options.sidebarRefresh|Vernieuwknop in de zijbalk
+settings.options.uiSettings.options.autoRemoveWatchLater|Bekeken video's uit Later bekijken verwijderen
+settings.options.uiSettings.options.trueBlackBackground|Zuiver zwarte achtergrond
+settings.options.uiSettings.options.resetSpeedEachVideo|Snelheid voor elke video terugzetten
+settings.options.uiSettings.options.rememberSpeedPerChannel|Snelheid per kanaal onthouden
+settings.options.uiSettings.options.progressBarColor.title|Kleur van de voortgangsbalk
+settings.options.uiSettings.options.progressBarColor.subtitle|Kies de kleur van de voortgangsbalk van de video
+settings.options.uiSettings.options.progressBarColor.colors.default|Standaard
+settings.options.uiSettings.options.progressBarColor.colors.red|Rood
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oranje
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Geel
+settings.options.uiSettings.options.progressBarColor.colors.green|Groen
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Cyaan
+settings.options.uiSettings.options.progressBarColor.colors.blue|Blauw
+settings.options.uiSettings.options.progressBarColor.colors.purple|Paars
+settings.options.uiSettings.options.progressBarColor.colors.pink|Roze
+settings.options.uiSettings.options.progressBarColor.colors.white|Wit
+settings.options.uiSettings.options.screenDimming.title|Scherm dimmen
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Scherm dimmen inschakelen
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Wachttijd voor dimmen
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Stel in na hoeveel seconden inactiviteit het scherm dimt
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Dimsterkte
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Stel de dekking voor het dimmen van het scherm in
+settings.options.uiSettings.options.disableSidebarContents.title|Inhoud van de zijbalk uitschakelen
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Kies welke inhoud van de zijbalk wordt uitgeschakeld
+settings.options.uiSettings.options.sortSidebarContents.title|Inhoud van de zijbalk sorteren
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Zet de inhoud van de zijbalk in de volgorde die je wilt
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Omhoog
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Dit item omhoog verplaatsen in de zijbalk
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Omlaag
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Dit item omlaag verplaatsen in de zijbalk
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Kanaal aan zijbalk toevoegen
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Kanaal uit zijbalk verwijderen
+settings.options.uiSettings.options.launchToOnStartup.title|Startpagina bij het opstarten
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Kies de pagina die tube standaard opent bij het opstarten
+settings.options.uiSettings.options.categories.search|Zoeken
+settings.options.uiSettings.options.categories.home|Start
+settings.options.uiSettings.options.categories.sports|Sport
+settings.options.uiSettings.options.categories.news|Nieuws
+settings.options.uiSettings.options.categories.music|Muziek
+settings.options.uiSettings.options.categories.podcasts|Podcasts
+settings.options.uiSettings.options.categories.moviesAndTv|Films en tv
+settings.options.uiSettings.options.categories.live|Live
+settings.options.uiSettings.options.categories.gaming|Games
+settings.options.uiSettings.options.categories.subscriptions|Abonnementen
+settings.options.uiSettings.options.categories.library|Bibliotheek
+settings.options.uiSettings.options.categories.more|Meer
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Zoekresultaten
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Abonnementen alfabetisch sorteren
+settings.options.uiSettings.options.disableChannelsOnSidebar|Kanalen in de zijbalk uitschakelen
+settings.options.uiSettings.options.clock.title|Klok
+settings.options.uiSettings.options.clock.subtitle|Een klok op het scherm tonen
+settings.options.uiSettings.options.clock.options.enableClock|Klok inschakelen
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|12-uursnotatie voor de klok gebruiken
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Seconden op de klok tonen
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Klok verbergen tijdens het afspelen van een video
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Klok verschuiven om OLED-inbranding te verminderen
+settings.options.uiSettings.options.disableEnlargingThumbnails|Thumbnails niet vergroten bij focus
+settings.options.uiSettings.options.enableShrinkingThumbnails|Thumbnails verkleinen
+settings.options.updater.title|tube-updater
+settings.options.updater.menuSubtitle|Controleren op nieuwe versies van tube
+settings.options.updater.versionSubtitle|Huidige versie: {{version}}
+settings.options.updater.options.checkForUpdates|Controleren op updates
+settings.options.updater.options.checkForUpdatesOnStartup|Bij het opstarten controleren op updates
+settings.options.updater.updateAvailable.title|Update beschikbaar
+settings.options.updater.updateAvailable.subtitle|Er is een nieuwe versie van tube beschikbaar: {{latestVersion}}, huidig: {{currentVersion}}
+settings.options.updater.releaseDate|Releasedatum: {{date}}
+settings.options.updater.updateNow.title|Nu bijwerken
+settings.options.updater.updateNow.subtitle|De nieuwe versie downloaden en installeren.
+settings.options.updater.updateNow.subtitleSize|De nieuwe versie ({{size}}) downloaden en installeren.
+settings.options.updater.skipVersion.title|Versie {{version}} overslaan
+settings.options.updater.skipVersion.subtitle|Niet meer vragen over deze versie. Een nieuwere versie wordt nog wel aangekondigd.
+settings.options.updater.howTo.restart|Sluit tube af en open het opnieuw. Als dit scherm terugkomt, gebruikt de tv nog een opgeslagen kopie van de oude versie.
+settings.options.updater.howTo.pin|Om hem nu te krijgen, verwijder je de module in TizenBrew en voeg je hem opnieuw toe als whoisjayd/TizenTube@v{{version}}. Een opgeslagen kopie verloopt vanzelf binnen 12 uur.
+settings.options.updater.remindLater.title|Herinner me later
+settings.options.updater.remindLater.subtitle|Later controleren op updates.
+settings.options.updater.upToDate.title|tube is up-to-date
+settings.options.updater.upToDate.subtitle|Je gebruikt de nieuwste versie ({{version}}) van tube.
+settings.options.updater.noCompatibleApk|Er is geen compatibele update-APK beschikbaar voor dit apparaat.
+settings.options.updater.checkFailed.title|Controle op tube-updates mislukt
+settings.options.updater.checkFailed.subtitle|Kon niet controleren op updates.
+settings.options.updater.downloading.title|Update voorbereiden
+settings.options.updater.downloading.subtitle|De download- en installatiebeheerder wordt geopend.
+settings.options.updater.startFailed.title|Kon de update niet starten
+settings.options.updater.startFailed.subtitle|Probeer het opnieuw.
+settings.options.backup.title|Back-up van instellingen
+settings.options.backup.subtitle|Toont een code waarmee je je instellingen op elke tv herstelt
+settings.options.backup.instructions|Scan de QR-code of schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen.
+settings.options.backup.instructionsNoQr|Je instellingen zijn te groot voor één QR-code. Schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen.
+settings.ttSettings.title|tube-instellingen
+settings.ttSettings.madeByText|Versie {{version}}. Een onderhouden fork van TizenTube van Reis Can.
+settings.ttSettings.summary|tube-instellingen openen
+settings.supportTT.title|tube steunen
+settings.supportTT.subtitle|tube is gratis en open source
+settings.supportTT.content.1|tube is gratis, open source en zonder advertenties. Het is een onderhouden fork van TizenTube van Reis Can (reisxd).
+settings.supportTT.content.2|1. Geef het project een ster: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Vertel anderen over tube en meld problemen op GitHub.
+settings.supportTT.content.4|Wil je het onderhoud steunen, dan kun je het sponsoren:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Bedankt. Het werk van de oorspronkelijke auteur wordt vermeld in het scherm Over.
+captionRules.title|Ondertitelregels
+captionRules.auto|Ondertitels automatisch inschakelen
+captionRules.languages|Ondertiteltalen (in volgorde van voorkeur)
+captionRules.languagesSubtitle|Kies talen in de volgorde waarin je ze het liefst hebt
+captionRules.allowAuto|Automatisch gegenereerde ondertitels gebruiken
+captionRules.translate|Vertalen als niets overeenkomt
+captionRules.offWhenNative|Ondertitels uitschakelen als de audio in mijn taal is
+captionRules.skipMusic|Kanalen met muziekonderwerp overslaan
+captionRules.skipShorts|Video's korter dan 1 minuut overslaan
+pin.enter|Voer de pincode in
+pin.wrong|Onjuiste pincode
+pin.wait|Te veel pogingen. Wacht {{seconds}} seconden.
+pin.choose|Kies een pincode van 4 cijfers
+pin.repeat|Herhaal de pincode
+pin.mismatch|De pincodes kwamen niet overeen. Er is niets gewijzigd.
+pin.saved|Pincode ingesteld. Hij wordt bij elke start van de app gevraagd.
+pin.removed|Pincode verwijderd.
+pin.current|Voer de huidige pincode in
+pin.set.title|Pincode instellen
+pin.set.subtitle|Bij elke start van de app om een pincode van 4 cijfers vragen
+pin.remove.title|Pincode verwijderen
+pin.remove.subtitle|Niet meer om een pincode vragen
+sidebar.refresh|Vernieuwen
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versie {{version}}. Open de tube-instellingen om alles aan te passen.
+welcomeMsg.tunedTitle|Afgestemd op je tv
+welcomeMsg.tunedSubtitle|Videovoorbeelden staan uit om deze tv soepel te houden. Je kunt ze aanzetten in de tube-instellingen.
+sponsorblock.segments.sponsor|gesponsord segment
+sponsorblock.segments.intro|intro
+sponsorblock.segments.outro|outro
+sponsorblock.segments.interaction|interactieherinnering
+sponsorblock.segments.selfpromo|zelfpromotie
+sponsorblock.segments.preview|terugblik of preview
+sponsorblock.segments.filler|uitweiding
+sponsorblock.segments.music_offtopic|deel zonder muziek
+sponsorblock.segments.poi_highlight|hoogtepunt
+sponsorblock.toasts.skipping|Overslaan: {{segment}}
+sponsorblock.toasts.notSkipping|{{segment}} niet overgeslagen (is al {{count}} keer overgeslagen)
+sponsorblock.toasts.skip|Overslaan: {{segment}}
+sponsorblock.toasts.skipToHighlight|Naar het hoogtepunt
+player.blockChannel|Kanaal blokkeren
+player.playbackSpeed.title|Afspeelsnelheid
+player.playbackSpeed.button|Snelheidsregeling
+player.playbackSpeed.fixStuttering|Haperingen verhelpen (1,0001x)
+player.miniPlayer|Mini-speler
+player.pictureInPicture|Beeld-in-beeld
+player.previous|Vorige
+player.next|Volgende
+player.withTizenTube|met tube
+player.share.title|Delen
+player.share.button|Delen
+player.share.qrCodeScanMessage|Scan de onderstaande QR-code om deze video te delen.
+player.screenOff|Scherm uitschakelen
+player.endsAt|Eindigt om {{time}}
+player.likes|{{likes}} likes, {{dislikes}} dislikes
+player.queue.title|Video's in de wachtrij
+player.queue.clear|Wachtrij wissen
+player.subtitles.otherLanguages|Andere talen
+videoMenu.notInterested|Niet geïnteresseerd
+videoMenu.dontRecommendChannel|Kanaal niet aanbevelen
+videoMenu.blockChannel|Kanaal blokkeren
+videoMenu.playNext|Hierna afspelen
+videoMenu.shareQr|Link delen (QR-code)
+videoMenu.hideVideo|Deze video verbergen
+videoMenu.removeFromHistory|Uit geschiedenis verwijderen
+videoMenu.subscribe|Abonneren op kanaal
+videoMenu.unsubscribe|Abonnement op kanaal opzeggen
+videoMenu.play|Afspelen
+videoMenu.saveToWatchLater|Opslaan in Later bekijken
+videoMenu.removeFromWatchLater|Verwijderen uit Later bekijken
+videoMenu.saveToPlaylist|Opslaan in afspeellijst
+videoMenu.addToQueue|Aan wachtrij toevoegen
+videoMenu.goToChannel|Naar kanaal
+videoMenu.videoOptions|Video-opties
+toasts.staleBuild|tube {{latest}} is uit, maar deze tv draait nog {{current}}. De modulecache kan tot 12 uur blijven staan. Start TizenBrew opnieuw op of voeg de module toe als whoisjayd/TizenTube@v{{latest}} om nu bij te werken.
+toasts.languageRecached|Vertalingen voor {{name}} bijgewerkt ({{count}} teksten).
+toasts.languageRecacheFailed|Kon {{name}} niet downloaden. Controleer je verbinding. De opgeslagen kopie blijft in gebruik.
+toasts.languageEnglish|Engels is ingebouwd, dus er valt niets te downloaden.
+toasts.videoAddedToQueue|Video aan wachtrij toegevoegd.
+toasts.videoHidden|Video verborgen. Hij verdwijnt nadat de pagina is vernieuwd.
+toasts.channelNotRecommended|Het kanaal wordt niet meer aanbevolen.
+toasts.hiddenVideosCleared|Verborgen video's gewist. Ze verschijnen weer nadat de pagina is vernieuwd.
+toasts.channelBlocked|{{name}} geblokkeerd. De video's verdwijnen nadat de pagina is vernieuwd.
+toasts.removedFromHistory|Uit geschiedenis verwijderd.
+toasts.removeFromHistoryFailed|Kon niet uit de geschiedenis worden verwijderd.
+toasts.subscribed|Geabonneerd op {{name}}.
+toasts.unsubscribed|Abonnement op {{name}} opgezegd.
+toasts.subscriptionFailed|Kon het abonnement niet wijzigen. Ben je ingelogd?
+toasts.speedChanged|Afspeelsnelheid {{speed}}x
+toasts.playNextAdded|Deze video wordt hierna afgespeeld.
+toasts.keywordBlocked|Video's met '{{word}}' in de titel worden verborgen nadat de pagina is vernieuwd.
+toasts.keywordUnblocked|'{{word}}' is niet meer geblokkeerd.
+toasts.videoQueueCleared|Videowachtrij gewist.
+toasts.removedFromWatchLater|Uit Later bekijken verwijderd.
+toasts.sleepTimerDone|Slaaptimer afgelopen. Het afspelen is gepauzeerd.
+toasts.feedbackSent|Feedback verzonden.
+toasts.sidebarContentsUpdated.title|Zijbalk bijgewerkt
+toasts.sidebarContentsUpdated.subtitle|De inhoud van de zijbalk is bijgewerkt.
+toasts.settingsRestored.title|Instellingen hersteld
+toasts.settingsRestored.subtitle|{{count}} instellingen toegepast. Start opnieuw op om ze overal te gebruiken.
+toasts.settingsRestoreFailed.title|Herstellen mislukt
+toasts.settingsRestoreFailed.subtitle|Die back-upcode of link kon niet worden gelezen.

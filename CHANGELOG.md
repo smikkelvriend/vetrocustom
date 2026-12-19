@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.17 (custom, smikkelvriend/vetrocustom) — 2026-12-19
+
+- **TizenTube 2.6.0, on whoisjayd's maintained fork** (owner: "update tizentube zodat alle nieuwe YouTube functies er in zitten"). `tizentube/` is now whoisjayd/TizenTube `a1d9220` (tube 2.4.1, GPL-3.0) instead of reisxd/TizenTube: resume where you left off, Shorts on Home, pause in the background, remove from history, block channel (also from the player), subscribe/unsubscribe on long press, speed-cycle key and seek step, PIN lock, caption choices, SponsorBlock and DeArrow, video queuing, a new settings layout and translations into 47 languages. This repository's fixes are carried over (player bar, startup), the userscript and the translations ship with the app, and the fork's version check is off (updates come through Vetro). See `tizentube/CUSTOM.md`. The fork's 240 tests run in the release, with `playerBar.test.mjs`.
+- **TizenTube update: restart the TV once.** The card and TizenTube's start page say so: TizenTube's background service keeps running its old files until the TV restarts (the owner's TV kept loading until it was restarted). A start page that finds the old service says it and opens YouTube instead of waiting.
+- **Arn0 and TizenTube cards: no "Update available" for the version that is already installed.** Before Vetro applied a bundle, any published one counted as new (owner's TV: "Installed · 0.6.12, Update available · 0.6.12"). Now it has to be a later version than the installed package.
+- TizenTube updates may carry translations (`service/dist/lang/<code>.json`); new folders are made in place.
+- The release sets up Node 22.23.5 (TizenTube's pinned version).
+
 ## 0.7.16 (custom, smikkelvriend/vetrocustom) — 2026-12-19
 
 - **Fix: TizenTube and Arn0 updates failed with "invalid command timeout"** (owner's TV, TizenTube card). The file swap asked the root agent for 180 s, over its 120 s limit, so the agent refused it before anything was done. It now asks 120 s. A test checks every updater command against the agent's limit.

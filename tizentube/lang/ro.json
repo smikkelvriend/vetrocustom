@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Înapoi"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Calitatea videoclipului",
+        "subtitle": "Rezoluție, codecuri și rata de cadre"
+      },
+      "playback": {
+        "title": "Redare și player",
+        "subtitle": "Viteză, derulare, reluare și ecranul playerului"
+      },
+      "captions": {
+        "title": "Subtitrări",
+        "subtitle": "Ce subtitrări se afișează și cum arată"
+      },
+      "feed": {
+        "title": "Acasă, fluxuri și bară laterală",
+        "subtitle": "Ce apare, ce este ascuns și de unde pornește aplicația"
+      },
+      "appearance": {
+        "title": "Aspect",
+        "subtitle": "Culori, ceas, miniaturi și protecția ecranului"
+      },
+      "security": {
+        "title": "Confidențialitate și acces",
+        "subtitle": "Blocare cu PIN, cine se uită și mementouri de autentificare"
+      },
+      "device": {
+        "title": "Acest televizor",
+        "subtitle": "Temporizator de oprire, copie de rezervă a setărilor și mesajul de bun venit"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Despre tube",
+        "subtitle": "Versiunea {{version}}",
+        "fork": "tube este un fork întreținut al TizenTube de Reis Can (reisxd), https://github.com/reisxd/TizenTube. Mulțumim pentru lucrarea originală.",
+        "license": "Software liber sub Licența Publică Generală GNU v3.0. Notificările originale de drepturi de autor sunt păstrate, vezi LICENSE și NOTICE.",
+        "source": "Cod sursă și probleme: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Sprijină întreținerea: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Linkuri și sponsorizare",
+        "qrCodeScanMessage": "Poți vizita pagina {{name}} scanând codul QR de mai jos.",
+        "announcements": "Anunțuri",
+        "group": "Grup",
+        "website": "Site web",
+        "githubSponsors": "Sponsorizează pe GitHub",
+        "issues": "Raportează o problemă",
+        "original": "TizenTube original de Reis Can"
+      },
+      "language": {
+        "title": "Limbă",
+        "subtitle": "Limba meniurilor și mesajelor proprii ale tube. YouTube urmează contul tău YouTube.",
+        "auto": "Automat",
+        "current": "Acum: {{name}}",
+        "recache": {
+          "title": "Reîncarcă traducerile în cache",
+          "subtitle": "Descarcă din nou această limbă și înlocuiește copia salvată.",
+          "lastUpdated": "Salvat {{date}}",
+          "never": "Încă nesalvat pe acest dispozitiv"
+        }
+      },
+      "adBlock": "Blocare reclame",
+      "sponsorblock": {
+        "title": "Setări SponsorBlock",
+        "options": {
+          "enableSB": "Activează SponsorBlock",
+          "manualSkip": "Omitere manuală a segmentelor SponsorBlock",
+          "segments": "Segmente",
+          "categories": {
+            "sponsor": "Omite segmentele sponsorizate",
+            "intro": "Omite segmentele de introducere",
+            "outro": "Omite segmentele de încheiere",
+            "interaction": "Omite segmentele de memento pentru interacțiune",
+            "selfpromo": "Omite segmentele de autopromovare",
+            "preview": "Omite segmentele de previzualizare/rezumat",
+            "filler": "Omite segmentele cu divagații/glume",
+            "music_offtopic": "Omite segmentele de muzică fără legătură cu subiectul",
+            "highlights": "Activează momentele importante"
+          },
+          "showSBToasts": "Afișează notificările SponsorBlock",
+          "minSegmentLength": {
+            "title": "Ignoră segmentele scurte",
+            "subtitle": "Nu omite segmentele mai scurte decât această valoare",
+            "off": "Dezactivat (omite tot)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Setări DeArrow",
+        "options": {
+          "enableDA": "Activează DeArrow",
+          "enableDAThumbnails": "Activează miniaturile DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Setări diverse",
+        "options": {
+          "endScreenCards": "Ascunde cardurile de la sfârșitul videoclipului",
+          "youThereRenderer": "Activează afișarea „Mai urmărești?”",
+          "paidPromoOverlay": "Activează suprapunerea „Include promovare plătită”",
+          "whosWatching": {
+            "title": "Meniul „Cine se uită?”",
+            "options": {
+              "enableWW": "Activează meniul „Cine se uită?”",
+              "permaEnableWW": "Activează permanent meniul „Cine se uită?”",
+              "enableWWOnExit": "Activează meniul „Cine se uită?” la ieșirea din aplicație"
+            }
+          },
+          "fixUI": "Corectează interfața",
+          "hqThumbnails": "Activează miniaturile de înaltă calitate",
+          "longPress": "Activează acțiunile la apăsare lungă",
+          "shorts": "Activează Shorts",
+          "videoPreviews": "Activează previzualizările video",
+          "showVideoEndTime": "Afișează ora la care se termină videoclipul",
+          "showDislikes": "Afișează numărul de aprecieri și neaprecieri",
+          "hideYouTubeLogo": "Ascunde sigla YouTube",
+          "sleepTimer": {
+            "title": "Temporizator de oprire",
+            "subtitle": "Întrerupe redarea după un timp. Funcționează pe Samsung și Android TV.",
+            "off": "Dezactivat"
+          },
+          "ttWelcomeMsg": "Afișează mesajul de bun venit",
+          "guestSignInReminder": "Afișează mementoul de autentificare pentru invitați",
+          "reloadHomeOnStartup": "Reîncarcă pagina Acasă la pornire"
+        }
+      },
+      "subtitles": {
+        "title": "Setări subtitrări",
+        "options": {
+          "showLocalSubtitle": "Afișează subtitrarea locală",
+          "showHiddenSubtitles": "Afișează subtitrările ascunse",
+          "persistCaptionStyle": "Reține stilul subtitrărilor"
+        }
+      },
+      "videoPlayer": {
+        "title": "Setări player video",
+        "subtitle": "Personalizează funcțiile playerului video",
+        "options": {
+          "patching": {
+            "title": "Modifică interfața playerului video",
+            "options": {
+              "enableVPUIPatching": "Activează modificarea interfeței playerului video",
+              "previousNextBtns": "Activează butoanele Anterior și Următorul",
+              "showSuperThxBtn": "Afișează butonul Super Thanks",
+              "showAIAskBtn": "Afișează butonul Întreabă",
+              "showSpeedCtrlBtn": "Afișează butonul de control al vitezei",
+              "showBlockChannelBtn": "Afișează butonul de blocare a canalului",
+              "addMPBtn": "Afișează butonul Mini player",
+              "swapMPWithPIP": "Înlocuiește butonul Mini player cu butonul PiP"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Calitatea video preferată",
+            "subtitle": "Alege calitatea video preferată sau cea mai apropiată, aplicată la începutul redării"
+          },
+          "speedSettings": {
+            "title": "Pașii vitezei",
+            "subtitle": "Setează pașii pentru reglarea vitezei de redare video"
+          },
+          "preferredVideoCodec": {
+            "title": "Codec video preferat",
+            "subtitle": "Alege codecul video preferat pentru redare"
+          },
+          "preferredAudioCodec": {
+            "title": "Codec audio preferat",
+            "subtitle": "Alege codecul audio preferat. Se revine automat la altul dacă videoclipul nu îl oferă"
+          },
+          "preferredAudioQuality": {
+            "title": "Calitate audio",
+            "subtitle": "Cea mai mare redă doar pista audio cu cel mai bun debit și nu trece niciodată la o calitate mai mică",
+            "auto": "Automat",
+            "highest": "Cea mai mare"
+          },
+          "maxVideoResolution": {
+            "title": "Rezoluție maximă",
+            "subtitle": "Limitează cea mai mare rezoluție oferită playerului. Ignorat dacă nu există o rezoluție mai mică",
+            "auto": "Fără limită"
+          },
+          "formatPriority": {
+            "title": "Întâi codecul sau rezoluția",
+            "subtitle": "Alege ce are prioritate când codecul video preferat lipsește la rezoluția cea mai mare",
+            "codec": "Întâi codecul",
+            "resolution": "Întâi rezoluția"
+          },
+          "preferHighFrameRate": "Preferă 60 FPS",
+          "afr": "Rată de cadre automată",
+          "afrPauseDuration": {
+            "title": "Durata pauzei pentru rata de cadre automată",
+            "subtitle": "Setează durata (în secunde) a pauzei de redare la ajustarea ratei de cadre"
+          },
+          "codecAny": "Oricare",
+          "qualityAuto": "Automat",
+          "hideRelatedVideosPlayer": "Ascunde videoclipurile similare"
+        }
+      },
+      "time": {
+        "second": "{{count}} secundă",
+        "seconds": "{{count}} secunde",
+        "minute": "{{count}} minut",
+        "minutes": "{{count}} minute"
+      },
+      "uiSettings": {
+        "title": "Setări interfață utilizator",
+        "subtitle": "Personalizează interfața după preferințe",
+        "options": {
+          "blockedChannels": {
+            "title": "Canale blocate",
+            "subtitle": "Canalele bifate sunt ascunse. Debifează un canal pentru a-l debloca.",
+            "none": "Niciun canal nu este blocat. Folosește „Blochează canalul” din meniul unui videoclip pentru a adăuga unul."
+          },
+          "blockedKeywords": {
+            "title": "Cuvinte blocate",
+            "subtitle": "Videoclipurile cu un cuvânt bifat în titlu sunt ascunse. Debifează un cuvânt pentru a-l elimina.",
+            "none": "Niciun cuvânt nu este blocat. Scrie „ttblock cuvânt!” în caseta de căutare pentru a adăuga unul."
+          },
+          "hiddenVideos": {
+            "title": "Videoclipuri ascunse",
+            "subtitle": "Videoclipurile ascunse cu „Nu mă interesează” sunt păstrate într-o listă locală.",
+            "count_one": "{{count}} videoclip ascuns",
+            "count_other": "{{count}} videoclipuri ascunse",
+            "clear": "Afișează din nou toate videoclipurile ascunse"
+          },
+          "hideWatchedVideos": "Ascunde videoclipurile vizionate",
+          "longPressExtras": "Mai multe opțiuni la apăsare lungă",
+          "hideShortsOnHome": "Ascunde Shorts doar pe pagina Acasă",
+          "resumeLocally": "Reia videoclipurile de unde am rămas (pe acest televizor)",
+          "speedCycleKey": "Butonul galben schimbă viteza de redare",
+          "seekButtons": {
+            "title": "Butoane de derulare înapoi și înainte",
+            "subtitle": "Cât de mult sar butoanele de derulare înapoi și înainte ale telecomenzii.",
+            "off": "Implicit"
+          },
+          "pauseWhenHidden": "Întrerupe când aplicația trece în fundal",
+          "hideLiveVideos": "Ascunde transmisiunile în direct",
+          "hideShortVideos": "Ascunde videoclipurile sub 4 minute",
+          "sidebarRefresh": "Buton de reîmprospătare în bara laterală",
+          "autoRemoveWatchLater": "Elimină videoclipurile terminate din Vizionează mai târziu",
+          "trueBlackBackground": "Fundal negru complet",
+          "resetSpeedEachVideo": "Resetează viteza pentru fiecare videoclip",
+          "rememberSpeedPerChannel": "Reține viteza pentru fiecare canal",
+          "progressBarColor": {
+            "title": "Culoarea barei de progres",
+            "subtitle": "Alege culoarea barei de progres a videoclipului",
+            "colors": {
+              "default": "Implicită",
+              "red": "Roșu",
+              "orange": "Portocaliu",
+              "yellow": "Galben",
+              "green": "Verde",
+              "cyan": "Cian",
+              "blue": "Albastru",
+              "purple": "Violet",
+              "pink": "Roz",
+              "white": "Alb"
+            }
+          },
+          "screenDimming": {
+            "title": "Reducerea luminozității ecranului",
+            "options": {
+              "enableScreenDimming": "Activează reducerea luminozității ecranului",
+              "dimmingTimeout": {
+                "title": "Timp de inactivitate pentru reducere",
+                "subtitle": "Setează timpul de inactivitate (în secunde) înainte ca ecranul să se întunece"
+              },
+              "dimmingOpacity": {
+                "title": "Opacitatea reducerii luminozității",
+                "subtitle": "Setează nivelul de opacitate pentru reducerea luminozității ecranului"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Dezactivează conținutul barei laterale",
+            "subtitle": "Selectează conținutul barei laterale de dezactivat"
+          },
+          "sortSidebarContents": {
+            "title": "Sortează conținutul barei laterale",
+            "subtitle": "Reordonează conținutul barei laterale după preferință",
+            "moveUp": {
+              "title": "Mută în sus",
+              "subtitle": "Mută acest element mai sus în bara laterală"
+            },
+            "moveDown": {
+              "title": "Mută în jos",
+              "subtitle": "Mută acest element mai jos în bara laterală"
+            },
+            "addToSidebar": "Adaugă canalul în bara laterală",
+            "removeFromSidebar": "Elimină canalul din bara laterală"
+          },
+          "launchToOnStartup": {
+            "title": "Pagina de pornire",
+            "subtitle": "Alege pagina implicită pe care o deschide tube la pornire"
+          },
+          "categories": {
+            "search": "Căutare",
+            "home": "Acasă",
+            "sports": "Sport",
+            "news": "Știri",
+            "music": "Muzică",
+            "podcasts": "Podcasturi",
+            "moviesAndTv": "Filme și TV",
+            "live": "În direct",
+            "gaming": "Jocuri",
+            "subscriptions": "Abonamente",
+            "library": "Bibliotecă",
+            "more": "Mai multe",
+            "shorts": "Shorts",
+            "searchResults": "Rezultatele căutării"
+          },
+          "sortSubscriptionsByAlphabet": "Sortează abonamentele alfabetic",
+          "disableChannelsOnSidebar": "Dezactivează canalele din bara laterală",
+          "clock": {
+            "title": "Ceas",
+            "subtitle": "Afișează un ceas pe ecran",
+            "options": {
+              "enableClock": "Activează ceasul",
+              "isClock12HourFormat": "Folosește formatul de 12 ore pentru ceas",
+              "clockShowSeconds": "Afișează secundele pe ceas",
+              "clockHideWhenVideoPlaying": "Ascunde ceasul în timpul redării videoclipului",
+              "clockBurnInShift": "Deplasează ceasul pentru a reduce arderea OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "Nu mări miniaturile la focalizare",
+          "enableShrinkingThumbnails": "Micșorează miniaturile"
+        }
+      },
+      "updater": {
+        "title": "Actualizare tube",
+        "menuSubtitle": "Caută versiuni noi ale tube",
+        "versionSubtitle": "Versiunea curentă: {{version}}",
+        "options": {
+          "checkForUpdates": "Caută actualizări",
+          "checkForUpdatesOnStartup": "Caută actualizări la pornire"
+        },
+        "updateAvailable": {
+          "title": "Actualizare disponibilă",
+          "subtitle": "Este disponibilă o versiune nouă a tube: {{latestVersion}}, curentă: {{currentVersion}}"
+        },
+        "releaseDate": "Data lansării: {{date}}",
+        "updateNow": {
+          "title": "Actualizează acum",
+          "subtitle": "Descarcă noua versiune și instaleaz-o.",
+          "subtitleSize": "Descarcă noua versiune ({{size}}) și instaleaz-o."
+        },
+        "skipVersion": {
+          "title": "Omite versiunea {{version}}",
+          "subtitle": "Nu mai întreba despre această versiune. Una mai nouă va fi totuși anunțată."
+        },
+        "howTo": {
+          "restart": "Închide tube și deschide-l din nou. Dacă acest ecran revine, televizorul folosește încă o copie salvată a versiunii vechi.",
+          "pin": "Pentru a o obține acum, elimină modulul în TizenBrew și adaugă-l din nou ca whoisjayd/TizenTube@v{{version}}. O copie salvată expiră singură în maximum 12 ore."
+        },
+        "remindLater": {
+          "title": "Amintește-mi mai târziu",
+          "subtitle": "Caută actualizări mai târziu."
+        },
+        "upToDate": {
+          "title": "tube este actualizat",
+          "subtitle": "Folosești cea mai recentă versiune ({{version}}) a tube."
+        },
+        "noCompatibleApk": "Nu există un APK de actualizare compatibil pentru acest dispozitiv.",
+        "checkFailed": {
+          "title": "Verificarea actualizărilor tube a eșuat",
+          "subtitle": "Nu s-a putut verifica dacă există actualizări."
+        },
+        "downloading": {
+          "title": "Se pregătește actualizarea",
+          "subtitle": "Se deschide managerul de descărcare și instalare."
+        },
+        "startFailed": {
+          "title": "Actualizarea nu a putut porni",
+          "subtitle": "Încearcă din nou."
+        }
+      },
+      "backup": {
+        "title": "Copie de rezervă a setărilor",
+        "subtitle": "Afișează un cod care restaurează setările pe orice televizor",
+        "instructions": "Scanează codul QR sau notează codul de mai jos. Pentru restaurare, scrie-l în caseta de căutare și caută. Spațiile sunt ignorate. Poți scrie și ttrestore urmat de un link către un fișier text care îl conține.",
+        "instructionsNoQr": "Setările tale sunt prea mari pentru un singur cod QR. Notează codul de mai jos. Pentru restaurare, scrie-l în caseta de căutare și caută. Spațiile sunt ignorate. Poți scrie și ttrestore urmat de un link către un fișier text care îl conține."
+      }
+    },
+    "ttSettings": {
+      "title": "Setări tube",
+      "madeByText": "Versiunea {{version}}. Un fork întreținut al TizenTube de Reis Can.",
+      "summary": "Deschide setările tube"
+    },
+    "supportTT": {
+      "title": "Sprijină tube",
+      "subtitle": "tube este gratuit și open source",
+      "content": {
+        "1": "tube este gratuit, open source și fără reclame. Este un fork întreținut al TizenTube de Reis Can (reisxd).",
+        "2": "1. Dă o stea proiectului: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Recomandă tube altora și raportează problemele pe GitHub.",
+        "4": "Dacă vrei să sprijini întreținerea, o poți sponsoriza:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Mulțumim. Munca autorului original este menționată în ecranul Despre."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Reguli subtitrări",
+    "auto": "Activează automat subtitrările",
+    "languages": "Limbile subtitrărilor (în ordinea priorității)",
+    "languagesSubtitle": "Selectează limbile în ordinea preferată",
+    "allowAuto": "Folosește subtitrările generate automat",
+    "translate": "Tradu când nu se potrivește nimic",
+    "offWhenNative": "Dezactivează subtitrările când sunetul este în limba mea",
+    "skipMusic": "Omite canalele cu subiect muzical",
+    "skipShorts": "Omite videoclipurile sub 1 minut"
+  },
+  "pin": {
+    "enter": "Introdu PIN-ul",
+    "wrong": "PIN greșit",
+    "wait": "Prea multe încercări. Așteaptă {{seconds}} secunde.",
+    "choose": "Alege un PIN din 4 cifre",
+    "repeat": "Repetă PIN-ul",
+    "mismatch": "PIN-urile nu se potrivesc. Nimic nu s-a schimbat.",
+    "saved": "PIN setat. Va fi cerut la fiecare pornire a aplicației.",
+    "removed": "PIN eliminat.",
+    "current": "Introdu PIN-ul curent",
+    "set": {
+      "title": "Setează PIN",
+      "subtitle": "Cere un PIN din 4 cifre la fiecare pornire a aplicației"
+    },
+    "remove": {
+      "title": "Elimină PIN-ul",
+      "subtitle": "Nu mai cere PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "Reîmprospătează"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versiunea {{version}}. Deschide setările tube pentru a schimba orice.",
+    "tunedTitle": "Optimizat pentru televizorul tău",
+    "tunedSubtitle": "Previzualizările video sunt dezactivate pentru ca acest televizor să funcționeze fluid. Le poți activa din setările tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "segment sponsorizat",
+      "intro": "introducere",
+      "outro": "încheiere",
+      "interaction": "memento pentru interacțiune",
+      "selfpromo": "autopromovare",
+      "preview": "rezumat sau previzualizare",
+      "filler": "divagații",
+      "music_offtopic": "parte fără muzică",
+      "poi_highlight": "moment important"
+    },
+    "toasts": {
+      "skipping": "Se omite: {{segment}}",
+      "notSkipping": "Nu se omite: {{segment}} (a fost omis de {{count}} ori)",
+      "skip": "Omite: {{segment}}",
+      "skipToHighlight": "Treci la momentul important"
+    }
+  },
+  "player": {
+    "blockChannel": "Blochează canalul",
+    "playbackSpeed": {
+      "title": "Viteza de redare",
+      "button": "Controlul vitezei",
+      "fixStuttering": "Remediază sacadarea (1.0001x)"
+    },
+    "miniPlayer": "Mini player",
+    "pictureInPicture": "Picture in Picture",
+    "previous": "Anterior",
+    "next": "Următorul",
+    "withTizenTube": "cu tube",
+    "share": {
+      "title": "Distribuie",
+      "button": "Distribuie",
+      "qrCodeScanMessage": "Scanează codul QR de mai jos pentru a distribui acest videoclip."
+    },
+    "screenOff": "Oprește ecranul",
+    "endsAt": "Se termină la {{time}}",
+    "likes": "{{likes}} aprecieri, {{dislikes}} neaprecieri",
+    "queue": {
+      "title": "Videoclipuri în coadă",
+      "clear": "Golește coada"
+    },
+    "subtitles": {
+      "otherLanguages": "Alte limbi"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Nu mă interesează",
+    "dontRecommendChannel": "Nu recomanda canalul",
+    "blockChannel": "Blochează canalul",
+    "playNext": "Redă următorul",
+    "shareQr": "Distribuie linkul (cod QR)",
+    "hideVideo": "Ascunde acest videoclip",
+    "removeFromHistory": "Elimină din istoric",
+    "subscribe": "Abonează-te la canal",
+    "unsubscribe": "Dezabonează-te de la canal",
+    "play": "Redă",
+    "saveToWatchLater": "Salvează în Vizionează mai târziu",
+    "removeFromWatchLater": "Elimină din Vizionează mai târziu",
+    "saveToPlaylist": "Salvează într-o listă de redare",
+    "addToQueue": "Adaugă în coadă",
+    "goToChannel": "Mergi la canal",
+    "videoOptions": "Opțiuni video"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} a apărut, dar acest televizor rulează încă {{current}}. Memoria cache a modulului poate dura până la 12 ore. Repornește TizenBrew sau adaugă modulul ca whoisjayd/TizenTube@v{{latest}} pentru a actualiza acum.",
+    "languageRecached": "Traducerile {{name}} au fost actualizate ({{count}} șiruri).",
+    "languageRecacheFailed": "Nu s-a putut descărca {{name}}. Verifică conexiunea. Copia salvată este în continuare folosită.",
+    "languageEnglish": "Engleza este încorporată, deci nu e nimic de descărcat.",
+    "videoAddedToQueue": "Videoclip adăugat în coadă.",
+    "videoHidden": "Videoclip ascuns. Dispare după reîmprospătarea paginii.",
+    "channelNotRecommended": "Canalul nu va mai fi recomandat.",
+    "hiddenVideosCleared": "Videoclipurile ascunse au fost șterse. Reapar după reîmprospătarea paginii.",
+    "channelBlocked": "{{name}} a fost blocat. Videoclipurile sale dispar după reîmprospătarea paginii.",
+    "removedFromHistory": "Eliminat din istoric.",
+    "removeFromHistoryFailed": "Nu s-a putut elimina din istoric.",
+    "subscribed": "Te-ai abonat la {{name}}.",
+    "unsubscribed": "Te-ai dezabonat de la {{name}}.",
+    "subscriptionFailed": "Abonamentul nu a putut fi modificat. Ești autentificat?",
+    "speedChanged": "Viteza de redare {{speed}}x",
+    "playNextAdded": "Acest videoclip se redă următorul.",
+    "keywordBlocked": "Videoclipurile cu „{{word}}” în titlu sunt ascunse după reîmprospătarea paginii.",
+    "keywordUnblocked": "„{{word}}” nu mai este blocat.",
+    "videoQueueCleared": "Coada de videoclipuri a fost golită.",
+    "removedFromWatchLater": "Eliminat din Vizionează mai târziu.",
+    "sleepTimerDone": "Temporizatorul de oprire s-a încheiat. Redarea este întreruptă.",
+    "feedbackSent": "Feedback trimis.",
+    "sidebarContentsUpdated": {
+      "title": "Conținutul barei laterale actualizat",
+      "subtitle": "Conținutul barei laterale a fost actualizat."
+    },
+    "settingsRestored": {
+      "title": "Setări restaurate",
+      "subtitle": "{{count}} setări aplicate. Repornește pentru a le folosi peste tot."
+    },
+    "settingsRestoreFailed": {
+      "title": "Restaurarea a eșuat",
+      "subtitle": "Codul sau linkul copiei de rezervă nu a putut fi citit."
+    }
+  }
+}

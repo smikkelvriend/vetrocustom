@@ -24,7 +24,7 @@
             width: 300px;
             height: 4px;
             margin-top: 40px;
-            background-color: rgba(25, 118, 210, 0.3);
+            background-color: #222;
             border-radius: 2px;
             overflow: hidden;
         }
@@ -34,7 +34,7 @@
             top: 0;
             left: 0;
             height: 100%;
-            background-color: #1976D2;
+            background-color: #fff;
             animation: indeterminate-bar 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
     </style>
@@ -64,9 +64,8 @@
 
         const serviceId = pkgId + ".StandaloneService";
 
-        // Startup is retried step by step instead of reloading in a tight loop
-        // or giving up with an error. Right after the TV is switched on the
-        // background service and the network both need a few seconds.
+        // vetrocustom: every step tries again by itself and says on screen what it waits for, instead of reloading in a
+        // tight loop or ending in an error. Right after the TV is switched on the service and the network need a while.
         const startTime = Date.now();
         const NETWORK_WAIT_MS = 60000;
 
@@ -83,13 +82,13 @@
                 return undefined;
             }
         }
-
         const args = getArgs();
 
         function fetchJson(url, timeoutMs) {
             return new Promise(function (resolve, reject) {
                 const timer = setTimeout(function () { reject(new Error('timeout')); }, timeoutMs);
-                fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+                // A unique address and no cache: the browser would otherwise queue identical requests behind each other.
+                fetch(url + (url.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now() + Math.random(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
                     clearTimeout(timer);
                     resolve(j);
                 }, function (e) {
@@ -100,7 +99,7 @@
         }
 
         function openYouTube() {
-            setStatus('');
+            setStatus('Opening YouTube...');
             location.href = `http://localhost:8100/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8100%2Fdial%2Fapps%2FYouTube${args ? `&${args}` : ''}`;
         }
 
@@ -113,51 +112,91 @@
                 })
                 .catch(function () {
                     if (Date.now() - startTime > NETWORK_WAIT_MS) return openYouTube();
+                    setStatus('Waiting for the network...');
                     setTimeout(waitForNetwork, 1000);
                 });
         }
 
         function useInjectorOrProxy() {
+            setStatus('Starting...');
             fetchJson('http://localhost:8100/tizentube/getState', 20000)
                 .then(function (res) {
-                    if (res.canConnectToDaemon && !res.isConnecting) {
+                    if (res.isDebuggerAttached) {
+                        // Relaunched in debug mode with the injector attached. The service's own
+                        // Page.navigate can be lost while this page is still loading, so navigate here;
+                        // the userscript is injected into every new execution context.
+                        location.href = `https://youtube.com/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8085%2Fdial%2Fapps%2FYouTube${args ? `&${args}` : ''}`;
+                    } else if (res.canConnectToDaemon && !res.isConnecting) {
                         fetch(`http://localhost:8100/tizentube/debugger${args ? `?${args}` : ''}`);
                         tizen.application.getCurrentApplication().exit();
+                    } else if (!res.canConnectToDaemon && !res.serviceVersion) {
+                        // The service still runs the files from before an update (it was not stopped): it cannot answer
+                        // /tizentube/ready. Say so, and open YouTube with it as before.
+                        setStatus('TizenTube was updated. Restart the TV once to finish the update.');
+                        setTimeout(openYouTube, 6000);
                     } else if (!res.canConnectToDaemon) {
                         waitForNetwork();
                     } else {
-                        // Debugger connection in progress: check again shortly.
+                        // The service is still attaching the debugger.
                         setTimeout(useInjectorOrProxy, 1000);
                     }
                 })
                 .catch(function () {
-                    // Service not listening yet.
                     setStatus('Starting...');
                     setTimeout(useInjectorOrProxy, 1000);
                 });
         }
 
-        let launchAttempts = 0;
+        // On a cold start (e.g. Tizen 5.0) the service can take longer to come up than the platform's
+        // launch timeout, which then reports "Unknown error" although the service does start.
+        // Keep polling it for a while instead of giving up.
+        const serviceWaitMs = 60000;
+        const serviceDeadline = Date.now() + serviceWaitMs;
+        let serviceReady = false;
+        let relaunches = 0;
+
+        function onServiceReady() {
+            if (serviceReady) return;
+            serviceReady = true;
+            useInjectorOrProxy();
+        }
+
         function launchService() {
             tizen.application.launchAppControl(
                 new tizen.ApplicationControl("http://tizen.org/appcontrol/operation/service"),
                 serviceId,
                 function () {
-                    useInjectorOrProxy();
+                    onServiceReady();
                 },
                 function (e) {
-                    launchAttempts++;
-                    if (launchAttempts < 15) {
-                        setStatus('Starting the TizenTube service...');
-                        setTimeout(launchService, 1000);
-                    } else {
-                        setStatus('Could not start the TizenTube service: ' + e.message + '. Restart the app.');
-                    }
+                    waitForService(e.message);
                 }
             );
         }
 
+        function waitForService(launchError) {
+            if (serviceReady) return;
+            setStatus('Starting the TizenTube service...');
+            fetchJson('http://localhost:8100/tizentube/getState', 20000)
+                .then(() => onServiceReady())
+                .catch(() => {
+                    if (Date.now() < serviceDeadline) {
+                        // Ask the platform again now and then: a launch right after power-on can be lost.
+                        if (launchError && relaunches < 10 && (Date.now() - startTime) / 5000 > relaunches + 1) {
+                            relaunches++;
+                            launchService();
+                        }
+                        setTimeout(() => waitForService(launchError), 1000);
+                    } else {
+                        setStatus('Could not start the TizenTube service' + (launchError ? ': ' + launchError : '') + '. Close TizenTube and open it again.');
+                    }
+                });
+        }
+
         launchService();
+
+        // The launch callback may also never fire while the service is starting.
+        setTimeout(() => waitForService(), 2000);
     </script>
 </head>
 
@@ -167,6 +206,9 @@
         style="color: #FFFFFF; font-size: 80px; font-family: Roboto,Noto Sans CJK ZH-HK,Noto Sans Thai,Arial,Helvetica,sans-serif; margin: 0;">
         TizenTube
     </h1>
+    <p style="color: #9a9a9a; font-size: 22px; font-family: Arial, Helvetica, sans-serif; margin: 14px 0 0;">
+        Based on tube, the maintained version by whoisjayd
+    </p>
     <div class="progress-container">
         <div class="progress-bar"></div>
     </div>

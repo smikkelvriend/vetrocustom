@@ -1,0 +1,352 @@
+common.back|Geri
+settings.groups.quality.title|Video kalitesi
+settings.groups.quality.subtitle|Çözünürlük, kodekler ve kare hızı
+settings.groups.playback.title|Oynatma ve oynatıcı
+settings.groups.playback.subtitle|Hız, sarma, devam etme ve oynatıcı ekranı
+settings.groups.captions.title|Altyazılar
+settings.groups.captions.subtitle|Hangi altyazıların gösterileceği ve görünümü
+settings.groups.feed.title|Ana sayfa, akışlar ve kenar çubuğu
+settings.groups.feed.subtitle|Neyin görüneceği, neyin gizleneceği ve uygulamanın nereden başlayacağı
+settings.groups.appearance.title|Görünüm
+settings.groups.appearance.subtitle|Renkler, saat, küçük resimler ve ekran koruması
+settings.groups.security.title|Gizlilik ve erişim
+settings.groups.security.subtitle|PIN kilidi, kimin izlediği ve oturum açma hatırlatmaları
+settings.groups.device.title|Bu TV
+settings.groups.device.subtitle|Uyku zamanlayıcısı, ayar yedeği ve karşılama mesajı
+settings.options.about.title|tube hakkında
+settings.options.about.subtitle|Sürüm {{version}}
+settings.options.about.fork|tube, Reis Can (reisxd) tarafından geliştirilen TizenTube'un sürdürülen bir çatalıdır, https://github.com/reisxd/TizenTube. Asıl çalışma için teşekkürler.
+settings.options.about.license|GNU Genel Kamu Lisansı v3.0 altında özgür yazılım. Özgün telif hakkı bildirimleri korunmuştur, LICENSE ve NOTICE dosyalarına bakın.
+settings.options.about.source|Kaynak kodu ve sorun bildirimi: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Bakıma destek olun: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Bağlantılar ve destek
+settings.options.socialMedia.qrCodeScanMessage|Aşağıdaki QR kodunu tarayarak {{name}} sayfasını ziyaret edebilirsiniz.
+settings.options.socialMedia.announcements|Duyurular
+settings.options.socialMedia.group|Grup
+settings.options.socialMedia.website|Web sitesi
+settings.options.socialMedia.githubSponsors|GitHub'da destekle
+settings.options.socialMedia.issues|Sorun bildir
+settings.options.socialMedia.original|Reis Can'ın özgün TizenTube'u
+settings.options.language.title|Dil
+settings.options.language.subtitle|tube'un kendi menüleri ve mesajları için dil. YouTube, YouTube hesabınızı izler.
+settings.options.language.auto|Otomatik
+settings.options.language.current|Şu an: {{name}}
+settings.options.language.recache.title|Çevirileri yeniden önbelleğe al
+settings.options.language.recache.subtitle|Bu dili yeniden indirip kayıtlı kopyanın yerine koyar.
+settings.options.language.recache.lastUpdated|{{date}} tarihinde kaydedildi
+settings.options.language.recache.never|Bu cihaza henüz kaydedilmedi
+settings.options.adBlock|Reklam engelleme
+settings.options.sponsorblock.title|SponsorBlock ayarları
+settings.options.sponsorblock.options.enableSB|SponsorBlock'u etkinleştir
+settings.options.sponsorblock.options.manualSkip|SponsorBlock bölümlerini elle atla
+settings.options.sponsorblock.options.segments|Bölümler
+settings.options.sponsorblock.options.categories.sponsor|Sponsorlu bölümleri atla
+settings.options.sponsorblock.options.categories.intro|Girişleri atla
+settings.options.sponsorblock.options.categories.outro|Bitişleri atla
+settings.options.sponsorblock.options.categories.interaction|Etkileşim hatırlatmalarını atla
+settings.options.sponsorblock.options.categories.selfpromo|Kendi kendine tanıtımı atla
+settings.options.sponsorblock.options.categories.preview|Önizleme ve özetleri atla
+settings.options.sponsorblock.options.categories.filler|Konu dışı sohbet ve şakaları atla
+settings.options.sponsorblock.options.categories.music_offtopic|Konu dışı müzik bölümlerini atla
+settings.options.sponsorblock.options.categories.highlights|Öne çıkanları etkinleştir
+settings.options.sponsorblock.options.showSBToasts|SponsorBlock bildirimlerini göster
+settings.options.sponsorblock.options.minSegmentLength.title|Kısa bölümleri yok say
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Bundan kısa bölümleri atlama
+settings.options.sponsorblock.options.minSegmentLength.off|Kapalı (hepsini atla)
+settings.options.dearrow.title|DeArrow ayarları
+settings.options.dearrow.options.enableDA|DeArrow'u etkinleştir
+settings.options.dearrow.options.enableDAThumbnails|DeArrow küçük resimlerini etkinleştir
+settings.options.misc.title|Çeşitli ayarlar
+settings.options.misc.options.endScreenCards|Bitiş ekranı kartlarını gizle
+settings.options.misc.options.youThereRenderer|"Hâlâ izliyor musunuz?" sorusunu etkinleştir
+settings.options.misc.options.paidPromoOverlay|"Ücretli tanıtım içerir" bildirimini etkinleştir
+settings.options.misc.options.whosWatching.title|"Kim izliyor?" menüsü
+settings.options.misc.options.whosWatching.options.enableWW|"Kim izliyor?" menüsünü etkinleştir
+settings.options.misc.options.whosWatching.options.permaEnableWW|"Kim izliyor?" menüsünü kalıcı olarak etkinleştir
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Uygulamadan çıkarken "Kim izliyor?" menüsünü etkinleştir
+settings.options.misc.options.fixUI|Arayüzü düzelt
+settings.options.misc.options.hqThumbnails|Yüksek kaliteli küçük resimleri etkinleştir
+settings.options.misc.options.longPress|Uzun basma eylemlerini etkinleştir
+settings.options.misc.options.shorts|Shorts'u etkinleştir
+settings.options.misc.options.videoPreviews|Video önizlemelerini etkinleştir
+settings.options.misc.options.showVideoEndTime|Videonun ne zaman biteceğini göster
+settings.options.misc.options.showDislikes|Beğenme ve beğenmeme sayılarını göster
+settings.options.misc.options.hideYouTubeLogo|YouTube logosunu gizle
+settings.options.misc.options.sleepTimer.title|Uyku zamanlayıcısı
+settings.options.misc.options.sleepTimer.subtitle|Bir süre sonra oynatmayı duraklatır. Samsung ve Android TV'de çalışır.
+settings.options.misc.options.sleepTimer.off|Kapalı
+settings.options.misc.options.ttWelcomeMsg|Karşılama mesajını göster
+settings.options.misc.options.guestSignInReminder|Misafirler için oturum açma hatırlatmasını göster
+settings.options.misc.options.reloadHomeOnStartup|Açılışta ana sayfayı yeniden yükle
+settings.options.subtitles.title|Altyazı ayarları
+settings.options.subtitles.options.showLocalSubtitle|Yerel altyazıyı göster
+settings.options.subtitles.options.showHiddenSubtitles|Gizli altyazıları göster
+settings.options.subtitles.options.persistCaptionStyle|Altyazı stilini hatırla
+settings.options.videoPlayer.title|Video oynatıcı ayarları
+settings.options.videoPlayer.subtitle|Video oynatıcı özelliklerini özelleştirin
+settings.options.videoPlayer.options.patching.title|Oynatıcı arayüzünü değiştir
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Oynatıcı arayüzü değişikliğini etkinleştir
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Önceki ve Sonraki düğmelerini etkinleştir
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Super Thanks düğmesini göster
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Sor düğmesini göster
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Hız denetimi düğmesini göster
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Kanalı engelle düğmesini göster
+settings.options.videoPlayer.options.patching.options.addMPBtn|Mini oynatıcı düğmesini göster
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Mini oynatıcı düğmesini Resim içinde resim düğmesiyle değiştir
+settings.options.videoPlayer.options.preferredVideoQuality.title|Tercih edilen video kalitesi
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Oynatma başladığında uygulanacak tercih edilen veya bir sonraki en iyi video kalitesini seçin
+settings.options.videoPlayer.options.speedSettings.title|Hız artış miktarı
+settings.options.videoPlayer.options.speedSettings.subtitle|Oynatma hızını ayarlarken kullanılacak artış miktarını belirleyin
+settings.options.videoPlayer.options.preferredVideoCodec.title|Tercih edilen video kodeği
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Oynatma için tercih edilen video kodeğini seçin
+settings.options.videoPlayer.options.preferredAudioCodec.title|Tercih edilen ses kodeği
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Tercih edilen ses kodeğini seçin. Video bunu sunmuyorsa otomatik olarak başka biri kullanılır
+settings.options.videoPlayer.options.preferredAudioQuality.title|Ses kalitesi
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|"En yüksek" her zaman en iyi bit hızındaki ses parçasını oynatır ve asla düşürmez
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Otomatik
+settings.options.videoPlayer.options.preferredAudioQuality.highest|En yüksek
+settings.options.videoPlayer.options.maxVideoResolution.title|En yüksek çözünürlük
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Oynatıcıya sunulan en yüksek çözünürlüğü sınırlar. Daha düşük çözünürlük yoksa yok sayılır
+settings.options.videoPlayer.options.maxVideoResolution.auto|Sınır yok
+settings.options.videoPlayer.options.formatPriority.title|Önce kodek mi çözünürlük mü
+settings.options.videoPlayer.options.formatPriority.subtitle|En yüksek çözünürlükte tercih edilen video kodeği yoksa hangisinin öncelikli olacağını seçin
+settings.options.videoPlayer.options.formatPriority.codec|Önce kodek
+settings.options.videoPlayer.options.formatPriority.resolution|Önce çözünürlük
+settings.options.videoPlayer.options.preferHighFrameRate|Saniyede 60 kareyi tercih et
+settings.options.videoPlayer.options.afr|Otomatik kare hızı
+settings.options.videoPlayer.options.afrPauseDuration.title|Otomatik kare hızı duraklatma süresi
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Kare hızı ayarlanırken oynatmanın duraklatılacağı süreyi (saniye) belirleyin
+settings.options.videoPlayer.options.codecAny|Herhangi
+settings.options.videoPlayer.options.qualityAuto|Otomatik
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|İlgili videoları gizle
+settings.options.time.second|{{count}} saniye
+settings.options.time.seconds|{{count}} saniye
+settings.options.time.minute|{{count}} dakika
+settings.options.time.minutes|{{count}} dakika
+settings.options.uiSettings.title|Kullanıcı arayüzü ayarları
+settings.options.uiSettings.subtitle|Arayüzü beğeninize göre özelleştirin
+settings.options.uiSettings.options.blockedChannels.title|Engellenen kanallar
+settings.options.uiSettings.options.blockedChannels.subtitle|İşaretli kanallar gizlenir. Engeli kaldırmak için işareti kaldırın.
+settings.options.uiSettings.options.blockedChannels.none|Engellenen kanal yok. Eklemek için bir videonun menüsünde "Kanalı engelle"yi kullanın.
+settings.options.uiSettings.options.blockedKeywords.title|Engellenen sözcükler
+settings.options.uiSettings.options.blockedKeywords.subtitle|Başlığında işaretli bir sözcük geçen videolar gizlenir. Sözcüğü kaldırmak için işaretini kaldırın.
+settings.options.uiSettings.options.blockedKeywords.none|Engellenen sözcük yok. Eklemek için arama kutusuna "ttblock sözcük!" yazın.
+settings.options.uiSettings.options.hiddenVideos.title|Gizlenen videolar
+settings.options.uiSettings.options.hiddenVideos.subtitle|"İlgilenmiyorum" ile gizlenen videolar yerel bir listede tutulur.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video gizlendi
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} video gizlendi
+settings.options.uiSettings.options.hiddenVideos.clear|Gizlenen tüm videoları yeniden göster
+settings.options.uiSettings.options.hideWatchedVideos|İzlenen videoları gizle
+settings.options.uiSettings.options.longPressExtras|Daha fazla uzun basma seçeneği
+settings.options.uiSettings.options.hideShortsOnHome|Shorts'u yalnızca ana sayfada gizle
+settings.options.uiSettings.options.resumeLocally|Videoları bıraktığım yerden sürdür (bu TV'de)
+settings.options.uiSettings.options.speedCycleKey|Sarı düğme oynatma hızını değiştirir
+settings.options.uiSettings.options.seekButtons.title|Geri ve ileri sarma düğmeleri
+settings.options.uiSettings.options.seekButtons.subtitle|Kumandadaki geri ve ileri sarma düğmelerinin atlama süresi.
+settings.options.uiSettings.options.seekButtons.off|Varsayılan
+settings.options.uiSettings.options.pauseWhenHidden|Uygulama arka plana geçince duraklat
+settings.options.uiSettings.options.hideLiveVideos|Canlı yayınları gizle
+settings.options.uiSettings.options.hideShortVideos|4 dakikadan kısa videoları gizle
+settings.options.uiSettings.options.sidebarRefresh|Kenar çubuğunda yenile düğmesi
+settings.options.uiSettings.options.autoRemoveWatchLater|İzlenen videoları Daha sonra izle listesinden kaldır
+settings.options.uiSettings.options.trueBlackBackground|Gerçek siyah arka plan
+settings.options.uiSettings.options.resetSpeedEachVideo|Her video için hızı sıfırla
+settings.options.uiSettings.options.rememberSpeedPerChannel|Hızı kanal başına hatırla
+settings.options.uiSettings.options.progressBarColor.title|İlerleme çubuğu rengi
+settings.options.uiSettings.options.progressBarColor.subtitle|Video ilerleme çubuğunun rengini seçin
+settings.options.uiSettings.options.progressBarColor.colors.default|Varsayılan
+settings.options.uiSettings.options.progressBarColor.colors.red|Kırmızı
+settings.options.uiSettings.options.progressBarColor.colors.orange|Turuncu
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Sarı
+settings.options.uiSettings.options.progressBarColor.colors.green|Yeşil
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Camgöbeği
+settings.options.uiSettings.options.progressBarColor.colors.blue|Mavi
+settings.options.uiSettings.options.progressBarColor.colors.purple|Mor
+settings.options.uiSettings.options.progressBarColor.colors.pink|Pembe
+settings.options.uiSettings.options.progressBarColor.colors.white|Beyaz
+settings.options.uiSettings.options.screenDimming.title|Ekranı karartma
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Ekranı karartmayı etkinleştir
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Karartma gecikmesi
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Ekran kararmadan önceki hareketsizlik süresini (saniye) belirleyin
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Karartma yoğunluğu
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Ekran karartmasının opaklık düzeyini belirleyin
+settings.options.uiSettings.options.disableSidebarContents.title|Kenar çubuğu öğelerini devre dışı bırak
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Devre dışı bırakılacak kenar çubuğu öğelerini seçin
+settings.options.uiSettings.options.sortSidebarContents.title|Kenar çubuğu öğelerini sırala
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Kenar çubuğu öğelerini tercihinize göre yeniden sıralayın
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Yukarı taşı
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Bu öğeyi kenar çubuğunda yukarı taşı
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Aşağı taşı
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Bu öğeyi kenar çubuğunda aşağı taşı
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Kanalı kenar çubuğuna ekle
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Kanalı kenar çubuğundan kaldır
+settings.options.uiSettings.options.launchToOnStartup.title|Açılışta gidilecek sayfa
+settings.options.uiSettings.options.launchToOnStartup.subtitle|tube'un açılışta varsayılan olarak açacağı sayfayı seçin
+settings.options.uiSettings.options.categories.search|Ara
+settings.options.uiSettings.options.categories.home|Ana sayfa
+settings.options.uiSettings.options.categories.sports|Spor
+settings.options.uiSettings.options.categories.news|Haberler
+settings.options.uiSettings.options.categories.music|Müzik
+settings.options.uiSettings.options.categories.podcasts|Podcast'ler
+settings.options.uiSettings.options.categories.moviesAndTv|Filmler ve TV
+settings.options.uiSettings.options.categories.live|Canlı
+settings.options.uiSettings.options.categories.gaming|Oyun
+settings.options.uiSettings.options.categories.subscriptions|Abonelikler
+settings.options.uiSettings.options.categories.library|Kitaplık
+settings.options.uiSettings.options.categories.more|Daha fazla
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Arama sonuçları
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Abonelikleri alfabetik sırala
+settings.options.uiSettings.options.disableChannelsOnSidebar|Kenar çubuğundaki kanalları devre dışı bırak
+settings.options.uiSettings.options.clock.title|Saat
+settings.options.uiSettings.options.clock.subtitle|Ekranda saat göster
+settings.options.uiSettings.options.clock.options.enableClock|Saati etkinleştir
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Saat için 12 saatlik biçimi kullan
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Saatte saniyeleri göster
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Video oynatılırken saati gizle
+settings.options.uiSettings.options.clock.options.clockBurnInShift|OLED ekran yanmasını azaltmak için saati kaydır
+settings.options.uiSettings.options.disableEnlargingThumbnails|Odaklanınca küçük resimleri büyütme
+settings.options.uiSettings.options.enableShrinkingThumbnails|Küçük resimleri küçült
+settings.options.updater.title|tube güncelleyici
+settings.options.updater.menuSubtitle|tube'un yeni sürümlerini denetle
+settings.options.updater.versionSubtitle|Mevcut sürüm: {{version}}
+settings.options.updater.options.checkForUpdates|Güncellemeleri denetle
+settings.options.updater.options.checkForUpdatesOnStartup|Açılışta güncellemeleri denetle
+settings.options.updater.updateAvailable.title|Güncelleme var
+settings.options.updater.updateAvailable.subtitle|tube'un yeni bir sürümü var: {{latestVersion}}, mevcut: {{currentVersion}}
+settings.options.updater.releaseDate|Yayın tarihi: {{date}}
+settings.options.updater.updateNow.title|Şimdi güncelle
+settings.options.updater.updateNow.subtitle|Yeni sürümü indirip kurar.
+settings.options.updater.updateNow.subtitleSize|Yeni sürümü ({{size}}) indirip kurar.
+settings.options.updater.skipVersion.title|{{version}} sürümünü atla
+settings.options.updater.skipVersion.subtitle|Bu sürüm için bir daha sorma. Daha yeni bir sürüm yine duyurulur.
+settings.options.updater.howTo.restart|tube'u kapatıp yeniden açın. Bu ekran geri gelirse TV hâlâ eski sürümün kayıtlı bir kopyasını kullanıyordur.
+settings.options.updater.howTo.pin|Hemen almak için modülü TizenBrew'dan kaldırıp whoisjayd/TizenTube@v{{version}} olarak yeniden ekleyin. Kayıtlı kopya en geç 12 saat içinde kendiliğinden geçerliliğini yitirir.
+settings.options.updater.remindLater.title|Daha sonra hatırlat
+settings.options.updater.remindLater.subtitle|Güncellemeleri daha sonra denetle.
+settings.options.updater.upToDate.title|tube güncel
+settings.options.updater.upToDate.subtitle|tube'un en son sürümünü ({{version}}) kullanıyorsunuz.
+settings.options.updater.noCompatibleApk|Bu cihaz için uyumlu bir güncelleme APK'sı yok.
+settings.options.updater.checkFailed.title|tube güncelleme denetimi başarısız
+settings.options.updater.checkFailed.subtitle|Güncellemeler denetlenemedi.
+settings.options.updater.downloading.title|Güncelleme hazırlanıyor
+settings.options.updater.downloading.subtitle|İndirme ve kurulum yöneticisi açılıyor.
+settings.options.updater.startFailed.title|Güncelleme başlatılamadı
+settings.options.updater.startFailed.subtitle|Lütfen yeniden deneyin.
+settings.options.backup.title|Ayarları yedekle
+settings.options.backup.subtitle|Ayarlarınızı herhangi bir TV'de geri yükleyen bir kod gösterir
+settings.options.backup.instructions|QR kodunu tarayın veya aşağıdaki kodu not edin. Geri yüklemek için kodu arama kutusuna yazıp arayın. Boşluklar yok sayılır. Ayrıca ttrestore yazıp ardından kodu içeren bir metin dosyasının bağlantısını girebilirsiniz.
+settings.options.backup.instructionsNoQr|Ayarlarınız tek bir QR kodu için fazla büyük. Aşağıdaki kodu not edin. Geri yüklemek için kodu arama kutusuna yazıp arayın. Boşluklar yok sayılır. Ayrıca ttrestore yazıp ardından kodu içeren bir metin dosyasının bağlantısını girebilirsiniz.
+settings.ttSettings.title|tube ayarları
+settings.ttSettings.madeByText|Sürüm {{version}}. Reis Can'ın TizenTube'unun sürdürülen bir çatalı.
+settings.ttSettings.summary|tube ayarlarını aç
+settings.supportTT.title|tube'u destekle
+settings.supportTT.subtitle|tube ücretsiz ve açık kaynaklıdır
+settings.supportTT.content.1|tube ücretsiz, açık kaynaklıdır ve reklam içermez. Reis Can'ın (reisxd) TizenTube'unun sürdürülen bir çatalıdır.
+settings.supportTT.content.2|1. Projeyi yıldızlayın: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. tube'u başkalarına anlatın ve sorunları GitHub'da bildirin.
+settings.supportTT.content.4|Bakıma destek olmak isterseniz sponsor olabilirsiniz:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Teşekkürler. Özgün yazarın çalışması Hakkında ekranında belirtilmiştir.
+captionRules.title|Altyazı kuralları
+captionRules.auto|Altyazıları otomatik aç
+captionRules.languages|Altyazı dilleri (öncelik sırasına göre)
+captionRules.languagesSubtitle|Dilleri tercih sırasına göre seçin
+captionRules.allowAuto|Otomatik oluşturulan altyazıları kullan
+captionRules.translate|Hiçbiri eşleşmezse çevir
+captionRules.offWhenNative|Ses benim dilimdeyse altyazıyı kapat
+captionRules.skipMusic|Müzik konulu kanalları atla
+captionRules.skipShorts|1 dakikadan kısa videoları atla
+pin.enter|PIN girin
+pin.wrong|Yanlış PIN
+pin.wait|Çok fazla deneme. {{seconds}} saniye bekleyin.
+pin.choose|4 haneli bir PIN seçin
+pin.repeat|PIN'i tekrar girin
+pin.mismatch|PIN'ler eşleşmedi. Hiçbir şey değişmedi.
+pin.saved|PIN ayarlandı. Uygulama her başladığında sorulur.
+pin.removed|PIN kaldırıldı.
+pin.current|Mevcut PIN'i girin
+pin.set.title|PIN ayarla
+pin.set.subtitle|Uygulama her başladığında 4 haneli PIN sor
+pin.remove.title|PIN'i kaldır
+pin.remove.subtitle|PIN sormayı bırak
+sidebar.refresh|Yenile
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Sürüm {{version}}. Her şeyi değiştirmek için tube ayarlarını açın.
+welcomeMsg.tunedTitle|TV'nize göre ayarlandı
+welcomeMsg.tunedSubtitle|Bu TV'nin akıcı kalması için video önizlemeleri kapalı. tube ayarlarından açabilirsiniz.
+sponsorblock.segments.sponsor|sponsorlu bölüm
+sponsorblock.segments.intro|giriş
+sponsorblock.segments.outro|bitiş
+sponsorblock.segments.interaction|etkileşim hatırlatması
+sponsorblock.segments.selfpromo|kendi kendine tanıtım
+sponsorblock.segments.preview|özet veya önizleme
+sponsorblock.segments.filler|konu dışı bölüm
+sponsorblock.segments.music_offtopic|müzik olmayan kısım
+sponsorblock.segments.poi_highlight|öne çıkan an
+sponsorblock.toasts.skipping|Atlanıyor: {{segment}}
+sponsorblock.toasts.notSkipping|{{segment}} atlanmıyor ({{count}} kez atlandı)
+sponsorblock.toasts.skip|Atla: {{segment}}
+sponsorblock.toasts.skipToHighlight|Öne çıkan ana git
+player.blockChannel|Kanalı engelle
+player.playbackSpeed.title|Oynatma hızı
+player.playbackSpeed.button|Hız denetimi
+player.playbackSpeed.fixStuttering|Takılmayı düzelt (1,0001x)
+player.miniPlayer|Mini oynatıcı
+player.pictureInPicture|Resim içinde resim
+player.previous|Önceki
+player.next|Sonraki
+player.withTizenTube|tube ile
+player.share.title|Paylaş
+player.share.button|Paylaş
+player.share.qrCodeScanMessage|Bu videoyu paylaşmak için aşağıdaki QR kodunu tarayın.
+player.screenOff|Ekranı kapat
+player.endsAt|{{time}} saatinde biter
+player.likes|{{likes}} beğeni, {{dislikes}} beğenmeme
+player.queue.title|Sıradaki videolar
+player.queue.clear|Sırayı temizle
+player.subtitles.otherLanguages|Diğer diller
+videoMenu.notInterested|İlgilenmiyorum
+videoMenu.dontRecommendChannel|Kanalı önerme
+videoMenu.blockChannel|Kanalı engelle
+videoMenu.playNext|Sıradaki olarak oynat
+videoMenu.shareQr|Bağlantıyı paylaş (QR kodu)
+videoMenu.hideVideo|Bu videoyu gizle
+videoMenu.removeFromHistory|Geçmişten kaldır
+videoMenu.subscribe|Kanala abone ol
+videoMenu.unsubscribe|Kanal aboneliğinden çık
+videoMenu.play|Oynat
+videoMenu.saveToWatchLater|Daha sonra izle listesine kaydet
+videoMenu.removeFromWatchLater|Daha sonra izle listesinden kaldır
+videoMenu.saveToPlaylist|Oynatma listesine kaydet
+videoMenu.addToQueue|Sıraya ekle
+videoMenu.goToChannel|Kanala git
+videoMenu.videoOptions|Video seçenekleri
+toasts.staleBuild|tube {{latest}} yayınlandı ancak bu TV hâlâ {{current}} sürümünü çalıştırıyor. Modül önbelleği 12 saate kadar sürebilir. Hemen güncellemek için TizenBrew'u yeniden başlatın veya modülü whoisjayd/TizenTube@v{{latest}} olarak ekleyin.
+toasts.languageRecached|{{name}} çevirileri güncellendi ({{count}} metin).
+toasts.languageRecacheFailed|{{name}} indirilemedi. Bağlantınızı kontrol edin. Kayıtlı kopya kullanılmaya devam ediyor.
+toasts.languageEnglish|İngilizce yerleşik olduğundan indirilecek bir şey yok.
+toasts.videoAddedToQueue|Video sıraya eklendi.
+toasts.videoHidden|Video gizlendi. Sayfa yenilendikten sonra kaybolur.
+toasts.channelNotRecommended|Kanal artık önerilmeyecek.
+toasts.hiddenVideosCleared|Gizlenen videolar temizlendi. Sayfa yenilendikten sonra yeniden görünürler.
+toasts.channelBlocked|{{name}} engellendi. Videoları sayfa yenilendikten sonra kaybolur.
+toasts.removedFromHistory|Geçmişten kaldırıldı.
+toasts.removeFromHistoryFailed|Geçmişten kaldırılamadı.
+toasts.subscribed|{{name}} kanalına abone olundu.
+toasts.unsubscribed|{{name}} kanalının aboneliğinden çıkıldı.
+toasts.subscriptionFailed|Abonelik değiştirilemedi. Oturum açtınız mı?
+toasts.speedChanged|Oynatma hızı {{speed}}x
+toasts.playNextAdded|Bu video sırada oynatılacak.
+toasts.keywordBlocked|Başlığında "{{word}}" geçen videolar sayfa yenilendikten sonra gizlenir.
+toasts.keywordUnblocked|"{{word}}" artık engelli değil.
+toasts.videoQueueCleared|Video sırası temizlendi.
+toasts.removedFromWatchLater|Daha sonra izle listesinden kaldırıldı.
+toasts.sleepTimerDone|Uyku zamanlayıcısı bitti. Oynatma duraklatıldı.
+toasts.feedbackSent|Geri bildirim gönderildi.
+toasts.sidebarContentsUpdated.title|Kenar çubuğu güncellendi
+toasts.sidebarContentsUpdated.subtitle|Kenar çubuğu öğeleri güncellendi.
+toasts.settingsRestored.title|Ayarlar geri yüklendi
+toasts.settingsRestored.subtitle|{{count}} ayar uygulandı. Her yerde kullanmak için yeniden başlatın.
+toasts.settingsRestoreFailed.title|Geri yükleme başarısız
+toasts.settingsRestoreFailed.subtitle|Bu yedek kodu veya bağlantısı okunamadı.

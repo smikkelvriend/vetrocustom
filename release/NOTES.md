@@ -1,4 +1,4 @@
-Vetro 0.7.16 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.5.0 met reparaties. De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.17 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.6.0 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -8,8 +8,15 @@ Vetro 0.7.16 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launch
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
-| `TizenTubeOld-2.5.0-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (origineel reisxd/TizenTube `f99945a`, GPL-3.0, met reparaties) |
+| `TizenTubeOld-2.6.0-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.17
+
+- **TizenTube 2.6.0 met de nieuwste functies.** TizenTube is nu gebaseerd op de bijgehouden versie van whoisjayd. Nieuw: verder kijken waar je gebleven was, Shorts op het beginscherm, pauzeren als je naar een andere app gaat, video's uit je geschiedenis halen, kanalen blokkeren (ook vanuit de speler), abonneren via lang indrukken, snelheid wisselen met een knop, kiezen hoeveel je vooruit/terug spoelt, een pincode, ondertitelkeuzes, SponsorBlock en DeArrow, en een nieuw instellingenmenu in het Nederlands. De reparaties van de spelerbalk en het opstarten zitten er nog in.
+- **Na een TizenTube-update de tv één keer herstarten** (houd de aan/uit-knop van de afstandsbediening ingedrukt tot hij opnieuw opstart). Tot dan draait de achtergrondservice van TizenTube nog de oude bestanden. Vergeet je het, dan zegt TizenTube het zelf op het startscherm.
+- **Bugfix:** de Arn0-kaart zei "Update available · 0.6.12" terwijl 0.6.12 al geïnstalleerd was. Nu biedt een kaart alleen een hogere versie aan.
+- **Volgorde:** werk eerst Vetro bij (*Software update*), druk daarna op de TizenTube-kaart op *Check for update* en *Update*, en herstart dan de tv.
 
 ## Nieuw in 0.7.16
 

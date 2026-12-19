@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Tilbake"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Videokvalitet",
+        "subtitle": "Oppløsning, kodeker og bildefrekvens"
+      },
+      "playback": {
+        "title": "Avspilling og spiller",
+        "subtitle": "Hastighet, spoling, gjenopptakelse og spillerskjermen"
+      },
+      "captions": {
+        "title": "Undertekster",
+        "subtitle": "Hvilke undertekster som vises og hvordan de ser ut"
+      },
+      "feed": {
+        "title": "Hjem, feeder og sidefelt",
+        "subtitle": "Hva som vises, hva som skjules og hvor appen starter"
+      },
+      "appearance": {
+        "title": "Utseende",
+        "subtitle": "Farger, klokke, miniatyrbilder og skjermpleie"
+      },
+      "security": {
+        "title": "Personvern og tilgang",
+        "subtitle": "PIN-lås, hvem som ser på og påminnelser om å logge inn"
+      },
+      "device": {
+        "title": "Denne TV-en",
+        "subtitle": "Søvntimer, sikkerhetskopi av innstillinger og velkomstmelding"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Om tube",
+        "subtitle": "Versjon {{version}}",
+        "fork": "tube er en vedlikeholdt fork av TizenTube av Reis Can (reisxd), https://github.com/reisxd/TizenTube. Takk for det opprinnelige arbeidet.",
+        "license": "Fri programvare under GNU General Public License v3.0. De opprinnelige opphavsrettsmerknadene er beholdt, se LICENSE og NOTICE.",
+        "source": "Kildekode og problemer: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Støtt vedlikeholdet: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Lenker og støtte",
+        "qrCodeScanMessage": "Du kan besøke siden til {{name}} ved å skanne QR-koden nedenfor.",
+        "announcements": "Kunngjøringer",
+        "group": "Gruppe",
+        "website": "Nettsted",
+        "githubSponsors": "Støtt på GitHub",
+        "issues": "Rapporter et problem",
+        "original": "Original-TizenTube av Reis Can"
+      },
+      "language": {
+        "title": "Språk",
+        "subtitle": "Språk for tubes egne menyer og meldinger. YouTube følger YouTube-kontoen din.",
+        "auto": "Automatisk",
+        "current": "Nå: {{name}}",
+        "recache": {
+          "title": "Hent oversettelser på nytt",
+          "subtitle": "Last ned dette språket på nytt og erstatt den lagrede kopien.",
+          "lastUpdated": "Lagret {{date}}",
+          "never": "Ikke lagret på denne enheten ennå"
+        }
+      },
+      "adBlock": "Annonseblokkering",
+      "sponsorblock": {
+        "title": "SponsorBlock-innstillinger",
+        "options": {
+          "enableSB": "Slå på SponsorBlock",
+          "manualSkip": "Hopp over SponsorBlock-segmenter manuelt",
+          "segments": "Segmenter",
+          "categories": {
+            "sponsor": "Hopp over sponsorsegmenter",
+            "intro": "Hopp over introsegmenter",
+            "outro": "Hopp over avslutningssegmenter",
+            "interaction": "Hopp over segmenter med interaksjonspåminnelser",
+            "selfpromo": "Hopp over segmenter med selvpromotering",
+            "preview": "Hopp over segmenter med forhåndsvisning/oppsummering",
+            "filler": "Hopp over segmenter med sidespor/vitser",
+            "music_offtopic": "Hopp over musikksegmenter utenfor tema",
+            "highlights": "Slå på høydepunkter"
+          },
+          "showSBToasts": "Vis SponsorBlock-varsler",
+          "minSegmentLength": {
+            "title": "Ignorer korte segmenter",
+            "subtitle": "Ikke hopp over segmenter som er kortere enn dette",
+            "off": "Av (hopp over alle)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow-innstillinger",
+        "options": {
+          "enableDA": "Slå på DeArrow",
+          "enableDAThumbnails": "Slå på DeArrow-miniatyrbilder"
+        }
+      },
+      "misc": {
+        "title": "Diverse innstillinger",
+        "options": {
+          "endScreenCards": "Skjul sluttskjermkort",
+          "youThereRenderer": "Slå på «Ser du fortsatt på?»-visningen",
+          "paidPromoOverlay": "Slå på «Inneholder betalt promotering»-overlegget",
+          "whosWatching": {
+            "title": "Hvem ser på-meny",
+            "options": {
+              "enableWW": "Slå på Hvem ser på-menyen",
+              "permaEnableWW": "Slå på Hvem ser på-menyen permanent",
+              "enableWWOnExit": "Slå på Hvem ser på-menyen når appen avsluttes"
+            }
+          },
+          "fixUI": "Fiks brukergrensesnitt",
+          "hqThumbnails": "Slå på miniatyrbilder i høy kvalitet",
+          "longPress": "Slå på handlinger ved langt trykk",
+          "shorts": "Slå på Shorts",
+          "videoPreviews": "Slå på videoforhåndsvisninger",
+          "showVideoEndTime": "Vis når videoen slutter",
+          "showDislikes": "Vis antall liker og misliker",
+          "hideYouTubeLogo": "Skjul YouTube-logoen",
+          "sleepTimer": {
+            "title": "Søvntimer",
+            "subtitle": "Sett avspillingen på pause etter en stund. Fungerer på Samsung og Android TV.",
+            "off": "Av"
+          },
+          "ttWelcomeMsg": "Vis velkomstmelding",
+          "guestSignInReminder": "Vis påminnelse om gjestepålogging",
+          "reloadHomeOnStartup": "Last inn Hjem på nytt ved oppstart"
+        }
+      },
+      "subtitles": {
+        "title": "Undertekstinnstillinger",
+        "options": {
+          "showLocalSubtitle": "Vis lokale undertekster",
+          "showHiddenSubtitles": "Vis skjulte undertekster",
+          "persistCaptionStyle": "Husk tekststil"
+        }
+      },
+      "videoPlayer": {
+        "title": "Innstillinger for videospiller",
+        "subtitle": "Tilpass funksjonene i videospilleren",
+        "options": {
+          "patching": {
+            "title": "Tilpass spillergrensesnittet",
+            "options": {
+              "enableVPUIPatching": "Slå på tilpasning av spillergrensesnittet",
+              "previousNextBtns": "Slå på forrige- og neste-knapper",
+              "showSuperThxBtn": "Vis Super Thanks-knapp",
+              "showAIAskBtn": "Vis Spør-knapp",
+              "showSpeedCtrlBtn": "Vis knapp for hastighetskontroll",
+              "showBlockChannelBtn": "Vis knapp for å blokkere kanal",
+              "addMPBtn": "Vis miniavspillerknapp",
+              "swapMPWithPIP": "Bytt miniavspillerknappen ut med bilde-i-bilde-knappen"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Foretrukket videokvalitet",
+            "subtitle": "Velg foretrukket eller nest beste videokvalitet som brukes når avspillingen starter"
+          },
+          "speedSettings": {
+            "title": "Trinn for hastighetsjustering",
+            "subtitle": "Angi trinnene for justering av videoens avspillingshastighet"
+          },
+          "preferredVideoCodec": {
+            "title": "Foretrukket videokodek",
+            "subtitle": "Velg foretrukket videokodek for avspilling"
+          },
+          "preferredAudioCodec": {
+            "title": "Foretrukket lydkodek",
+            "subtitle": "Velg foretrukket lydkodek. Faller automatisk tilbake hvis videoen ikke tilbyr den"
+          },
+          "preferredAudioQuality": {
+            "title": "Lydkvalitet",
+            "subtitle": "Høyest spiller bare lydsporet med best bitrate og går aldri ned",
+            "auto": "Auto",
+            "highest": "Høyest"
+          },
+          "maxVideoResolution": {
+            "title": "Maksimal oppløsning",
+            "subtitle": "Begrens den høyeste oppløsningen som tilbys spilleren. Ignoreres hvis ingen lavere oppløsning finnes",
+            "auto": "Ingen grense"
+          },
+          "formatPriority": {
+            "title": "Kodek eller oppløsning først",
+            "subtitle": "Velg hva som går foran når foretrukket videokodek mangler i høyeste oppløsning",
+            "codec": "Kodek først",
+            "resolution": "Oppløsning først"
+          },
+          "preferHighFrameRate": "Foretrekk 60 FPS",
+          "afr": "Automatisk bildefrekvens",
+          "afrPauseDuration": {
+            "title": "Pausevarighet for automatisk bildefrekvens",
+            "subtitle": "Angi varigheten (i sekunder) videoavspillingen settes på pause når bildefrekvensen justeres"
+          },
+          "codecAny": "Hvilken som helst",
+          "qualityAuto": "Auto",
+          "hideRelatedVideosPlayer": "Skjul relaterte videoer"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekund",
+        "seconds": "{{count}} sekunder",
+        "minute": "{{count}} minutt",
+        "minutes": "{{count}} minutter"
+      },
+      "uiSettings": {
+        "title": "Innstillinger for brukergrensesnitt",
+        "subtitle": "Tilpass brukergrensesnittet slik du vil ha det",
+        "options": {
+          "blockedChannels": {
+            "title": "Blokkerte kanaler",
+            "subtitle": "Merkede kanaler er skjult. Fjern merket for å oppheve blokkeringen av en kanal.",
+            "none": "Ingen kanaler er blokkert. Bruk «Blokker kanal» i en videos meny for å legge til en."
+          },
+          "blockedKeywords": {
+            "title": "Blokkerte ord",
+            "subtitle": "Videoer med et merket ord i tittelen er skjult. Fjern merket for å fjerne et ord.",
+            "none": "Ingen ord er blokkert. Skriv «ttblock ord!» i søkefeltet for å legge til ett."
+          },
+          "hiddenVideos": {
+            "title": "Skjulte videoer",
+            "subtitle": "Videoer som er skjult med «Ikke interessert» lagres i en lokal liste.",
+            "count_one": "{{count}} video skjult",
+            "count_other": "{{count}} videoer skjult",
+            "clear": "Vis alle skjulte videoer igjen"
+          },
+          "hideWatchedVideos": "Skjul videoer jeg har sett",
+          "longPressExtras": "Flere alternativer ved langt trykk",
+          "hideShortsOnHome": "Skjul Shorts bare på startsiden",
+          "resumeLocally": "Fortsett videoer der jeg slapp (på denne TV-en)",
+          "speedCycleKey": "Gul knapp veksler avspillingshastighet",
+          "seekButtons": {
+            "title": "Spol tilbake- og spol fremover-knapper",
+            "subtitle": "Hvor langt spol tilbake- og spol fremover-knappene på fjernkontrollen hopper.",
+            "off": "Standard"
+          },
+          "pauseWhenHidden": "Sett på pause når appen går i bakgrunnen",
+          "hideLiveVideos": "Skjul direktesendinger",
+          "hideShortVideos": "Skjul videoer under 4 minutter",
+          "sidebarRefresh": "Oppdateringsknapp i sidefeltet",
+          "autoRemoveWatchLater": "Fjern videoer du har sett ferdig fra Se senere",
+          "trueBlackBackground": "Helt svart bakgrunn",
+          "resetSpeedEachVideo": "Tilbakestill hastighet for hver video",
+          "rememberSpeedPerChannel": "Husk hastighet per kanal",
+          "progressBarColor": {
+            "title": "Farge på fremdriftslinjen",
+            "subtitle": "Velg fargen på videoens fremdriftslinje",
+            "colors": {
+              "default": "Standard",
+              "red": "Rød",
+              "orange": "Oransje",
+              "yellow": "Gul",
+              "green": "Grønn",
+              "cyan": "Cyan",
+              "blue": "Blå",
+              "purple": "Lilla",
+              "pink": "Rosa",
+              "white": "Hvit"
+            }
+          },
+          "screenDimming": {
+            "title": "Skjermdimming",
+            "options": {
+              "enableScreenDimming": "Slå på skjermdimming",
+              "dimmingTimeout": {
+                "title": "Ventetid før dimming",
+                "subtitle": "Angi tidsavbruddet for inaktivitet (i sekunder) før skjermen dimmes"
+              },
+              "dimmingOpacity": {
+                "title": "Dimmingens opasitet",
+                "subtitle": "Angi opasitetsnivået for skjermdimming"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Deaktiver innhold i sidefeltet",
+            "subtitle": "Velg innhold i sidefeltet som skal deaktiveres"
+          },
+          "sortSidebarContents": {
+            "title": "Sorter innhold i sidefeltet",
+            "subtitle": "Endre rekkefølgen på innholdet i sidefeltet etter ønske",
+            "moveUp": {
+              "title": "Flytt opp",
+              "subtitle": "Flytt dette elementet opp i sidefeltet"
+            },
+            "moveDown": {
+              "title": "Flytt ned",
+              "subtitle": "Flytt dette elementet ned i sidefeltet"
+            },
+            "addToSidebar": "Legg kanal til i sidefeltet",
+            "removeFromSidebar": "Fjern kanal fra sidefeltet"
+          },
+          "launchToOnStartup": {
+            "title": "Åpne ved oppstart",
+            "subtitle": "Velg standardsiden tube åpner ved oppstart"
+          },
+          "categories": {
+            "search": "Søk",
+            "home": "Hjem",
+            "sports": "Sport",
+            "news": "Nyheter",
+            "music": "Musikk",
+            "podcasts": "Podkaster",
+            "moviesAndTv": "Filmer og TV",
+            "live": "Direkte",
+            "gaming": "Spill",
+            "subscriptions": "Abonnementer",
+            "library": "Bibliotek",
+            "more": "Mer",
+            "shorts": "Shorts",
+            "searchResults": "Søkeresultater"
+          },
+          "sortSubscriptionsByAlphabet": "Sorter abonnementer alfabetisk",
+          "disableChannelsOnSidebar": "Deaktiver kanaler i sidefeltet",
+          "clock": {
+            "title": "Klokke",
+            "subtitle": "Vis en klokke på skjermen",
+            "options": {
+              "enableClock": "Slå på klokke",
+              "isClock12HourFormat": "Bruk 12-timers format for klokken",
+              "clockShowSeconds": "Vis sekunder på klokken",
+              "clockHideWhenVideoPlaying": "Skjul klokken mens video spilles av",
+              "clockBurnInShift": "Flytt klokken for å redusere OLED-innbrenning"
+            }
+          },
+          "disableEnlargingThumbnails": "Ikke forstørr miniatyrbilder ved fokus",
+          "enableShrinkingThumbnails": "Krymp miniatyrbilder"
+        }
+      },
+      "updater": {
+        "title": "tube-oppdatering",
+        "menuSubtitle": "Se etter nye versjoner av tube",
+        "versionSubtitle": "Gjeldende versjon: {{version}}",
+        "options": {
+          "checkForUpdates": "Se etter oppdateringer",
+          "checkForUpdatesOnStartup": "Se etter oppdateringer ved oppstart"
+        },
+        "updateAvailable": {
+          "title": "Oppdatering tilgjengelig",
+          "subtitle": "En ny versjon av tube er tilgjengelig: {{latestVersion}}, gjeldende: {{currentVersion}}"
+        },
+        "releaseDate": "Utgivelsesdato: {{date}}",
+        "updateNow": {
+          "title": "Oppdater nå",
+          "subtitle": "Last ned den nye versjonen og installer den.",
+          "subtitleSize": "Last ned den nye versjonen ({{size}}) og installer den."
+        },
+        "skipVersion": {
+          "title": "Hopp over versjon {{version}}",
+          "subtitle": "Ikke spør igjen om denne versjonen. En nyere versjon blir fortsatt kunngjort."
+        },
+        "howTo": {
+          "restart": "Lukk tube og åpne den igjen. Hvis denne skjermen kommer tilbake, bruker TV-en fortsatt en lagret kopi av den gamle versjonen.",
+          "pin": "For å få den nå, fjern modulen i TizenBrew og legg den til igjen som whoisjayd/TizenTube@v{{version}}. En lagret kopi utløper av seg selv innen 12 timer."
+        },
+        "remindLater": {
+          "title": "Minn meg på det senere",
+          "subtitle": "Se etter oppdateringer senere."
+        },
+        "upToDate": {
+          "title": "tube er oppdatert",
+          "subtitle": "Du bruker den nyeste versjonen ({{version}}) av tube."
+        },
+        "noCompatibleApk": "Ingen kompatibel oppdaterings-APK er tilgjengelig for denne enheten.",
+        "checkFailed": {
+          "title": "Kontroll av tube-oppdatering mislyktes",
+          "subtitle": "Kunne ikke se etter oppdateringer."
+        },
+        "downloading": {
+          "title": "Forbereder oppdatering",
+          "subtitle": "Åpner behandleren for nedlasting og installasjon."
+        },
+        "startFailed": {
+          "title": "Kunne ikke starte oppdateringen",
+          "subtitle": "Prøv igjen."
+        }
+      },
+      "backup": {
+        "title": "Sikkerhetskopier innstillinger",
+        "subtitle": "Vis en kode som gjenoppretter innstillingene dine på hvilken som helst TV",
+        "instructions": "Skann QR-koden, eller skriv ned koden nedenfor. For å gjenopprette, skriv den inn i søkefeltet og søk. Mellomrom ignoreres. Du kan også skrive ttrestore og en lenke til en tekstfil som inneholder den.",
+        "instructionsNoQr": "Innstillingene dine er for store for én QR-kode. Skriv ned koden nedenfor. For å gjenopprette, skriv den inn i søkefeltet og søk. Mellomrom ignoreres. Du kan også skrive ttrestore og en lenke til en tekstfil som inneholder den."
+      }
+    },
+    "ttSettings": {
+      "title": "tube-innstillinger",
+      "madeByText": "Versjon {{version}}. En vedlikeholdt fork av TizenTube av Reis Can.",
+      "summary": "Åpne tube-innstillinger"
+    },
+    "supportTT": {
+      "title": "Støtt tube",
+      "subtitle": "tube er gratis og åpen kildekode",
+      "content": {
+        "1": "tube er gratis, har åpen kildekode og ingen annonser. Det er en vedlikeholdt fork av TizenTube av Reis Can (reisxd).",
+        "2": "1. Gi prosjektet en stjerne: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Del tube med andre, og rapporter problemer på GitHub.",
+        "4": "Hvis du vil støtte vedlikeholdet, kan du sponse det:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Takk. Den opprinnelige forfatterens arbeid er kreditert på Om-skjermen."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Regler for undertekster",
+    "auto": "Slå på undertekster automatisk",
+    "languages": "Undertekstspråk (i prioritert rekkefølge)",
+    "languagesSubtitle": "Velg språk i den rekkefølgen du foretrekker dem",
+    "allowAuto": "Bruk automatisk genererte undertekster",
+    "translate": "Oversett hvis ingen passende undertekster finnes",
+    "offWhenNative": "Slå av undertekster når lyden er på mitt språk",
+    "skipMusic": "Hopp over musikktemakanaler",
+    "skipShorts": "Hopp over videoer under 1 minutt"
+  },
+  "pin": {
+    "enter": "Skriv inn PIN",
+    "wrong": "Feil PIN",
+    "wait": "For mange forsøk. Vent {{seconds}} sekunder.",
+    "choose": "Velg en PIN på 4 sifre",
+    "repeat": "Gjenta PIN-koden",
+    "mismatch": "PIN-kodene stemte ikke overens. Ingenting ble endret.",
+    "saved": "PIN er angitt. Det spørres etter den hver gang appen starter.",
+    "removed": "PIN er fjernet.",
+    "current": "Skriv inn gjeldende PIN",
+    "set": {
+      "title": "Angi PIN",
+      "subtitle": "Spør om en PIN på 4 sifre hver gang appen starter"
+    },
+    "remove": {
+      "title": "Fjern PIN",
+      "subtitle": "Slutt å spørre om PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "Oppdater"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versjon {{version}}. Åpne tube-innstillinger for å endre noe.",
+    "tunedTitle": "Tilpasset TV-en din",
+    "tunedSubtitle": "Videoforhåndsvisninger er av for å holde denne TV-en rask. Du kan slå dem på i tube-innstillinger."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "sponset segment",
+      "intro": "intro",
+      "outro": "avslutning",
+      "interaction": "interaksjonspåminnelse",
+      "selfpromo": "selvpromotering",
+      "preview": "oppsummering eller forhåndsvisning",
+      "filler": "sidespor",
+      "music_offtopic": "del uten musikk",
+      "poi_highlight": "høydepunkt"
+    },
+    "toasts": {
+      "skipping": "Hopper over {{segment}}",
+      "notSkipping": "Hopper ikke over {{segment}} (ble hoppet over {{count}} ganger)",
+      "skip": "Hopp over {{segment}}",
+      "skipToHighlight": "Hopp til høydepunkt"
+    }
+  },
+  "player": {
+    "blockChannel": "Blokker kanal",
+    "playbackSpeed": {
+      "title": "Avspillingshastighet",
+      "button": "Hastighetskontroll",
+      "fixStuttering": "Fiks hakking (1.0001x)"
+    },
+    "miniPlayer": "Miniavspiller",
+    "pictureInPicture": "Bilde-i-bilde",
+    "previous": "Forrige",
+    "next": "Neste",
+    "withTizenTube": "med tube",
+    "share": {
+      "title": "Del",
+      "button": "Del",
+      "qrCodeScanMessage": "Skann QR-koden nedenfor for å dele denne videoen."
+    },
+    "screenOff": "Slå av skjermen",
+    "endsAt": "Slutter {{time}}",
+    "likes": "{{likes}} liker, {{dislikes}} misliker",
+    "queue": {
+      "title": "Videoer i kø",
+      "clear": "Tøm køen"
+    },
+    "subtitles": {
+      "otherLanguages": "Andre språk"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Ikke interessert",
+    "dontRecommendChannel": "Ikke anbefal kanalen",
+    "blockChannel": "Blokker kanal",
+    "playNext": "Spill av neste",
+    "shareQr": "Del lenke (QR-kode)",
+    "hideVideo": "Skjul denne videoen",
+    "removeFromHistory": "Fjern fra historikk",
+    "subscribe": "Abonner på kanalen",
+    "unsubscribe": "Avslutt abonnement på kanalen",
+    "play": "Spill av",
+    "saveToWatchLater": "Lagre i Se senere",
+    "removeFromWatchLater": "Fjern fra Se senere",
+    "saveToPlaylist": "Lagre i spilleliste",
+    "addToQueue": "Legg til i kø",
+    "goToChannel": "Gå til kanal",
+    "videoOptions": "Videoalternativer"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} er ute, men denne TV-en kjører fortsatt {{current}}. Modulbufferen kan vare i opptil 12 timer. Start TizenBrew på nytt, eller legg til modulen som whoisjayd/TizenTube@v{{latest}} for å oppdatere nå.",
+    "languageRecached": "Oversettelsene for {{name}} er oppdatert ({{count}} tekster).",
+    "languageRecacheFailed": "Kunne ikke laste ned {{name}}. Sjekk tilkoblingen din. Den lagrede kopien brukes fortsatt.",
+    "languageEnglish": "Engelsk er innebygd, så det er ingenting å laste ned.",
+    "videoAddedToQueue": "Videoen er lagt til i køen.",
+    "videoHidden": "Videoen er skjult. Den forsvinner etter at siden er oppdatert.",
+    "channelNotRecommended": "Kanalen blir ikke anbefalt lenger.",
+    "hiddenVideosCleared": "Skjulte videoer er nullstilt. De dukker opp igjen etter at siden er oppdatert.",
+    "channelBlocked": "{{name}} er blokkert. Videoene forsvinner etter at siden er oppdatert.",
+    "removedFromHistory": "Fjernet fra historikken.",
+    "removeFromHistoryFailed": "Kunne ikke fjerne den fra historikken.",
+    "subscribed": "Du abonnerer nå på {{name}}.",
+    "unsubscribed": "Avsluttet abonnement på {{name}}.",
+    "subscriptionFailed": "Kunne ikke endre abonnementet. Er du logget inn?",
+    "speedChanged": "Avspillingshastighet {{speed}}x",
+    "playNextAdded": "Denne videoen spilles av neste.",
+    "keywordBlocked": "Videoer med «{{word}}» i tittelen skjules etter at siden er oppdatert.",
+    "keywordUnblocked": "«{{word}}» er ikke blokkert lenger.",
+    "videoQueueCleared": "Videokøen er tømt.",
+    "removedFromWatchLater": "Fjernet fra Se senere.",
+    "sleepTimerDone": "Søvntimeren er ferdig. Avspillingen er satt på pause.",
+    "feedbackSent": "Tilbakemelding sendt.",
+    "sidebarContentsUpdated": {
+      "title": "Innhold i sidefeltet oppdatert",
+      "subtitle": "Innholdet i sidefeltet er oppdatert."
+    },
+    "settingsRestored": {
+      "title": "Innstillinger gjenopprettet",
+      "subtitle": "{{count}} innstillinger tatt i bruk. Start på nytt for å bruke dem overalt."
+    },
+    "settingsRestoreFailed": {
+      "title": "Gjenoppretting mislyktes",
+      "subtitle": "Den sikkerhetskopikoden eller lenken kunne ikke leses."
+    }
+  }
+}

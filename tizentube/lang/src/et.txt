@@ -1,0 +1,352 @@
+common.back|Tagasi
+settings.groups.quality.title|Videokvaliteet
+settings.groups.quality.subtitle|Eraldusvõime, koodekid ja kaadrisagedus
+settings.groups.playback.title|Esitus ja mängija
+settings.groups.playback.subtitle|Kiirus, kerimine, jätkamine ja mängija ekraan
+settings.groups.captions.title|Subtiitrid
+settings.groups.captions.subtitle|Millised subtiitrid kuvatakse ja kuidas need välja näevad
+settings.groups.feed.title|Avaleht, voogud ja külgriba
+settings.groups.feed.subtitle|Mis kuvatakse, mis on peidetud ja kust rakendus käivitub
+settings.groups.appearance.title|Välimus
+settings.groups.appearance.subtitle|Värvid, kell, pisipildid ja ekraanihooldus
+settings.groups.security.title|Privaatsus ja juurdepääs
+settings.groups.security.subtitle|PIN-kood, kes vaatab ja sisselogimise meeldetuletused
+settings.groups.device.title|See teler
+settings.groups.device.subtitle|Unetaimer, seadete varukoopia ja tervitussõnum
+settings.options.about.title|Teave tube'i kohta
+settings.options.about.subtitle|Versioon {{version}}
+settings.options.about.fork|tube on TizenTube'i hooldatav haru (fork), autor Reis Can (reisxd), https://github.com/reisxd/TizenTube. Täname algse töö eest.
+settings.options.about.license|Vaba tarkvara GNU General Public License v3.0 all. Algsed autoriõiguse märked on säilitatud, vaata faile LICENSE ja NOTICE.
+settings.options.about.source|Lähtekood ja probleemid: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Toeta hooldust: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Lingid ja toetus
+settings.options.socialMedia.qrCodeScanMessage|Lehe {{name}} avamiseks skanni allolev QR-kood.
+settings.options.socialMedia.announcements|Teadaanded
+settings.options.socialMedia.group|Grupp
+settings.options.socialMedia.website|Veebisait
+settings.options.socialMedia.githubSponsors|Toeta GitHubis
+settings.options.socialMedia.issues|Teata probleemist
+settings.options.socialMedia.original|Algne TizenTube, autor Reis Can
+settings.options.language.title|Keel
+settings.options.language.subtitle|tube'i enda menüüde ja teadete keel. YouTube järgib sinu YouTube'i kontot.
+settings.options.language.auto|Automaatne
+settings.options.language.current|Praegu: {{name}}
+settings.options.language.recache.title|Salvesta tõlked uuesti vahemällu
+settings.options.language.recache.subtitle|Laadi see keel uuesti alla ja asenda salvestatud koopia.
+settings.options.language.recache.lastUpdated|Salvestatud {{date}}
+settings.options.language.recache.never|Sellesse seadmesse pole veel salvestatud
+settings.options.adBlock|Reklaamiblokeerija
+settings.options.sponsorblock.title|SponsorBlocki seaded
+settings.options.sponsorblock.options.enableSB|Luba SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Jäta SponsorBlocki lõigud käsitsi vahele
+settings.options.sponsorblock.options.segments|Lõigud
+settings.options.sponsorblock.options.categories.sponsor|Jäta sponsorlõigud vahele
+settings.options.sponsorblock.options.categories.intro|Jäta sissejuhatused vahele
+settings.options.sponsorblock.options.categories.outro|Jäta lõpuosad vahele
+settings.options.sponsorblock.options.categories.interaction|Jäta suhtlusele kutsuvad lõigud vahele
+settings.options.sponsorblock.options.categories.selfpromo|Jäta enesereklaami lõigud vahele
+settings.options.sponsorblock.options.categories.preview|Jäta eelvaated ja kokkuvõtted vahele
+settings.options.sponsorblock.options.categories.filler|Jäta kõrvalepõiked ja naljad vahele
+settings.options.sponsorblock.options.categories.music_offtopic|Jäta teemaväline muusika vahele
+settings.options.sponsorblock.options.categories.highlights|Luba tipphetked
+settings.options.sponsorblock.options.showSBToasts|Näita SponsorBlocki teateid
+settings.options.sponsorblock.options.minSegmentLength.title|Eira lühikesi lõike
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Ära jäta vahele sellest lühemaid lõike
+settings.options.sponsorblock.options.minSegmentLength.off|Väljas (jäta kõik vahele)
+settings.options.dearrow.title|DeArrow seaded
+settings.options.dearrow.options.enableDA|Luba DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Luba DeArrow pisipildid
+settings.options.misc.title|Muud seaded
+settings.options.misc.options.endScreenCards|Peida lõppekraani kaardid
+settings.options.misc.options.youThereRenderer|Luba kuva „Kas vaatate veel?“
+settings.options.misc.options.paidPromoOverlay|Luba ülekate „Sisaldab tasulist reklaami“
+settings.options.misc.options.whosWatching.title|Menüü „Kes vaatab?“
+settings.options.misc.options.whosWatching.options.enableWW|Luba menüü „Kes vaatab?“
+settings.options.misc.options.whosWatching.options.permaEnableWW|Luba menüü „Kes vaatab?“ püsivalt
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Luba menüü „Kes vaatab?“ rakendusest väljumisel
+settings.options.misc.options.fixUI|Paranda kasutajaliides
+settings.options.misc.options.hqThumbnails|Luba kvaliteetsed pisipildid
+settings.options.misc.options.longPress|Luba pika vajutuse toimingud
+settings.options.misc.options.shorts|Luba Shorts
+settings.options.misc.options.videoPreviews|Luba videoeelvaated
+settings.options.misc.options.showVideoEndTime|Näita, mis kell video lõpeb
+settings.options.misc.options.showDislikes|Näita meeldimiste ja mittemeeldimiste arvu
+settings.options.misc.options.hideYouTubeLogo|Peida YouTube'i logo
+settings.options.misc.options.sleepTimer.title|Unetaimer
+settings.options.misc.options.sleepTimer.subtitle|Peatab esituse mõne aja pärast. Töötab Samsungis ja Android TV-s.
+settings.options.misc.options.sleepTimer.off|Väljas
+settings.options.misc.options.ttWelcomeMsg|Näita tervitussõnumit
+settings.options.misc.options.guestSignInReminder|Näita külalise sisselogimise meeldetuletust
+settings.options.misc.options.reloadHomeOnStartup|Laadi avaleht käivitamisel uuesti
+settings.options.subtitles.title|Subtiitrite seaded
+settings.options.subtitles.options.showLocalSubtitle|Näita kohalikke subtiitreid
+settings.options.subtitles.options.showHiddenSubtitles|Näita peidetud subtiitreid
+settings.options.subtitles.options.persistCaptionStyle|Jäta subtiitrite stiil meelde
+settings.options.videoPlayer.title|Videomängija seaded
+settings.options.videoPlayer.subtitle|Kohanda videomängija funktsioone
+settings.options.videoPlayer.options.patching.title|Muuda videomängija liidest
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Luba videomängija liidese muutmine
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Luba nupud Eelmine ja Järgmine
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Näita nuppu Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Näita nuppu Küsi
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Näita kiiruse juhtnuppu
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Näita kanali blokeerimise nuppu
+settings.options.videoPlayer.options.patching.options.addMPBtn|Näita minimängija nuppu
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Asenda minimängija nupp nupuga Pilt pildis
+settings.options.videoPlayer.options.preferredVideoQuality.title|Eelistatud videokvaliteet
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Vali eelistatud või sellele järgmine parim videokvaliteet, mida esituse alustamisel rakendatakse
+settings.options.videoPlayer.options.speedSettings.title|Kiiruse sammud
+settings.options.videoPlayer.options.speedSettings.subtitle|Määra videoesituse kiiruse kohandamise sammud
+settings.options.videoPlayer.options.preferredVideoCodec.title|Eelistatud videokoodek
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Vali esituseks eelistatud videokoodek
+settings.options.videoPlayer.options.preferredAudioCodec.title|Eelistatud helikoodek
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Vali eelistatud helikoodek. Kui video seda ei paku, vahetatakse automaatselt
+settings.options.videoPlayer.options.preferredAudioQuality.title|Helikvaliteet
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Kõrgeim esitab ainult parima bitikiirusega helirada ja ei lülitu kunagi madalamale
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automaatne
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Kõrgeim
+settings.options.videoPlayer.options.maxVideoResolution.title|Maksimaalne eraldusvõime
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Piira mängijale pakutavat kõrgeimat eraldusvõimet. Eiratakse, kui madalamat eraldusvõimet pole
+settings.options.videoPlayer.options.maxVideoResolution.auto|Piirangut pole
+settings.options.videoPlayer.options.formatPriority.title|Esmalt koodek või eraldusvõime
+settings.options.videoPlayer.options.formatPriority.subtitle|Vali, kumb võidab, kui eelistatud videokoodek puudub kõrgeimal eraldusvõimel
+settings.options.videoPlayer.options.formatPriority.codec|Esmalt koodek
+settings.options.videoPlayer.options.formatPriority.resolution|Esmalt eraldusvõime
+settings.options.videoPlayer.options.preferHighFrameRate|Eelista 60 kaadrit sekundis
+settings.options.videoPlayer.options.afr|Automaatne kaadrisagedus
+settings.options.videoPlayer.options.afrPauseDuration.title|Automaatse kaadrisageduse pausi kestus
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Määra videoesituse pausi kestus (sekundites) kaadrisageduse kohandamisel
+settings.options.videoPlayer.options.codecAny|Mis tahes
+settings.options.videoPlayer.options.qualityAuto|Automaatne
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Peida seotud videod
+settings.options.time.second|{{count}} sekund
+settings.options.time.seconds|{{count}} sekundit
+settings.options.time.minute|{{count}} minut
+settings.options.time.minutes|{{count}} minutit
+settings.options.uiSettings.title|Kasutajaliidese seaded
+settings.options.uiSettings.subtitle|Kohanda kasutajaliides oma maitse järgi
+settings.options.uiSettings.options.blockedChannels.title|Blokeeritud kanalid
+settings.options.uiSettings.options.blockedChannels.subtitle|Märgitud kanalid on peidetud. Kanali blokeeringu tühistamiseks eemalda märge.
+settings.options.uiSettings.options.blockedChannels.none|Ühtegi kanalit pole blokeeritud. Lisamiseks kasuta video menüüs valikut „Blokeeri kanal“.
+settings.options.uiSettings.options.blockedKeywords.title|Blokeeritud sõnad
+settings.options.uiSettings.options.blockedKeywords.subtitle|Videod, mille pealkirjas on märgitud sõna, on peidetud. Sõna eemaldamiseks eemalda märge.
+settings.options.uiSettings.options.blockedKeywords.none|Ühtegi sõna pole blokeeritud. Lisamiseks sisesta otsinguväljale „ttblock sõna!“.
+settings.options.uiSettings.options.hiddenVideos.title|Peidetud videod
+settings.options.uiSettings.options.hiddenVideos.subtitle|Valikuga „Ei huvita“ peidetud videod hoitakse kohalikus loendis.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video peidetud
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} videot peidetud
+settings.options.uiSettings.options.hiddenVideos.clear|Näita kõiki peidetud videoid uuesti
+settings.options.uiSettings.options.hideWatchedVideos|Peida vaadatud videod
+settings.options.uiSettings.options.longPressExtras|Rohkem pika vajutuse valikuid
+settings.options.uiSettings.options.hideShortsOnHome|Peida Shorts ainult avalehel
+settings.options.uiSettings.options.resumeLocally|Jätka videoid sealt, kus pooleli jäin (selles teleris)
+settings.options.uiSettings.options.speedCycleKey|Kollane nupp vahetab esituskiirust
+settings.options.uiSettings.options.seekButtons.title|Tagasi- ja edasikerimise nupud
+settings.options.uiSettings.options.seekButtons.subtitle|Kui kaugele kaugjuhtimispuldi tagasi- ja edasikerimise nupud hüppavad.
+settings.options.uiSettings.options.seekButtons.off|Vaikimisi
+settings.options.uiSettings.options.pauseWhenHidden|Peata, kui rakendus läheb taustale
+settings.options.uiSettings.options.hideLiveVideos|Peida otseülekanded
+settings.options.uiSettings.options.hideShortVideos|Peida alla 4-minutilised videod
+settings.options.uiSettings.options.sidebarRefresh|Värskendusnupp külgribal
+settings.options.uiSettings.options.autoRemoveWatchLater|Eemalda vaadatud videod loendist Vaata hiljem
+settings.options.uiSettings.options.trueBlackBackground|Täiesti must taust
+settings.options.uiSettings.options.resetSpeedEachVideo|Lähtesta kiirus iga video jaoks
+settings.options.uiSettings.options.rememberSpeedPerChannel|Jäta kiirus kanali kaupa meelde
+settings.options.uiSettings.options.progressBarColor.title|Edenemisriba värv
+settings.options.uiSettings.options.progressBarColor.subtitle|Vali video edenemisriba värv
+settings.options.uiSettings.options.progressBarColor.colors.default|Vaikimisi
+settings.options.uiSettings.options.progressBarColor.colors.red|Punane
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oranž
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Kollane
+settings.options.uiSettings.options.progressBarColor.colors.green|Roheline
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Tsüaan
+settings.options.uiSettings.options.progressBarColor.colors.blue|Sinine
+settings.options.uiSettings.options.progressBarColor.colors.purple|Lilla
+settings.options.uiSettings.options.progressBarColor.colors.pink|Roosa
+settings.options.uiSettings.options.progressBarColor.colors.white|Valge
+settings.options.uiSettings.options.screenDimming.title|Ekraani hämardamine
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Luba ekraani hämardamine
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Hämardamise ooteaeg
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Määra tegevusetuse ooteaeg (sekundites), enne kui ekraan hämardub
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Hämardamise läbipaistmatus
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Määra ekraani hämardamise läbipaistmatuse tase
+settings.options.uiSettings.options.disableSidebarContents.title|Keela külgriba sisu
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Vali külgriba sisu, mis keelata
+settings.options.uiSettings.options.sortSidebarContents.title|Sorteeri külgriba sisu
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Järjesta külgriba sisu oma eelistuse järgi ümber
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Liiguta üles
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Liiguta see üksus külgribal üles
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Liiguta alla
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Liiguta see üksus külgribal alla
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Lisa kanal külgribale
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Eemalda kanal külgribalt
+settings.options.uiSettings.options.launchToOnStartup.title|Käivitamisel avatav leht
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Vali vaikeleht, mille tube käivitamisel avab
+settings.options.uiSettings.options.categories.search|Otsing
+settings.options.uiSettings.options.categories.home|Avaleht
+settings.options.uiSettings.options.categories.sports|Sport
+settings.options.uiSettings.options.categories.news|Uudised
+settings.options.uiSettings.options.categories.music|Muusika
+settings.options.uiSettings.options.categories.podcasts|Podcastid
+settings.options.uiSettings.options.categories.moviesAndTv|Filmid ja TV
+settings.options.uiSettings.options.categories.live|Otse
+settings.options.uiSettings.options.categories.gaming|Mängud
+settings.options.uiSettings.options.categories.subscriptions|Tellimused
+settings.options.uiSettings.options.categories.library|Teek
+settings.options.uiSettings.options.categories.more|Veel
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Otsingutulemused
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Sorteeri tellimused tähestikuliselt
+settings.options.uiSettings.options.disableChannelsOnSidebar|Keela kanalid külgribal
+settings.options.uiSettings.options.clock.title|Kell
+settings.options.uiSettings.options.clock.subtitle|Kuva ekraanil kell
+settings.options.uiSettings.options.clock.options.enableClock|Luba kell
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Kasuta kellal 12-tunnist vormingut
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Näita kellal sekundeid
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Peida kell video esitamise ajal
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Nihuta kella OLED-i sissepõlemise vähendamiseks
+settings.options.uiSettings.options.disableEnlargingThumbnails|Ära suurenda pisipilte fookuses
+settings.options.uiSettings.options.enableShrinkingThumbnails|Vähenda pisipilte
+settings.options.updater.title|tube'i uuendaja
+settings.options.updater.menuSubtitle|Otsi tube'i uusi versioone
+settings.options.updater.versionSubtitle|Praegune versioon: {{version}}
+settings.options.updater.options.checkForUpdates|Otsi uuendusi
+settings.options.updater.options.checkForUpdatesOnStartup|Otsi käivitamisel uuendusi
+settings.options.updater.updateAvailable.title|Uuendus saadaval
+settings.options.updater.updateAvailable.subtitle|tube'i uus versioon on saadaval: {{latestVersion}}, praegune: {{currentVersion}}
+settings.options.updater.releaseDate|Väljalaskekuupäev: {{date}}
+settings.options.updater.updateNow.title|Uuenda kohe
+settings.options.updater.updateNow.subtitle|Laadi uus versioon alla ja installi see.
+settings.options.updater.updateNow.subtitleSize|Laadi uus versioon ({{size}}) alla ja installi see.
+settings.options.updater.skipVersion.title|Jäta versioon {{version}} vahele
+settings.options.updater.skipVersion.subtitle|Ära küsi selle versiooni kohta enam. Uuemast teavitatakse siiski.
+settings.options.updater.howTo.restart|Sulge tube ja ava see uuesti. Kui see ekraan tuleb tagasi, kasutab teler endiselt vana versiooni salvestatud koopiat.
+settings.options.updater.howTo.pin|Selle kohe saamiseks eemalda moodul TizenBrewis ja lisa see uuesti kujul whoisjayd/TizenTube@v{{version}}. Salvestatud koopia aegub ise 12 tunni jooksul.
+settings.options.updater.remindLater.title|Tuleta hiljem meelde
+settings.options.updater.remindLater.subtitle|Otsi uuendusi hiljem.
+settings.options.updater.upToDate.title|tube on ajakohane
+settings.options.updater.upToDate.subtitle|Kasutad tube'i uusimat versiooni ({{version}}).
+settings.options.updater.noCompatibleApk|Selle seadme jaoks pole ühilduvat uuendus-APK-d.
+settings.options.updater.checkFailed.title|tube'i uuenduste kontroll ebaõnnestus
+settings.options.updater.checkFailed.subtitle|Uuenduste kontrollimine ei õnnestunud.
+settings.options.updater.downloading.title|Uuenduse ettevalmistamine
+settings.options.updater.downloading.subtitle|Allalaadimise ja installimise haldur avatakse.
+settings.options.updater.startFailed.title|Uuenduse käivitamine ei õnnestunud
+settings.options.updater.startFailed.subtitle|Proovi uuesti.
+settings.options.backup.title|Varunda seaded
+settings.options.backup.subtitle|Näita koodi, mis taastab sinu seaded mis tahes teleris
+settings.options.backup.instructions|Skanni QR-kood või kirjuta allolev kood üles. Taastamiseks sisesta see otsinguväljale ja otsi. Tühikuid eiratakse. Võid sisestada ka ttrestore ja lingi tekstifailile, mis seda sisaldab.
+settings.options.backup.instructionsNoQr|Sinu seaded on ühe QR-koodi jaoks liiga suured. Kirjuta allolev kood üles. Taastamiseks sisesta see otsinguväljale ja otsi. Tühikuid eiratakse. Võid sisestada ka ttrestore ja lingi tekstifailile, mis seda sisaldab.
+settings.ttSettings.title|tube'i seaded
+settings.ttSettings.madeByText|Versioon {{version}}. TizenTube'i hooldatav haru, autor Reis Can.
+settings.ttSettings.summary|Ava tube'i seaded
+settings.supportTT.title|Toeta tube'i
+settings.supportTT.subtitle|tube on tasuta ja avatud lähtekoodiga
+settings.supportTT.content.1|tube on tasuta, avatud lähtekoodiga ja reklaamivaba. See on TizenTube'i hooldatav haru, autor Reis Can (reisxd).
+settings.supportTT.content.2|1. Märgi projekt tähega: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Jaga tube'i teistega ja teata probleemidest GitHubis.
+settings.supportTT.content.4|Kui soovid hooldust toetada, saad seda sponsoreerida:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Täname. Algse autori töö on ära toodud ekraanil Teave.
+captionRules.title|Subtiitrite reeglid
+captionRules.auto|Lülita subtiitrid automaatselt sisse
+captionRules.languages|Subtiitrite keeled (prioriteedi järjekorras)
+captionRules.languagesSubtitle|Vali keeled sellises järjekorras, nagu neid eelistad
+captionRules.allowAuto|Kasuta automaatselt loodud subtiitreid
+captionRules.translate|Tõlgi, kui miski ei sobi
+captionRules.offWhenNative|Lülita subtiitrid välja, kui heli on minu keeles
+captionRules.skipMusic|Jäta vahele muusikateemalised kanalid
+captionRules.skipShorts|Jäta vahele alla 1-minutilised videod
+pin.enter|Sisesta PIN-kood
+pin.wrong|Vale PIN-kood
+pin.wait|Liiga palju katseid. Oota {{seconds}} sekundit.
+pin.choose|Vali 4-kohaline PIN-kood
+pin.repeat|Korda PIN-koodi
+pin.mismatch|PIN-koodid ei kattunud. Midagi ei muudetud.
+pin.saved|PIN-kood on määratud. Seda küsitakse iga kord, kui rakendus käivitub.
+pin.removed|PIN-kood eemaldati.
+pin.current|Sisesta praegune PIN-kood
+pin.set.title|Määra PIN-kood
+pin.set.subtitle|Küsi 4-kohalist PIN-koodi iga kord, kui rakendus käivitub
+pin.remove.title|Eemalda PIN-kood
+pin.remove.subtitle|Ära küsi enam PIN-koodi
+sidebar.refresh|Värskenda
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versioon {{version}}. Millegi muutmiseks ava tube'i seaded.
+welcomeMsg.tunedTitle|Sinu teleri jaoks häälestatud
+welcomeMsg.tunedSubtitle|Videoeelvaated on välja lülitatud, et teler töötaks sujuvalt. Saad need tube'i seadetes sisse lülitada.
+sponsorblock.segments.sponsor|sponsorlõik
+sponsorblock.segments.intro|sissejuhatus
+sponsorblock.segments.outro|lõpuosa
+sponsorblock.segments.interaction|suhtlusele kutsuv lõik
+sponsorblock.segments.selfpromo|enesereklaam
+sponsorblock.segments.preview|kokkuvõte või eelvaade
+sponsorblock.segments.filler|kõrvalepõiked
+sponsorblock.segments.music_offtopic|muusikavaba osa
+sponsorblock.segments.poi_highlight|tipphetk
+sponsorblock.toasts.skipping|Jätan vahele: {{segment}}
+sponsorblock.toasts.notSkipping|Ei jäta vahele: {{segment}} (jäeti vahele {{count}} korda)
+sponsorblock.toasts.skip|Jäta vahele: {{segment}}
+sponsorblock.toasts.skipToHighlight|Hüppa tipphetkele
+player.blockChannel|Blokeeri kanal
+player.playbackSpeed.title|Esituskiirus
+player.playbackSpeed.button|Kiiruse juhtnupud
+player.playbackSpeed.fixStuttering|Paranda tõrkuv esitus (1,0001x)
+player.miniPlayer|Minimängija
+player.pictureInPicture|Pilt pildis
+player.previous|Eelmine
+player.next|Järgmine
+player.withTizenTube|tube'iga
+player.share.title|Jaga
+player.share.button|Jaga
+player.share.qrCodeScanMessage|Selle video jagamiseks skanni allolev QR-kood.
+player.screenOff|Lülita ekraan välja
+player.endsAt|Lõpeb kell {{time}}
+player.likes|{{likes}} meeldimist, {{dislikes}} mittemeeldimist
+player.queue.title|Järjekorras videod
+player.queue.clear|Tühjenda järjekord
+player.subtitles.otherLanguages|Muud keeled
+videoMenu.notInterested|Ei huvita
+videoMenu.dontRecommendChannel|Ära soovita kanalit
+videoMenu.blockChannel|Blokeeri kanal
+videoMenu.playNext|Esita järgmisena
+videoMenu.shareQr|Jaga linki (QR-kood)
+videoMenu.hideVideo|Peida see video
+videoMenu.removeFromHistory|Eemalda ajaloost
+videoMenu.subscribe|Telli kanal
+videoMenu.unsubscribe|Tühista kanali tellimus
+videoMenu.play|Esita
+videoMenu.saveToWatchLater|Salvesta loendisse Vaata hiljem
+videoMenu.removeFromWatchLater|Eemalda loendist Vaata hiljem
+videoMenu.saveToPlaylist|Salvesta esitusloendisse
+videoMenu.addToQueue|Lisa järjekorda
+videoMenu.goToChannel|Ava kanal
+videoMenu.videoOptions|Video valikud
+toasts.staleBuild|tube {{latest}} on välja tulnud, aga see teler kasutab endiselt versiooni {{current}}. Mooduli vahemälu võib kesta kuni 12 tundi. Taaskäivita TizenBrew või lisa moodul kujul whoisjayd/TizenTube@v{{latest}}, et kohe uuendada.
+toasts.languageRecached|Keele {{name}} tõlked uuendati ({{count}} teksti).
+toasts.languageRecacheFailed|Keele {{name}} allalaadimine ei õnnestunud. Kontrolli ühendust. Salvestatud koopiat kasutatakse endiselt.
+toasts.languageEnglish|Inglise keel on sisseehitatud, seega pole midagi alla laadida.
+toasts.videoAddedToQueue|Video lisati järjekorda.
+toasts.videoHidden|Video peideti. See kaob pärast lehe värskendamist.
+toasts.channelNotRecommended|Kanalit enam ei soovitata.
+toasts.hiddenVideosCleared|Peidetud videod tühjendati. Need ilmuvad uuesti pärast lehe värskendamist.
+toasts.channelBlocked|{{name}} blokeeriti. Selle videod kaovad pärast lehe värskendamist.
+toasts.removedFromHistory|Eemaldati ajaloost.
+toasts.removeFromHistoryFailed|Ajaloost eemaldamine ei õnnestunud.
+toasts.subscribed|Tellisid kanali {{name}}.
+toasts.unsubscribed|Kanali {{name}} tellimus tühistati.
+toasts.subscriptionFailed|Tellimuse muutmine ei õnnestunud. Kas oled sisse logitud?
+toasts.speedChanged|Esituskiirus {{speed}}x
+toasts.playNextAdded|See video esitatakse järgmisena.
+toasts.keywordBlocked|Videod, mille pealkirjas on „{{word}}“, peidetakse pärast lehe värskendamist.
+toasts.keywordUnblocked|„{{word}}“ pole enam blokeeritud.
+toasts.videoQueueCleared|Videojärjekord tühjendati.
+toasts.removedFromWatchLater|Eemaldati loendist Vaata hiljem.
+toasts.sleepTimerDone|Unetaimer lõppes. Esitus on peatatud.
+toasts.feedbackSent|Tagasiside saadetud.
+toasts.sidebarContentsUpdated.title|Külgriba sisu uuendatud
+toasts.sidebarContentsUpdated.subtitle|Külgriba sisu on uuendatud.
+toasts.settingsRestored.title|Seaded taastatud
+toasts.settingsRestored.subtitle|{{count}} seadet rakendati. Taaskäivita, et neid kõikjal kasutada.
+toasts.settingsRestoreFailed.title|Taastamine ebaõnnestus
+toasts.settingsRestoreFailed.subtitle|Seda varukoodi või linki ei õnnestunud lugeda.

@@ -1,0 +1,352 @@
+common.back|Atpakaļ
+settings.groups.quality.title|Video kvalitāte
+settings.groups.quality.subtitle|Izšķirtspēja, kodeki un kadru ātrums
+settings.groups.playback.title|Atskaņošana un atskaņotājs
+settings.groups.playback.subtitle|Ātrums, pārtīšana, atsākšana un atskaņotāja ekrāns
+settings.groups.captions.title|Subtitri
+settings.groups.captions.subtitle|Kuri subtitri tiek rādīti un kā tie izskatās
+settings.groups.feed.title|Sākums, plūsmas un sānjosla
+settings.groups.feed.subtitle|Kas tiek rādīts, kas ir paslēpts un ar ko lietotne sākas
+settings.groups.appearance.title|Izskats
+settings.groups.appearance.subtitle|Krāsas, pulkstenis, sīktēli un ekrāna kopšana
+settings.groups.security.title|Privātums un piekļuve
+settings.groups.security.subtitle|PIN bloķēšana, kas skatās un atgādinājumi pieteikties
+settings.groups.device.title|Šis televizors
+settings.groups.device.subtitle|Miega taimeris, iestatījumu dublējums un sveiciena ziņa
+settings.options.about.title|Par tube
+settings.options.about.subtitle|Versija {{version}}
+settings.options.about.fork|tube ir uzturēts TizenTube atzars, ko izveidojis Reis Can (reisxd), https://github.com/reisxd/TizenTube. Paldies par oriģinālo darbu.
+settings.options.about.license|Brīvā programmatūra ar GNU Vispārējo publisko licenci v3.0. Oriģinālie autortiesību paziņojumi ir saglabāti, skatiet LICENSE un NOTICE.
+settings.options.about.source|Pirmkods un problēmu ziņojumi: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Atbalstiet uzturēšanu: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Saites un atbalsts
+settings.options.socialMedia.qrCodeScanMessage|Varat apmeklēt {{name}} lapu, noskenējot tālāk redzamo QR kodu.
+settings.options.socialMedia.announcements|Paziņojumi
+settings.options.socialMedia.group|Grupa
+settings.options.socialMedia.website|Tīmekļa vietne
+settings.options.socialMedia.githubSponsors|Atbalstīt pakalpojumā GitHub
+settings.options.socialMedia.issues|Ziņot par problēmu
+settings.options.socialMedia.original|Oriģinālais TizenTube, autors Reis Can
+settings.options.language.title|Valoda
+settings.options.language.subtitle|Valoda tube izvēlnēm un ziņojumiem. YouTube izmanto jūsu YouTube konta valodu.
+settings.options.language.auto|Automātiski
+settings.options.language.current|Pašlaik: {{name}}
+settings.options.language.recache.title|Atjaunot tulkojumu kešatmiņu
+settings.options.language.recache.subtitle|Lejupielādēt šo valodu vēlreiz un aizstāt saglabāto kopiju.
+settings.options.language.recache.lastUpdated|Saglabāts {{date}}
+settings.options.language.recache.never|Šajā ierīcē vēl nav saglabāts
+settings.options.adBlock|Reklāmu bloķēšana
+settings.options.sponsorblock.title|SponsorBlock iestatījumi
+settings.options.sponsorblock.options.enableSB|Ieslēgt SponsorBlock
+settings.options.sponsorblock.options.manualSkip|SponsorBlock segmentu manuāla izlaišana
+settings.options.sponsorblock.options.segments|Segmenti
+settings.options.sponsorblock.options.categories.sponsor|Izlaist sponsoru segmentus
+settings.options.sponsorblock.options.categories.intro|Izlaist ievada segmentus
+settings.options.sponsorblock.options.categories.outro|Izlaist nobeiguma segmentus
+settings.options.sponsorblock.options.categories.interaction|Izlaist mijiedarbības atgādinājumu segmentus
+settings.options.sponsorblock.options.categories.selfpromo|Izlaist pašreklāmas segmentus
+settings.options.sponsorblock.options.categories.preview|Izlaist pārskata un kopsavilkuma segmentus
+settings.options.sponsorblock.options.categories.filler|Izlaist atkāpju un joku segmentus
+settings.options.sponsorblock.options.categories.music_offtopic|Izlaist ar tēmu nesaistītas mūzikas segmentus
+settings.options.sponsorblock.options.categories.highlights|Ieslēgt izceltos brīžus
+settings.options.sponsorblock.options.showSBToasts|Rādīt SponsorBlock paziņojumus
+settings.options.sponsorblock.options.minSegmentLength.title|Ignorēt īsus segmentus
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Neizlaist segmentus, kas ir īsāki par šo
+settings.options.sponsorblock.options.minSegmentLength.off|Izslēgts (izlaist visus)
+settings.options.dearrow.title|DeArrow iestatījumi
+settings.options.dearrow.options.enableDA|Ieslēgt DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Ieslēgt DeArrow sīktēlus
+settings.options.misc.title|Dažādi iestatījumi
+settings.options.misc.options.endScreenCards|Paslēpt beigu ekrāna kartītes
+settings.options.misc.options.youThereRenderer|Ieslēgt jautājumu „Vai joprojām skatāties?”
+settings.options.misc.options.paidPromoOverlay|Ieslēgt uzlikumu „Ietver apmaksātu reklāmu”
+settings.options.misc.options.whosWatching.title|Izvēlne „Kas skatās?”
+settings.options.misc.options.whosWatching.options.enableWW|Ieslēgt izvēlni „Kas skatās?”
+settings.options.misc.options.whosWatching.options.permaEnableWW|Pastāvīgi ieslēgt izvēlni „Kas skatās?”
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Ieslēgt izvēlni „Kas skatās?” aizverot lietotni
+settings.options.misc.options.fixUI|Labot saskarni
+settings.options.misc.options.hqThumbnails|Ieslēgt augstas kvalitātes sīktēlus
+settings.options.misc.options.longPress|Ieslēgt ilgās nospiešanas darbības
+settings.options.misc.options.shorts|Ieslēgt Shorts
+settings.options.misc.options.videoPreviews|Ieslēgt video priekšskatījumus
+settings.options.misc.options.showVideoEndTime|Rādīt, cikos video beidzas
+settings.options.misc.options.showDislikes|Rādīt atzīmju Patīk un Nepatīk skaitu
+settings.options.misc.options.hideYouTubeLogo|Paslēpt YouTube logotipu
+settings.options.misc.options.sleepTimer.title|Miega taimeris
+settings.options.misc.options.sleepTimer.subtitle|Apturēt atskaņošanu pēc kāda laika. Darbojas Samsung un Android TV.
+settings.options.misc.options.sleepTimer.off|Izslēgts
+settings.options.misc.options.ttWelcomeMsg|Rādīt sveiciena ziņu
+settings.options.misc.options.guestSignInReminder|Rādīt viesa pieteikšanās atgādinājumu
+settings.options.misc.options.reloadHomeOnStartup|Startējot pārlādēt sākumu
+settings.options.subtitles.title|Subtitru iestatījumi
+settings.options.subtitles.options.showLocalSubtitle|Rādīt vietējos subtitrus
+settings.options.subtitles.options.showHiddenSubtitles|Rādīt paslēptos subtitrus
+settings.options.subtitles.options.persistCaptionStyle|Atcerēties subtitru stilu
+settings.options.videoPlayer.title|Video atskaņotāja iestatījumi
+settings.options.videoPlayer.subtitle|Pielāgojiet video atskaņotāja funkcijas
+settings.options.videoPlayer.options.patching.title|Mainīt atskaņotāja saskarni
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Ieslēgt atskaņotāja saskarnes maiņu
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Ieslēgt iepriekšējā un nākamā pogas
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Rādīt Super Thanks pogu
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Rādīt pogu Jautāt
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Rādīt ātruma vadības pogu
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Rādīt kanāla bloķēšanas pogu
+settings.options.videoPlayer.options.patching.options.addMPBtn|Rādīt mini atskaņotāja pogu
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Aizstāt mini atskaņotāja pogu ar PiP pogu
+settings.options.videoPlayer.options.preferredVideoQuality.title|Vēlamā video kvalitāte
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Izvēlieties vēlamo vai nākamo labāko video kvalitāti, ko izmantot, sākot atskaņošanu
+settings.options.videoPlayer.options.speedSettings.title|Ātruma maiņas soļi
+settings.options.videoPlayer.options.speedSettings.subtitle|Iestatiet soļus, ar kādiem mainās video atskaņošanas ātrums
+settings.options.videoPlayer.options.preferredVideoCodec.title|Vēlamais video kodeks
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Izvēlieties vēlamo video kodeku atskaņošanai
+settings.options.videoPlayer.options.preferredAudioCodec.title|Vēlamais audio kodeks
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Izvēlieties vēlamo audio kodeku. Ja video to nepiedāvā, automātiski tiek izvēlēts cits
+settings.options.videoPlayer.options.preferredAudioQuality.title|Audio kvalitāte
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Opcija „Augstākā” atskaņo tikai audio celiņu ar augstāko bitu pārraides ātrumu un nekad nepārslēdzas zemāk
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automātiski
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Augstākā
+settings.options.videoPlayer.options.maxVideoResolution.title|Maksimālā izšķirtspēja
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Ierobežojiet augstāko atskaņotājam piedāvāto izšķirtspēju. Tiek ignorēts, ja zemākas nav
+settings.options.videoPlayer.options.maxVideoResolution.auto|Bez ierobežojuma
+settings.options.videoPlayer.options.formatPriority.title|Vispirms kodeks vai izšķirtspēja
+settings.options.videoPlayer.options.formatPriority.subtitle|Izvēlieties, kas ir svarīgāks, ja vēlamā video kodeka nav pieejams augstākajā izšķirtspējā
+settings.options.videoPlayer.options.formatPriority.codec|Vispirms kodeks
+settings.options.videoPlayer.options.formatPriority.resolution|Vispirms izšķirtspēja
+settings.options.videoPlayer.options.preferHighFrameRate|Dot priekšroku 60 kadriem/s
+settings.options.videoPlayer.options.afr|Automātisks kadru ātrums
+settings.options.videoPlayer.options.afrPauseDuration.title|Automātiskā kadru ātruma pauzes ilgums
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Iestatiet, cik sekundes video tiek apturēts, mainot kadru ātrumu
+settings.options.videoPlayer.options.codecAny|Jebkurš
+settings.options.videoPlayer.options.qualityAuto|Automātiski
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Paslēpt saistītos video
+settings.options.time.second|{{count}} sekunde
+settings.options.time.seconds|{{count}} sekundes
+settings.options.time.minute|{{count}} minūte
+settings.options.time.minutes|{{count}} minūtes
+settings.options.uiSettings.title|Lietotāja saskarnes iestatījumi
+settings.options.uiSettings.subtitle|Pielāgojiet saskarni pēc saviem ieskatiem
+settings.options.uiSettings.options.blockedChannels.title|Bloķētie kanāli
+settings.options.uiSettings.options.blockedChannels.subtitle|Atzīmētie kanāli ir paslēpti. Noņemiet atzīmi, lai kanālu atbloķētu.
+settings.options.uiSettings.options.blockedChannels.none|Neviens kanāls nav bloķēts. Video izvēlnē izmantojiet „Bloķēt kanālu”, lai kādu pievienotu.
+settings.options.uiSettings.options.blockedKeywords.title|Bloķētie vārdi
+settings.options.uiSettings.options.blockedKeywords.subtitle|Video, kuru nosaukumā ir atzīmēts vārds, ir paslēpti. Noņemiet atzīmi, lai vārdu noņemtu.
+settings.options.uiSettings.options.blockedKeywords.none|Neviens vārds nav bloķēts. Meklēšanas lodziņā ierakstiet „ttblock vārds!”, lai pievienotu.
+settings.options.uiSettings.options.hiddenVideos.title|Paslēptie video
+settings.options.uiSettings.options.hiddenVideos.subtitle|Video, kas paslēpti ar „Neinteresē”, tiek glabāti vietējā sarakstā.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} paslēpts video
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} paslēpti video
+settings.options.uiSettings.options.hiddenVideos.clear|Atkal rādīt visus paslēptos video
+settings.options.uiSettings.options.hideWatchedVideos|Paslēpt noskatītos video
+settings.options.uiSettings.options.longPressExtras|Vairāk ilgās nospiešanas opciju
+settings.options.uiSettings.options.hideShortsOnHome|Paslēpt Shorts tikai sākumlapā
+settings.options.uiSettings.options.resumeLocally|Atsākt video no vietas, kur pārtraucu (šajā televizorā)
+settings.options.uiSettings.options.speedCycleKey|Dzeltenā poga maina atskaņošanas ātrumu
+settings.options.uiSettings.options.seekButtons.title|Attīšanas un pārtīšanas pogas
+settings.options.uiSettings.options.seekButtons.subtitle|Cik tālu pults attīšanas un pārtīšanas pogas pārlec.
+settings.options.uiSettings.options.seekButtons.off|Noklusējums
+settings.options.uiSettings.options.pauseWhenHidden|Apturēt, kad lietotne pāriet fonā
+settings.options.uiSettings.options.hideLiveVideos|Paslēpt tiešraides
+settings.options.uiSettings.options.hideShortVideos|Paslēpt video, kas īsāki par 4 minūtēm
+settings.options.uiSettings.options.sidebarRefresh|Atsvaidzināšanas poga sānjoslā
+settings.options.uiSettings.options.autoRemoveWatchLater|Noņemt noskatītos video no saraksta Skatīties vēlāk
+settings.options.uiSettings.options.trueBlackBackground|Īsti melns fons
+settings.options.uiSettings.options.resetSpeedEachVideo|Atiestatīt ātrumu katram video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Atcerēties ātrumu katram kanālam
+settings.options.uiSettings.options.progressBarColor.title|Norises joslas krāsa
+settings.options.uiSettings.options.progressBarColor.subtitle|Izvēlieties video norises joslas krāsu
+settings.options.uiSettings.options.progressBarColor.colors.default|Noklusējums
+settings.options.uiSettings.options.progressBarColor.colors.red|Sarkana
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oranža
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Dzeltena
+settings.options.uiSettings.options.progressBarColor.colors.green|Zaļa
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Ciānzila
+settings.options.uiSettings.options.progressBarColor.colors.blue|Zila
+settings.options.uiSettings.options.progressBarColor.colors.purple|Violeta
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rozā
+settings.options.uiSettings.options.progressBarColor.colors.white|Balta
+settings.options.uiSettings.options.screenDimming.title|Ekrāna aptumšošana
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Ieslēgt ekrāna aptumšošanu
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Aptumšošanas noildze
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Iestatiet neaktivitātes laiku (sekundēs), pēc kura ekrāns aptumšojas
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Aptumšošanas caurspīdīgums
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Iestatiet ekrāna aptumšošanas caurspīdīguma līmeni
+settings.options.uiSettings.options.disableSidebarContents.title|Atspējot sānjoslas saturu
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Izvēlieties sānjoslas saturu, ko atspējot
+settings.options.uiSettings.options.sortSidebarContents.title|Kārtot sānjoslas saturu
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Pārkārtojiet sānjoslas saturu pēc savas izvēles
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Pārvietot uz augšu
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Pārvietot šo vienumu sānjoslā uz augšu
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Pārvietot uz leju
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Pārvietot šo vienumu sānjoslā uz leju
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Pievienot kanālu sānjoslai
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Noņemt kanālu no sānjoslas
+settings.options.uiSettings.options.launchToOnStartup.title|Atvērt startēšanas brīdī
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Izvēlieties noklusējuma lapu, ko tube atver startēšanas brīdī
+settings.options.uiSettings.options.categories.search|Meklēt
+settings.options.uiSettings.options.categories.home|Sākums
+settings.options.uiSettings.options.categories.sports|Sports
+settings.options.uiSettings.options.categories.news|Ziņas
+settings.options.uiSettings.options.categories.music|Mūzika
+settings.options.uiSettings.options.categories.podcasts|Podkāsti
+settings.options.uiSettings.options.categories.moviesAndTv|Filmas un TV
+settings.options.uiSettings.options.categories.live|Tiešraide
+settings.options.uiSettings.options.categories.gaming|Spēles
+settings.options.uiSettings.options.categories.subscriptions|Abonementi
+settings.options.uiSettings.options.categories.library|Bibliotēka
+settings.options.uiSettings.options.categories.more|Vairāk
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Meklēšanas rezultāti
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Kārtot abonementus alfabētiskā secībā
+settings.options.uiSettings.options.disableChannelsOnSidebar|Atspējot kanālus sānjoslā
+settings.options.uiSettings.options.clock.title|Pulkstenis
+settings.options.uiSettings.options.clock.subtitle|Rādīt pulksteni ekrānā
+settings.options.uiSettings.options.clock.options.enableClock|Ieslēgt pulksteni
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Izmantot 12 stundu pulksteņa formātu
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Rādīt sekundes pulkstenī
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Paslēpt pulksteni, kamēr tiek atskaņots video
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Pārbīdīt pulksteni, lai samazinātu OLED iedegšanu
+settings.options.uiSettings.options.disableEnlargingThumbnails|Nepalielināt sīktēlus fokusa laikā
+settings.options.uiSettings.options.enableShrinkingThumbnails|Samazināt sīktēlus
+settings.options.updater.title|tube atjauninātājs
+settings.options.updater.menuSubtitle|Pārbaudīt, vai ir jaunas tube versijas
+settings.options.updater.versionSubtitle|Pašreizējā versija: {{version}}
+settings.options.updater.options.checkForUpdates|Pārbaudīt atjauninājumus
+settings.options.updater.options.checkForUpdatesOnStartup|Pārbaudīt atjauninājumus startēšanas brīdī
+settings.options.updater.updateAvailable.title|Pieejams atjauninājums
+settings.options.updater.updateAvailable.subtitle|Pieejama jauna tube versija: {{latestVersion}}, pašreizējā: {{currentVersion}}
+settings.options.updater.releaseDate|Izlaides datums: {{date}}
+settings.options.updater.updateNow.title|Atjaunināt tagad
+settings.options.updater.updateNow.subtitle|Lejupielādēt jauno versiju un to instalēt.
+settings.options.updater.updateNow.subtitleSize|Lejupielādēt jauno versiju ({{size}}) un to instalēt.
+settings.options.updater.skipVersion.title|Izlaist versiju {{version}}
+settings.options.updater.skipVersion.subtitle|Vairs nejautāt par šo versiju. Par jaunāku versiju tik un tā tiks paziņots.
+settings.options.updater.howTo.restart|Aizveriet tube un atveriet to vēlreiz. Ja šis ekrāns atkal parādās, televizors joprojām izmanto vecās versijas saglabāto kopiju.
+settings.options.updater.howTo.pin|Lai to iegūtu tagad, noņemiet moduli TizenBrew un pievienojiet to vēlreiz kā whoisjayd/TizenTube@v{{version}}. Saglabātā kopija pati beidzas 12 stundu laikā.
+settings.options.updater.remindLater.title|Atgādināt vēlāk
+settings.options.updater.remindLater.subtitle|Pārbaudīt atjauninājumus vēlāk.
+settings.options.updater.upToDate.title|tube ir atjaunināts
+settings.options.updater.upToDate.subtitle|Jūs izmantojat jaunāko tube versiju ({{version}}).
+settings.options.updater.noCompatibleApk|Šai ierīcei nav pieejams saderīgs atjauninājuma APK.
+settings.options.updater.checkFailed.title|Neizdevās pārbaudīt tube atjauninājumus
+settings.options.updater.checkFailed.subtitle|Neizdevās pārbaudīt atjauninājumus.
+settings.options.updater.downloading.title|Atjauninājuma sagatavošana
+settings.options.updater.downloading.subtitle|Tiek atvērts lejupielādes un instalēšanas pārvaldnieks.
+settings.options.updater.startFailed.title|Neizdevās sākt atjaunināšanu
+settings.options.updater.startFailed.subtitle|Lūdzu, mēģiniet vēlreiz.
+settings.options.backup.title|Iestatījumu dublēšana
+settings.options.backup.subtitle|Rādīt kodu, kas atjauno jūsu iestatījumus jebkurā televizorā
+settings.options.backup.instructions|Noskenējiet QR kodu vai pierakstiet tālāk redzamo kodu. Lai atjaunotu, ierakstiet to meklēšanas lodziņā un meklējiet. Atstarpes tiek ignorētas. Varat arī ierakstīt ttrestore un saiti uz teksta failu, kurā tas ir.
+settings.options.backup.instructionsNoQr|Jūsu iestatījumi ir pārāk lieli vienam QR kodam. Pierakstiet tālāk redzamo kodu. Lai atjaunotu, ierakstiet to meklēšanas lodziņā un meklējiet. Atstarpes tiek ignorētas. Varat arī ierakstīt ttrestore un saiti uz teksta failu, kurā tas ir.
+settings.ttSettings.title|tube iestatījumi
+settings.ttSettings.madeByText|Versija {{version}}. Uzturēts TizenTube atzars, autors Reis Can.
+settings.ttSettings.summary|Atvērt tube iestatījumus
+settings.supportTT.title|Atbalstīt tube
+settings.supportTT.subtitle|tube ir bezmaksas un atvērtā pirmkoda
+settings.supportTT.content.1|tube ir bezmaksas, atvērtā pirmkoda un bez reklāmām. Tas ir uzturēts TizenTube atzars, ko izveidojis Reis Can (reisxd).
+settings.supportTT.content.2|1. Atzīmējiet projektu ar zvaigznīti: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Dalieties ar tube ar citiem un ziņojiet par problēmām pakalpojumā GitHub.
+settings.supportTT.content.4|Ja vēlaties atbalstīt uzturēšanu, varat kļūt par sponsoru:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Paldies. Oriģinālā autora darbs ir minēts ekrānā Par.
+captionRules.title|Subtitru noteikumi
+captionRules.auto|Automātiski ieslēgt subtitrus
+captionRules.languages|Subtitru valodas (prioritārā secībā)
+captionRules.languagesSubtitle|Izvēlieties valodas sev vēlamajā secībā
+captionRules.allowAuto|Izmantot automātiski ģenerētus subtitrus
+captionRules.translate|Tulkot, ja nav piemērotu subtitru
+captionRules.offWhenNative|Izslēgt subtitrus, ja audio ir manā valodā
+captionRules.skipMusic|Izlaist mūzikas tematu kanālus
+captionRules.skipShorts|Izlaist video, kas īsāki par 1 minūti
+pin.enter|Ievadiet PIN
+pin.wrong|Nepareizs PIN
+pin.wait|Pārāk daudz mēģinājumu. Uzgaidiet {{seconds}} sekundes.
+pin.choose|Izvēlieties 4 ciparu PIN
+pin.repeat|Atkārtojiet PIN
+pin.mismatch|PIN kodi nesakrita. Nekas netika mainīts.
+pin.saved|PIN iestatīts. To prasīs katru reizi, kad lietotne tiks startēta.
+pin.removed|PIN noņemts.
+pin.current|Ievadiet pašreizējo PIN
+pin.set.title|Iestatīt PIN
+pin.set.subtitle|Prasīt 4 ciparu PIN katru reizi, kad lietotne tiek startēta
+pin.remove.title|Noņemt PIN
+pin.remove.subtitle|Pārtraukt prasīt PIN
+sidebar.refresh|Atsvaidzināt
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versija {{version}}. Atveriet tube iestatījumus, lai ko mainītu.
+welcomeMsg.tunedTitle|Pielāgots jūsu televizoram
+welcomeMsg.tunedSubtitle|Video priekšskatījumi ir izslēgti, lai šis televizors darbotos raiti. Tos var ieslēgt tube iestatījumos.
+sponsorblock.segments.sponsor|sponsora segments
+sponsorblock.segments.intro|ievads
+sponsorblock.segments.outro|nobeigums
+sponsorblock.segments.interaction|mijiedarbības atgādinājums
+sponsorblock.segments.selfpromo|pašreklāma
+sponsorblock.segments.preview|kopsavilkums vai priekšskatījums
+sponsorblock.segments.filler|atkāpes
+sponsorblock.segments.music_offtopic|daļa bez mūzikas
+sponsorblock.segments.poi_highlight|izceltais brīdis
+sponsorblock.toasts.skipping|Izlaiž: {{segment}}
+sponsorblock.toasts.notSkipping|Neizlaiž: {{segment}} (izlaists {{count}} reizes)
+sponsorblock.toasts.skip|Izlaist: {{segment}}
+sponsorblock.toasts.skipToHighlight|Pāriet uz izcelto brīdi
+player.blockChannel|Bloķēt kanālu
+player.playbackSpeed.title|Atskaņošanas ātrums
+player.playbackSpeed.button|Ātruma vadība
+player.playbackSpeed.fixStuttering|Novērst raustīšanos (1.0001x)
+player.miniPlayer|Mini atskaņotājs
+player.pictureInPicture|Attēls attēlā
+player.previous|Iepriekšējais
+player.next|Nākamais
+player.withTizenTube|ar tube
+player.share.title|Kopīgot
+player.share.button|Kopīgot
+player.share.qrCodeScanMessage|Noskenējiet tālāk redzamo QR kodu, lai kopīgotu šo video.
+player.screenOff|Izslēgt ekrānu
+player.endsAt|Beidzas {{time}}
+player.likes|Patīk: {{likes}}, nepatīk: {{dislikes}}
+player.queue.title|Rindā esošie video
+player.queue.clear|Notīrīt rindu
+player.subtitles.otherLanguages|Citas valodas
+videoMenu.notInterested|Neinteresē
+videoMenu.dontRecommendChannel|Neieteikt kanālu
+videoMenu.blockChannel|Bloķēt kanālu
+videoMenu.playNext|Atskaņot nākamo
+videoMenu.shareQr|Kopīgot saiti (QR kods)
+videoMenu.hideVideo|Paslēpt šo video
+videoMenu.removeFromHistory|Noņemt no vēstures
+videoMenu.subscribe|Abonēt kanālu
+videoMenu.unsubscribe|Atcelt kanāla abonēšanu
+videoMenu.play|Atskaņot
+videoMenu.saveToWatchLater|Saglabāt sarakstā Skatīties vēlāk
+videoMenu.removeFromWatchLater|Noņemt no saraksta Skatīties vēlāk
+videoMenu.saveToPlaylist|Saglabāt atskaņošanas sarakstā
+videoMenu.addToQueue|Pievienot rindai
+videoMenu.goToChannel|Pāriet uz kanālu
+videoMenu.videoOptions|Video opcijas
+toasts.staleBuild|Iznācis tube {{latest}}, bet šis televizors joprojām izmanto {{current}}. Moduļa kešatmiņa var turēties līdz 12 stundām. Pārstartējiet TizenBrew vai pievienojiet moduli kā whoisjayd/TizenTube@v{{latest}}, lai atjauninātu tagad.
+toasts.languageRecached|{{name}} tulkojumi atjaunināti (tekstu skaits: {{count}}).
+toasts.languageRecacheFailed|Neizdevās lejupielādēt: {{name}}. Pārbaudiet savienojumu. Joprojām tiek izmantota saglabātā kopija.
+toasts.languageEnglish|Angļu valoda ir iebūvēta, tāpēc nav ko lejupielādēt.
+toasts.videoAddedToQueue|Video pievienots rindai.
+toasts.videoHidden|Video paslēpts. Tas pazudīs pēc lapas atsvaidzināšanas.
+toasts.channelNotRecommended|Kanāls vairs netiks ieteikts.
+toasts.hiddenVideosCleared|Paslēptie video notīrīti. Tie atkal parādīsies pēc lapas atsvaidzināšanas.
+toasts.channelBlocked|{{name}} bloķēts. Tā video pazudīs pēc lapas atsvaidzināšanas.
+toasts.removedFromHistory|Noņemts no vēstures.
+toasts.removeFromHistoryFailed|Neizdevās noņemt no vēstures.
+toasts.subscribed|Abonēts: {{name}}.
+toasts.unsubscribed|Abonements atcelts: {{name}}.
+toasts.subscriptionFailed|Neizdevās mainīt abonementu. Vai esat pieteicies?
+toasts.speedChanged|Atskaņošanas ātrums {{speed}}x
+toasts.playNextAdded|Šis video tiks atskaņots nākamais.
+toasts.keywordBlocked|Video ar „{{word}}” nosaukumā tiks paslēpti pēc lapas atsvaidzināšanas.
+toasts.keywordUnblocked|„{{word}}” vairs nav bloķēts.
+toasts.videoQueueCleared|Video rinda notīrīta.
+toasts.removedFromWatchLater|Noņemts no saraksta Skatīties vēlāk.
+toasts.sleepTimerDone|Miega taimeris beidzies. Atskaņošana apturēta.
+toasts.feedbackSent|Atsauksme nosūtīta.
+toasts.sidebarContentsUpdated.title|Sānjoslas saturs atjaunināts
+toasts.sidebarContentsUpdated.subtitle|Sānjoslas saturs ir atjaunināts.
+toasts.settingsRestored.title|Iestatījumi atjaunoti
+toasts.settingsRestored.subtitle|Pielietoti iestatījumi: {{count}}. Pārstartējiet, lai tie darbotos visur.
+toasts.settingsRestoreFailed.title|Atjaunošana neizdevās
+toasts.settingsRestoreFailed.subtitle|Šo dublējuma kodu vai saiti nevarēja nolasīt.

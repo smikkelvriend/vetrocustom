@@ -96,8 +96,10 @@ incorporated later, distribute them under the applicable upstream license and
 assess the combined work before release.
 
 TizenTube is now incorporated as a separate program: `tizentube/` holds the
-source of reisxd/TizenTube (commit `f99945a`) with this repository's fixes
-(see `tizentube/CUSTOM.md`), under GPL-3.0 (`tizentube/LICENSE`). The release
+source of whoisjayd/TizenTube ("tube", commit `a1d9220`), the maintained fork
+of reisxd/TizenTube, with this repository's fixes (see `tizentube/CUSTOM.md`),
+under GPL-3.0 (`tizentube/LICENSE`, `tizentube/NOTICE`: Copyright whoisjayd
+and tube contributors; TizenTube Copyright Reis Can and contributors). The release
 ships it as its own package (`TizenTubeOld-<version>-unsigned.wgt`) and as a
 signed file update that Vetro downloads and puts in place on the TV. Vetro's
 code does not include or link TizenTube's; the two are an aggregate, each under

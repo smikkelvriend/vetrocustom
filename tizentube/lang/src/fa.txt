@@ -1,0 +1,352 @@
+common.back|بازگشت
+settings.groups.quality.title|کیفیت ویدیو
+settings.groups.quality.subtitle|وضوح، کدک‌ها و نرخ فریم
+settings.groups.playback.title|پخش و پخش‌کننده
+settings.groups.playback.subtitle|سرعت، جلو و عقب بردن، ادامه پخش و صفحهٔ پخش‌کننده
+settings.groups.captions.title|زیرنویس‌ها
+settings.groups.captions.subtitle|کدام زیرنویس‌ها نمایش داده شوند و چه ظاهری داشته باشند
+settings.groups.feed.title|خانه، فیدها و نوار کناری
+settings.groups.feed.subtitle|چه چیزی نمایش داده یا پنهان شود و برنامه از کجا شروع شود
+settings.groups.appearance.title|ظاهر
+settings.groups.appearance.subtitle|رنگ‌ها، ساعت، تصاویر بندانگشتی و مراقبت از صفحه
+settings.groups.security.title|حریم خصوصی و دسترسی
+settings.groups.security.subtitle|قفل پین، کسی که تماشا می‌کند و یادآوری ورود به حساب
+settings.groups.device.title|این تلویزیون
+settings.groups.device.subtitle|زمان‌سنج خواب، پشتیبان‌گیری از تنظیمات و پیام خوش‌آمدگویی
+settings.options.about.title|دربارهٔ tube
+settings.options.about.subtitle|نسخهٔ {{version}}
+settings.options.about.fork|tube یک انشعاب نگهداری‌شده از TizenTube ساختهٔ Reis Can (reisxd) است، https://github.com/reisxd/TizenTube. از کار اصلی سپاسگزاریم.
+settings.options.about.license|نرم‌افزار آزاد تحت پروانهٔ عمومی همگانی گنو نسخهٔ ۳٫۰. اطلاعیه‌های حق نشر اصلی حفظ شده‌اند، به LICENSE و NOTICE نگاه کنید.
+settings.options.about.source|کد منبع و مشکلات: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|حمایت از نگهداری: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|پیوندها و حمایت مالی
+settings.options.socialMedia.qrCodeScanMessage|با اسکن کد QR زیر می‌توانید صفحهٔ {{name}} را ببینید.
+settings.options.socialMedia.announcements|اطلاعیه‌ها
+settings.options.socialMedia.group|گروه
+settings.options.socialMedia.website|وب‌سایت
+settings.options.socialMedia.githubSponsors|حمایت در GitHub
+settings.options.socialMedia.issues|گزارش مشکل
+settings.options.socialMedia.original|TizenTube اصلی ساختهٔ Reis Can
+settings.options.language.title|زبان
+settings.options.language.subtitle|زبان منوها و پیام‌های خود tube. YouTube از حساب YouTube شما پیروی می‌کند.
+settings.options.language.auto|خودکار
+settings.options.language.current|اکنون: {{name}}
+settings.options.language.recache.title|دانلود دوبارهٔ ترجمه‌ها
+settings.options.language.recache.subtitle|این زبان را دوباره دانلود کنید و نسخهٔ ذخیره‌شده را جایگزین کنید.
+settings.options.language.recache.lastUpdated|ذخیره‌شده در {{date}}
+settings.options.language.recache.never|هنوز روی این دستگاه ذخیره نشده است
+settings.options.adBlock|مسدودکنندهٔ تبلیغ
+settings.options.sponsorblock.title|تنظیمات SponsorBlock
+settings.options.sponsorblock.options.enableSB|فعال‌سازی SponsorBlock
+settings.options.sponsorblock.options.manualSkip|رد شدن دستی از بخش‌های SponsorBlock
+settings.options.sponsorblock.options.segments|بخش‌ها
+settings.options.sponsorblock.options.categories.sponsor|رد شدن از بخش‌های اسپانسری
+settings.options.sponsorblock.options.categories.intro|رد شدن از بخش‌های مقدمه
+settings.options.sponsorblock.options.categories.outro|رد شدن از بخش‌های پایان‌بندی
+settings.options.sponsorblock.options.categories.interaction|رد شدن از بخش‌های یادآوری تعامل
+settings.options.sponsorblock.options.categories.selfpromo|رد شدن از بخش‌های خودتبلیغی
+settings.options.sponsorblock.options.categories.preview|رد شدن از بخش‌های پیش‌نمایش/خلاصه
+settings.options.sponsorblock.options.categories.filler|رد شدن از بخش‌های حاشیه/شوخی
+settings.options.sponsorblock.options.categories.music_offtopic|رد شدن از بخش‌های موسیقی نامرتبط
+settings.options.sponsorblock.options.categories.highlights|فعال‌سازی لحظه‌های برجسته
+settings.options.sponsorblock.options.showSBToasts|نمایش اعلان‌های SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|نادیده گرفتن بخش‌های کوتاه
+settings.options.sponsorblock.options.minSegmentLength.subtitle|از بخش‌های کوتاه‌تر از این مقدار رد نمی‌شود
+settings.options.sponsorblock.options.minSegmentLength.off|خاموش (رد شدن از همه)
+settings.options.dearrow.title|تنظیمات DeArrow
+settings.options.dearrow.options.enableDA|فعال‌سازی DeArrow
+settings.options.dearrow.options.enableDAThumbnails|فعال‌سازی تصاویر بندانگشتی DeArrow
+settings.options.misc.title|تنظیمات متفرقه
+settings.options.misc.options.endScreenCards|پنهان کردن کارت‌های صفحهٔ پایانی
+settings.options.misc.options.youThereRenderer|فعال‌سازی نمایش «هنوز تماشا می‌کنید؟»
+settings.options.misc.options.paidPromoOverlay|فعال‌سازی نمایش «شامل تبلیغات پولی»
+settings.options.misc.options.whosWatching.title|منوی چه کسی تماشا می‌کند
+settings.options.misc.options.whosWatching.options.enableWW|فعال‌سازی منوی چه کسی تماشا می‌کند
+settings.options.misc.options.whosWatching.options.permaEnableWW|فعال‌سازی دائمی منوی چه کسی تماشا می‌کند
+settings.options.misc.options.whosWatching.options.enableWWOnExit|فعال‌سازی منوی چه کسی تماشا می‌کند هنگام خروج از برنامه
+settings.options.misc.options.fixUI|رفع مشکل رابط کاربری
+settings.options.misc.options.hqThumbnails|فعال‌سازی تصاویر بندانگشتی با کیفیت بالا
+settings.options.misc.options.longPress|فعال‌سازی عملکردهای نگه‌داشتن طولانی
+settings.options.misc.options.shorts|فعال‌سازی Shorts
+settings.options.misc.options.videoPreviews|فعال‌سازی پیش‌نمایش ویدیو
+settings.options.misc.options.showVideoEndTime|نمایش زمان پایان ویدیو
+settings.options.misc.options.showDislikes|نمایش تعداد پسندها و نپسندها
+settings.options.misc.options.hideYouTubeLogo|پنهان کردن نشان YouTube
+settings.options.misc.options.sleepTimer.title|زمان‌سنج خواب
+settings.options.misc.options.sleepTimer.subtitle|پخش را پس از مدتی متوقف می‌کند. روی سامسونگ و Android TV کار می‌کند.
+settings.options.misc.options.sleepTimer.off|خاموش
+settings.options.misc.options.ttWelcomeMsg|نمایش پیام خوش‌آمدگویی
+settings.options.misc.options.guestSignInReminder|نمایش یادآوری ورود برای مهمان
+settings.options.misc.options.reloadHomeOnStartup|بارگذاری مجدد خانه هنگام شروع
+settings.options.subtitles.title|تنظیمات زیرنویس
+settings.options.subtitles.options.showLocalSubtitle|نمایش زیرنویس محلی
+settings.options.subtitles.options.showHiddenSubtitles|نمایش زیرنویس‌های پنهان
+settings.options.subtitles.options.persistCaptionStyle|به خاطر سپردن سبک زیرنویس
+settings.options.videoPlayer.title|تنظیمات پخش‌کنندهٔ ویدیو
+settings.options.videoPlayer.subtitle|ویژگی‌های پخش‌کنندهٔ ویدیو را سفارشی کنید
+settings.options.videoPlayer.options.patching.title|وصله‌کردن رابط پخش‌کنندهٔ ویدیو
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|فعال‌سازی وصله‌کردن رابط پخش‌کنندهٔ ویدیو
+settings.options.videoPlayer.options.patching.options.previousNextBtns|فعال‌سازی دکمه‌های قبلی و بعدی
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|نمایش دکمهٔ Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|نمایش دکمهٔ پرسش
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|نمایش دکمهٔ کنترل سرعت
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|نمایش دکمهٔ مسدود کردن کانال
+settings.options.videoPlayer.options.patching.options.addMPBtn|نمایش دکمهٔ پخش‌کنندهٔ کوچک
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|جایگزینی دکمهٔ پخش‌کنندهٔ کوچک با دکمهٔ PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|کیفیت ترجیحی ویدیو
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|کیفیت ترجیحی یا نزدیک‌ترین کیفیت بعدی را که هنگام شروع پخش اعمال می‌شود انتخاب کنید
+settings.options.videoPlayer.options.speedSettings.title|گام‌های تنظیم سرعت
+settings.options.videoPlayer.options.speedSettings.subtitle|گام‌های تغییر سرعت پخش ویدیو را تعیین کنید
+settings.options.videoPlayer.options.preferredVideoCodec.title|کدک ترجیحی ویدیو
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|کدک ترجیحی ویدیو را برای پخش انتخاب کنید
+settings.options.videoPlayer.options.preferredAudioCodec.title|کدک ترجیحی صدا
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|کدک ترجیحی صدا را انتخاب کنید. اگر ویدیو آن را نداشته باشد خودکار جایگزین می‌شود
+settings.options.videoPlayer.options.preferredAudioQuality.title|کیفیت صدا
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|گزینهٔ بالاترین فقط بهترین نرخ بیت صدا را پخش می‌کند و هرگز پایین نمی‌آید
+settings.options.videoPlayer.options.preferredAudioQuality.auto|خودکار
+settings.options.videoPlayer.options.preferredAudioQuality.highest|بالاترین
+settings.options.videoPlayer.options.maxVideoResolution.title|حداکثر وضوح
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|بالاترین وضوح ارائه‌شده به پخش‌کننده را محدود کنید. اگر وضوح پایین‌تری وجود نداشته باشد نادیده گرفته می‌شود
+settings.options.videoPlayer.options.maxVideoResolution.auto|بدون محدودیت
+settings.options.videoPlayer.options.formatPriority.title|اول کدک یا وضوح
+settings.options.videoPlayer.options.formatPriority.subtitle|وقتی کدک ترجیحی در بالاترین وضوح موجود نیست، انتخاب کنید کدام اولویت دارد
+settings.options.videoPlayer.options.formatPriority.codec|اول کدک
+settings.options.videoPlayer.options.formatPriority.resolution|اول وضوح
+settings.options.videoPlayer.options.preferHighFrameRate|ترجیح ۶۰ FPS
+settings.options.videoPlayer.options.afr|نرخ فریم خودکار
+settings.options.videoPlayer.options.afrPauseDuration.title|مدت توقف نرخ فریم خودکار
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|مدت توقف پخش ویدیو را هنگام تنظیم نرخ فریم (به ثانیه) تعیین کنید
+settings.options.videoPlayer.options.codecAny|هر کدام
+settings.options.videoPlayer.options.qualityAuto|خودکار
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|پنهان کردن ویدیوهای مرتبط
+settings.options.time.second|{{count}} ثانیه
+settings.options.time.seconds|{{count}} ثانیه
+settings.options.time.minute|{{count}} دقیقه
+settings.options.time.minutes|{{count}} دقیقه
+settings.options.uiSettings.title|تنظیمات رابط کاربری
+settings.options.uiSettings.subtitle|رابط کاربری را به دلخواه خود سفارشی کنید
+settings.options.uiSettings.options.blockedChannels.title|کانال‌های مسدودشده
+settings.options.uiSettings.options.blockedChannels.subtitle|کانال‌های علامت‌خورده پنهان هستند. برای رفع مسدودی علامت کانال را بردارید.
+settings.options.uiSettings.options.blockedChannels.none|هیچ کانالی مسدود نشده است. برای افزودن، از «مسدود کردن کانال» در منوی ویدیو استفاده کنید.
+settings.options.uiSettings.options.blockedKeywords.title|واژه‌های مسدودشده
+settings.options.uiSettings.options.blockedKeywords.subtitle|ویدیوهایی که عنوانشان شامل واژهٔ علامت‌خورده باشد پنهان می‌شوند. برای حذف، علامت واژه را بردارید.
+settings.options.uiSettings.options.blockedKeywords.none|هیچ واژه‌ای مسدود نشده است. برای افزودن، «ttblock واژه!» را در کادر جستجو تایپ کنید.
+settings.options.uiSettings.options.hiddenVideos.title|ویدیوهای پنهان‌شده
+settings.options.uiSettings.options.hiddenVideos.subtitle|ویدیوهایی که با «علاقه‌ای ندارم» پنهان شده‌اند در یک فهرست محلی نگهداری می‌شوند.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} ویدیو پنهان شده
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} ویدیو پنهان شده
+settings.options.uiSettings.options.hiddenVideos.clear|نمایش دوبارهٔ همهٔ ویدیوهای پنهان‌شده
+settings.options.uiSettings.options.hideWatchedVideos|پنهان کردن ویدیوهای دیده‌شده
+settings.options.uiSettings.options.longPressExtras|گزینه‌های بیشتر نگه‌داشتن طولانی
+settings.options.uiSettings.options.hideShortsOnHome|پنهان کردن Shorts فقط در صفحهٔ خانه
+settings.options.uiSettings.options.resumeLocally|ادامهٔ ویدیوها از جایی که رها کردم (روی این تلویزیون)
+settings.options.uiSettings.options.speedCycleKey|دکمهٔ زرد سرعت پخش را تغییر می‌دهد
+settings.options.uiSettings.options.seekButtons.title|دکمه‌های عقب و جلو بردن
+settings.options.uiSettings.options.seekButtons.subtitle|دکمه‌های عقب و جلو بردن کنترل چقدر جابه‌جا شوند.
+settings.options.uiSettings.options.seekButtons.off|پیش‌فرض
+settings.options.uiSettings.options.pauseWhenHidden|توقف پخش وقتی برنامه به پس‌زمینه می‌رود
+settings.options.uiSettings.options.hideLiveVideos|پنهان کردن پخش‌های زنده
+settings.options.uiSettings.options.hideShortVideos|پنهان کردن ویدیوهای کوتاه‌تر از ۴ دقیقه
+settings.options.uiSettings.options.sidebarRefresh|دکمهٔ تازه‌سازی در نوار کناری
+settings.options.uiSettings.options.autoRemoveWatchLater|حذف ویدیوهای تمام‌شده از تماشا در آینده
+settings.options.uiSettings.options.trueBlackBackground|پس‌زمینهٔ مشکی کامل
+settings.options.uiSettings.options.resetSpeedEachVideo|بازنشانی سرعت برای هر ویدیو
+settings.options.uiSettings.options.rememberSpeedPerChannel|به خاطر سپردن سرعت برای هر کانال
+settings.options.uiSettings.options.progressBarColor.title|رنگ نوار پیشرفت
+settings.options.uiSettings.options.progressBarColor.subtitle|رنگ نوار پیشرفت ویدیو را انتخاب کنید
+settings.options.uiSettings.options.progressBarColor.colors.default|پیش‌فرض
+settings.options.uiSettings.options.progressBarColor.colors.red|قرمز
+settings.options.uiSettings.options.progressBarColor.colors.orange|نارنجی
+settings.options.uiSettings.options.progressBarColor.colors.yellow|زرد
+settings.options.uiSettings.options.progressBarColor.colors.green|سبز
+settings.options.uiSettings.options.progressBarColor.colors.cyan|فیروزه‌ای
+settings.options.uiSettings.options.progressBarColor.colors.blue|آبی
+settings.options.uiSettings.options.progressBarColor.colors.purple|بنفش
+settings.options.uiSettings.options.progressBarColor.colors.pink|صورتی
+settings.options.uiSettings.options.progressBarColor.colors.white|سفید
+settings.options.uiSettings.options.screenDimming.title|کم‌نور کردن صفحه
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|فعال‌سازی کم‌نور کردن صفحه
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|مهلت کم‌نور شدن
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|مدت بی‌فعالیتی (به ثانیه) پیش از کم‌نور شدن صفحه را تعیین کنید
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|میزان تیرگی
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|میزان تیرگی صفحه هنگام کم‌نور شدن را تعیین کنید
+settings.options.uiSettings.options.disableSidebarContents.title|غیرفعال کردن محتوای نوار کناری
+settings.options.uiSettings.options.disableSidebarContents.subtitle|محتوای نوار کناری را که می‌خواهید غیرفعال شود انتخاب کنید
+settings.options.uiSettings.options.sortSidebarContents.title|مرتب‌سازی محتوای نوار کناری
+settings.options.uiSettings.options.sortSidebarContents.subtitle|محتوای نوار کناری را به دلخواه خود جابه‌جا کنید
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|انتقال به بالا
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|این مورد را در نوار کناری بالا ببرید
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|انتقال به پایین
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|این مورد را در نوار کناری پایین ببرید
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|افزودن کانال به نوار کناری
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|حذف کانال از نوار کناری
+settings.options.uiSettings.options.launchToOnStartup.title|صفحهٔ شروع هنگام راه‌اندازی
+settings.options.uiSettings.options.launchToOnStartup.subtitle|صفحه‌ای را که tube هنگام راه‌اندازی باز می‌کند انتخاب کنید
+settings.options.uiSettings.options.categories.search|جستجو
+settings.options.uiSettings.options.categories.home|خانه
+settings.options.uiSettings.options.categories.sports|ورزش
+settings.options.uiSettings.options.categories.news|اخبار
+settings.options.uiSettings.options.categories.music|موسیقی
+settings.options.uiSettings.options.categories.podcasts|پادکست‌ها
+settings.options.uiSettings.options.categories.moviesAndTv|فیلم و تلویزیون
+settings.options.uiSettings.options.categories.live|زنده
+settings.options.uiSettings.options.categories.gaming|بازی
+settings.options.uiSettings.options.categories.subscriptions|اشتراک‌ها
+settings.options.uiSettings.options.categories.library|کتابخانه
+settings.options.uiSettings.options.categories.more|بیشتر
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|نتایج جستجو
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|مرتب‌سازی اشتراک‌ها به ترتیب الفبا
+settings.options.uiSettings.options.disableChannelsOnSidebar|غیرفعال کردن کانال‌ها در نوار کناری
+settings.options.uiSettings.options.clock.title|ساعت
+settings.options.uiSettings.options.clock.subtitle|نمایش ساعت روی صفحه
+settings.options.uiSettings.options.clock.options.enableClock|فعال‌سازی ساعت
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|استفاده از قالب ۱۲ ساعته برای ساعت
+settings.options.uiSettings.options.clock.options.clockShowSeconds|نمایش ثانیه روی ساعت
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|پنهان کردن ساعت هنگام پخش ویدیو
+settings.options.uiSettings.options.clock.options.clockBurnInShift|جابه‌جایی ساعت برای کاهش سوختگی OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|بزرگ نکردن تصاویر بندانگشتی هنگام فوکوس
+settings.options.uiSettings.options.enableShrinkingThumbnails|کوچک کردن تصاویر بندانگشتی
+settings.options.updater.title|به‌روزرسان tube
+settings.options.updater.menuSubtitle|بررسی نسخه‌های جدید tube
+settings.options.updater.versionSubtitle|نسخهٔ فعلی: {{version}}
+settings.options.updater.options.checkForUpdates|بررسی به‌روزرسانی
+settings.options.updater.options.checkForUpdatesOnStartup|بررسی به‌روزرسانی هنگام راه‌اندازی
+settings.options.updater.updateAvailable.title|به‌روزرسانی در دسترس است
+settings.options.updater.updateAvailable.subtitle|نسخهٔ جدیدی از tube در دسترس است: {{latestVersion}}، نسخهٔ فعلی: {{currentVersion}}
+settings.options.updater.releaseDate|تاریخ انتشار: {{date}}
+settings.options.updater.updateNow.title|به‌روزرسانی هم‌اکنون
+settings.options.updater.updateNow.subtitle|نسخهٔ جدید را دانلود و نصب کنید.
+settings.options.updater.updateNow.subtitleSize|نسخهٔ جدید ({{size}}) را دانلود و نصب کنید.
+settings.options.updater.skipVersion.title|رد شدن از نسخهٔ {{version}}
+settings.options.updater.skipVersion.subtitle|دربارهٔ این نسخه دوباره نپرسید. نسخهٔ جدیدتر همچنان اعلام می‌شود.
+settings.options.updater.howTo.restart|tube را ببندید و دوباره باز کنید. اگر این صفحه برگشت، تلویزیون هنوز از نسخهٔ ذخیره‌شدهٔ قدیمی استفاده می‌کند.
+settings.options.updater.howTo.pin|برای دریافت فوری، ماژول را در TizenBrew حذف کنید و دوباره به‌صورت whoisjayd/TizenTube@v{{version}} اضافه کنید. نسخهٔ ذخیره‌شده خودبه‌خود ظرف ۱۲ ساعت منقضی می‌شود.
+settings.options.updater.remindLater.title|بعداً یادآوری کن
+settings.options.updater.remindLater.subtitle|بعداً به‌روزرسانی را بررسی کنید.
+settings.options.updater.upToDate.title|tube به‌روز است
+settings.options.updater.upToDate.subtitle|شما از آخرین نسخهٔ tube ({{version}}) استفاده می‌کنید.
+settings.options.updater.noCompatibleApk|هیچ APK به‌روزرسانی سازگاری برای این دستگاه در دسترس نیست.
+settings.options.updater.checkFailed.title|بررسی به‌روزرسانی tube ناموفق بود
+settings.options.updater.checkFailed.subtitle|بررسی به‌روزرسانی ممکن نبود.
+settings.options.updater.downloading.title|آماده‌سازی به‌روزرسانی
+settings.options.updater.downloading.subtitle|در حال باز کردن مدیر دانلود و نصب.
+settings.options.updater.startFailed.title|شروع به‌روزرسانی ممکن نبود
+settings.options.updater.startFailed.subtitle|لطفاً دوباره تلاش کنید.
+settings.options.backup.title|پشتیبان‌گیری از تنظیمات
+settings.options.backup.subtitle|نمایش کدی که تنظیمات شما را روی هر تلویزیونی بازیابی می‌کند
+settings.options.backup.instructions|کد QR را اسکن کنید یا کد زیر را یادداشت کنید. برای بازیابی، آن را در کادر جستجو تایپ و جستجو کنید. فاصله‌ها نادیده گرفته می‌شوند. همچنین می‌توانید ttrestore و پیوند یک فایل متنی حاوی آن را تایپ کنید.
+settings.options.backup.instructionsNoQr|تنظیمات شما برای یک کد QR بیش از حد بزرگ است. کد زیر را یادداشت کنید. برای بازیابی، آن را در کادر جستجو تایپ و جستجو کنید. فاصله‌ها نادیده گرفته می‌شوند. همچنین می‌توانید ttrestore و پیوند یک فایل متنی حاوی آن را تایپ کنید.
+settings.ttSettings.title|تنظیمات tube
+settings.ttSettings.madeByText|نسخهٔ {{version}}. انشعاب نگهداری‌شده از TizenTube ساختهٔ Reis Can.
+settings.ttSettings.summary|باز کردن تنظیمات tube
+settings.supportTT.title|حمایت از tube
+settings.supportTT.subtitle|tube رایگان و متن‌باز است
+settings.supportTT.content.1|tube رایگان و متن‌باز است و تبلیغ ندارد. این یک انشعاب نگهداری‌شده از TizenTube ساختهٔ Reis Can (reisxd) است.
+settings.supportTT.content.2|۱. به پروژه ستاره بدهید: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|۲. tube را با دیگران به اشتراک بگذارید و مشکلات را در GitHub گزارش کنید.
+settings.supportTT.content.4|اگر می‌خواهید از نگهداری حمایت کنید، می‌توانید اسپانسر شوید:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|سپاسگزاریم. از کار نویسندهٔ اصلی در صفحهٔ دربارهٔ برنامه قدردانی شده است.
+captionRules.title|قواعد زیرنویس
+captionRules.auto|روشن کردن خودکار زیرنویس‌ها
+captionRules.languages|زبان‌های زیرنویس (به ترتیب اولویت)
+captionRules.languagesSubtitle|زبان‌ها را به ترتیبی که ترجیح می‌دهید انتخاب کنید
+captionRules.allowAuto|استفاده از زیرنویس‌های تولیدشدهٔ خودکار
+captionRules.translate|ترجمه در صورت نبودن زیرنویس منطبق
+captionRules.offWhenNative|خاموش کردن زیرنویس وقتی صدا به زبان من است
+captionRules.skipMusic|رد شدن از کانال‌های موضوع موسیقی
+captionRules.skipShorts|رد شدن از ویدیوهای کوتاه‌تر از ۱ دقیقه
+pin.enter|پین را وارد کنید
+pin.wrong|پین اشتباه است
+pin.wait|تعداد تلاش‌ها بیش از حد مجاز است. {{seconds}} ثانیه صبر کنید.
+pin.choose|یک پین ۴ رقمی انتخاب کنید
+pin.repeat|پین را تکرار کنید
+pin.mismatch|پین‌ها یکسان نبودند. چیزی تغییر نکرد.
+pin.saved|پین تنظیم شد. هر بار که برنامه شروع شود پرسیده می‌شود.
+pin.removed|پین حذف شد.
+pin.current|پین فعلی را وارد کنید
+pin.set.title|تنظیم پین
+pin.set.subtitle|هر بار که برنامه شروع می‌شود پین ۴ رقمی پرسیده شود
+pin.remove.title|حذف پین
+pin.remove.subtitle|دیگر پین پرسیده نشود
+sidebar.refresh|تازه‌سازی
+welcomeMsg.title|tube
+welcomeMsg.subtitle|نسخهٔ {{version}}. برای تغییر هر چیز، تنظیمات tube را باز کنید.
+welcomeMsg.tunedTitle|تنظیم‌شده برای تلویزیون شما
+welcomeMsg.tunedSubtitle|پیش‌نمایش ویدیو برای روان ماندن این تلویزیون خاموش است. می‌توانید آن را در تنظیمات tube روشن کنید.
+sponsorblock.segments.sponsor|بخش اسپانسری
+sponsorblock.segments.intro|مقدمه
+sponsorblock.segments.outro|پایان‌بندی
+sponsorblock.segments.interaction|یادآوری تعامل
+sponsorblock.segments.selfpromo|خودتبلیغی
+sponsorblock.segments.preview|خلاصه یا پیش‌نمایش
+sponsorblock.segments.filler|حاشیه
+sponsorblock.segments.music_offtopic|بخش غیرموسیقی
+sponsorblock.segments.poi_highlight|لحظهٔ برجسته
+sponsorblock.toasts.skipping|در حال رد شدن از {{segment}}
+sponsorblock.toasts.notSkipping|از {{segment}} رد نمی‌شود ({{count}} بار رد شده بود)
+sponsorblock.toasts.skip|رد شدن از {{segment}}
+sponsorblock.toasts.skipToHighlight|رفتن به لحظهٔ برجسته
+player.blockChannel|مسدود کردن کانال
+player.playbackSpeed.title|سرعت پخش
+player.playbackSpeed.button|کنترل سرعت
+player.playbackSpeed.fixStuttering|رفع لگ (۱٫۰۰۰۱x)
+player.miniPlayer|پخش‌کنندهٔ کوچک
+player.pictureInPicture|تصویر در تصویر
+player.previous|قبلی
+player.next|بعدی
+player.withTizenTube|با tube
+player.share.title|اشتراک‌گذاری
+player.share.button|اشتراک‌گذاری
+player.share.qrCodeScanMessage|برای اشتراک‌گذاری این ویدیو، کد QR زیر را اسکن کنید.
+player.screenOff|خاموش کردن صفحه
+player.endsAt|پایان: {{time}}
+player.likes|{{likes}} پسند، {{dislikes}} نپسند
+player.queue.title|ویدیوهای صف
+player.queue.clear|پاک کردن صف
+player.subtitles.otherLanguages|زبان‌های دیگر
+videoMenu.notInterested|علاقه‌ای ندارم
+videoMenu.dontRecommendChannel|کانال را پیشنهاد نکن
+videoMenu.blockChannel|مسدود کردن کانال
+videoMenu.playNext|پخش بعدی
+videoMenu.shareQr|اشتراک‌گذاری پیوند (کد QR)
+videoMenu.hideVideo|پنهان کردن این ویدیو
+videoMenu.removeFromHistory|حذف از تاریخچه
+videoMenu.subscribe|اشتراک در کانال
+videoMenu.unsubscribe|لغو اشتراک کانال
+videoMenu.play|پخش
+videoMenu.saveToWatchLater|ذخیره در تماشا در آینده
+videoMenu.removeFromWatchLater|حذف از تماشا در آینده
+videoMenu.saveToPlaylist|ذخیره در فهرست پخش
+videoMenu.addToQueue|افزودن به صف
+videoMenu.goToChannel|رفتن به کانال
+videoMenu.videoOptions|گزینه‌های ویدیو
+toasts.staleBuild|tube {{latest}} منتشر شده، اما این تلویزیون هنوز {{current}} را اجرا می‌کند. حافظهٔ نهان ماژول تا ۱۲ ساعت می‌تواند طول بکشد. TizenBrew را دوباره راه‌اندازی کنید یا ماژول را به‌صورت whoisjayd/TizenTube@v{{latest}} اضافه کنید تا هم‌اکنون به‌روز شود.
+toasts.languageRecached|ترجمه‌های {{name}} به‌روز شد ({{count}} رشته).
+toasts.languageRecacheFailed|دانلود {{name}} ممکن نبود. اتصال خود را بررسی کنید. نسخهٔ ذخیره‌شده همچنان استفاده می‌شود.
+toasts.languageEnglish|انگلیسی به‌صورت داخلی موجود است، پس چیزی برای دانلود نیست.
+toasts.videoAddedToQueue|ویدیو به صف افزوده شد.
+toasts.videoHidden|ویدیو پنهان شد. پس از تازه‌سازی صفحه ناپدید می‌شود.
+toasts.channelNotRecommended|کانال دیگر پیشنهاد نخواهد شد.
+toasts.hiddenVideosCleared|ویدیوهای پنهان‌شده پاک شدند. پس از تازه‌سازی صفحه دوباره ظاهر می‌شوند.
+toasts.channelBlocked|{{name}} مسدود شد. ویدیوهایش پس از تازه‌سازی صفحه ناپدید می‌شوند.
+toasts.removedFromHistory|از تاریخچه حذف شد.
+toasts.removeFromHistoryFailed|حذف از تاریخچه ممکن نبود.
+toasts.subscribed|در {{name}} مشترک شدید.
+toasts.unsubscribed|اشتراک {{name}} لغو شد.
+toasts.subscriptionFailed|تغییر اشتراک ممکن نبود. آیا وارد حساب شده‌اید؟
+toasts.speedChanged|سرعت پخش {{speed}}x
+toasts.playNextAdded|این ویدیو بعدی پخش می‌شود.
+toasts.keywordBlocked|ویدیوهایی که «{{word}}» در عنوانشان دارند پس از تازه‌سازی صفحه پنهان می‌شوند.
+toasts.keywordUnblocked|«{{word}}» دیگر مسدود نیست.
+toasts.videoQueueCleared|صف ویدیو پاک شد.
+toasts.removedFromWatchLater|از تماشا در آینده حذف شد.
+toasts.sleepTimerDone|زمان‌سنج خواب تمام شد. پخش متوقف شده است.
+toasts.feedbackSent|بازخورد ارسال شد.
+toasts.sidebarContentsUpdated.title|محتوای نوار کناری به‌روز شد
+toasts.sidebarContentsUpdated.subtitle|محتوای نوار کناری به‌روز شده است.
+toasts.settingsRestored.title|تنظیمات بازیابی شد
+toasts.settingsRestored.subtitle|{{count}} تنظیم اعمال شد. برای استفاده در همه‌جا دوباره راه‌اندازی کنید.
+toasts.settingsRestoreFailed.title|بازیابی ناموفق بود
+toasts.settingsRestoreFailed.subtitle|آن کد یا پیوند پشتیبان خوانده نشد.

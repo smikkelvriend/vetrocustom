@@ -1,0 +1,352 @@
+common.back|رجوع
+settings.groups.quality.title|جودة الفيديو
+settings.groups.quality.subtitle|الدقة والترميز ومعدل الإطارات
+settings.groups.playback.title|التشغيل والمشغّل
+settings.groups.playback.subtitle|السرعة والتقديم والاستئناف وشاشة المشغّل
+settings.groups.captions.title|الترجمة
+settings.groups.captions.subtitle|أي ترجمة تُعرض وكيف تبدو
+settings.groups.feed.title|الرئيسية والخلاصات والشريط الجانبي
+settings.groups.feed.subtitle|ما يظهر وما يُخفى ومن أين يبدأ التطبيق
+settings.groups.appearance.title|المظهر
+settings.groups.appearance.subtitle|الألوان والساعة والصور المصغّرة وحماية الشاشة
+settings.groups.security.title|الخصوصية والوصول
+settings.groups.security.subtitle|قفل الرمز السري ومن يشاهد وتذكيرات تسجيل الدخول
+settings.groups.device.title|هذا التلفاز
+settings.groups.device.subtitle|مؤقّت السكون ونسخ الإعدادات الاحتياطي ورسالة الترحيب
+settings.options.about.title|حول tube
+settings.options.about.subtitle|الإصدار {{version}}
+settings.options.about.fork|tube نسخة مطوَّرة ومُصانة من TizenTube للمطوّر Reis Can (reisxd)، https://github.com/reisxd/TizenTube. شكرًا على العمل الأصلي.
+settings.options.about.license|برنامج حر بموجب رخصة جنو العمومية GNU General Public License v3.0. حُفظت إشعارات حقوق النشر الأصلية، راجع LICENSE وNOTICE.
+settings.options.about.source|الشيفرة المصدرية والإبلاغ عن المشكلات: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|ادعم الصيانة: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|الروابط والدعم
+settings.options.socialMedia.qrCodeScanMessage|يمكنك زيارة صفحة {{name}} بمسح رمز الاستجابة السريعة أدناه.
+settings.options.socialMedia.announcements|الإعلانات
+settings.options.socialMedia.group|المجموعة
+settings.options.socialMedia.website|الموقع الإلكتروني
+settings.options.socialMedia.githubSponsors|الدعم عبر GitHub
+settings.options.socialMedia.issues|الإبلاغ عن مشكلة
+settings.options.socialMedia.original|TizenTube الأصلي للمطوّر Reis Can
+settings.options.language.title|اللغة
+settings.options.language.subtitle|لغة قوائم tube ورسائله. يتّبع YouTube حساب YouTube الخاص بك.
+settings.options.language.auto|تلقائي
+settings.options.language.current|الآن: {{name}}
+settings.options.language.recache.title|إعادة تخزين الترجمات
+settings.options.language.recache.subtitle|نزّل هذه اللغة مرة أخرى واستبدل النسخة المحفوظة.
+settings.options.language.recache.lastUpdated|حُفظت في {{date}}
+settings.options.language.recache.never|لم تُحفظ على هذا الجهاز بعد
+settings.options.adBlock|حظر الإعلانات
+settings.options.sponsorblock.title|إعدادات SponsorBlock
+settings.options.sponsorblock.options.enableSB|تفعيل SponsorBlock
+settings.options.sponsorblock.options.manualSkip|تخطي مقاطع SponsorBlock يدويًا
+settings.options.sponsorblock.options.segments|المقاطع
+settings.options.sponsorblock.options.categories.sponsor|تخطي المقاطع الممولة
+settings.options.sponsorblock.options.categories.intro|تخطي المقدمات
+settings.options.sponsorblock.options.categories.outro|تخطي الخواتيم
+settings.options.sponsorblock.options.categories.interaction|تخطي تذكيرات التفاعل
+settings.options.sponsorblock.options.categories.selfpromo|تخطي الترويج الذاتي
+settings.options.sponsorblock.options.categories.preview|تخطي المعاينات والملخصات
+settings.options.sponsorblock.options.categories.filler|تخطي الاستطرادات والنكات
+settings.options.sponsorblock.options.categories.music_offtopic|تخطي الموسيقى الخارجة عن الموضوع
+settings.options.sponsorblock.options.categories.highlights|تفعيل اللقطات البارزة
+settings.options.sponsorblock.options.showSBToasts|عرض إشعارات SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|تجاهل المقاطع القصيرة
+settings.options.sponsorblock.options.minSegmentLength.subtitle|لا تتخطَّ المقاطع الأقصر من هذه المدة
+settings.options.sponsorblock.options.minSegmentLength.off|متوقف (تخطَّ الكل)
+settings.options.dearrow.title|إعدادات DeArrow
+settings.options.dearrow.options.enableDA|تفعيل DeArrow
+settings.options.dearrow.options.enableDAThumbnails|تفعيل الصور المصغّرة من DeArrow
+settings.options.misc.title|إعدادات متنوعة
+settings.options.misc.options.endScreenCards|إخفاء بطاقات الشاشة النهائية
+settings.options.misc.options.youThereRenderer|تفعيل رسالة «هل ما زلت تشاهد؟»
+settings.options.misc.options.paidPromoOverlay|تفعيل ملصق «يتضمن ترويجًا مدفوعًا»
+settings.options.misc.options.whosWatching.title|قائمة «من يشاهد؟»
+settings.options.misc.options.whosWatching.options.enableWW|تفعيل قائمة «من يشاهد؟»
+settings.options.misc.options.whosWatching.options.permaEnableWW|تفعيل قائمة «من يشاهد؟» بشكل دائم
+settings.options.misc.options.whosWatching.options.enableWWOnExit|تفعيل قائمة «من يشاهد؟» عند الخروج من التطبيق
+settings.options.misc.options.fixUI|إصلاح الواجهة
+settings.options.misc.options.hqThumbnails|تفعيل الصور المصغّرة عالية الجودة
+settings.options.misc.options.longPress|تفعيل إجراءات الضغط المطوّل
+settings.options.misc.options.shorts|تفعيل Shorts
+settings.options.misc.options.videoPreviews|تفعيل معاينات الفيديو
+settings.options.misc.options.showVideoEndTime|عرض وقت انتهاء الفيديو
+settings.options.misc.options.showDislikes|عرض عدد الإعجابات وعدم الإعجابات
+settings.options.misc.options.hideYouTubeLogo|إخفاء شعار YouTube
+settings.options.misc.options.sleepTimer.title|مؤقّت السكون
+settings.options.misc.options.sleepTimer.subtitle|يوقف التشغيل مؤقتًا بعد فترة. يعمل على أجهزة Samsung وAndroid TV.
+settings.options.misc.options.sleepTimer.off|متوقف
+settings.options.misc.options.ttWelcomeMsg|عرض رسالة الترحيب
+settings.options.misc.options.guestSignInReminder|عرض تذكير تسجيل الدخول للضيوف
+settings.options.misc.options.reloadHomeOnStartup|إعادة تحميل الصفحة الرئيسية عند بدء التشغيل
+settings.options.subtitles.title|إعدادات الترجمة
+settings.options.subtitles.options.showLocalSubtitle|عرض الترجمة المحلية
+settings.options.subtitles.options.showHiddenSubtitles|عرض الترجمة المخفية
+settings.options.subtitles.options.persistCaptionStyle|تذكّر نمط الترجمة
+settings.options.videoPlayer.title|إعدادات مشغّل الفيديو
+settings.options.videoPlayer.subtitle|تخصيص ميزات مشغّل الفيديو
+settings.options.videoPlayer.options.patching.title|تعديل واجهة المشغّل
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|تفعيل تعديل واجهة المشغّل
+settings.options.videoPlayer.options.patching.options.previousNextBtns|تفعيل زرّي السابق والتالي
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|عرض زر Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|عرض زر «اسأل»
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|عرض زر التحكم في السرعة
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|عرض زر «حظر القناة»
+settings.options.videoPlayer.options.patching.options.addMPBtn|عرض زر المشغّل المصغّر
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|استبدال زر المشغّل المصغّر بزر نافذة داخل نافذة
+settings.options.videoPlayer.options.preferredVideoQuality.title|جودة الفيديو المفضلة
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|اختر جودة الفيديو المفضلة أو أفضل جودة تليها، وتُطبَّق عند بدء التشغيل
+settings.options.videoPlayer.options.speedSettings.title|مقدار تغيير السرعة
+settings.options.videoPlayer.options.speedSettings.subtitle|حدّد مقدار التغيير عند ضبط سرعة التشغيل
+settings.options.videoPlayer.options.preferredVideoCodec.title|ترميز الفيديو المفضل
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|اختر ترميز الفيديو المفضل للتشغيل
+settings.options.videoPlayer.options.preferredAudioCodec.title|ترميز الصوت المفضل
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|اختر ترميز الصوت المفضل. يُستخدم ترميز آخر تلقائيًا إذا لم يوفره الفيديو
+settings.options.videoPlayer.options.preferredAudioQuality.title|جودة الصوت
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|يشغّل «الأعلى» دائمًا مسار الصوت ذا أفضل معدل بتات ولا ينخفض عنه أبدًا
+settings.options.videoPlayer.options.preferredAudioQuality.auto|تلقائي
+settings.options.videoPlayer.options.preferredAudioQuality.highest|الأعلى
+settings.options.videoPlayer.options.maxVideoResolution.title|أقصى دقة
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|يحدّ من أعلى دقة تُعرض على المشغّل. يُتجاهل إذا لم توجد دقة أقل
+settings.options.videoPlayer.options.maxVideoResolution.auto|بلا حد
+settings.options.videoPlayer.options.formatPriority.title|الترميز أولًا أم الدقة أولًا
+settings.options.videoPlayer.options.formatPriority.subtitle|اختر ما له الأولوية عندما لا يتوفر ترميز الفيديو المفضل عند أعلى دقة
+settings.options.videoPlayer.options.formatPriority.codec|الترميز أولًا
+settings.options.videoPlayer.options.formatPriority.resolution|الدقة أولًا
+settings.options.videoPlayer.options.preferHighFrameRate|تفضيل 60 إطارًا في الثانية
+settings.options.videoPlayer.options.afr|معدل الإطارات التلقائي
+settings.options.videoPlayer.options.afrPauseDuration.title|مدة التوقف عند معدل الإطارات التلقائي
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|حدّد المدة (بالثواني) لإيقاف التشغيل مؤقتًا عند ضبط معدل الإطارات
+settings.options.videoPlayer.options.codecAny|أي
+settings.options.videoPlayer.options.qualityAuto|تلقائي
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|إخفاء الفيديوهات ذات الصلة
+settings.options.time.second|{{count}} ثانية
+settings.options.time.seconds|{{count}} ثوانٍ
+settings.options.time.minute|{{count}} دقيقة
+settings.options.time.minutes|{{count}} دقائق
+settings.options.uiSettings.title|إعدادات واجهة المستخدم
+settings.options.uiSettings.subtitle|خصّص الواجهة كما تشاء
+settings.options.uiSettings.options.blockedChannels.title|القنوات المحظورة
+settings.options.uiSettings.options.blockedChannels.subtitle|القنوات المحدَّدة مخفية. ألغِ تحديد القناة لإلغاء حظرها.
+settings.options.uiSettings.options.blockedChannels.none|لا توجد قنوات محظورة. استخدم «حظر القناة» من قائمة الفيديو لإضافة قناة.
+settings.options.uiSettings.options.blockedKeywords.title|الكلمات المحظورة
+settings.options.uiSettings.options.blockedKeywords.subtitle|الفيديوهات التي يحتوي عنوانها على كلمة محدَّدة مخفية. ألغِ تحديد الكلمة لإزالتها.
+settings.options.uiSettings.options.blockedKeywords.none|لا توجد كلمات محظورة. اكتب «ttblock الكلمة!» في مربع البحث لإضافة كلمة.
+settings.options.uiSettings.options.hiddenVideos.title|الفيديوهات المخفية
+settings.options.uiSettings.options.hiddenVideos.subtitle|تُحفظ الفيديوهات المخفية بخيار «غير مهتم» في قائمة محلية.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} فيديو مخفي
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} فيديوهات مخفية
+settings.options.uiSettings.options.hiddenVideos.clear|إظهار كل الفيديوهات المخفية مرة أخرى
+settings.options.uiSettings.options.hideWatchedVideos|إخفاء الفيديوهات التي شوهدت
+settings.options.uiSettings.options.longPressExtras|مزيد من خيارات الضغط المطوّل
+settings.options.uiSettings.options.hideShortsOnHome|إخفاء Shorts في الصفحة الرئيسية فقط
+settings.options.uiSettings.options.resumeLocally|استئناف الفيديوهات من حيث توقفت (على هذا التلفاز)
+settings.options.uiSettings.options.speedCycleKey|الزر الأصفر يبدّل سرعة التشغيل
+settings.options.uiSettings.options.seekButtons.title|زرّا الترجيع والتقديم السريع
+settings.options.uiSettings.options.seekButtons.subtitle|مقدار القفز عند الضغط على زرّي الترجيع والتقديم السريع في جهاز التحكم.
+settings.options.uiSettings.options.seekButtons.off|افتراضي
+settings.options.uiSettings.options.pauseWhenHidden|إيقاف مؤقت عند انتقال التطبيق إلى الخلفية
+settings.options.uiSettings.options.hideLiveVideos|إخفاء البث المباشر
+settings.options.uiSettings.options.hideShortVideos|إخفاء الفيديوهات الأقصر من 4 دقائق
+settings.options.uiSettings.options.sidebarRefresh|زر التحديث في الشريط الجانبي
+settings.options.uiSettings.options.autoRemoveWatchLater|إزالة الفيديوهات المكتملة من «المشاهدة لاحقًا»
+settings.options.uiSettings.options.trueBlackBackground|خلفية سوداء تمامًا
+settings.options.uiSettings.options.resetSpeedEachVideo|إعادة ضبط السرعة لكل فيديو
+settings.options.uiSettings.options.rememberSpeedPerChannel|تذكّر السرعة لكل قناة
+settings.options.uiSettings.options.progressBarColor.title|لون شريط التقدم
+settings.options.uiSettings.options.progressBarColor.subtitle|اختر لون شريط تقدم الفيديو
+settings.options.uiSettings.options.progressBarColor.colors.default|افتراضي
+settings.options.uiSettings.options.progressBarColor.colors.red|أحمر
+settings.options.uiSettings.options.progressBarColor.colors.orange|برتقالي
+settings.options.uiSettings.options.progressBarColor.colors.yellow|أصفر
+settings.options.uiSettings.options.progressBarColor.colors.green|أخضر
+settings.options.uiSettings.options.progressBarColor.colors.cyan|سماوي
+settings.options.uiSettings.options.progressBarColor.colors.blue|أزرق
+settings.options.uiSettings.options.progressBarColor.colors.purple|أرجواني
+settings.options.uiSettings.options.progressBarColor.colors.pink|وردي
+settings.options.uiSettings.options.progressBarColor.colors.white|أبيض
+settings.options.uiSettings.options.screenDimming.title|تعتيم الشاشة
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|تفعيل تعتيم الشاشة
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|مهلة التعتيم
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|حدّد مدة عدم النشاط (بالثواني) قبل تعتيم الشاشة
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|درجة التعتيم
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|حدّد مستوى عتامة تعتيم الشاشة
+settings.options.uiSettings.options.disableSidebarContents.title|تعطيل محتويات الشريط الجانبي
+settings.options.uiSettings.options.disableSidebarContents.subtitle|اختر محتويات الشريط الجانبي المراد تعطيلها
+settings.options.uiSettings.options.sortSidebarContents.title|ترتيب محتويات الشريط الجانبي
+settings.options.uiSettings.options.sortSidebarContents.subtitle|أعد ترتيب محتويات الشريط الجانبي كما تفضّل
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|نقل لأعلى
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|انقل هذا العنصر لأعلى في الشريط الجانبي
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|نقل لأسفل
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|انقل هذا العنصر لأسفل في الشريط الجانبي
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|إضافة القناة إلى الشريط الجانبي
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|إزالة القناة من الشريط الجانبي
+settings.options.uiSettings.options.launchToOnStartup.title|الصفحة عند بدء التشغيل
+settings.options.uiSettings.options.launchToOnStartup.subtitle|اختر الصفحة التي يفتحها tube افتراضيًا عند البدء
+settings.options.uiSettings.options.categories.search|بحث
+settings.options.uiSettings.options.categories.home|الرئيسية
+settings.options.uiSettings.options.categories.sports|رياضة
+settings.options.uiSettings.options.categories.news|أخبار
+settings.options.uiSettings.options.categories.music|موسيقى
+settings.options.uiSettings.options.categories.podcasts|بودكاست
+settings.options.uiSettings.options.categories.moviesAndTv|أفلام وتلفزيون
+settings.options.uiSettings.options.categories.live|مباشر
+settings.options.uiSettings.options.categories.gaming|ألعاب
+settings.options.uiSettings.options.categories.subscriptions|الاشتراكات
+settings.options.uiSettings.options.categories.library|المكتبة
+settings.options.uiSettings.options.categories.more|المزيد
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|نتائج البحث
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|ترتيب الاشتراكات أبجديًا
+settings.options.uiSettings.options.disableChannelsOnSidebar|تعطيل القنوات في الشريط الجانبي
+settings.options.uiSettings.options.clock.title|الساعة
+settings.options.uiSettings.options.clock.subtitle|عرض ساعة على الشاشة
+settings.options.uiSettings.options.clock.options.enableClock|تفعيل الساعة
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|استخدام نظام 12 ساعة للساعة
+settings.options.uiSettings.options.clock.options.clockShowSeconds|عرض الثواني على الساعة
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|إخفاء الساعة أثناء تشغيل الفيديو
+settings.options.uiSettings.options.clock.options.clockBurnInShift|تحريك الساعة لتقليل احتراق شاشة OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|عدم تكبير الصور المصغّرة عند التركيز
+settings.options.uiSettings.options.enableShrinkingThumbnails|تصغير الصور المصغّرة
+settings.options.updater.title|محدّث tube
+settings.options.updater.menuSubtitle|التحقق من وجود إصدارات جديدة من tube
+settings.options.updater.versionSubtitle|الإصدار الحالي: {{version}}
+settings.options.updater.options.checkForUpdates|التحقق من وجود تحديثات
+settings.options.updater.options.checkForUpdatesOnStartup|التحقق من وجود تحديثات عند بدء التشغيل
+settings.options.updater.updateAvailable.title|يتوفر تحديث
+settings.options.updater.updateAvailable.subtitle|يتوفر إصدار جديد من tube: {{latestVersion}}، الحالي: {{currentVersion}}
+settings.options.updater.releaseDate|تاريخ الإصدار: {{date}}
+settings.options.updater.updateNow.title|التحديث الآن
+settings.options.updater.updateNow.subtitle|نزّل الإصدار الجديد وثبّته.
+settings.options.updater.updateNow.subtitleSize|نزّل الإصدار الجديد ({{size}}) وثبّته.
+settings.options.updater.skipVersion.title|تخطي الإصدار {{version}}
+settings.options.updater.skipVersion.subtitle|لا تسأل مرة أخرى عن هذا الإصدار. سيظل الإعلان عن إصدار أحدث.
+settings.options.updater.howTo.restart|أغلق tube ثم افتحه مجددًا. إذا عادت هذه الشاشة، فهذا يعني أن التلفاز ما زال يستخدم نسخة محفوظة من الإصدار القديم.
+settings.options.updater.howTo.pin|للحصول عليه الآن، أزل الوحدة في TizenBrew وأضفها مرة أخرى باسم whoisjayd/TizenTube@v{{version}}. تنتهي صلاحية النسخة المحفوظة تلقائيًا خلال 12 ساعة.
+settings.options.updater.remindLater.title|ذكّرني لاحقًا
+settings.options.updater.remindLater.subtitle|التحقق من وجود تحديثات لاحقًا.
+settings.options.updater.upToDate.title|tube محدَّث
+settings.options.updater.upToDate.subtitle|أنت تستخدم أحدث إصدار ({{version}}) من tube.
+settings.options.updater.noCompatibleApk|لا يتوفر ملف APK تحديث متوافق مع هذا الجهاز.
+settings.options.updater.checkFailed.title|فشل التحقق من تحديثات tube
+settings.options.updater.checkFailed.subtitle|تعذّر التحقق من وجود تحديثات.
+settings.options.updater.downloading.title|جارٍ تجهيز التحديث
+settings.options.updater.downloading.subtitle|جارٍ فتح مدير التنزيل والتثبيت.
+settings.options.updater.startFailed.title|تعذّر بدء التحديث
+settings.options.updater.startFailed.subtitle|يُرجى المحاولة مرة أخرى.
+settings.options.backup.title|نسخ الإعدادات احتياطيًا
+settings.options.backup.subtitle|يعرض رمزًا يستعيد إعداداتك على أي تلفاز
+settings.options.backup.instructions|امسح رمز الاستجابة السريعة أو دوّن الرمز أدناه. للاستعادة، اكتبه في مربع البحث ثم ابحث. تُتجاهل المسافات. يمكنك أيضًا كتابة ttrestore ورابط لملف نصي يحتوي عليه.
+settings.options.backup.instructionsNoQr|إعداداتك أكبر من أن يستوعبها رمز استجابة سريعة واحد. دوّن الرمز أدناه. للاستعادة، اكتبه في مربع البحث ثم ابحث. تُتجاهل المسافات. يمكنك أيضًا كتابة ttrestore ورابط لملف نصي يحتوي عليه.
+settings.ttSettings.title|إعدادات tube
+settings.ttSettings.madeByText|الإصدار {{version}}. نسخة مطوَّرة ومُصانة من TizenTube للمطوّر Reis Can.
+settings.ttSettings.summary|فتح إعدادات tube
+settings.supportTT.title|دعم tube
+settings.supportTT.subtitle|tube مجاني ومفتوح المصدر
+settings.supportTT.content.1|tube مجاني ومفتوح المصدر وخالٍ من الإعلانات. وهو نسخة مطوَّرة ومُصانة من TizenTube للمطوّر Reis Can (reisxd).
+settings.supportTT.content.2|1. امنح المشروع نجمة: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. أخبر الآخرين عن tube وأبلغ عن المشكلات على GitHub.
+settings.supportTT.content.4|إذا أردت دعم الصيانة، يمكنك رعايتها:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|شكرًا لك. يُذكر عمل المطوّر الأصلي في شاشة «حول tube».
+captionRules.title|قواعد الترجمة
+captionRules.auto|تشغيل الترجمة تلقائيًا
+captionRules.languages|لغات الترجمة (بحسب الأولوية)
+captionRules.languagesSubtitle|اختر اللغات بالترتيب الذي تفضّله
+captionRules.allowAuto|استخدام الترجمة المُنشأة تلقائيًا
+captionRules.translate|الترجمة عند عدم وجود تطابق
+captionRules.offWhenNative|إيقاف الترجمة عندما يكون الصوت بلغتي
+captionRules.skipMusic|تخطي القنوات الموسيقية
+captionRules.skipShorts|تخطي الفيديوهات الأقصر من دقيقة
+pin.enter|أدخل الرمز السري
+pin.wrong|الرمز السري غير صحيح
+pin.wait|محاولات كثيرة جدًا. انتظر {{seconds}} ثانية.
+pin.choose|اختر رمزًا سريًا من 4 أرقام
+pin.repeat|أعد إدخال الرمز السري
+pin.mismatch|الرمزان السريان غير متطابقين. لم يتغير شيء.
+pin.saved|تم تعيين الرمز السري. سيُطلب في كل مرة يبدأ فيها التطبيق.
+pin.removed|تمت إزالة الرمز السري.
+pin.current|أدخل الرمز السري الحالي
+pin.set.title|تعيين رمز سري
+pin.set.subtitle|طلب رمز سري من 4 أرقام في كل مرة يبدأ فيها التطبيق
+pin.remove.title|إزالة الرمز السري
+pin.remove.subtitle|التوقف عن طلب الرمز السري
+sidebar.refresh|تحديث
+welcomeMsg.title|tube
+welcomeMsg.subtitle|الإصدار {{version}}. افتح إعدادات tube لتغيير أي شيء.
+welcomeMsg.tunedTitle|مضبوط لتلفازك
+welcomeMsg.tunedSubtitle|معاينات الفيديو متوقفة للحفاظ على سلاسة هذا التلفاز. يمكنك تشغيلها من إعدادات tube.
+sponsorblock.segments.sponsor|مقطع ممول
+sponsorblock.segments.intro|مقدمة
+sponsorblock.segments.outro|خاتمة
+sponsorblock.segments.interaction|تذكير بالتفاعل
+sponsorblock.segments.selfpromo|ترويج ذاتي
+sponsorblock.segments.preview|ملخص أو معاينة
+sponsorblock.segments.filler|استطراد
+sponsorblock.segments.music_offtopic|جزء غير موسيقي
+sponsorblock.segments.poi_highlight|لقطة بارزة
+sponsorblock.toasts.skipping|جارٍ تخطي: {{segment}}
+sponsorblock.toasts.notSkipping|لن يُتخطى {{segment}} (سبق تخطيه {{count}} مرات)
+sponsorblock.toasts.skip|تخطي: {{segment}}
+sponsorblock.toasts.skipToHighlight|الانتقال إلى اللقطة البارزة
+player.blockChannel|حظر القناة
+player.playbackSpeed.title|سرعة التشغيل
+player.playbackSpeed.button|التحكم في السرعة
+player.playbackSpeed.fixStuttering|إصلاح التقطيع (1.0001x)
+player.miniPlayer|المشغّل المصغّر
+player.pictureInPicture|نافذة داخل نافذة
+player.previous|السابق
+player.next|التالي
+player.withTizenTube|عبر tube
+player.share.title|مشاركة
+player.share.button|مشاركة
+player.share.qrCodeScanMessage|امسح رمز الاستجابة السريعة أدناه لمشاركة هذا الفيديو.
+player.screenOff|إيقاف الشاشة
+player.endsAt|ينتهي في {{time}}
+player.likes|{{likes}} إعجاب، {{dislikes}} عدم إعجاب
+player.queue.title|الفيديوهات في قائمة الانتظار
+player.queue.clear|مسح قائمة الانتظار
+player.subtitles.otherLanguages|لغات أخرى
+videoMenu.notInterested|غير مهتم
+videoMenu.dontRecommendChannel|عدم اقتراح القناة
+videoMenu.blockChannel|حظر القناة
+videoMenu.playNext|تشغيل التالي
+videoMenu.shareQr|مشاركة الرابط (رمز الاستجابة السريعة)
+videoMenu.hideVideo|إخفاء هذا الفيديو
+videoMenu.removeFromHistory|إزالة من السجل
+videoMenu.subscribe|الاشتراك في القناة
+videoMenu.unsubscribe|إلغاء الاشتراك في القناة
+videoMenu.play|تشغيل
+videoMenu.saveToWatchLater|حفظ في «المشاهدة لاحقًا»
+videoMenu.removeFromWatchLater|إزالة من «المشاهدة لاحقًا»
+videoMenu.saveToPlaylist|حفظ في قائمة التشغيل
+videoMenu.addToQueue|إضافة إلى قائمة الانتظار
+videoMenu.goToChannel|الانتقال إلى القناة
+videoMenu.videoOptions|خيارات الفيديو
+toasts.staleBuild|صدر tube {{latest}}، لكن هذا التلفاز ما زال يشغّل {{current}}. قد تبقى ذاكرة الوحدة المؤقتة حتى 12 ساعة. أعد تشغيل TizenBrew أو أضف الوحدة باسم whoisjayd/TizenTube@v{{latest}} للتحديث الآن.
+toasts.languageRecached|تم تحديث ترجمات {{name}} ({{count}} نصًا).
+toasts.languageRecacheFailed|تعذّر تنزيل {{name}}. تحقق من اتصالك. ما زالت النسخة المحفوظة قيد الاستخدام.
+toasts.languageEnglish|اللغة الإنجليزية مضمّنة، فلا يوجد ما يُنزَّل.
+toasts.videoAddedToQueue|تمت إضافة الفيديو إلى قائمة الانتظار.
+toasts.videoHidden|تم إخفاء الفيديو. سيختفي بعد تحديث الصفحة.
+toasts.channelNotRecommended|لن تُقترح القناة بعد الآن.
+toasts.hiddenVideosCleared|تم مسح الفيديوهات المخفية. ستظهر مرة أخرى بعد تحديث الصفحة.
+toasts.channelBlocked|تم حظر {{name}}. ستختفي فيديوهاتها بعد تحديث الصفحة.
+toasts.removedFromHistory|تمت الإزالة من السجل.
+toasts.removeFromHistoryFailed|تعذّرت الإزالة من السجل.
+toasts.subscribed|تم الاشتراك في {{name}}.
+toasts.unsubscribed|تم إلغاء الاشتراك في {{name}}.
+toasts.subscriptionFailed|تعذّر تغيير الاشتراك. هل سجّلت الدخول؟
+toasts.speedChanged|سرعة التشغيل {{speed}}x
+toasts.playNextAdded|سيُشغَّل هذا الفيديو بعد ذلك.
+toasts.keywordBlocked|ستُخفى الفيديوهات التي يحتوي عنوانها على «{{word}}» بعد تحديث الصفحة.
+toasts.keywordUnblocked|لم تعد «{{word}}» محظورة.
+toasts.videoQueueCleared|تم مسح قائمة انتظار الفيديوهات.
+toasts.removedFromWatchLater|تمت الإزالة من «المشاهدة لاحقًا».
+toasts.sleepTimerDone|انتهى مؤقّت السكون. التشغيل متوقف مؤقتًا.
+toasts.feedbackSent|تم إرسال الملاحظات.
+toasts.sidebarContentsUpdated.title|تم تحديث الشريط الجانبي
+toasts.sidebarContentsUpdated.subtitle|تم تحديث محتويات الشريط الجانبي.
+toasts.settingsRestored.title|تمت استعادة الإعدادات
+toasts.settingsRestored.subtitle|تم تطبيق {{count}} من الإعدادات. أعد التشغيل لتُطبَّق في كل مكان.
+toasts.settingsRestoreFailed.title|فشلت الاستعادة
+toasts.settingsRestoreFailed.subtitle|تعذّرت قراءة رمز النسخ الاحتياطي أو رابطه.

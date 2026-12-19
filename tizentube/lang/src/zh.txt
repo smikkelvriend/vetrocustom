@@ -1,0 +1,352 @@
+common.back|返回
+settings.groups.quality.title|视频画质
+settings.groups.quality.subtitle|分辨率、编解码器和帧率
+settings.groups.playback.title|播放和播放器
+settings.groups.playback.subtitle|速度、快进快退、继续播放和播放器界面
+settings.groups.captions.title|字幕
+settings.groups.captions.subtitle|显示哪些字幕以及字幕的样式
+settings.groups.feed.title|首页、信息流和侧边栏
+settings.groups.feed.subtitle|显示什么、隐藏什么以及应用从哪里启动
+settings.groups.appearance.title|外观
+settings.groups.appearance.subtitle|颜色、时钟、缩略图和屏幕保护
+settings.groups.security.title|隐私和访问
+settings.groups.security.subtitle|PIN 码锁、谁在观看和登录提醒
+settings.groups.device.title|这台电视
+settings.groups.device.subtitle|睡眠定时器、设置备份和欢迎消息
+settings.options.about.title|关于 tube
+settings.options.about.subtitle|版本 {{version}}
+settings.options.about.fork|tube 是 Reis Can（reisxd）的 TizenTube 的持续维护分支，https://github.com/reisxd/TizenTube。感谢原作者的付出。
+settings.options.about.license|依据 GNU 通用公共许可证 v3.0 发布的自由软件。原有的版权声明均予保留，请参阅 LICENSE 和 NOTICE。
+settings.options.about.source|源代码和问题反馈：https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|赞助项目维护：https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|链接和赞助
+settings.options.socialMedia.qrCodeScanMessage|扫描下方二维码即可访问{{name}}页面。
+settings.options.socialMedia.announcements|公告
+settings.options.socialMedia.group|群组
+settings.options.socialMedia.website|网站
+settings.options.socialMedia.githubSponsors|在 GitHub 上赞助
+settings.options.socialMedia.issues|报告问题
+settings.options.socialMedia.original|Reis Can 的原版 TizenTube
+settings.options.language.title|语言
+settings.options.language.subtitle|tube 自身菜单和消息使用的语言。YouTube 会跟随你的 YouTube 账号设置。
+settings.options.language.auto|自动
+settings.options.language.current|当前：{{name}}
+settings.options.language.recache.title|重新缓存翻译
+settings.options.language.recache.subtitle|重新下载此语言并替换已保存的副本。
+settings.options.language.recache.lastUpdated|保存于 {{date}}
+settings.options.language.recache.never|尚未保存到此设备
+settings.options.adBlock|广告拦截
+settings.options.sponsorblock.title|SponsorBlock 设置
+settings.options.sponsorblock.options.enableSB|启用 SponsorBlock
+settings.options.sponsorblock.options.manualSkip|手动跳过 SponsorBlock 片段
+settings.options.sponsorblock.options.segments|片段
+settings.options.sponsorblock.options.categories.sponsor|跳过赞助片段
+settings.options.sponsorblock.options.categories.intro|跳过片头
+settings.options.sponsorblock.options.categories.outro|跳过片尾
+settings.options.sponsorblock.options.categories.interaction|跳过互动提醒片段
+settings.options.sponsorblock.options.categories.selfpromo|跳过自我推广片段
+settings.options.sponsorblock.options.categories.preview|跳过预告和回顾片段
+settings.options.sponsorblock.options.categories.filler|跳过闲聊和玩笑片段
+settings.options.sponsorblock.options.categories.music_offtopic|跳过与主题无关的音乐片段
+settings.options.sponsorblock.options.categories.highlights|启用精彩片段
+settings.options.sponsorblock.options.showSBToasts|显示 SponsorBlock 提示
+settings.options.sponsorblock.options.minSegmentLength.title|忽略较短片段
+settings.options.sponsorblock.options.minSegmentLength.subtitle|不跳过短于此时长的片段
+settings.options.sponsorblock.options.minSegmentLength.off|关闭（全部跳过）
+settings.options.dearrow.title|DeArrow 设置
+settings.options.dearrow.options.enableDA|启用 DeArrow
+settings.options.dearrow.options.enableDAThumbnails|启用 DeArrow 缩略图
+settings.options.misc.title|其他设置
+settings.options.misc.options.endScreenCards|隐藏片尾卡片
+settings.options.misc.options.youThereRenderer|启用“你还在看吗？”提示
+settings.options.misc.options.paidPromoOverlay|启用“包含付费推广”标注
+settings.options.misc.options.whosWatching.title|“谁在观看？”菜单
+settings.options.misc.options.whosWatching.options.enableWW|启用“谁在观看？”菜单
+settings.options.misc.options.whosWatching.options.permaEnableWW|始终启用“谁在观看？”菜单
+settings.options.misc.options.whosWatching.options.enableWWOnExit|退出应用时启用“谁在观看？”菜单
+settings.options.misc.options.fixUI|修复界面
+settings.options.misc.options.hqThumbnails|启用高质量缩略图
+settings.options.misc.options.longPress|启用长按操作
+settings.options.misc.options.shorts|启用 Shorts
+settings.options.misc.options.videoPreviews|启用视频预览
+settings.options.misc.options.showVideoEndTime|显示视频的结束时间
+settings.options.misc.options.showDislikes|显示点赞数和点踩数
+settings.options.misc.options.hideYouTubeLogo|隐藏 YouTube 标志
+settings.options.misc.options.sleepTimer.title|睡眠定时器
+settings.options.misc.options.sleepTimer.subtitle|一段时间后暂停播放。适用于三星和 Android TV。
+settings.options.misc.options.sleepTimer.off|关闭
+settings.options.misc.options.ttWelcomeMsg|显示欢迎消息
+settings.options.misc.options.guestSignInReminder|显示访客登录提醒
+settings.options.misc.options.reloadHomeOnStartup|启动时重新加载首页
+settings.options.subtitles.title|字幕设置
+settings.options.subtitles.options.showLocalSubtitle|显示本地字幕
+settings.options.subtitles.options.showHiddenSubtitles|显示隐藏字幕
+settings.options.subtitles.options.persistCaptionStyle|记住字幕样式
+settings.options.videoPlayer.title|视频播放器设置
+settings.options.videoPlayer.subtitle|自定义视频播放器功能
+settings.options.videoPlayer.options.patching.title|修改播放器界面
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|启用播放器界面修改
+settings.options.videoPlayer.options.patching.options.previousNextBtns|启用上一个和下一个按钮
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|显示 Super Thanks 按钮
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|显示“提问”按钮
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|显示速度控制按钮
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|显示“屏蔽频道”按钮
+settings.options.videoPlayer.options.patching.options.addMPBtn|显示迷你播放器按钮
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|用画中画按钮替换迷你播放器按钮
+settings.options.videoPlayer.options.preferredVideoQuality.title|首选视频画质
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|选择开始播放时使用的首选画质，或次优画质
+settings.options.videoPlayer.options.speedSettings.title|速度调节步长
+settings.options.videoPlayer.options.speedSettings.subtitle|设置调整播放速度时的步长
+settings.options.videoPlayer.options.preferredVideoCodec.title|首选视频编解码器
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|选择播放时使用的首选视频编解码器
+settings.options.videoPlayer.options.preferredAudioCodec.title|首选音频编解码器
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|选择首选音频编解码器。如果视频不提供，则会自动改用其他编解码器
+settings.options.videoPlayer.options.preferredAudioQuality.title|音频质量
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|“最高”始终播放码率最高的音轨，且不会降级
+settings.options.videoPlayer.options.preferredAudioQuality.auto|自动
+settings.options.videoPlayer.options.preferredAudioQuality.highest|最高
+settings.options.videoPlayer.options.maxVideoResolution.title|最大分辨率
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|限制提供给播放器的最高分辨率。如果没有更低的分辨率，则忽略此设置
+settings.options.videoPlayer.options.maxVideoResolution.auto|不限制
+settings.options.videoPlayer.options.formatPriority.title|优先编解码器还是分辨率
+settings.options.videoPlayer.options.formatPriority.subtitle|当最高分辨率下没有首选视频编解码器时，选择优先考虑哪一项
+settings.options.videoPlayer.options.formatPriority.codec|优先编解码器
+settings.options.videoPlayer.options.formatPriority.resolution|优先分辨率
+settings.options.videoPlayer.options.preferHighFrameRate|优先使用每秒 60 帧
+settings.options.videoPlayer.options.afr|自动帧率
+settings.options.videoPlayer.options.afrPauseDuration.title|自动帧率暂停时长
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|设置调整帧率时暂停播放的时长（秒）
+settings.options.videoPlayer.options.codecAny|任意
+settings.options.videoPlayer.options.qualityAuto|自动
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|隐藏相关视频
+settings.options.time.second|{{count}} 秒
+settings.options.time.seconds|{{count}} 秒
+settings.options.time.minute|{{count}} 分钟
+settings.options.time.minutes|{{count}} 分钟
+settings.options.uiSettings.title|用户界面设置
+settings.options.uiSettings.subtitle|按你的喜好自定义界面
+settings.options.uiSettings.options.blockedChannels.title|已屏蔽的频道
+settings.options.uiSettings.options.blockedChannels.subtitle|已勾选的频道会被隐藏。取消勾选即可解除屏蔽。
+settings.options.uiSettings.options.blockedChannels.none|没有已屏蔽的频道。在视频菜单中使用“屏蔽频道”即可添加。
+settings.options.uiSettings.options.blockedKeywords.title|已屏蔽的词语
+settings.options.uiSettings.options.blockedKeywords.subtitle|标题中含有已勾选词语的视频会被隐藏。取消勾选即可移除该词语。
+settings.options.uiSettings.options.blockedKeywords.none|没有已屏蔽的词语。在搜索框中输入“ttblock 词语!”即可添加。
+settings.options.uiSettings.options.hiddenVideos.title|已隐藏的视频
+settings.options.uiSettings.options.hiddenVideos.subtitle|通过“不感兴趣”隐藏的视频会保存在本地列表中。
+settings.options.uiSettings.options.hiddenVideos.count_one|已隐藏 {{count}} 个视频
+settings.options.uiSettings.options.hiddenVideos.count_other|已隐藏 {{count}} 个视频
+settings.options.uiSettings.options.hiddenVideos.clear|重新显示所有已隐藏的视频
+settings.options.uiSettings.options.hideWatchedVideos|隐藏已观看的视频
+settings.options.uiSettings.options.longPressExtras|更多长按选项
+settings.options.uiSettings.options.hideShortsOnHome|仅在首页隐藏 Shorts
+settings.options.uiSettings.options.resumeLocally|在这台电视上从上次停下的位置继续播放
+settings.options.uiSettings.options.speedCycleKey|黄色按钮切换播放速度
+settings.options.uiSettings.options.seekButtons.title|快退和快进按钮
+settings.options.uiSettings.options.seekButtons.subtitle|遥控器上快退和快进按钮每次跳转的时长。
+settings.options.uiSettings.options.seekButtons.off|默认
+settings.options.uiSettings.options.pauseWhenHidden|应用进入后台时暂停
+settings.options.uiSettings.options.hideLiveVideos|隐藏直播
+settings.options.uiSettings.options.hideShortVideos|隐藏 4 分钟以下的视频
+settings.options.uiSettings.options.sidebarRefresh|侧边栏刷新按钮
+settings.options.uiSettings.options.autoRemoveWatchLater|从“稍后观看”中移除已看完的视频
+settings.options.uiSettings.options.trueBlackBackground|纯黑背景
+settings.options.uiSettings.options.resetSpeedEachVideo|每个视频都重置速度
+settings.options.uiSettings.options.rememberSpeedPerChannel|按频道记住速度
+settings.options.uiSettings.options.progressBarColor.title|进度条颜色
+settings.options.uiSettings.options.progressBarColor.subtitle|选择视频进度条的颜色
+settings.options.uiSettings.options.progressBarColor.colors.default|默认
+settings.options.uiSettings.options.progressBarColor.colors.red|红色
+settings.options.uiSettings.options.progressBarColor.colors.orange|橙色
+settings.options.uiSettings.options.progressBarColor.colors.yellow|黄色
+settings.options.uiSettings.options.progressBarColor.colors.green|绿色
+settings.options.uiSettings.options.progressBarColor.colors.cyan|青色
+settings.options.uiSettings.options.progressBarColor.colors.blue|蓝色
+settings.options.uiSettings.options.progressBarColor.colors.purple|紫色
+settings.options.uiSettings.options.progressBarColor.colors.pink|粉色
+settings.options.uiSettings.options.progressBarColor.colors.white|白色
+settings.options.uiSettings.options.screenDimming.title|屏幕调暗
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|启用屏幕调暗
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|调暗等待时间
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|设置无操作多少秒后调暗屏幕
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|调暗程度
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|设置屏幕调暗的不透明度
+settings.options.uiSettings.options.disableSidebarContents.title|停用侧边栏内容
+settings.options.uiSettings.options.disableSidebarContents.subtitle|选择要停用的侧边栏内容
+settings.options.uiSettings.options.sortSidebarContents.title|侧边栏内容排序
+settings.options.uiSettings.options.sortSidebarContents.subtitle|按你的喜好调整侧边栏内容的顺序
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|上移
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|在侧边栏中将此项上移
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|下移
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|在侧边栏中将此项下移
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|将频道添加到侧边栏
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|从侧边栏移除频道
+settings.options.uiSettings.options.launchToOnStartup.title|启动时进入的页面
+settings.options.uiSettings.options.launchToOnStartup.subtitle|选择启动时 tube 默认打开的页面
+settings.options.uiSettings.options.categories.search|搜索
+settings.options.uiSettings.options.categories.home|首页
+settings.options.uiSettings.options.categories.sports|体育
+settings.options.uiSettings.options.categories.news|新闻
+settings.options.uiSettings.options.categories.music|音乐
+settings.options.uiSettings.options.categories.podcasts|播客
+settings.options.uiSettings.options.categories.moviesAndTv|电影和电视
+settings.options.uiSettings.options.categories.live|直播
+settings.options.uiSettings.options.categories.gaming|游戏
+settings.options.uiSettings.options.categories.subscriptions|订阅
+settings.options.uiSettings.options.categories.library|媒体库
+settings.options.uiSettings.options.categories.more|更多
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|搜索结果
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|按字母顺序排列订阅
+settings.options.uiSettings.options.disableChannelsOnSidebar|停用侧边栏中的频道
+settings.options.uiSettings.options.clock.title|时钟
+settings.options.uiSettings.options.clock.subtitle|在屏幕上显示时钟
+settings.options.uiSettings.options.clock.options.enableClock|启用时钟
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|时钟使用 12 小时制
+settings.options.uiSettings.options.clock.options.clockShowSeconds|时钟显示秒数
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|播放视频时隐藏时钟
+settings.options.uiSettings.options.clock.options.clockBurnInShift|移动时钟位置以减轻 OLED 烧屏
+settings.options.uiSettings.options.disableEnlargingThumbnails|聚焦时不放大缩略图
+settings.options.uiSettings.options.enableShrinkingThumbnails|缩小缩略图
+settings.options.updater.title|tube 更新
+settings.options.updater.menuSubtitle|检查 tube 的新版本
+settings.options.updater.versionSubtitle|当前版本：{{version}}
+settings.options.updater.options.checkForUpdates|检查更新
+settings.options.updater.options.checkForUpdatesOnStartup|启动时检查更新
+settings.options.updater.updateAvailable.title|有可用更新
+settings.options.updater.updateAvailable.subtitle|tube 有新版本可用：{{latestVersion}}，当前版本：{{currentVersion}}
+settings.options.updater.releaseDate|发布日期：{{date}}
+settings.options.updater.updateNow.title|立即更新
+settings.options.updater.updateNow.subtitle|下载并安装新版本。
+settings.options.updater.updateNow.subtitleSize|下载并安装新版本（{{size}}）。
+settings.options.updater.skipVersion.title|跳过版本 {{version}}
+settings.options.updater.skipVersion.subtitle|不再提示此版本。更新的版本仍会通知你。
+settings.options.updater.howTo.restart|关闭 tube 后重新打开。如果再次出现此界面，说明电视仍在使用旧版本的已保存副本。
+settings.options.updater.howTo.pin|要立即获取，请在 TizenBrew 中移除该模块，然后以 whoisjayd/TizenTube@v{{version}} 重新添加。已保存的副本最多 12 小时后会自行过期。
+settings.options.updater.remindLater.title|稍后提醒我
+settings.options.updater.remindLater.subtitle|稍后再检查更新。
+settings.options.updater.upToDate.title|tube 已是最新版本
+settings.options.updater.upToDate.subtitle|你使用的已是 tube 的最新版本（{{version}}）。
+settings.options.updater.noCompatibleApk|没有适用于此设备的兼容更新 APK。
+settings.options.updater.checkFailed.title|检查 tube 更新失败
+settings.options.updater.checkFailed.subtitle|无法检查更新。
+settings.options.updater.downloading.title|正在准备更新
+settings.options.updater.downloading.subtitle|正在打开下载和安装管理器。
+settings.options.updater.startFailed.title|无法开始更新
+settings.options.updater.startFailed.subtitle|请重试。
+settings.options.backup.title|备份设置
+settings.options.backup.subtitle|显示一个代码，可在任何电视上恢复你的设置
+settings.options.backup.instructions|扫描二维码，或抄下下方的代码。要恢复设置，请在搜索框中输入该代码并搜索。空格会被忽略。你也可以输入 ttrestore 加上指向包含该代码的文本文件的链接。
+settings.options.backup.instructionsNoQr|你的设置太大，一个二维码放不下。请抄下下方的代码。要恢复设置，请在搜索框中输入该代码并搜索。空格会被忽略。你也可以输入 ttrestore 加上指向包含该代码的文本文件的链接。
+settings.ttSettings.title|tube 设置
+settings.ttSettings.madeByText|版本 {{version}}。Reis Can 的 TizenTube 的持续维护分支。
+settings.ttSettings.summary|打开 tube 设置
+settings.supportTT.title|支持 tube
+settings.supportTT.subtitle|tube 免费且开源
+settings.supportTT.content.1|tube 免费、开源且没有广告。它是 Reis Can（reisxd）的 TizenTube 的持续维护分支。
+settings.supportTT.content.2|1. 为项目点亮星标：https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. 向他人推荐 tube，并在 GitHub 上反馈问题。
+settings.supportTT.content.4|如果你想支持项目维护，可以赞助：
+settings.supportTT.content.5|- GitHub Sponsors：https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|谢谢。原作者的工作已在“关于”界面中注明。
+captionRules.title|字幕规则
+captionRules.auto|自动开启字幕
+captionRules.languages|字幕语言（按优先级）
+captionRules.languagesSubtitle|按你偏好的顺序选择语言
+captionRules.allowAuto|使用自动生成的字幕
+captionRules.translate|没有匹配的字幕时进行翻译
+captionRules.offWhenNative|音频是我的语言时关闭字幕
+captionRules.skipMusic|跳过音乐主题频道
+captionRules.skipShorts|跳过 1 分钟以下的视频
+pin.enter|输入 PIN 码
+pin.wrong|PIN 码错误
+pin.wait|尝试次数过多。请等待 {{seconds}} 秒。
+pin.choose|选择 4 位 PIN 码
+pin.repeat|再次输入 PIN 码
+pin.mismatch|两次输入的 PIN 码不一致。未做任何更改。
+pin.saved|已设置 PIN 码。每次启动应用时都会要求输入。
+pin.removed|已移除 PIN 码。
+pin.current|输入当前 PIN 码
+pin.set.title|设置 PIN 码
+pin.set.subtitle|每次启动应用时都要求输入 4 位 PIN 码
+pin.remove.title|移除 PIN 码
+pin.remove.subtitle|不再要求输入 PIN 码
+sidebar.refresh|刷新
+welcomeMsg.title|tube
+welcomeMsg.subtitle|版本 {{version}}。打开 tube 设置即可更改任何选项。
+welcomeMsg.tunedTitle|已针对你的电视优化
+welcomeMsg.tunedSubtitle|为保持这台电视运行流畅，视频预览已关闭。你可以在 tube 设置中开启。
+sponsorblock.segments.sponsor|赞助片段
+sponsorblock.segments.intro|片头
+sponsorblock.segments.outro|片尾
+sponsorblock.segments.interaction|互动提醒
+sponsorblock.segments.selfpromo|自我推广
+sponsorblock.segments.preview|回顾或预告
+sponsorblock.segments.filler|闲聊
+sponsorblock.segments.music_offtopic|非音乐部分
+sponsorblock.segments.poi_highlight|精彩片段
+sponsorblock.toasts.skipping|正在跳过：{{segment}}
+sponsorblock.toasts.notSkipping|未跳过{{segment}}（已跳过 {{count}} 次）
+sponsorblock.toasts.skip|跳过：{{segment}}
+sponsorblock.toasts.skipToHighlight|跳到精彩片段
+player.blockChannel|屏蔽频道
+player.playbackSpeed.title|播放速度
+player.playbackSpeed.button|速度控制
+player.playbackSpeed.fixStuttering|修复卡顿 (1.0001x)
+player.miniPlayer|迷你播放器
+player.pictureInPicture|画中画
+player.previous|上一个
+player.next|下一个
+player.withTizenTube|由 tube 提供
+player.share.title|分享
+player.share.button|分享
+player.share.qrCodeScanMessage|扫描下方二维码分享此视频。
+player.screenOff|关闭屏幕
+player.endsAt|将于 {{time}} 结束
+player.likes|{{likes}} 个赞，{{dislikes}} 个踩
+player.queue.title|队列中的视频
+player.queue.clear|清空队列
+player.subtitles.otherLanguages|其他语言
+videoMenu.notInterested|不感兴趣
+videoMenu.dontRecommendChannel|不推荐该频道
+videoMenu.blockChannel|屏蔽频道
+videoMenu.playNext|接下来播放
+videoMenu.shareQr|分享链接（二维码）
+videoMenu.hideVideo|隐藏此视频
+videoMenu.removeFromHistory|从历史记录中移除
+videoMenu.subscribe|订阅频道
+videoMenu.unsubscribe|取消订阅频道
+videoMenu.play|播放
+videoMenu.saveToWatchLater|保存到“稍后观看”
+videoMenu.removeFromWatchLater|从“稍后观看”中移除
+videoMenu.saveToPlaylist|保存到播放列表
+videoMenu.addToQueue|添加到队列
+videoMenu.goToChannel|前往频道
+videoMenu.videoOptions|视频选项
+toasts.staleBuild|tube {{latest}} 已发布，但这台电视仍在运行 {{current}}。模块缓存最长可保留 12 小时。重启 TizenBrew，或将模块以 whoisjayd/TizenTube@v{{latest}} 重新添加，即可立即更新。
+toasts.languageRecached|{{name}}翻译已更新（{{count}} 条）。
+toasts.languageRecacheFailed|无法下载{{name}}。请检查网络连接。仍在使用已保存的副本。
+toasts.languageEnglish|英语已内置，无需下载。
+toasts.videoAddedToQueue|已将视频添加到队列。
+toasts.videoHidden|视频已隐藏。页面刷新后它会消失。
+toasts.channelNotRecommended|将不再推荐该频道。
+toasts.hiddenVideosCleared|已清除隐藏的视频。页面刷新后它们会重新出现。
+toasts.channelBlocked|已屏蔽{{name}}。页面刷新后该频道的视频会消失。
+toasts.removedFromHistory|已从历史记录中移除。
+toasts.removeFromHistoryFailed|无法从历史记录中移除。
+toasts.subscribed|已订阅{{name}}。
+toasts.unsubscribed|已取消订阅{{name}}。
+toasts.subscriptionFailed|无法更改订阅。你已登录吗？
+toasts.speedChanged|播放速度 {{speed}}x
+toasts.playNextAdded|此视频将接下来播放。
+toasts.keywordBlocked|标题中含有“{{word}}”的视频会在页面刷新后隐藏。
+toasts.keywordUnblocked|“{{word}}”已不再被屏蔽。
+toasts.videoQueueCleared|视频队列已清空。
+toasts.removedFromWatchLater|已从“稍后观看”中移除。
+toasts.sleepTimerDone|睡眠定时器已结束。播放已暂停。
+toasts.feedbackSent|反馈已发送。
+toasts.sidebarContentsUpdated.title|侧边栏内容已更新
+toasts.sidebarContentsUpdated.subtitle|侧边栏内容已更新。
+toasts.settingsRestored.title|设置已恢复
+toasts.settingsRestored.subtitle|已应用 {{count}} 项设置。重启后在所有位置生效。
+toasts.settingsRestoreFailed.title|恢复失败
+toasts.settingsRestoreFailed.subtitle|无法读取该备份代码或链接。

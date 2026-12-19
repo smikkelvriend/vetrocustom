@@ -94,3 +94,33 @@ assert.throws(() => new AppUpdater({execute: async () => ({}), publicKey: pub, w
     assert.ok(used.length >= 3, 'the updater’s commands are found');
     used.forEach(ms => assert.ok(ms <= limit, 'command timeout ' + ms + ' ms is over the root agent’s ' + limit + ' ms'));
 }
+
+// Not yet applied by Vetro: the same version as installed (from the release) is not offered, a later one is; a translation in a
+// folder the installed app does not have yet is put in place, and Go back takes it away again.
+(async () => {
+    const t2 = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-ttupdate2-'));
+    const inst = path.join(t2, 'apps', 'xvvl3S1TT1', 'res', 'wgt'), wd = path.join(t2, 'work'), src2 = path.join(t2, 'src');
+    put(inst, {'index.html': 'v1', 'config.xml': '<widget version="2.6.0"><tizen:application id="xvvl3S1TT1.TizenTubeStandalone" package="xvvl3S1TT1"/></widget>', 'service/dist/index.js': 'svc v1'});
+    put(src2, {'index.html': 'v2', 'service/dist/index.js': 'svc v2', 'service/dist/lang/nl.json': '{"common":{"back":"Terug"}}', 'service/dist/lang/../../x.json': 'no'});
+    const run = cmd => { try { return {exit_code: 0, stdout: cp.execFileSync('sh', ['-c', cmd], {stdio: ['ignore', 'pipe', 'pipe']}).toString(), stderr: ''}; } catch (e) { return {exit_code: e.status, stdout: String(e.stdout || ''), stderr: String(e.stderr || '')}; } };
+    const publish = version => {
+        const b = buildBundle(src2, ID, version, priv, 'tizentube');
+        return {['tizentube/update-index.json']: JSON.stringify({version, file: 'tizentube-update-' + version + '.json', sha256: crypto.createHash('sha256').update(b).digest('hex'), size: Buffer.byteLength(b)}),
+            ['tizentube/tizentube-update-' + version + '.json']: b};
+    };
+    let pub2 = publish('2.6.0');
+    const mk = () => new AppUpdater({execute: async c => run(c), publicKey: pub, workDir: wd, appId: ID, spec: 'tizentube', stopIds: [SERVICE], installDirs: [inst],
+        source: 'https://x/', fetchText: (s, n) => pub2[n] !== undefined ? Promise.resolve(pub2[n]) : Promise.reject(new Error('404'))});
+    assert.equal((await mk().check()).newer, false, 'the version already installed is not offered');
+    pub2 = publish('2.6.1');
+    assert.equal((await mk().check()).newer, true, 'a later version is offered');
+    assert.equal((await mk().apply()).ok, true);
+    assert.equal(read(inst, 'service/dist/lang/nl.json'), '{"common":{"back":"Terug"}}', 'a translation in a new folder is put in place');
+    assert.equal(read(inst, 'service/dist/index.js'), 'svc v2');
+    assert.equal((await mk().check()).newer, false, 'the applied bundle is not offered again');
+    await mk().rollback();
+    assert.equal(read(inst, 'service/dist/lang/nl.json'), null, 'Go back removes the added translation');
+    assert.equal(read(inst, 'service/dist/index.js'), 'svc v1');
+    fs.rmSync(t2, {recursive: true, force: true});
+    console.log('tizentube update (versions, translations): ok');
+})().catch(e => { console.error(e); process.exit(1); });

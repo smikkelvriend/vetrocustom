@@ -1,0 +1,352 @@
+common.back|Înapoi
+settings.groups.quality.title|Calitatea videoclipului
+settings.groups.quality.subtitle|Rezoluție, codecuri și rata de cadre
+settings.groups.playback.title|Redare și player
+settings.groups.playback.subtitle|Viteză, derulare, reluare și ecranul playerului
+settings.groups.captions.title|Subtitrări
+settings.groups.captions.subtitle|Ce subtitrări se afișează și cum arată
+settings.groups.feed.title|Acasă, fluxuri și bară laterală
+settings.groups.feed.subtitle|Ce apare, ce este ascuns și de unde pornește aplicația
+settings.groups.appearance.title|Aspect
+settings.groups.appearance.subtitle|Culori, ceas, miniaturi și protecția ecranului
+settings.groups.security.title|Confidențialitate și acces
+settings.groups.security.subtitle|Blocare cu PIN, cine se uită și mementouri de autentificare
+settings.groups.device.title|Acest televizor
+settings.groups.device.subtitle|Temporizator de oprire, copie de rezervă a setărilor și mesajul de bun venit
+settings.options.about.title|Despre tube
+settings.options.about.subtitle|Versiunea {{version}}
+settings.options.about.fork|tube este un fork întreținut al TizenTube de Reis Can (reisxd), https://github.com/reisxd/TizenTube. Mulțumim pentru lucrarea originală.
+settings.options.about.license|Software liber sub Licența Publică Generală GNU v3.0. Notificările originale de drepturi de autor sunt păstrate, vezi LICENSE și NOTICE.
+settings.options.about.source|Cod sursă și probleme: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Sprijină întreținerea: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Linkuri și sponsorizare
+settings.options.socialMedia.qrCodeScanMessage|Poți vizita pagina {{name}} scanând codul QR de mai jos.
+settings.options.socialMedia.announcements|Anunțuri
+settings.options.socialMedia.group|Grup
+settings.options.socialMedia.website|Site web
+settings.options.socialMedia.githubSponsors|Sponsorizează pe GitHub
+settings.options.socialMedia.issues|Raportează o problemă
+settings.options.socialMedia.original|TizenTube original de Reis Can
+settings.options.language.title|Limbă
+settings.options.language.subtitle|Limba meniurilor și mesajelor proprii ale tube. YouTube urmează contul tău YouTube.
+settings.options.language.auto|Automat
+settings.options.language.current|Acum: {{name}}
+settings.options.language.recache.title|Reîncarcă traducerile în cache
+settings.options.language.recache.subtitle|Descarcă din nou această limbă și înlocuiește copia salvată.
+settings.options.language.recache.lastUpdated|Salvat {{date}}
+settings.options.language.recache.never|Încă nesalvat pe acest dispozitiv
+settings.options.adBlock|Blocare reclame
+settings.options.sponsorblock.title|Setări SponsorBlock
+settings.options.sponsorblock.options.enableSB|Activează SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Omitere manuală a segmentelor SponsorBlock
+settings.options.sponsorblock.options.segments|Segmente
+settings.options.sponsorblock.options.categories.sponsor|Omite segmentele sponsorizate
+settings.options.sponsorblock.options.categories.intro|Omite segmentele de introducere
+settings.options.sponsorblock.options.categories.outro|Omite segmentele de încheiere
+settings.options.sponsorblock.options.categories.interaction|Omite segmentele de memento pentru interacțiune
+settings.options.sponsorblock.options.categories.selfpromo|Omite segmentele de autopromovare
+settings.options.sponsorblock.options.categories.preview|Omite segmentele de previzualizare/rezumat
+settings.options.sponsorblock.options.categories.filler|Omite segmentele cu divagații/glume
+settings.options.sponsorblock.options.categories.music_offtopic|Omite segmentele de muzică fără legătură cu subiectul
+settings.options.sponsorblock.options.categories.highlights|Activează momentele importante
+settings.options.sponsorblock.options.showSBToasts|Afișează notificările SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Ignoră segmentele scurte
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Nu omite segmentele mai scurte decât această valoare
+settings.options.sponsorblock.options.minSegmentLength.off|Dezactivat (omite tot)
+settings.options.dearrow.title|Setări DeArrow
+settings.options.dearrow.options.enableDA|Activează DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Activează miniaturile DeArrow
+settings.options.misc.title|Setări diverse
+settings.options.misc.options.endScreenCards|Ascunde cardurile de la sfârșitul videoclipului
+settings.options.misc.options.youThereRenderer|Activează afișarea „Mai urmărești?”
+settings.options.misc.options.paidPromoOverlay|Activează suprapunerea „Include promovare plătită”
+settings.options.misc.options.whosWatching.title|Meniul „Cine se uită?”
+settings.options.misc.options.whosWatching.options.enableWW|Activează meniul „Cine se uită?”
+settings.options.misc.options.whosWatching.options.permaEnableWW|Activează permanent meniul „Cine se uită?”
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Activează meniul „Cine se uită?” la ieșirea din aplicație
+settings.options.misc.options.fixUI|Corectează interfața
+settings.options.misc.options.hqThumbnails|Activează miniaturile de înaltă calitate
+settings.options.misc.options.longPress|Activează acțiunile la apăsare lungă
+settings.options.misc.options.shorts|Activează Shorts
+settings.options.misc.options.videoPreviews|Activează previzualizările video
+settings.options.misc.options.showVideoEndTime|Afișează ora la care se termină videoclipul
+settings.options.misc.options.showDislikes|Afișează numărul de aprecieri și neaprecieri
+settings.options.misc.options.hideYouTubeLogo|Ascunde sigla YouTube
+settings.options.misc.options.sleepTimer.title|Temporizator de oprire
+settings.options.misc.options.sleepTimer.subtitle|Întrerupe redarea după un timp. Funcționează pe Samsung și Android TV.
+settings.options.misc.options.sleepTimer.off|Dezactivat
+settings.options.misc.options.ttWelcomeMsg|Afișează mesajul de bun venit
+settings.options.misc.options.guestSignInReminder|Afișează mementoul de autentificare pentru invitați
+settings.options.misc.options.reloadHomeOnStartup|Reîncarcă pagina Acasă la pornire
+settings.options.subtitles.title|Setări subtitrări
+settings.options.subtitles.options.showLocalSubtitle|Afișează subtitrarea locală
+settings.options.subtitles.options.showHiddenSubtitles|Afișează subtitrările ascunse
+settings.options.subtitles.options.persistCaptionStyle|Reține stilul subtitrărilor
+settings.options.videoPlayer.title|Setări player video
+settings.options.videoPlayer.subtitle|Personalizează funcțiile playerului video
+settings.options.videoPlayer.options.patching.title|Modifică interfața playerului video
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Activează modificarea interfeței playerului video
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Activează butoanele Anterior și Următorul
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Afișează butonul Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Afișează butonul Întreabă
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Afișează butonul de control al vitezei
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Afișează butonul de blocare a canalului
+settings.options.videoPlayer.options.patching.options.addMPBtn|Afișează butonul Mini player
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Înlocuiește butonul Mini player cu butonul PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Calitatea video preferată
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Alege calitatea video preferată sau cea mai apropiată, aplicată la începutul redării
+settings.options.videoPlayer.options.speedSettings.title|Pașii vitezei
+settings.options.videoPlayer.options.speedSettings.subtitle|Setează pașii pentru reglarea vitezei de redare video
+settings.options.videoPlayer.options.preferredVideoCodec.title|Codec video preferat
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Alege codecul video preferat pentru redare
+settings.options.videoPlayer.options.preferredAudioCodec.title|Codec audio preferat
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Alege codecul audio preferat. Se revine automat la altul dacă videoclipul nu îl oferă
+settings.options.videoPlayer.options.preferredAudioQuality.title|Calitate audio
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Cea mai mare redă doar pista audio cu cel mai bun debit și nu trece niciodată la o calitate mai mică
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automat
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Cea mai mare
+settings.options.videoPlayer.options.maxVideoResolution.title|Rezoluție maximă
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Limitează cea mai mare rezoluție oferită playerului. Ignorat dacă nu există o rezoluție mai mică
+settings.options.videoPlayer.options.maxVideoResolution.auto|Fără limită
+settings.options.videoPlayer.options.formatPriority.title|Întâi codecul sau rezoluția
+settings.options.videoPlayer.options.formatPriority.subtitle|Alege ce are prioritate când codecul video preferat lipsește la rezoluția cea mai mare
+settings.options.videoPlayer.options.formatPriority.codec|Întâi codecul
+settings.options.videoPlayer.options.formatPriority.resolution|Întâi rezoluția
+settings.options.videoPlayer.options.preferHighFrameRate|Preferă 60 FPS
+settings.options.videoPlayer.options.afr|Rată de cadre automată
+settings.options.videoPlayer.options.afrPauseDuration.title|Durata pauzei pentru rata de cadre automată
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Setează durata (în secunde) a pauzei de redare la ajustarea ratei de cadre
+settings.options.videoPlayer.options.codecAny|Oricare
+settings.options.videoPlayer.options.qualityAuto|Automat
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Ascunde videoclipurile similare
+settings.options.time.second|{{count}} secundă
+settings.options.time.seconds|{{count}} secunde
+settings.options.time.minute|{{count}} minut
+settings.options.time.minutes|{{count}} minute
+settings.options.uiSettings.title|Setări interfață utilizator
+settings.options.uiSettings.subtitle|Personalizează interfața după preferințe
+settings.options.uiSettings.options.blockedChannels.title|Canale blocate
+settings.options.uiSettings.options.blockedChannels.subtitle|Canalele bifate sunt ascunse. Debifează un canal pentru a-l debloca.
+settings.options.uiSettings.options.blockedChannels.none|Niciun canal nu este blocat. Folosește „Blochează canalul” din meniul unui videoclip pentru a adăuga unul.
+settings.options.uiSettings.options.blockedKeywords.title|Cuvinte blocate
+settings.options.uiSettings.options.blockedKeywords.subtitle|Videoclipurile cu un cuvânt bifat în titlu sunt ascunse. Debifează un cuvânt pentru a-l elimina.
+settings.options.uiSettings.options.blockedKeywords.none|Niciun cuvânt nu este blocat. Scrie „ttblock cuvânt!” în caseta de căutare pentru a adăuga unul.
+settings.options.uiSettings.options.hiddenVideos.title|Videoclipuri ascunse
+settings.options.uiSettings.options.hiddenVideos.subtitle|Videoclipurile ascunse cu „Nu mă interesează” sunt păstrate într-o listă locală.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} videoclip ascuns
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} videoclipuri ascunse
+settings.options.uiSettings.options.hiddenVideos.clear|Afișează din nou toate videoclipurile ascunse
+settings.options.uiSettings.options.hideWatchedVideos|Ascunde videoclipurile vizionate
+settings.options.uiSettings.options.longPressExtras|Mai multe opțiuni la apăsare lungă
+settings.options.uiSettings.options.hideShortsOnHome|Ascunde Shorts doar pe pagina Acasă
+settings.options.uiSettings.options.resumeLocally|Reia videoclipurile de unde am rămas (pe acest televizor)
+settings.options.uiSettings.options.speedCycleKey|Butonul galben schimbă viteza de redare
+settings.options.uiSettings.options.seekButtons.title|Butoane de derulare înapoi și înainte
+settings.options.uiSettings.options.seekButtons.subtitle|Cât de mult sar butoanele de derulare înapoi și înainte ale telecomenzii.
+settings.options.uiSettings.options.seekButtons.off|Implicit
+settings.options.uiSettings.options.pauseWhenHidden|Întrerupe când aplicația trece în fundal
+settings.options.uiSettings.options.hideLiveVideos|Ascunde transmisiunile în direct
+settings.options.uiSettings.options.hideShortVideos|Ascunde videoclipurile sub 4 minute
+settings.options.uiSettings.options.sidebarRefresh|Buton de reîmprospătare în bara laterală
+settings.options.uiSettings.options.autoRemoveWatchLater|Elimină videoclipurile terminate din Vizionează mai târziu
+settings.options.uiSettings.options.trueBlackBackground|Fundal negru complet
+settings.options.uiSettings.options.resetSpeedEachVideo|Resetează viteza pentru fiecare videoclip
+settings.options.uiSettings.options.rememberSpeedPerChannel|Reține viteza pentru fiecare canal
+settings.options.uiSettings.options.progressBarColor.title|Culoarea barei de progres
+settings.options.uiSettings.options.progressBarColor.subtitle|Alege culoarea barei de progres a videoclipului
+settings.options.uiSettings.options.progressBarColor.colors.default|Implicită
+settings.options.uiSettings.options.progressBarColor.colors.red|Roșu
+settings.options.uiSettings.options.progressBarColor.colors.orange|Portocaliu
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Galben
+settings.options.uiSettings.options.progressBarColor.colors.green|Verde
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Cian
+settings.options.uiSettings.options.progressBarColor.colors.blue|Albastru
+settings.options.uiSettings.options.progressBarColor.colors.purple|Violet
+settings.options.uiSettings.options.progressBarColor.colors.pink|Roz
+settings.options.uiSettings.options.progressBarColor.colors.white|Alb
+settings.options.uiSettings.options.screenDimming.title|Reducerea luminozității ecranului
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Activează reducerea luminozității ecranului
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Timp de inactivitate pentru reducere
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Setează timpul de inactivitate (în secunde) înainte ca ecranul să se întunece
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Opacitatea reducerii luminozității
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Setează nivelul de opacitate pentru reducerea luminozității ecranului
+settings.options.uiSettings.options.disableSidebarContents.title|Dezactivează conținutul barei laterale
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Selectează conținutul barei laterale de dezactivat
+settings.options.uiSettings.options.sortSidebarContents.title|Sortează conținutul barei laterale
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Reordonează conținutul barei laterale după preferință
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Mută în sus
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Mută acest element mai sus în bara laterală
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Mută în jos
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Mută acest element mai jos în bara laterală
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Adaugă canalul în bara laterală
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Elimină canalul din bara laterală
+settings.options.uiSettings.options.launchToOnStartup.title|Pagina de pornire
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Alege pagina implicită pe care o deschide tube la pornire
+settings.options.uiSettings.options.categories.search|Căutare
+settings.options.uiSettings.options.categories.home|Acasă
+settings.options.uiSettings.options.categories.sports|Sport
+settings.options.uiSettings.options.categories.news|Știri
+settings.options.uiSettings.options.categories.music|Muzică
+settings.options.uiSettings.options.categories.podcasts|Podcasturi
+settings.options.uiSettings.options.categories.moviesAndTv|Filme și TV
+settings.options.uiSettings.options.categories.live|În direct
+settings.options.uiSettings.options.categories.gaming|Jocuri
+settings.options.uiSettings.options.categories.subscriptions|Abonamente
+settings.options.uiSettings.options.categories.library|Bibliotecă
+settings.options.uiSettings.options.categories.more|Mai multe
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Rezultatele căutării
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Sortează abonamentele alfabetic
+settings.options.uiSettings.options.disableChannelsOnSidebar|Dezactivează canalele din bara laterală
+settings.options.uiSettings.options.clock.title|Ceas
+settings.options.uiSettings.options.clock.subtitle|Afișează un ceas pe ecran
+settings.options.uiSettings.options.clock.options.enableClock|Activează ceasul
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Folosește formatul de 12 ore pentru ceas
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Afișează secundele pe ceas
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Ascunde ceasul în timpul redării videoclipului
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Deplasează ceasul pentru a reduce arderea OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|Nu mări miniaturile la focalizare
+settings.options.uiSettings.options.enableShrinkingThumbnails|Micșorează miniaturile
+settings.options.updater.title|Actualizare tube
+settings.options.updater.menuSubtitle|Caută versiuni noi ale tube
+settings.options.updater.versionSubtitle|Versiunea curentă: {{version}}
+settings.options.updater.options.checkForUpdates|Caută actualizări
+settings.options.updater.options.checkForUpdatesOnStartup|Caută actualizări la pornire
+settings.options.updater.updateAvailable.title|Actualizare disponibilă
+settings.options.updater.updateAvailable.subtitle|Este disponibilă o versiune nouă a tube: {{latestVersion}}, curentă: {{currentVersion}}
+settings.options.updater.releaseDate|Data lansării: {{date}}
+settings.options.updater.updateNow.title|Actualizează acum
+settings.options.updater.updateNow.subtitle|Descarcă noua versiune și instaleaz-o.
+settings.options.updater.updateNow.subtitleSize|Descarcă noua versiune ({{size}}) și instaleaz-o.
+settings.options.updater.skipVersion.title|Omite versiunea {{version}}
+settings.options.updater.skipVersion.subtitle|Nu mai întreba despre această versiune. Una mai nouă va fi totuși anunțată.
+settings.options.updater.howTo.restart|Închide tube și deschide-l din nou. Dacă acest ecran revine, televizorul folosește încă o copie salvată a versiunii vechi.
+settings.options.updater.howTo.pin|Pentru a o obține acum, elimină modulul în TizenBrew și adaugă-l din nou ca whoisjayd/TizenTube@v{{version}}. O copie salvată expiră singură în maximum 12 ore.
+settings.options.updater.remindLater.title|Amintește-mi mai târziu
+settings.options.updater.remindLater.subtitle|Caută actualizări mai târziu.
+settings.options.updater.upToDate.title|tube este actualizat
+settings.options.updater.upToDate.subtitle|Folosești cea mai recentă versiune ({{version}}) a tube.
+settings.options.updater.noCompatibleApk|Nu există un APK de actualizare compatibil pentru acest dispozitiv.
+settings.options.updater.checkFailed.title|Verificarea actualizărilor tube a eșuat
+settings.options.updater.checkFailed.subtitle|Nu s-a putut verifica dacă există actualizări.
+settings.options.updater.downloading.title|Se pregătește actualizarea
+settings.options.updater.downloading.subtitle|Se deschide managerul de descărcare și instalare.
+settings.options.updater.startFailed.title|Actualizarea nu a putut porni
+settings.options.updater.startFailed.subtitle|Încearcă din nou.
+settings.options.backup.title|Copie de rezervă a setărilor
+settings.options.backup.subtitle|Afișează un cod care restaurează setările pe orice televizor
+settings.options.backup.instructions|Scanează codul QR sau notează codul de mai jos. Pentru restaurare, scrie-l în caseta de căutare și caută. Spațiile sunt ignorate. Poți scrie și ttrestore urmat de un link către un fișier text care îl conține.
+settings.options.backup.instructionsNoQr|Setările tale sunt prea mari pentru un singur cod QR. Notează codul de mai jos. Pentru restaurare, scrie-l în caseta de căutare și caută. Spațiile sunt ignorate. Poți scrie și ttrestore urmat de un link către un fișier text care îl conține.
+settings.ttSettings.title|Setări tube
+settings.ttSettings.madeByText|Versiunea {{version}}. Un fork întreținut al TizenTube de Reis Can.
+settings.ttSettings.summary|Deschide setările tube
+settings.supportTT.title|Sprijină tube
+settings.supportTT.subtitle|tube este gratuit și open source
+settings.supportTT.content.1|tube este gratuit, open source și fără reclame. Este un fork întreținut al TizenTube de Reis Can (reisxd).
+settings.supportTT.content.2|1. Dă o stea proiectului: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Recomandă tube altora și raportează problemele pe GitHub.
+settings.supportTT.content.4|Dacă vrei să sprijini întreținerea, o poți sponsoriza:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Mulțumim. Munca autorului original este menționată în ecranul Despre.
+captionRules.title|Reguli subtitrări
+captionRules.auto|Activează automat subtitrările
+captionRules.languages|Limbile subtitrărilor (în ordinea priorității)
+captionRules.languagesSubtitle|Selectează limbile în ordinea preferată
+captionRules.allowAuto|Folosește subtitrările generate automat
+captionRules.translate|Tradu când nu se potrivește nimic
+captionRules.offWhenNative|Dezactivează subtitrările când sunetul este în limba mea
+captionRules.skipMusic|Omite canalele cu subiect muzical
+captionRules.skipShorts|Omite videoclipurile sub 1 minut
+pin.enter|Introdu PIN-ul
+pin.wrong|PIN greșit
+pin.wait|Prea multe încercări. Așteaptă {{seconds}} secunde.
+pin.choose|Alege un PIN din 4 cifre
+pin.repeat|Repetă PIN-ul
+pin.mismatch|PIN-urile nu se potrivesc. Nimic nu s-a schimbat.
+pin.saved|PIN setat. Va fi cerut la fiecare pornire a aplicației.
+pin.removed|PIN eliminat.
+pin.current|Introdu PIN-ul curent
+pin.set.title|Setează PIN
+pin.set.subtitle|Cere un PIN din 4 cifre la fiecare pornire a aplicației
+pin.remove.title|Elimină PIN-ul
+pin.remove.subtitle|Nu mai cere PIN
+sidebar.refresh|Reîmprospătează
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versiunea {{version}}. Deschide setările tube pentru a schimba orice.
+welcomeMsg.tunedTitle|Optimizat pentru televizorul tău
+welcomeMsg.tunedSubtitle|Previzualizările video sunt dezactivate pentru ca acest televizor să funcționeze fluid. Le poți activa din setările tube.
+sponsorblock.segments.sponsor|segment sponsorizat
+sponsorblock.segments.intro|introducere
+sponsorblock.segments.outro|încheiere
+sponsorblock.segments.interaction|memento pentru interacțiune
+sponsorblock.segments.selfpromo|autopromovare
+sponsorblock.segments.preview|rezumat sau previzualizare
+sponsorblock.segments.filler|divagații
+sponsorblock.segments.music_offtopic|parte fără muzică
+sponsorblock.segments.poi_highlight|moment important
+sponsorblock.toasts.skipping|Se omite: {{segment}}
+sponsorblock.toasts.notSkipping|Nu se omite: {{segment}} (a fost omis de {{count}} ori)
+sponsorblock.toasts.skip|Omite: {{segment}}
+sponsorblock.toasts.skipToHighlight|Treci la momentul important
+player.blockChannel|Blochează canalul
+player.playbackSpeed.title|Viteza de redare
+player.playbackSpeed.button|Controlul vitezei
+player.playbackSpeed.fixStuttering|Remediază sacadarea (1.0001x)
+player.miniPlayer|Mini player
+player.pictureInPicture|Picture in Picture
+player.previous|Anterior
+player.next|Următorul
+player.withTizenTube|cu tube
+player.share.title|Distribuie
+player.share.button|Distribuie
+player.share.qrCodeScanMessage|Scanează codul QR de mai jos pentru a distribui acest videoclip.
+player.screenOff|Oprește ecranul
+player.endsAt|Se termină la {{time}}
+player.likes|{{likes}} aprecieri, {{dislikes}} neaprecieri
+player.queue.title|Videoclipuri în coadă
+player.queue.clear|Golește coada
+player.subtitles.otherLanguages|Alte limbi
+videoMenu.notInterested|Nu mă interesează
+videoMenu.dontRecommendChannel|Nu recomanda canalul
+videoMenu.blockChannel|Blochează canalul
+videoMenu.playNext|Redă următorul
+videoMenu.shareQr|Distribuie linkul (cod QR)
+videoMenu.hideVideo|Ascunde acest videoclip
+videoMenu.removeFromHistory|Elimină din istoric
+videoMenu.subscribe|Abonează-te la canal
+videoMenu.unsubscribe|Dezabonează-te de la canal
+videoMenu.play|Redă
+videoMenu.saveToWatchLater|Salvează în Vizionează mai târziu
+videoMenu.removeFromWatchLater|Elimină din Vizionează mai târziu
+videoMenu.saveToPlaylist|Salvează într-o listă de redare
+videoMenu.addToQueue|Adaugă în coadă
+videoMenu.goToChannel|Mergi la canal
+videoMenu.videoOptions|Opțiuni video
+toasts.staleBuild|tube {{latest}} a apărut, dar acest televizor rulează încă {{current}}. Memoria cache a modulului poate dura până la 12 ore. Repornește TizenBrew sau adaugă modulul ca whoisjayd/TizenTube@v{{latest}} pentru a actualiza acum.
+toasts.languageRecached|Traducerile {{name}} au fost actualizate ({{count}} șiruri).
+toasts.languageRecacheFailed|Nu s-a putut descărca {{name}}. Verifică conexiunea. Copia salvată este în continuare folosită.
+toasts.languageEnglish|Engleza este încorporată, deci nu e nimic de descărcat.
+toasts.videoAddedToQueue|Videoclip adăugat în coadă.
+toasts.videoHidden|Videoclip ascuns. Dispare după reîmprospătarea paginii.
+toasts.channelNotRecommended|Canalul nu va mai fi recomandat.
+toasts.hiddenVideosCleared|Videoclipurile ascunse au fost șterse. Reapar după reîmprospătarea paginii.
+toasts.channelBlocked|{{name}} a fost blocat. Videoclipurile sale dispar după reîmprospătarea paginii.
+toasts.removedFromHistory|Eliminat din istoric.
+toasts.removeFromHistoryFailed|Nu s-a putut elimina din istoric.
+toasts.subscribed|Te-ai abonat la {{name}}.
+toasts.unsubscribed|Te-ai dezabonat de la {{name}}.
+toasts.subscriptionFailed|Abonamentul nu a putut fi modificat. Ești autentificat?
+toasts.speedChanged|Viteza de redare {{speed}}x
+toasts.playNextAdded|Acest videoclip se redă următorul.
+toasts.keywordBlocked|Videoclipurile cu „{{word}}” în titlu sunt ascunse după reîmprospătarea paginii.
+toasts.keywordUnblocked|„{{word}}” nu mai este blocat.
+toasts.videoQueueCleared|Coada de videoclipuri a fost golită.
+toasts.removedFromWatchLater|Eliminat din Vizionează mai târziu.
+toasts.sleepTimerDone|Temporizatorul de oprire s-a încheiat. Redarea este întreruptă.
+toasts.feedbackSent|Feedback trimis.
+toasts.sidebarContentsUpdated.title|Conținutul barei laterale actualizat
+toasts.sidebarContentsUpdated.subtitle|Conținutul barei laterale a fost actualizat.
+toasts.settingsRestored.title|Setări restaurate
+toasts.settingsRestored.subtitle|{{count}} setări aplicate. Repornește pentru a le folosi peste tot.
+toasts.settingsRestoreFailed.title|Restaurarea a eșuat
+toasts.settingsRestoreFailed.subtitle|Codul sau linkul copiei de rezervă nu a putut fi citit.

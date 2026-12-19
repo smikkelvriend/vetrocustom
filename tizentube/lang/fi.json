@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Takaisin"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Videon laatu",
+        "subtitle": "Tarkkuus, koodekit ja kuvataajuus"
+      },
+      "playback": {
+        "title": "Toisto ja soitin",
+        "subtitle": "Nopeus, kelaus, jatkaminen ja soittimen näyttö"
+      },
+      "captions": {
+        "title": "Tekstitykset",
+        "subtitle": "Mitkä tekstitykset näytetään ja miltä ne näyttävät"
+      },
+      "feed": {
+        "title": "Etusivu, syötteet ja sivupalkki",
+        "subtitle": "Mitä näkyy, mitä piilotetaan ja mistä sovellus käynnistyy"
+      },
+      "appearance": {
+        "title": "Ulkoasu",
+        "subtitle": "Värit, kello, pikkukuvat ja näytön suojaus"
+      },
+      "security": {
+        "title": "Yksityisyys ja pääsy",
+        "subtitle": "PIN-lukitus, kuka katsoo ja kirjautumismuistutukset"
+      },
+      "device": {
+        "title": "Tämä televisio",
+        "subtitle": "Uniajastin, asetusten varmuuskopio ja tervetuloviesti"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Tietoja: tube",
+        "subtitle": "Versio {{version}}",
+        "fork": "tube on ylläpidetty haarautuma Reis Canin (reisxd) TizenTubesta, https://github.com/reisxd/TizenTube. Kiitos alkuperäisestä työstä.",
+        "license": "Vapaa ohjelmisto GNU General Public License v3.0 -lisenssillä. Alkuperäiset tekijänoikeusilmoitukset on säilytetty, katso LICENSE ja NOTICE.",
+        "source": "Lähdekoodi ja ongelmat: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Tue ylläpitoa: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Linkit ja tuki",
+        "qrCodeScanMessage": "Voit avata sivun {{name}} skannaamalla alla olevan QR-koodin.",
+        "announcements": "Tiedotteet",
+        "group": "Ryhmä",
+        "website": "Verkkosivusto",
+        "githubSponsors": "Tue GitHubissa",
+        "issues": "Ilmoita ongelmasta",
+        "original": "Alkuperäinen TizenTube, Reis Can"
+      },
+      "language": {
+        "title": "Kieli",
+        "subtitle": "tuben omien valikoiden ja viestien kieli. YouTube noudattaa YouTube-tilisi kieltä.",
+        "auto": "Automaattinen",
+        "current": "Nyt: {{name}}",
+        "recache": {
+          "title": "Lataa käännökset uudelleen",
+          "subtitle": "Lataa tämä kieli uudelleen ja korvaa tallennettu kopio.",
+          "lastUpdated": "Tallennettu {{date}}",
+          "never": "Ei vielä tallennettu tälle laitteelle"
+        }
+      },
+      "adBlock": "Mainosten esto",
+      "sponsorblock": {
+        "title": "SponsorBlock-asetukset",
+        "options": {
+          "enableSB": "Ota SponsorBlock käyttöön",
+          "manualSkip": "Ohita SponsorBlock-jaksot manuaalisesti",
+          "segments": "Jaksot",
+          "categories": {
+            "sponsor": "Ohita sponsorijaksot",
+            "intro": "Ohita introjaksot",
+            "outro": "Ohita lopetusjaksot",
+            "interaction": "Ohita vuorovaikutusmuistutusjaksot",
+            "selfpromo": "Ohita omamainontajaksot",
+            "preview": "Ohita esikatselu- ja kertausjaksot",
+            "filler": "Ohita sivupolku- ja vitsijaksot",
+            "music_offtopic": "Ohita aiheeseen kuulumattomat musiikkijaksot",
+            "highlights": "Ota kohokohdat käyttöön"
+          },
+          "showSBToasts": "Näytä SponsorBlock-ilmoitukset",
+          "minSegmentLength": {
+            "title": "Jätä lyhyet jaksot huomiotta",
+            "subtitle": "Älä ohita tätä lyhyempiä jaksoja",
+            "off": "Pois (ohita kaikki)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow-asetukset",
+        "options": {
+          "enableDA": "Ota DeArrow käyttöön",
+          "enableDAThumbnails": "Ota DeArrow-pikkukuvat käyttöön"
+        }
+      },
+      "misc": {
+        "title": "Muut asetukset",
+        "options": {
+          "endScreenCards": "Piilota loppuruudun kortit",
+          "youThereRenderer": "Ota käyttöön \"Katsotko vielä?\" -näkymä",
+          "paidPromoOverlay": "Ota käyttöön \"Sisältää maksetun mainonnan\" -kerros",
+          "whosWatching": {
+            "title": "Kuka katsoo -valikko",
+            "options": {
+              "enableWW": "Ota Kuka katsoo -valikko käyttöön",
+              "permaEnableWW": "Ota Kuka katsoo -valikko käyttöön pysyvästi",
+              "enableWWOnExit": "Ota Kuka katsoo -valikko käyttöön sovelluksesta poistuttaessa"
+            }
+          },
+          "fixUI": "Korjaa käyttöliittymä",
+          "hqThumbnails": "Ota korkealaatuiset pikkukuvat käyttöön",
+          "longPress": "Ota pitkän painalluksen toiminnot käyttöön",
+          "shorts": "Ota Shorts käyttöön",
+          "videoPreviews": "Ota videoiden esikatselut käyttöön",
+          "showVideoEndTime": "Näytä, mihin aikaan video päättyy",
+          "showDislikes": "Näytä tykkäys- ja ei-tykkäysmäärät",
+          "hideYouTubeLogo": "Piilota YouTube-logo",
+          "sleepTimer": {
+            "title": "Uniajastin",
+            "subtitle": "Keskeytä toisto tietyn ajan kuluttua. Toimii Samsungilla ja Android TV:llä.",
+            "off": "Pois"
+          },
+          "ttWelcomeMsg": "Näytä tervetuloviesti",
+          "guestSignInReminder": "Näytä vieraan kirjautumismuistutus",
+          "reloadHomeOnStartup": "Lataa etusivu uudelleen käynnistyksessä"
+        }
+      },
+      "subtitles": {
+        "title": "Tekstitysasetukset",
+        "options": {
+          "showLocalSubtitle": "Näytä paikallinen tekstitys",
+          "showHiddenSubtitles": "Näytä piilotetut tekstitykset",
+          "persistCaptionStyle": "Muista tekstityksen tyyli"
+        }
+      },
+      "videoPlayer": {
+        "title": "Videosoittimen asetukset",
+        "subtitle": "Mukauta videosoittimen ominaisuuksia",
+        "options": {
+          "patching": {
+            "title": "Muokkaa videosoittimen käyttöliittymää",
+            "options": {
+              "enableVPUIPatching": "Ota videosoittimen käyttöliittymän muokkaus käyttöön",
+              "previousNextBtns": "Ota Edellinen- ja Seuraava-painikkeet käyttöön",
+              "showSuperThxBtn": "Näytä Super Thanks -painike",
+              "showAIAskBtn": "Näytä Kysy-painike",
+              "showSpeedCtrlBtn": "Näytä nopeudensäätöpainike",
+              "showBlockChannelBtn": "Näytä kanavan estopainike",
+              "addMPBtn": "Näytä minisoittimen painike",
+              "swapMPWithPIP": "Vaihda minisoittimen painike kuva kuvassa -painikkeeseen"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Ensisijainen videon laatu",
+            "subtitle": "Valitse ensisijainen tai seuraavaksi paras videon laatu, jota käytetään toiston alussa"
+          },
+          "speedSettings": {
+            "title": "Nopeuden säätöaskel",
+            "subtitle": "Aseta videon toistonopeuden säädön askeleet"
+          },
+          "preferredVideoCodec": {
+            "title": "Ensisijainen videokoodekki",
+            "subtitle": "Valitse toistossa ensisijaisesti käytettävä videokoodekki"
+          },
+          "preferredAudioCodec": {
+            "title": "Ensisijainen äänikoodekki",
+            "subtitle": "Valitse ensisijainen äänikoodekki. Vaihtuu automaattisesti, jos video ei tarjoa sitä"
+          },
+          "preferredAudioQuality": {
+            "title": "Äänen laatu",
+            "subtitle": "Korkein toistaa vain parhaan bittinopeuden ääniraidan eikä koskaan vaihda alemmas",
+            "auto": "Automaattinen",
+            "highest": "Korkein"
+          },
+          "maxVideoResolution": {
+            "title": "Enimmäistarkkuus",
+            "subtitle": "Rajoita soittimelle tarjottava korkein tarkkuus. Ohitetaan, jos pienempää tarkkuutta ei ole",
+            "auto": "Ei rajaa"
+          },
+          "formatPriority": {
+            "title": "Koodekki vai tarkkuus ensin",
+            "subtitle": "Valitse, kumpi voittaa, kun ensisijaista videokoodekkia ei ole korkeimmalla tarkkuudella",
+            "codec": "Koodekki ensin",
+            "resolution": "Tarkkuus ensin"
+          },
+          "preferHighFrameRate": "Suosi 60 FPS",
+          "afr": "Automaattinen kuvataajuus",
+          "afrPauseDuration": {
+            "title": "Automaattisen kuvataajuuden taukon kesto",
+            "subtitle": "Aseta videon toiston tauon kesto (sekunteina) kuvataajuutta säädettäessä"
+          },
+          "codecAny": "Mikä tahansa",
+          "qualityAuto": "Automaattinen",
+          "hideRelatedVideosPlayer": "Piilota aiheeseen liittyvät videot"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekunti",
+        "seconds": "{{count}} sekuntia",
+        "minute": "{{count}} minuutti",
+        "minutes": "{{count}} minuuttia"
+      },
+      "uiSettings": {
+        "title": "Käyttöliittymän asetukset",
+        "subtitle": "Mukauta käyttöliittymä mieleiseksesi",
+        "options": {
+          "blockedChannels": {
+            "title": "Estetyt kanavat",
+            "subtitle": "Valitut kanavat on piilotettu. Poista kanavan valinta poistaaksesi eston.",
+            "none": "Yhtään kanavaa ei ole estetty. Lisää kanava käyttämällä videon valikon kohtaa \"Estä kanava\"."
+          },
+          "blockedKeywords": {
+            "title": "Estetyt sanat",
+            "subtitle": "Videot, joiden otsikossa on valittu sana, piilotetaan. Poista sanan valinta poistaaksesi sen.",
+            "none": "Yhtään sanaa ei ole estetty. Lisää sana kirjoittamalla hakukenttään \"ttblock sana!\"."
+          },
+          "hiddenVideos": {
+            "title": "Piilotetut videot",
+            "subtitle": "Valinnalla \"Ei kiinnosta\" piilotetut videot säilytetään paikallisessa luettelossa.",
+            "count_one": "{{count}} video piilotettu",
+            "count_other": "{{count}} videota piilotettu",
+            "clear": "Näytä kaikki piilotetut videot uudelleen"
+          },
+          "hideWatchedVideos": "Piilota katsotut videot",
+          "longPressExtras": "Lisää pitkän painalluksen vaihtoehtoja",
+          "hideShortsOnHome": "Piilota Shorts vain etusivulta",
+          "resumeLocally": "Jatka videoita siitä, mihin jäin (tällä televisiolla)",
+          "speedCycleKey": "Keltainen painike vaihtaa toistonopeutta",
+          "seekButtons": {
+            "title": "Taakse- ja eteenpäinkelauspainikkeet",
+            "subtitle": "Kuinka pitkälle kaukosäätimen taakse- ja eteenpäinkelauspainikkeet hyppäävät.",
+            "off": "Oletus"
+          },
+          "pauseWhenHidden": "Keskeytä, kun sovellus siirtyy taustalle",
+          "hideLiveVideos": "Piilota suorat lähetykset",
+          "hideShortVideos": "Piilota alle 4 minuutin videot",
+          "sidebarRefresh": "Päivityspainike sivupalkissa",
+          "autoRemoveWatchLater": "Poista katsotut videot Katso myöhemmin -listalta",
+          "trueBlackBackground": "Aidosti musta tausta",
+          "resetSpeedEachVideo": "Palauta nopeus jokaiselle videolle",
+          "rememberSpeedPerChannel": "Muista nopeus kanavakohtaisesti",
+          "progressBarColor": {
+            "title": "Edistymispalkin väri",
+            "subtitle": "Valitse videon edistymispalkin väri",
+            "colors": {
+              "default": "Oletus",
+              "red": "Punainen",
+              "orange": "Oranssi",
+              "yellow": "Keltainen",
+              "green": "Vihreä",
+              "cyan": "Turkoosi",
+              "blue": "Sininen",
+              "purple": "Violetti",
+              "pink": "Vaaleanpunainen",
+              "white": "Valkoinen"
+            }
+          },
+          "screenDimming": {
+            "title": "Näytön himmennys",
+            "options": {
+              "enableScreenDimming": "Ota näytön himmennys käyttöön",
+              "dimmingTimeout": {
+                "title": "Himmennyksen viive",
+                "subtitle": "Aseta käyttämättömyysaika (sekunteina), jonka jälkeen näyttö himmenee"
+              },
+              "dimmingOpacity": {
+                "title": "Himmennyksen peittävyys",
+                "subtitle": "Aseta näytön himmennyksen peittävyystaso"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Poista sivupalkin sisältöjä käytöstä",
+            "subtitle": "Valitse käytöstä poistettavat sivupalkin sisällöt"
+          },
+          "sortSidebarContents": {
+            "title": "Järjestä sivupalkin sisällöt",
+            "subtitle": "Järjestä sivupalkin sisällöt mieleiseesi järjestykseen",
+            "moveUp": {
+              "title": "Siirrä ylös",
+              "subtitle": "Siirrä tämä kohde ylös sivupalkissa"
+            },
+            "moveDown": {
+              "title": "Siirrä alas",
+              "subtitle": "Siirrä tämä kohde alas sivupalkissa"
+            },
+            "addToSidebar": "Lisää kanava sivupalkkiin",
+            "removeFromSidebar": "Poista kanava sivupalkista"
+          },
+          "launchToOnStartup": {
+            "title": "Avautuva sivu käynnistyksessä",
+            "subtitle": "Valitse oletussivu, jonka tube avaa käynnistyessään"
+          },
+          "categories": {
+            "search": "Haku",
+            "home": "Etusivu",
+            "sports": "Urheilu",
+            "news": "Uutiset",
+            "music": "Musiikki",
+            "podcasts": "Podcastit",
+            "moviesAndTv": "Elokuvat ja TV",
+            "live": "Suora",
+            "gaming": "Pelit",
+            "subscriptions": "Tilaukset",
+            "library": "Kirjasto",
+            "more": "Lisää",
+            "shorts": "Shorts",
+            "searchResults": "Hakutulokset"
+          },
+          "sortSubscriptionsByAlphabet": "Järjestä tilaukset aakkosjärjestykseen",
+          "disableChannelsOnSidebar": "Poista kanavat käytöstä sivupalkissa",
+          "clock": {
+            "title": "Kello",
+            "subtitle": "Näytä kello näytöllä",
+            "options": {
+              "enableClock": "Ota kello käyttöön",
+              "isClock12HourFormat": "Käytä kellossa 12 tunnin esitystapaa",
+              "clockShowSeconds": "Näytä sekunnit kellossa",
+              "clockHideWhenVideoPlaying": "Piilota kello videon toiston aikana",
+              "clockBurnInShift": "Siirrä kelloa OLED-näytön palamisen vähentämiseksi"
+            }
+          },
+          "disableEnlargingThumbnails": "Älä suurenna pikkukuvia kohdistettaessa",
+          "enableShrinkingThumbnails": "Pienennä pikkukuvia"
+        }
+      },
+      "updater": {
+        "title": "tuben päivitys",
+        "menuSubtitle": "Tarkista tuben uudet versiot",
+        "versionSubtitle": "Nykyinen versio: {{version}}",
+        "options": {
+          "checkForUpdates": "Tarkista päivitykset",
+          "checkForUpdatesOnStartup": "Tarkista päivitykset käynnistyksessä"
+        },
+        "updateAvailable": {
+          "title": "Päivitys saatavilla",
+          "subtitle": "Uusi tuben versio on saatavilla: {{latestVersion}}, nykyinen: {{currentVersion}}"
+        },
+        "releaseDate": "Julkaisupäivä: {{date}}",
+        "updateNow": {
+          "title": "Päivitä nyt",
+          "subtitle": "Lataa uusi versio ja asenna se.",
+          "subtitleSize": "Lataa uusi versio ({{size}}) ja asenna se."
+        },
+        "skipVersion": {
+          "title": "Ohita versio {{version}}",
+          "subtitle": "Älä kysy tästä versiosta uudelleen. Uudempi versio ilmoitetaan silti."
+        },
+        "howTo": {
+          "restart": "Sulje tube ja avaa se uudelleen. Jos tämä näkymä palaa, televisio käyttää yhä vanhan version tallennettua kopiota.",
+          "pin": "Saadaksesi sen heti, poista moduuli TizenBrewistä ja lisää se uudelleen nimellä whoisjayd/TizenTube@v{{version}}. Tallennettu kopio vanhenee itsestään 12 tunnin kuluessa."
+        },
+        "remindLater": {
+          "title": "Muistuta myöhemmin",
+          "subtitle": "Tarkista päivitykset myöhemmin."
+        },
+        "upToDate": {
+          "title": "tube on ajan tasalla",
+          "subtitle": "Käytät tuben uusinta versiota ({{version}})."
+        },
+        "noCompatibleApk": "Tälle laitteelle ei ole saatavilla yhteensopivaa päivitys-APK:ta.",
+        "checkFailed": {
+          "title": "tuben päivitystarkistus epäonnistui",
+          "subtitle": "Päivityksiä ei voitu tarkistaa."
+        },
+        "downloading": {
+          "title": "Valmistellaan päivitystä",
+          "subtitle": "Avataan lataus- ja asennushallintaa."
+        },
+        "startFailed": {
+          "title": "Päivitystä ei voitu aloittaa",
+          "subtitle": "Yritä uudelleen."
+        }
+      },
+      "backup": {
+        "title": "Varmuuskopioi asetukset",
+        "subtitle": "Näytä koodi, joka palauttaa asetuksesi millä tahansa televisiolla",
+        "instructions": "Skannaa QR-koodi tai kirjoita alla oleva koodi muistiin. Palauta kirjoittamalla se hakukenttään ja hakemalla. Välilyönnit ohitetaan. Voit myös kirjoittaa ttrestore ja linkin tekstitiedostoon, jossa koodi on.",
+        "instructionsNoQr": "Asetuksesi ovat liian suuret yhteen QR-koodiin. Kirjoita alla oleva koodi muistiin. Palauta kirjoittamalla se hakukenttään ja hakemalla. Välilyönnit ohitetaan. Voit myös kirjoittaa ttrestore ja linkin tekstitiedostoon, jossa koodi on."
+      }
+    },
+    "ttSettings": {
+      "title": "tuben asetukset",
+      "madeByText": "Versio {{version}}. Ylläpidetty haarautuma Reis Canin TizenTubesta.",
+      "summary": "Avaa tuben asetukset"
+    },
+    "supportTT": {
+      "title": "Tue tubea",
+      "subtitle": "tube on ilmainen ja avoimen lähdekoodin ohjelma",
+      "content": {
+        "1": "tube on ilmainen, avoimen lähdekoodin ja mainokseton. Se on ylläpidetty haarautuma Reis Canin (reisxd) TizenTubesta.",
+        "2": "1. Anna projektille tähti: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Kerro tubesta muille ja ilmoita ongelmista GitHubissa.",
+        "4": "Jos haluat tukea ylläpitoa, voit lahjoittaa:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Kiitos. Alkuperäisen tekijän työ mainitaan Tietoja-näytössä."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Tekstityssäännöt",
+    "auto": "Ota tekstitykset käyttöön automaattisesti",
+    "languages": "Tekstityskielet (tärkeysjärjestyksessä)",
+    "languagesSubtitle": "Valitse kielet haluamassasi järjestyksessä",
+    "allowAuto": "Käytä automaattisesti luotuja tekstityksiä",
+    "translate": "Käännä, kun mikään ei täsmää",
+    "offWhenNative": "Poista tekstitykset käytöstä, kun ääni on omalla kielelläni",
+    "skipMusic": "Ohita musiikkiaiheiset kanavat",
+    "skipShorts": "Ohita alle 1 minuutin videot"
+  },
+  "pin": {
+    "enter": "Anna PIN",
+    "wrong": "Väärä PIN",
+    "wait": "Liian monta yritystä. Odota {{seconds}} sekuntia.",
+    "choose": "Valitse nelinumeroinen PIN",
+    "repeat": "Toista PIN",
+    "mismatch": "PIN-koodit eivät täsmänneet. Mitään ei muutettu.",
+    "saved": "PIN asetettu. Se kysytään aina, kun sovellus käynnistyy.",
+    "removed": "PIN poistettu.",
+    "current": "Anna nykyinen PIN",
+    "set": {
+      "title": "Aseta PIN",
+      "subtitle": "Kysy nelinumeroinen PIN aina sovelluksen käynnistyessä"
+    },
+    "remove": {
+      "title": "Poista PIN",
+      "subtitle": "Lopeta PIN-koodin kysyminen"
+    }
+  },
+  "sidebar": {
+    "refresh": "Päivitä"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versio {{version}}. Muuta asetuksia avaamalla tuben asetukset.",
+    "tunedTitle": "Sovitettu televisiollesi",
+    "tunedSubtitle": "Videoiden esikatselut ovat pois päältä, jotta televisio toimii sujuvasti. Voit ottaa ne käyttöön tuben asetuksissa."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "sponsoroitu jakso",
+      "intro": "intro",
+      "outro": "lopetus",
+      "interaction": "vuorovaikutusmuistutus",
+      "selfpromo": "omamainonta",
+      "preview": "kertaus tai esikatselu",
+      "filler": "sivupolut",
+      "music_offtopic": "muu kuin musiikkiosa",
+      "poi_highlight": "kohokohta"
+    },
+    "toasts": {
+      "skipping": "Ohitetaan: {{segment}}",
+      "notSkipping": "Ei ohiteta: {{segment}} (ohitettu {{count}} kertaa)",
+      "skip": "Ohita: {{segment}}",
+      "skipToHighlight": "Siirry kohokohtaan"
+    }
+  },
+  "player": {
+    "blockChannel": "Estä kanava",
+    "playbackSpeed": {
+      "title": "Toistonopeus",
+      "button": "Nopeudensäätö",
+      "fixStuttering": "Korjaa pätkiminen (1.0001x)"
+    },
+    "miniPlayer": "Minisoitin",
+    "pictureInPicture": "Kuva kuvassa",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "withTizenTube": "tubella",
+    "share": {
+      "title": "Jaa",
+      "button": "Jaa",
+      "qrCodeScanMessage": "Skannaa alla oleva QR-koodi jakaaksesi tämän videon."
+    },
+    "screenOff": "Sammuta näyttö",
+    "endsAt": "Päättyy {{time}}",
+    "likes": "{{likes}} tykkäystä, {{dislikes}} ei-tykkäystä",
+    "queue": {
+      "title": "Jonossa olevat videot",
+      "clear": "Tyhjennä jono"
+    },
+    "subtitles": {
+      "otherLanguages": "Muut kielet"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Ei kiinnosta",
+    "dontRecommendChannel": "Älä suosittele kanavaa",
+    "blockChannel": "Estä kanava",
+    "playNext": "Toista seuraavaksi",
+    "shareQr": "Jaa linkki (QR-koodi)",
+    "hideVideo": "Piilota tämä video",
+    "removeFromHistory": "Poista historiasta",
+    "subscribe": "Tilaa kanava",
+    "unsubscribe": "Peruuta kanavan tilaus",
+    "play": "Toista",
+    "saveToWatchLater": "Tallenna Katso myöhemmin -listalle",
+    "removeFromWatchLater": "Poista Katso myöhemmin -listalta",
+    "saveToPlaylist": "Tallenna soittolistalle",
+    "addToQueue": "Lisää jonoon",
+    "goToChannel": "Siirry kanavalle",
+    "videoOptions": "Videon asetukset"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} on julkaistu, mutta tämä televisio käyttää yhä versiota {{current}}. Moduulin välimuisti voi kestää jopa 12 tuntia. Käynnistä TizenBrew uudelleen tai lisää moduuli nimellä whoisjayd/TizenTube@v{{latest}} päivittääksesi heti.",
+    "languageRecached": "Kielen {{name}} käännökset päivitetty ({{count}} tekstiä).",
+    "languageRecacheFailed": "Kielen {{name}} lataus epäonnistui. Tarkista yhteytesi. Tallennettua kopiota käytetään edelleen.",
+    "languageEnglish": "Englanti on sisäänrakennettu, joten ladattavaa ei ole.",
+    "videoAddedToQueue": "Video lisätty jonoon.",
+    "videoHidden": "Video piilotettu. Se katoaa sivun päivityksen jälkeen.",
+    "channelNotRecommended": "Kanavaa ei suositella enää.",
+    "hiddenVideosCleared": "Piilotetut videot tyhjennetty. Ne palaavat näkyviin sivun päivityksen jälkeen.",
+    "channelBlocked": "{{name}} estetty. Sen videot katoavat sivun päivityksen jälkeen.",
+    "removedFromHistory": "Poistettu historiasta.",
+    "removeFromHistoryFailed": "Historiasta poistaminen epäonnistui.",
+    "subscribed": "Tilattu: {{name}}.",
+    "unsubscribed": "Tilaus peruttu: {{name}}.",
+    "subscriptionFailed": "Tilauksen muuttaminen epäonnistui. Oletko kirjautunut sisään?",
+    "speedChanged": "Toistonopeus {{speed}}x",
+    "playNextAdded": "Tämä video toistetaan seuraavaksi.",
+    "keywordBlocked": "Videot, joiden otsikossa on \"{{word}}\", piilotetaan sivun päivityksen jälkeen.",
+    "keywordUnblocked": "\"{{word}}\" ei ole enää estetty.",
+    "videoQueueCleared": "Videojono tyhjennetty.",
+    "removedFromWatchLater": "Poistettu Katso myöhemmin -listalta.",
+    "sleepTimerDone": "Uniajastin päättyi. Toisto on keskeytetty.",
+    "feedbackSent": "Palaute lähetetty.",
+    "sidebarContentsUpdated": {
+      "title": "Sivupalkin sisällöt päivitetty",
+      "subtitle": "Sivupalkin sisällöt on päivitetty."
+    },
+    "settingsRestored": {
+      "title": "Asetukset palautettu",
+      "subtitle": "{{count}} asetusta otettu käyttöön. Käynnistä uudelleen, niin ne ovat käytössä kaikkialla."
+    },
+    "settingsRestoreFailed": {
+      "title": "Palautus epäonnistui",
+      "subtitle": "Tuota varmuuskopiokoodia tai linkkiä ei voitu lukea."
+    }
+  }
+}

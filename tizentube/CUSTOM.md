@@ -1,28 +1,43 @@
-# TizenTube (fixed TizenTubeOld) in this repository
+# TizenTube in vetrocustom
 
-The owner's TV runs **TizenTubeOld** (package `xvvl3S1TT1`, from [reisxd/TizenTube](https://github.com/reisxd/TizenTube),
-GPL-3.0, see `LICENSE`), installed with Apps2Samsung. This folder is that source (commit `f99945a`, widget 2.1.1) with fixes,
-published as version **2.5.0**. Vetro updates it from this repository (*System & maintenance → Updates and backup → TizenTube*),
-like Arn0 Launcher: a bundle signed with this fork's update key, applied by swapping the app's files with the root agent.
+This folder is [whoisjayd/TizenTube](https://github.com/whoisjayd/TizenTube) ("tube", the maintained fork of
+[reisxd/TizenTube](https://github.com/reisxd/TizenTube)) at commit `a1d9220` (2.4.1), GPL-3.0, with the changes below.
+Version 2.6.0. It replaces the 2.5.0 build in this folder, which was reisxd/TizenTube `f99945a` with the same two fixes.
 
-## Fixes
+Left out of the copy: `.github/` (except `FUNDING.yml`, which the fork's brand test reads), the built `dist/` (built by
+`build.sh`) and `signing/` (the fork's Android and Tizen signing keys; Apps2Samsung signs the package for the TV).
 
-- **Player bar icons disappeared** when moving from Play to the right (towards comments), sometimes. `mods/ui/customUI.js`
-  parsed YouTube's component on every render, created new button objects on every render (the focused one was swapped and
-  the focus lost), changed YouTube's own arrays in place and threw on any missing name, which left the bar empty. Now:
-  parsed once, stable buttons, copies only, and YouTube's own result on any error. Test: `node mods/ui/customUI.test.mjs`.
-- **Endless loading and an error right after the TV is switched on.** The start page reloaded in a tight loop when the
-  service was not up, waited forever for the TV's own API (port 8001, retried without a pause), showed an alert when the
-  service could not start yet, and the proxy answered "Proxy Connection Broken" when the network was not up. Now: retries with
-  a pause and status text, waits up to 60 s for YouTube to be reachable, the proxy retries and shows a page that retries itself.
-- **The userscript ships in the package** (`service/dist/userScript.js`, served at `/tizentube/userScript.js`) instead of being
-  loaded from jsDelivr at every start. So these fixes are what runs, and no CDN is needed at startup. Upstream's later
-  userscript changes come only with an update from this repository.
+## Changes
+
+1. **Player bar icons that sometimes all disappeared** (moving right from Play towards Comments) — `mods/ui/customUI.js`.
+   The fork, like the original, changed YouTube's own button lists in place and made new button objects on every render.
+   Now the lists are changed on a copy, the added buttons (picture-in-picture, speed, block channel, previous/next) are
+   made once and reused, the component is parsed once, and any error keeps YouTube's own list.
+   Test: `mods/tests/playerBar.test.mjs` (fails on the fork's original file).
+2. **Endless loading and an error right after the TV comes on** — `standalone/index.html`, `standalone/service/`.
+   - The start page says what it waits for, retries the service launch and the service, waits for the network
+     (`/tizentube/ready`) before it opens YouTube, and never reloads itself in a loop. Its requests get a unique address,
+     as the browser queues identical ones.
+   - The service retries YouTube while the network comes up and shows a page that tries again instead of
+     "Proxy Connection Broken"; the TV-API check gives up after about 15 s instead of never (`utils/injector.js`);
+     `utils/httpFetch.js` takes a timeout.
+   - If the start page finds a service still running the files from before an update (`serviceVersion` missing from
+     `/tizentube/getState`), it says to restart the TV once and opens YouTube with it.
+3. **Everything ships with the app** instead of being loaded from whoisjayd's GitHub at every start: the userscript
+   (`/tizentube/userScript.js`, `utils/userScriptSource.js`) and the translations (`/tizentube/lang/<code>.json`, with this
+   repository's `tizentube/lang/` on GitHub as the fallback in `mods/translations/i18n.js`). `build-service.js` copies both
+   into `standalone/service/dist/`.
+4. **Updates come through Vetro**: the fork's version check (`enableVersionCheck`) is off by default and, when turned on, reads
+   this repository (`mods/utils/staleBuild.js`). The app is named TizenTube (`standalone/config.xml`) and keeps TizenTube's icons (`standalone/icon*.png`, from reisxd's 2.1.1 package); its start page credits tube.
 
 ## Build
 
-`./build.sh` (Node 20+, zip): `out/app/` and `out/TizenTubeOld-<version>-unsigned.wgt`. The release workflow runs it, signs
-`out/app` with `node rooting/release.cjs tizentube tizentube/out/app <folder>` and attaches the `.wgt` to the release.
+`sh build.sh` (Node 22, zip): builds the DIAL service, the userscript (and runs the fork's whole test suite with
+`playerBar.test.mjs`) and the standalone service, then writes `out/app/` and `out/TizenTubeOld-<version>-unsigned.wgt`.
+The version is `package.json`'s (`scripts/sync-version.js` copies it into `config.xml`).
 
-What an update may replace: `index.html`, `icon.png`, `icon_16b9.png`, `service/dist/index.js`, `service/dist/userScript.js`
-(`app/service/app-update.js`, spec `tizentube`). Never `config.xml`. After a swap Vetro closes TizenTube and its service.
+## What a Vetro update may replace
+
+`index.html`, `icon.png`, `icon_16b9.png`, `service/dist/index.js`, `service/dist/userScript.js` and
+`service/dist/lang/<code>.json` — never `config.xml` (see `app/service/app-update.js`, spec `tizentube`).
+After an update the TV has to be restarted once: TizenTube's background service keeps running its old files until then.

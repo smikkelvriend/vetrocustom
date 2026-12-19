@@ -1,0 +1,352 @@
+common.back|Rudi
+settings.groups.quality.title|Ubora wa video
+settings.groups.quality.subtitle|Azimio, kodeki na kasi ya fremu
+settings.groups.playback.title|Kucheza na kicheza video
+settings.groups.playback.subtitle|Kasi, kuruka, kuendelea na skrini ya kicheza video
+settings.groups.captions.title|Manukuu
+settings.groups.captions.subtitle|Manukuu yapi yaonyeshwe na jinsi yanavyoonekana
+settings.groups.feed.title|Mwanzo, mipasho na utepe wa pembeni
+settings.groups.feed.subtitle|Kinachoonyeshwa, kilichofichwa na programu inapoanzia
+settings.groups.appearance.title|Mwonekano
+settings.groups.appearance.subtitle|Rangi, saa, picha ndogo na utunzaji wa skrini
+settings.groups.security.title|Faragha na ufikiaji
+settings.groups.security.subtitle|Kufuli ya PIN, anayetazama na vikumbusho vya kuingia
+settings.groups.device.title|Runinga hii
+settings.groups.device.subtitle|Kipima muda cha kulala, nakala rudufu ya mipangilio na ujumbe wa kukaribisha
+settings.options.about.title|Kuhusu tube
+settings.options.about.subtitle|Toleo {{version}}
+settings.options.about.fork|tube ni nakala (fork) inayotunzwa ya TizenTube na Reis Can (reisxd), https://github.com/reisxd/TizenTube. Asante kwa kazi ya awali.
+settings.options.about.license|Programu huru chini ya GNU General Public License v3.0. Notisi asili za hakimiliki zimehifadhiwa, tazama LICENSE na NOTICE.
+settings.options.about.source|Msimbo chanzo na matatizo: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Fadhili utunzaji: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Viungo na ufadhili
+settings.options.socialMedia.qrCodeScanMessage|Unaweza kutembelea ukurasa wa {{name}} kwa kuchanganua msimbo wa QR ulio hapa chini.
+settings.options.socialMedia.announcements|Matangazo
+settings.options.socialMedia.group|Kundi
+settings.options.socialMedia.website|Tovuti
+settings.options.socialMedia.githubSponsors|Fadhili kwenye GitHub
+settings.options.socialMedia.issues|Ripoti tatizo
+settings.options.socialMedia.original|TizenTube asili na Reis Can
+settings.options.language.title|Lugha
+settings.options.language.subtitle|Lugha ya menyu na ujumbe wa tube yenyewe. YouTube hufuata akaunti yako ya YouTube.
+settings.options.language.auto|Otomatiki
+settings.options.language.current|Sasa: {{name}}
+settings.options.language.recache.title|Hifadhi upya tafsiri
+settings.options.language.recache.subtitle|Pakua lugha hii tena na ubadilishe nakala iliyohifadhiwa.
+settings.options.language.recache.lastUpdated|Imehifadhiwa {{date}}
+settings.options.language.recache.never|Haijahifadhiwa kwenye kifaa hiki bado
+settings.options.adBlock|Kizuia matangazo
+settings.options.sponsorblock.title|Mipangilio ya SponsorBlock
+settings.options.sponsorblock.options.enableSB|Washa SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Ruka sehemu za SponsorBlock kwa mkono
+settings.options.sponsorblock.options.segments|Sehemu
+settings.options.sponsorblock.options.categories.sponsor|Ruka sehemu za wafadhili
+settings.options.sponsorblock.options.categories.intro|Ruka sehemu za utangulizi
+settings.options.sponsorblock.options.categories.outro|Ruka sehemu za hitimisho
+settings.options.sponsorblock.options.categories.interaction|Ruka sehemu za vikumbusho vya mwingiliano
+settings.options.sponsorblock.options.categories.selfpromo|Ruka sehemu za kujitangaza
+settings.options.sponsorblock.options.categories.preview|Ruka sehemu za onyesho la awali/muhtasari
+settings.options.sponsorblock.options.categories.filler|Ruka sehemu za mazungumzo ya pembeni/vichekesho
+settings.options.sponsorblock.options.categories.music_offtopic|Ruka sehemu za muziki zisizohusiana na mada
+settings.options.sponsorblock.options.categories.highlights|Washa vivutio
+settings.options.sponsorblock.options.showSBToasts|Onyesha arifa za SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Puuza sehemu fupi
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Usiruke sehemu fupi kuliko hii
+settings.options.sponsorblock.options.minSegmentLength.off|Zima (ruka zote)
+settings.options.dearrow.title|Mipangilio ya DeArrow
+settings.options.dearrow.options.enableDA|Washa DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Washa picha ndogo za DeArrow
+settings.options.misc.title|Mipangilio mingineyo
+settings.options.misc.options.endScreenCards|Ficha kadi za skrini ya mwisho
+settings.options.misc.options.youThereRenderer|Washa kisanduku cha 'Bado unatazama?'
+settings.options.misc.options.paidPromoOverlay|Washa kifuniko cha 'Ina matangazo ya kulipia'
+settings.options.misc.options.whosWatching.title|Menyu ya Nani Anatazama
+settings.options.misc.options.whosWatching.options.enableWW|Washa menyu ya Nani Anatazama
+settings.options.misc.options.whosWatching.options.permaEnableWW|Washa menyu ya Nani Anatazama kabisa
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Washa menyu ya Nani Anatazama unapotoka kwenye programu
+settings.options.misc.options.fixUI|Rekebisha kiolesura
+settings.options.misc.options.hqThumbnails|Washa picha ndogo za ubora wa juu
+settings.options.misc.options.longPress|Washa vitendo vya kubonyeza kwa muda mrefu
+settings.options.misc.options.shorts|Washa Shorts
+settings.options.misc.options.videoPreviews|Washa onyesho la awali la video
+settings.options.misc.options.showVideoEndTime|Onyesha video inaisha saa ngapi
+settings.options.misc.options.showDislikes|Onyesha idadi ya zilizopendwa na zisizopendwa
+settings.options.misc.options.hideYouTubeLogo|Ficha nembo ya YouTube
+settings.options.misc.options.sleepTimer.title|Kipima muda cha kulala
+settings.options.misc.options.sleepTimer.subtitle|Sitisha kucheza baada ya muda. Hufanya kazi kwenye Samsung na Android TV.
+settings.options.misc.options.sleepTimer.off|Zima
+settings.options.misc.options.ttWelcomeMsg|Onyesha ujumbe wa kukaribisha
+settings.options.misc.options.guestSignInReminder|Onyesha kikumbusho cha kuingia kwa mgeni
+settings.options.misc.options.reloadHomeOnStartup|Pakia upya Mwanzo wakati wa kuanza
+settings.options.subtitles.title|Mipangilio ya manukuu
+settings.options.subtitles.options.showLocalSubtitle|Onyesha manukuu ya ndani
+settings.options.subtitles.options.showHiddenSubtitles|Onyesha manukuu yaliyofichwa
+settings.options.subtitles.options.persistCaptionStyle|Kumbuka mtindo wa manukuu
+settings.options.videoPlayer.title|Mipangilio ya kicheza video
+settings.options.videoPlayer.subtitle|Badilisha vipengele vya kicheza video upendavyo
+settings.options.videoPlayer.options.patching.title|Rekebisha kiolesura cha kicheza video
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Washa urekebishaji wa kiolesura cha kicheza video
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Washa vitufe vya Iliyotangulia na Inayofuata
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Onyesha kitufe cha Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Onyesha kitufe cha Uliza
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Onyesha kitufe cha vidhibiti vya kasi
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Onyesha kitufe cha Zuia kituo
+settings.options.videoPlayer.options.patching.options.addMPBtn|Onyesha kitufe cha kicheza kidogo
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Badilisha kitufe cha kicheza kidogo na kitufe cha PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Ubora unaopendelewa wa video
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Chagua ubora wa video unaopendelewa, au unaofuata kwa ubora, utakaotumika uchezaji unapoanza
+settings.options.videoPlayer.options.speedSettings.title|Hatua za mipangilio ya kasi
+settings.options.videoPlayer.options.speedSettings.subtitle|Weka hatua za kurekebisha kasi ya kucheza video
+settings.options.videoPlayer.options.preferredVideoCodec.title|Kodeki ya video inayopendelewa
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Chagua kodeki ya video inayopendelewa kwa kucheza
+settings.options.videoPlayer.options.preferredAudioCodec.title|Kodeki ya sauti inayopendelewa
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Chagua kodeki ya sauti inayopendelewa. Hubadilika kiotomatiki video isipoitoa
+settings.options.videoPlayer.options.preferredAudioQuality.title|Ubora wa sauti
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|La juu zaidi hucheza tu wimbo wa sauti wenye bitrate bora na haushuki kamwe
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Otomatiki
+settings.options.videoPlayer.options.preferredAudioQuality.highest|La juu zaidi
+settings.options.videoPlayer.options.maxVideoResolution.title|Azimio la juu zaidi
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Punguza azimio la juu zaidi linalotolewa kwa kicheza video. Hupuuzwa ikiwa hakuna azimio la chini zaidi
+settings.options.videoPlayer.options.maxVideoResolution.auto|Hakuna kikomo
+settings.options.videoPlayer.options.formatPriority.title|Kodeki au azimio kwanza
+settings.options.videoPlayer.options.formatPriority.subtitle|Chagua kipaumbele kodeki ya video inayopendelewa ikikosekana kwenye azimio la juu zaidi
+settings.options.videoPlayer.options.formatPriority.codec|Kodeki kwanza
+settings.options.videoPlayer.options.formatPriority.resolution|Azimio kwanza
+settings.options.videoPlayer.options.preferHighFrameRate|Pendelea FPS 60
+settings.options.videoPlayer.options.afr|Kasi ya fremu otomatiki
+settings.options.videoPlayer.options.afrPauseDuration.title|Muda wa kusitisha wa kasi ya fremu otomatiki
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Weka muda (kwa sekunde) wa kusitisha kucheza video wakati wa kurekebisha kasi ya fremu
+settings.options.videoPlayer.options.codecAny|Yoyote
+settings.options.videoPlayer.options.qualityAuto|Otomatiki
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Ficha video zinazohusiana
+settings.options.time.second|Sekunde {{count}}
+settings.options.time.seconds|Sekunde {{count}}
+settings.options.time.minute|Dakika {{count}}
+settings.options.time.minutes|Dakika {{count}}
+settings.options.uiSettings.title|Mipangilio ya kiolesura cha mtumiaji
+settings.options.uiSettings.subtitle|Badilisha kiolesura kikufae
+settings.options.uiSettings.options.blockedChannels.title|Vituo vilivyozuiwa
+settings.options.uiSettings.options.blockedChannels.subtitle|Vituo vilivyochaguliwa vimefichwa. Ondoa alama kwenye kituo ili kukifungulia.
+settings.options.uiSettings.options.blockedChannels.none|Hakuna vituo vilivyozuiwa. Tumia "Zuia kituo" kwenye menyu ya video ili kuongeza.
+settings.options.uiSettings.options.blockedKeywords.title|Maneno yaliyozuiwa
+settings.options.uiSettings.options.blockedKeywords.subtitle|Video zenye neno lililochaguliwa kwenye kichwa zimefichwa. Ondoa alama kwenye neno ili kuliondoa.
+settings.options.uiSettings.options.blockedKeywords.none|Hakuna maneno yaliyozuiwa. Andika "ttblock neno!" kwenye kisanduku cha kutafuta ili kuongeza.
+settings.options.uiSettings.options.hiddenVideos.title|Video zilizofichwa
+settings.options.uiSettings.options.hiddenVideos.subtitle|Video zilizofichwa kwa "Sipendezwi" huhifadhiwa kwenye orodha ya ndani.
+settings.options.uiSettings.options.hiddenVideos.count_one|Video {{count}} imefichwa
+settings.options.uiSettings.options.hiddenVideos.count_other|Video {{count}} zimefichwa
+settings.options.uiSettings.options.hiddenVideos.clear|Onyesha tena video zote zilizofichwa
+settings.options.uiSettings.options.hideWatchedVideos|Ficha video zilizotazamwa
+settings.options.uiSettings.options.longPressExtras|Chaguo zaidi za kubonyeza kwa muda mrefu
+settings.options.uiSettings.options.hideShortsOnHome|Ficha Shorts kwenye ukurasa wa Mwanzo pekee
+settings.options.uiSettings.options.resumeLocally|Endelea na video nilipoachia (kwenye runinga hii)
+settings.options.uiSettings.options.speedCycleKey|Kitufe cha njano hubadilisha kasi ya kucheza
+settings.options.uiSettings.options.seekButtons.title|Vitufe vya kurudisha nyuma na kusogeza mbele
+settings.options.uiSettings.options.seekButtons.subtitle|Umbali ambao vitufe vya kurudisha nyuma na kusogeza mbele vya rimoti huruka.
+settings.options.uiSettings.options.seekButtons.off|Chaguomsingi
+settings.options.uiSettings.options.pauseWhenHidden|Sitisha programu inapoenda usuli
+settings.options.uiSettings.options.hideLiveVideos|Ficha matangazo ya moja kwa moja
+settings.options.uiSettings.options.hideShortVideos|Ficha video chini ya dakika 4
+settings.options.uiSettings.options.sidebarRefresh|Kitufe cha kuonyesha upya kwenye utepe wa pembeni
+settings.options.uiSettings.options.autoRemoveWatchLater|Ondoa video zilizokamilika kwenye Tazama Baadaye
+settings.options.uiSettings.options.trueBlackBackground|Mandharinyuma nyeusi kabisa
+settings.options.uiSettings.options.resetSpeedEachVideo|Weka upya kasi kwa kila video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Kumbuka kasi kwa kila kituo
+settings.options.uiSettings.options.progressBarColor.title|Rangi ya upau wa maendeleo
+settings.options.uiSettings.options.progressBarColor.subtitle|Chagua rangi ya upau wa maendeleo ya video
+settings.options.uiSettings.options.progressBarColor.colors.default|Chaguomsingi
+settings.options.uiSettings.options.progressBarColor.colors.red|Nyekundu
+settings.options.uiSettings.options.progressBarColor.colors.orange|Chungwa
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Njano
+settings.options.uiSettings.options.progressBarColor.colors.green|Kijani
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Samawati-kijani
+settings.options.uiSettings.options.progressBarColor.colors.blue|Samawati
+settings.options.uiSettings.options.progressBarColor.colors.purple|Zambarau
+settings.options.uiSettings.options.progressBarColor.colors.pink|Waridi
+settings.options.uiSettings.options.progressBarColor.colors.white|Nyeupe
+settings.options.uiSettings.options.screenDimming.title|Kufifisha skrini
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Washa kufifisha skrini
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Muda wa kufifisha
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Weka muda wa kutotumika (kwa sekunde) kabla skrini kufifia
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Uwazi wa kufifisha
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Weka kiwango cha uwazi wa kufifisha skrini
+settings.options.uiSettings.options.disableSidebarContents.title|Zima maudhui ya utepe wa pembeni
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Chagua maudhui ya utepe wa pembeni ya kuzima
+settings.options.uiSettings.options.sortSidebarContents.title|Panga maudhui ya utepe wa pembeni
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Panga upya maudhui ya utepe wa pembeni upendavyo
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Sogeza juu
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Sogeza kipengee hiki juu kwenye utepe wa pembeni
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Sogeza chini
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Sogeza kipengee hiki chini kwenye utepe wa pembeni
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Ongeza kituo kwenye utepe wa pembeni
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Ondoa kituo kwenye utepe wa pembeni
+settings.options.uiSettings.options.launchToOnStartup.title|Ukurasa wa kuanzia
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Chagua ukurasa chaguomsingi ambao tube hufungua wakati wa kuanza
+settings.options.uiSettings.options.categories.search|Tafuta
+settings.options.uiSettings.options.categories.home|Mwanzo
+settings.options.uiSettings.options.categories.sports|Michezo
+settings.options.uiSettings.options.categories.news|Habari
+settings.options.uiSettings.options.categories.music|Muziki
+settings.options.uiSettings.options.categories.podcasts|Podikasti
+settings.options.uiSettings.options.categories.moviesAndTv|Filamu na TV
+settings.options.uiSettings.options.categories.live|Moja kwa moja
+settings.options.uiSettings.options.categories.gaming|Michezo ya kubahatisha
+settings.options.uiSettings.options.categories.subscriptions|Usajili
+settings.options.uiSettings.options.categories.library|Maktaba
+settings.options.uiSettings.options.categories.more|Zaidi
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Matokeo ya utafutaji
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Panga usajili kwa alfabeti
+settings.options.uiSettings.options.disableChannelsOnSidebar|Zima vituo kwenye utepe wa pembeni
+settings.options.uiSettings.options.clock.title|Saa
+settings.options.uiSettings.options.clock.subtitle|Onyesha saa kwenye skrini
+settings.options.uiSettings.options.clock.options.enableClock|Washa saa
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Tumia mfumo wa saa 12 kwa saa
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Onyesha sekunde kwenye saa
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Ficha saa video inapochezwa
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Sogeza saa ili kupunguza kuungua kwa OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|Usikuze picha ndogo zinapochaguliwa
+settings.options.uiSettings.options.enableShrinkingThumbnails|Punguza ukubwa wa picha ndogo
+settings.options.updater.title|Kisasishaji cha tube
+settings.options.updater.menuSubtitle|Angalia matoleo mapya ya tube
+settings.options.updater.versionSubtitle|Toleo la sasa: {{version}}
+settings.options.updater.options.checkForUpdates|Angalia masasisho
+settings.options.updater.options.checkForUpdatesOnStartup|Angalia masasisho wakati wa kuanza
+settings.options.updater.updateAvailable.title|Sasisho linapatikana
+settings.options.updater.updateAvailable.subtitle|Toleo jipya la tube linapatikana: {{latestVersion}}, la sasa: {{currentVersion}}
+settings.options.updater.releaseDate|Tarehe ya kutolewa: {{date}}
+settings.options.updater.updateNow.title|Sasisha sasa
+settings.options.updater.updateNow.subtitle|Pakua toleo jipya na uliweke.
+settings.options.updater.updateNow.subtitleSize|Pakua toleo jipya ({{size}}) na uliweke.
+settings.options.updater.skipVersion.title|Ruka toleo {{version}}
+settings.options.updater.skipVersion.subtitle|Usiulize tena kuhusu toleo hili. Toleo jipya zaidi bado litatangazwa.
+settings.options.updater.howTo.restart|Funga tube na uifungue tena. Skrini hii ikirudi, runinga bado inatumia nakala iliyohifadhiwa ya toleo la zamani.
+settings.options.updater.howTo.pin|Ili kulipata sasa, ondoa moduli kwenye TizenBrew na uiongeze tena kama whoisjayd/TizenTube@v{{version}}. Nakala iliyohifadhiwa huisha yenyewe ndani ya saa 12.
+settings.options.updater.remindLater.title|Nikumbushe baadaye
+settings.options.updater.remindLater.subtitle|Angalia masasisho baadaye.
+settings.options.updater.upToDate.title|tube imesasishwa
+settings.options.updater.upToDate.subtitle|Unatumia toleo jipya zaidi ({{version}}) la tube.
+settings.options.updater.noCompatibleApk|Hakuna APK ya sasisho inayooana na kifaa hiki.
+settings.options.updater.checkFailed.title|Imeshindwa kuangalia sasisho la tube
+settings.options.updater.checkFailed.subtitle|Haikuweza kuangalia masasisho.
+settings.options.updater.downloading.title|Inaandaa sasisho
+settings.options.updater.downloading.subtitle|Inafungua kidhibiti cha upakuaji na usakinishaji.
+settings.options.updater.startFailed.title|Haikuweza kuanzisha sasisho
+settings.options.updater.startFailed.subtitle|Tafadhali jaribu tena.
+settings.options.backup.title|Hifadhi nakala ya mipangilio
+settings.options.backup.subtitle|Onyesha msimbo unaorejesha mipangilio yako kwenye runinga yoyote
+settings.options.backup.instructions|Changanua msimbo wa QR, au andika msimbo ulio hapa chini. Ili kurejesha, uandike kwenye kisanduku cha kutafuta kisha utafute. Nafasi hupuuzwa. Unaweza pia kuandika ttrestore na kiungo cha faili ya maandishi inayouhifadhi.
+settings.options.backup.instructionsNoQr|Mipangilio yako ni mikubwa mno kwa msimbo mmoja wa QR. Andika msimbo ulio hapa chini. Ili kurejesha, uandike kwenye kisanduku cha kutafuta kisha utafute. Nafasi hupuuzwa. Unaweza pia kuandika ttrestore na kiungo cha faili ya maandishi inayouhifadhi.
+settings.ttSettings.title|Mipangilio ya tube
+settings.ttSettings.madeByText|Toleo {{version}}. Nakala (fork) inayotunzwa ya TizenTube na Reis Can.
+settings.ttSettings.summary|Fungua mipangilio ya tube
+settings.supportTT.title|Saidia tube
+settings.supportTT.subtitle|tube ni bure na chanzo huria
+settings.supportTT.content.1|tube ni bure, chanzo huria na haina matangazo. Ni nakala (fork) inayotunzwa ya TizenTube na Reis Can (reisxd).
+settings.supportTT.content.2|1. Weka nyota kwenye mradi: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Shiriki tube na wengine, na ripoti matatizo kwenye GitHub.
+settings.supportTT.content.4|Ukipenda kusaidia utunzaji, unaweza kuufadhili:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Asante. Kazi ya mwandishi wa awali inatajwa kwenye skrini ya Kuhusu.
+captionRules.title|Kanuni za manukuu
+captionRules.auto|Washa manukuu kiotomatiki
+captionRules.languages|Lugha za manukuu (kwa mpangilio wa kipaumbele)
+captionRules.languagesSubtitle|Chagua lugha kwa mpangilio unaozipendelea
+captionRules.allowAuto|Tumia manukuu yanayozalishwa kiotomatiki
+captionRules.translate|Tafsiri kama hakuna linalolingana
+captionRules.offWhenNative|Zima manukuu sauti inapokuwa katika lugha yangu
+captionRules.skipMusic|Ruka vituo vya mada ya muziki
+captionRules.skipShorts|Ruka video chini ya dakika 1
+pin.enter|Weka PIN
+pin.wrong|PIN si sahihi
+pin.wait|Majaribio mengi mno. Subiri sekunde {{seconds}}.
+pin.choose|Chagua PIN ya tarakimu 4
+pin.repeat|Rudia PIN
+pin.mismatch|PIN hazilingani. Hakuna kilichobadilishwa.
+pin.saved|PIN imewekwa. Itaombwa kila programu inapoanza.
+pin.removed|PIN imeondolewa.
+pin.current|Weka PIN ya sasa
+pin.set.title|Weka PIN
+pin.set.subtitle|Omba PIN ya tarakimu 4 kila programu inapoanza
+pin.remove.title|Ondoa PIN
+pin.remove.subtitle|Acha kuomba PIN
+sidebar.refresh|Onyesha upya
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Toleo {{version}}. Fungua mipangilio ya tube ili kubadilisha chochote.
+welcomeMsg.tunedTitle|Imeboreshwa kwa runinga yako
+welcomeMsg.tunedSubtitle|Onyesho la awali la video limezimwa ili runinga hii iende vizuri. Unaweza kuliwasha kwenye mipangilio ya tube.
+sponsorblock.segments.sponsor|sehemu ya mfadhili
+sponsorblock.segments.intro|utangulizi
+sponsorblock.segments.outro|hitimisho
+sponsorblock.segments.interaction|kikumbusho cha mwingiliano
+sponsorblock.segments.selfpromo|kujitangaza
+sponsorblock.segments.preview|muhtasari au onyesho la awali
+sponsorblock.segments.filler|mazungumzo ya pembeni
+sponsorblock.segments.music_offtopic|sehemu isiyo ya muziki
+sponsorblock.segments.poi_highlight|kivutio
+sponsorblock.toasts.skipping|Inaruka {{segment}}
+sponsorblock.toasts.notSkipping|Hairuki {{segment}} (iliruka mara {{count}})
+sponsorblock.toasts.skip|Ruka {{segment}}
+sponsorblock.toasts.skipToHighlight|Ruka hadi kivutio
+player.blockChannel|Zuia kituo
+player.playbackSpeed.title|Kasi ya kucheza
+player.playbackSpeed.button|Vidhibiti vya kasi
+player.playbackSpeed.fixStuttering|Rekebisha kukatakata (1.0001x)
+player.miniPlayer|Kicheza kidogo
+player.pictureInPicture|Picha ndani ya picha
+player.previous|Iliyotangulia
+player.next|Inayofuata
+player.withTizenTube|na tube
+player.share.title|Shiriki
+player.share.button|Shiriki
+player.share.qrCodeScanMessage|Changanua msimbo wa QR ulio hapa chini ili kushiriki video hii.
+player.screenOff|Zima skrini
+player.endsAt|Inaisha {{time}}
+player.likes|Zilizopendwa {{likes}}, zisizopendwa {{dislikes}}
+player.queue.title|Video zilizopangwa foleni
+player.queue.clear|Futa foleni
+player.subtitles.otherLanguages|Lugha nyingine
+videoMenu.notInterested|Sipendezwi
+videoMenu.dontRecommendChannel|Usipendekeze kituo
+videoMenu.blockChannel|Zuia kituo
+videoMenu.playNext|Cheza inayofuata
+videoMenu.shareQr|Shiriki kiungo (msimbo wa QR)
+videoMenu.hideVideo|Ficha video hii
+videoMenu.removeFromHistory|Ondoa kwenye historia
+videoMenu.subscribe|Jisajili kwenye kituo
+videoMenu.unsubscribe|Jiondoe kwenye kituo
+videoMenu.play|Cheza
+videoMenu.saveToWatchLater|Hifadhi kwenye Tazama Baadaye
+videoMenu.removeFromWatchLater|Ondoa kwenye Tazama Baadaye
+videoMenu.saveToPlaylist|Hifadhi kwenye orodha ya kucheza
+videoMenu.addToQueue|Ongeza kwenye foleni
+videoMenu.goToChannel|Nenda kwenye kituo
+videoMenu.videoOptions|Chaguo za video
+toasts.staleBuild|tube {{latest}} imetoka, lakini runinga hii bado inatumia {{current}}. Akiba ya moduli inaweza kuchukua hadi saa 12. Anzisha upya TizenBrew, au ongeza moduli kama whoisjayd/TizenTube@v{{latest}} ili kusasisha sasa.
+toasts.languageRecached|Tafsiri za {{name}} zimesasishwa (maandishi {{count}}).
+toasts.languageRecacheFailed|Haikuweza kupakua {{name}}. Angalia muunganisho wako. Nakala iliyohifadhiwa bado inatumika.
+toasts.languageEnglish|Kiingereza kimejengwa ndani, kwa hivyo hakuna cha kupakua.
+toasts.videoAddedToQueue|Video imeongezwa kwenye foleni.
+toasts.videoHidden|Video imefichwa. Itatoweka ukurasa utakaposasishwa.
+toasts.channelNotRecommended|Kituo hakitapendekezwa tena.
+toasts.hiddenVideosCleared|Video zilizofichwa zimefutwa. Zitaonekana tena ukurasa utakaposasishwa.
+toasts.channelBlocked|{{name}} imezuiwa. Video zake zitatoweka ukurasa utakaposasishwa.
+toasts.removedFromHistory|Imeondolewa kwenye historia.
+toasts.removeFromHistoryFailed|Haikuweza kuiondoa kwenye historia.
+toasts.subscribed|Umejisajili kwenye {{name}}.
+toasts.unsubscribed|Umejiondoa kwenye {{name}}.
+toasts.subscriptionFailed|Haikuweza kubadilisha usajili. Je, umeingia?
+toasts.speedChanged|Kasi ya kucheza {{speed}}x
+toasts.playNextAdded|Video hii itachezwa ifuatayo.
+toasts.keywordBlocked|Video zenye "{{word}}" kwenye kichwa zitafichwa ukurasa utakaposasishwa.
+toasts.keywordUnblocked|"{{word}}" haijazuiwa tena.
+toasts.videoQueueCleared|Foleni ya video imefutwa.
+toasts.removedFromWatchLater|Imeondolewa kwenye Tazama Baadaye.
+toasts.sleepTimerDone|Kipima muda cha kulala kimeisha. Kucheza kumesitishwa.
+toasts.feedbackSent|Maoni yametumwa.
+toasts.sidebarContentsUpdated.title|Maudhui ya utepe wa pembeni yamesasishwa
+toasts.sidebarContentsUpdated.subtitle|Maudhui ya utepe wa pembeni yamesasishwa.
+toasts.settingsRestored.title|Mipangilio imerejeshwa
+toasts.settingsRestored.subtitle|Mipangilio {{count}} imetumika. Anzisha upya ili kuitumia kila mahali.
+toasts.settingsRestoreFailed.title|Kurejesha kumeshindwa
+toasts.settingsRestoreFailed.subtitle|Msimbo au kiungo hicho cha nakala rudufu hakikuweza kusomwa.

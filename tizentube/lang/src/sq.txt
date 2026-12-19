@@ -1,0 +1,352 @@
+common.back|Prapa
+settings.groups.quality.title|Cilësia e videos
+settings.groups.quality.subtitle|Rezolucioni, kodekët dhe shpejtësia e kuadrove
+settings.groups.playback.title|Luajtja dhe luajtësi
+settings.groups.playback.subtitle|Shpejtësia, kalimi, vazhdimi dhe ekrani i luajtësit
+settings.groups.captions.title|Titrat
+settings.groups.captions.subtitle|Cilat titra shfaqen dhe si duken
+settings.groups.feed.title|Kryefaqja, burimet dhe shiriti anësor
+settings.groups.feed.subtitle|Çfarë shfaqet, çfarë fshihet dhe ku nis aplikacioni
+settings.groups.appearance.title|Pamja
+settings.groups.appearance.subtitle|Ngjyrat, ora, miniaturat dhe kujdesi për ekranin
+settings.groups.security.title|Privatësia dhe qasja
+settings.groups.security.subtitle|Kyçja me PIN, kush po shikon dhe kujtesat e hyrjes
+settings.groups.device.title|Ky televizor
+settings.groups.device.subtitle|Kohëmatësi i fjetjes, kopja rezervë e cilësimeve dhe mesazhi i mirëseardhjes
+settings.options.about.title|Rreth tube
+settings.options.about.subtitle|Versioni {{version}}
+settings.options.about.fork|tube është një fork i mirëmbajtur i TizenTube nga Reis Can (reisxd), https://github.com/reisxd/TizenTube. Faleminderit për punën origjinale.
+settings.options.about.license|Softuer i lirë nën Licencën Publike të Përgjithshme GNU v3.0. Njoftimet origjinale të të drejtave të autorit janë ruajtur, shihni LICENSE dhe NOTICE.
+settings.options.about.source|Kodi burimor dhe problemet: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Mbështesni mirëmbajtjen: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Lidhjet dhe sponsorizimi
+settings.options.socialMedia.qrCodeScanMessage|Mund ta vizitoni faqen e {{name}} duke skanuar kodin QR më poshtë.
+settings.options.socialMedia.announcements|Njoftimet
+settings.options.socialMedia.group|Grupi
+settings.options.socialMedia.website|Faqja e internetit
+settings.options.socialMedia.githubSponsors|Sponsorizo në GitHub
+settings.options.socialMedia.issues|Raporto një problem
+settings.options.socialMedia.original|TizenTube origjinal nga Reis Can
+settings.options.language.title|Gjuha
+settings.options.language.subtitle|Gjuha për menytë dhe mesazhet e vetë tube. YouTube ndjek llogarinë tuaj YouTube.
+settings.options.language.auto|Automatike
+settings.options.language.current|Tani: {{name}}
+settings.options.language.recache.title|Ruaj përsëri përkthimet në memorie
+settings.options.language.recache.subtitle|Shkarko përsëri këtë gjuhë dhe zëvendëso kopjen e ruajtur.
+settings.options.language.recache.lastUpdated|Ruajtur {{date}}
+settings.options.language.recache.never|Ende nuk është ruajtur në këtë pajisje
+settings.options.adBlock|Bllokimi i reklamave
+settings.options.sponsorblock.title|Cilësimet e SponsorBlock
+settings.options.sponsorblock.options.enableSB|Aktivizo SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Kalim manual i segmenteve të SponsorBlock
+settings.options.sponsorblock.options.segments|Segmentet
+settings.options.sponsorblock.options.categories.sponsor|Kalo segmentet e sponsorizuara
+settings.options.sponsorblock.options.categories.intro|Kalo segmentet e hyrjes
+settings.options.sponsorblock.options.categories.outro|Kalo segmentet e mbylljes
+settings.options.sponsorblock.options.categories.interaction|Kalo segmentet e kujtesës për ndërveprim
+settings.options.sponsorblock.options.categories.selfpromo|Kalo segmentet e vetëpromovimit
+settings.options.sponsorblock.options.categories.preview|Kalo segmentet e paraqitjes/përmbledhjes
+settings.options.sponsorblock.options.categories.filler|Kalo segmentet e shmangieve/shakave
+settings.options.sponsorblock.options.categories.music_offtopic|Kalo segmentet muzikore jashtë temës
+settings.options.sponsorblock.options.categories.highlights|Aktivizo momentet kryesore
+settings.options.sponsorblock.options.showSBToasts|Shfaq njoftimet e SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Shpërfill segmentet e shkurtra
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Mos i kalo segmentet më të shkurtra se kjo vlerë
+settings.options.sponsorblock.options.minSegmentLength.off|Joaktiv (kalo të gjitha)
+settings.options.dearrow.title|Cilësimet e DeArrow
+settings.options.dearrow.options.enableDA|Aktivizo DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Aktivizo miniaturat e DeArrow
+settings.options.misc.title|Cilësime të ndryshme
+settings.options.misc.options.endScreenCards|Fshih kartat e fundit të videos
+settings.options.misc.options.youThereRenderer|Aktivizo shfaqjen e “Po vazhdoni të shikoni?”
+settings.options.misc.options.paidPromoOverlay|Aktivizo mbivendosjen “Përfshin promovim të paguar”
+settings.options.misc.options.whosWatching.title|Menyja Kush po shikon
+settings.options.misc.options.whosWatching.options.enableWW|Aktivizo menynë Kush po shikon
+settings.options.misc.options.whosWatching.options.permaEnableWW|Aktivizo përgjithmonë menynë Kush po shikon
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Aktivizo menynë Kush po shikon kur dilni nga aplikacioni
+settings.options.misc.options.fixUI|Rregullo ndërfaqen
+settings.options.misc.options.hqThumbnails|Aktivizo miniaturat me cilësi të lartë
+settings.options.misc.options.longPress|Aktivizo veprimet me shtypje të gjatë
+settings.options.misc.options.shorts|Aktivizo Shorts
+settings.options.misc.options.videoPreviews|Aktivizo pamjet paraprake të videove
+settings.options.misc.options.showVideoEndTime|Shfaq se në ç’orë mbaron videoja
+settings.options.misc.options.showDislikes|Shfaq numrin e pëlqimeve dhe mospëlqimeve
+settings.options.misc.options.hideYouTubeLogo|Fshih logon e YouTube
+settings.options.misc.options.sleepTimer.title|Kohëmatësi i fjetjes
+settings.options.misc.options.sleepTimer.subtitle|Pezullon luajtjen pas njëfarë kohe. Funksionon në Samsung dhe Android TV.
+settings.options.misc.options.sleepTimer.off|Joaktiv
+settings.options.misc.options.ttWelcomeMsg|Shfaq mesazhin e mirëseardhjes
+settings.options.misc.options.guestSignInReminder|Shfaq kujtesën e hyrjes për mysafirët
+settings.options.misc.options.reloadHomeOnStartup|Ringarko kryefaqen gjatë nisjes
+settings.options.subtitles.title|Cilësimet e titrave
+settings.options.subtitles.options.showLocalSubtitle|Shfaq titrin lokal
+settings.options.subtitles.options.showHiddenSubtitles|Shfaq titrat e fshehur
+settings.options.subtitles.options.persistCaptionStyle|Mbaj mend stilin e titrave
+settings.options.videoPlayer.title|Cilësimet e luajtësit të videos
+settings.options.videoPlayer.subtitle|Personalizoni veçoritë e luajtësit të videos
+settings.options.videoPlayer.options.patching.title|Rregullo ndërfaqen e luajtësit të videos
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Aktivizo rregullimin e ndërfaqes së luajtësit të videos
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Aktivizo butonat Mëparshëm dhe Tjetër
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Shfaq butonin Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Shfaq butonin Pyet
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Shfaq butonin e kontrollit të shpejtësisë
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Shfaq butonin e bllokimit të kanalit
+settings.options.videoPlayer.options.patching.options.addMPBtn|Shfaq butonin Luajtësi i vogël
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Zëvendëso butonin Luajtësi i vogël me butonin PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Cilësia e preferuar e videos
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Zgjidhni cilësinë e preferuar ose më të mirën pasuese të videos që zbatohet kur nis luajtja
+settings.options.videoPlayer.options.speedSettings.title|Hapat e shpejtësisë
+settings.options.videoPlayer.options.speedSettings.subtitle|Caktoni hapat për rregullimin e shpejtësisë së luajtjes së videos
+settings.options.videoPlayer.options.preferredVideoCodec.title|Kodeku i preferuar i videos
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Zgjidhni kodekun e preferuar të videos për luajtje
+settings.options.videoPlayer.options.preferredAudioCodec.title|Kodeku i preferuar i audios
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Zgjidhni kodekun e preferuar të audios. Kalon automatikisht te një tjetër nëse videoja nuk e ofron
+settings.options.videoPlayer.options.preferredAudioQuality.title|Cilësia e audios
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|E larta luan vetëm pistën audio me shpejtësinë më të mirë të bitëve dhe nuk kalon kurrë në më të ulët
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automatike
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Më e larta
+settings.options.videoPlayer.options.maxVideoResolution.title|Rezolucioni maksimal
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Kufizoni rezolucionin më të lartë që i ofrohet luajtësit. Shpërfillet nëse nuk ekziston rezolucion më i ulët
+settings.options.videoPlayer.options.maxVideoResolution.auto|Pa kufi
+settings.options.videoPlayer.options.formatPriority.title|Së pari kodeku ose rezolucioni
+settings.options.videoPlayer.options.formatPriority.subtitle|Zgjidhni çfarë ka përparësi kur kodeku i preferuar mungon në rezolucionin më të lartë
+settings.options.videoPlayer.options.formatPriority.codec|Së pari kodeku
+settings.options.videoPlayer.options.formatPriority.resolution|Së pari rezolucioni
+settings.options.videoPlayer.options.preferHighFrameRate|Preferoj 60 FPS
+settings.options.videoPlayer.options.afr|Shpejtësia automatike e kuadrove
+settings.options.videoPlayer.options.afrPauseDuration.title|Kohëzgjatja e pauzës për shpejtësinë automatike të kuadrove
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Caktoni kohëzgjatjen (në sekonda) për pauzën e luajtjes gjatë rregullimit të shpejtësisë së kuadrove
+settings.options.videoPlayer.options.codecAny|Çfarëdo
+settings.options.videoPlayer.options.qualityAuto|Automatike
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Fshih videot e ngjashme
+settings.options.time.second|{{count}} sekondë
+settings.options.time.seconds|{{count}} sekonda
+settings.options.time.minute|{{count}} minutë
+settings.options.time.minutes|{{count}} minuta
+settings.options.uiSettings.title|Cilësimet e ndërfaqes së përdoruesit
+settings.options.uiSettings.subtitle|Personalizoni ndërfaqen sipas dëshirës
+settings.options.uiSettings.options.blockedChannels.title|Kanalet e bllokuara
+settings.options.uiSettings.options.blockedChannels.subtitle|Kanalet e zgjedhura janë të fshehura. Hiqni zgjedhjen e një kanali për ta zhbllokuar.
+settings.options.uiSettings.options.blockedChannels.none|Asnjë kanal nuk është i bllokuar. Përdorni “Blloko kanalin” te menyja e një videoje për të shtuar një.
+settings.options.uiSettings.options.blockedKeywords.title|Fjalët e bllokuara
+settings.options.uiSettings.options.blockedKeywords.subtitle|Videot me një fjalë të zgjedhur në titull janë të fshehura. Hiqni zgjedhjen e një fjale për ta hequr.
+settings.options.uiSettings.options.blockedKeywords.none|Asnjë fjalë nuk është e bllokuar. Shkruani “ttblock fjalë!” te kutia e kërkimit për të shtuar një.
+settings.options.uiSettings.options.hiddenVideos.title|Videot e fshehura
+settings.options.uiSettings.options.hiddenVideos.subtitle|Videot e fshehura me “Nuk më intereson” ruhen në një listë lokale.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video e fshehur
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} video të fshehura
+settings.options.uiSettings.options.hiddenVideos.clear|Shfaq përsëri të gjitha videot e fshehura
+settings.options.uiSettings.options.hideWatchedVideos|Fshih videot e parë
+settings.options.uiSettings.options.longPressExtras|Më shumë opsione me shtypje të gjatë
+settings.options.uiSettings.options.hideShortsOnHome|Fshih Shorts vetëm në kryefaqe
+settings.options.uiSettings.options.resumeLocally|Vazhdo videot ku i lashë (në këtë televizor)
+settings.options.uiSettings.options.speedCycleKey|Butoni i verdhë ndërron shpejtësinë e luajtjes
+settings.options.uiSettings.options.seekButtons.title|Butonat e kthimit pas dhe të përparimit
+settings.options.uiSettings.options.seekButtons.subtitle|Sa larg kalojnë butonat e kthimit pas dhe të përparimit të telekomandës.
+settings.options.uiSettings.options.seekButtons.off|Parazgjedhje
+settings.options.uiSettings.options.pauseWhenHidden|Pezullo kur aplikacioni kalon në sfond
+settings.options.uiSettings.options.hideLiveVideos|Fshih transmetimet e drejtpërdrejta
+settings.options.uiSettings.options.hideShortVideos|Fshih videot nën 4 minuta
+settings.options.uiSettings.options.sidebarRefresh|Butoni i rifreskimit në shiritin anësor
+settings.options.uiSettings.options.autoRemoveWatchLater|Hiq videot e përfunduara nga Shiko më vonë
+settings.options.uiSettings.options.trueBlackBackground|Sfond plotësisht i zi
+settings.options.uiSettings.options.resetSpeedEachVideo|Rivendos shpejtësinë për çdo video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Mbaj mend shpejtësinë për çdo kanal
+settings.options.uiSettings.options.progressBarColor.title|Ngjyra e shiritit të përparimit
+settings.options.uiSettings.options.progressBarColor.subtitle|Zgjidhni ngjyrën e shiritit të përparimit të videos
+settings.options.uiSettings.options.progressBarColor.colors.default|Parazgjedhje
+settings.options.uiSettings.options.progressBarColor.colors.red|E kuqe
+settings.options.uiSettings.options.progressBarColor.colors.orange|Portokalli
+settings.options.uiSettings.options.progressBarColor.colors.yellow|E verdhë
+settings.options.uiSettings.options.progressBarColor.colors.green|E gjelbër
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Cian
+settings.options.uiSettings.options.progressBarColor.colors.blue|Blu
+settings.options.uiSettings.options.progressBarColor.colors.purple|Vjollcë
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rozë
+settings.options.uiSettings.options.progressBarColor.colors.white|E bardhë
+settings.options.uiSettings.options.screenDimming.title|Errësimi i ekranit
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Aktivizo errësimin e ekranit
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Koha e pritjes për errësim
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Caktoni kohën e pasivitetit (në sekonda) përpara se ekrani të errësohet
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Patejdukshmëria e errësimit
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Caktoni nivelin e patejdukshmërisë për errësimin e ekranit
+settings.options.uiSettings.options.disableSidebarContents.title|Çaktivizo përmbajtjen e shiritit anësor
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Zgjidhni përmbajtjen e shiritit anësor që do të çaktivizohet
+settings.options.uiSettings.options.sortSidebarContents.title|Rendit përmbajtjen e shiritit anësor
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Riorganizoni përmbajtjen e shiritit anësor sipas dëshirës
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Lëviz lart
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Lëvize këtë element lart në shiritin anësor
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Lëviz poshtë
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Lëvize këtë element poshtë në shiritin anësor
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Shto kanalin te shiriti anësor
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Hiq kanalin nga shiriti anësor
+settings.options.uiSettings.options.launchToOnStartup.title|Faqja e nisjes
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Zgjidhni faqen parazgjedhur që hap tube gjatë nisjes
+settings.options.uiSettings.options.categories.search|Kërko
+settings.options.uiSettings.options.categories.home|Kryefaqja
+settings.options.uiSettings.options.categories.sports|Sport
+settings.options.uiSettings.options.categories.news|Lajme
+settings.options.uiSettings.options.categories.music|Muzikë
+settings.options.uiSettings.options.categories.podcasts|Podkaste
+settings.options.uiSettings.options.categories.moviesAndTv|Filma dhe TV
+settings.options.uiSettings.options.categories.live|Drejtpërdrejt
+settings.options.uiSettings.options.categories.gaming|Lojëra
+settings.options.uiSettings.options.categories.subscriptions|Abonimet
+settings.options.uiSettings.options.categories.library|Biblioteka
+settings.options.uiSettings.options.categories.more|Më shumë
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Rezultatet e kërkimit
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Rendit abonimet sipas alfabetit
+settings.options.uiSettings.options.disableChannelsOnSidebar|Çaktivizo kanalet në shiritin anësor
+settings.options.uiSettings.options.clock.title|Ora
+settings.options.uiSettings.options.clock.subtitle|Shfaq një orë në ekran
+settings.options.uiSettings.options.clock.options.enableClock|Aktivizo orën
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Përdor formatin 12-orësh për orën
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Shfaq sekondat në orë
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Fshih orën gjatë luajtjes së videos
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Zhvendos orën për të zvogëluar djegien e OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|Mos i zmadho miniaturat kur zgjidhen
+settings.options.uiSettings.options.enableShrinkingThumbnails|Zvogëlo miniaturat
+settings.options.updater.title|Përditësuesi i tube
+settings.options.updater.menuSubtitle|Kontrollo për versione të reja të tube
+settings.options.updater.versionSubtitle|Versioni aktual: {{version}}
+settings.options.updater.options.checkForUpdates|Kontrollo për përditësime
+settings.options.updater.options.checkForUpdatesOnStartup|Kontrollo për përditësime gjatë nisjes
+settings.options.updater.updateAvailable.title|Ka përditësim të disponueshëm
+settings.options.updater.updateAvailable.subtitle|Ka një version të ri të tube: {{latestVersion}}, aktual: {{currentVersion}}
+settings.options.updater.releaseDate|Data e publikimit: {{date}}
+settings.options.updater.updateNow.title|Përditëso tani
+settings.options.updater.updateNow.subtitle|Shkarko versionin e ri dhe instaloje.
+settings.options.updater.updateNow.subtitleSize|Shkarko versionin e ri ({{size}}) dhe instaloje.
+settings.options.updater.skipVersion.title|Anashkalo versionin {{version}}
+settings.options.updater.skipVersion.subtitle|Mos pyet më për këtë version. Një version më i ri do të njoftohet prapë.
+settings.options.updater.howTo.restart|Mbyllni tube dhe hapeni përsëri. Nëse ky ekran kthehet, televizori ende përdor një kopje të ruajtur të versionit të vjetër.
+settings.options.updater.howTo.pin|Për ta marrë tani, hiqeni modulin në TizenBrew dhe shtojeni përsëri si whoisjayd/TizenTube@v{{version}}. Një kopje e ruajtur skadon vetë brenda 12 orësh.
+settings.options.updater.remindLater.title|Më kujto më vonë
+settings.options.updater.remindLater.subtitle|Kontrollo për përditësime më vonë.
+settings.options.updater.upToDate.title|tube është i përditësuar
+settings.options.updater.upToDate.subtitle|Po përdorni versionin më të ri ({{version}}) të tube.
+settings.options.updater.noCompatibleApk|Nuk ka APK përditësimi të përputhshme për këtë pajisje.
+settings.options.updater.checkFailed.title|Kontrolli i përditësimit të tube dështoi
+settings.options.updater.checkFailed.subtitle|Nuk u kontrollua dot për përditësime.
+settings.options.updater.downloading.title|Po përgatitet përditësimi
+settings.options.updater.downloading.subtitle|Po hapet menaxheri i shkarkimit dhe instalimit.
+settings.options.updater.startFailed.title|Përditësimi nuk u nis dot
+settings.options.updater.startFailed.subtitle|Provoni përsëri.
+settings.options.backup.title|Kopje rezervë e cilësimeve
+settings.options.backup.subtitle|Shfaq një kod që rikthen cilësimet tuaja në çdo televizor
+settings.options.backup.instructions|Skanoni kodin QR ose shkruajeni kodin më poshtë. Për ta rikthyer, shkruajeni në kutinë e kërkimit dhe kërkoni. Hapësirat shpërfillen. Mund të shkruani edhe ttrestore dhe një lidhje drejt një skedari teksti që e përmban.
+settings.options.backup.instructionsNoQr|Cilësimet tuaja janë shumë të mëdha për një kod QR. Shkruani kodin më poshtë. Për ta rikthyer, shkruajeni në kutinë e kërkimit dhe kërkoni. Hapësirat shpërfillen. Mund të shkruani edhe ttrestore dhe një lidhje drejt një skedari teksti që e përmban.
+settings.ttSettings.title|Cilësimet e tube
+settings.ttSettings.madeByText|Versioni {{version}}. Një fork i mirëmbajtur i TizenTube nga Reis Can.
+settings.ttSettings.summary|Hap cilësimet e tube
+settings.supportTT.title|Mbështet tube
+settings.supportTT.subtitle|tube është falas dhe me kod të hapur
+settings.supportTT.content.1|tube është falas, me kod të hapur dhe pa reklama. Është një fork i mirëmbajtur i TizenTube nga Reis Can (reisxd).
+settings.supportTT.content.2|1. Vendosni një yll projektit: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Ndani tube me të tjerët dhe raportoni problemet në GitHub.
+settings.supportTT.content.4|Nëse dëshironi të mbështesni mirëmbajtjen, mund ta sponsorizoni:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Faleminderit. Puna e autorit origjinal përmendet te ekrani Rreth tube.
+captionRules.title|Rregullat e titrave
+captionRules.auto|Aktivizo titrat automatikisht
+captionRules.languages|Gjuhët e titrave (sipas përparësisë)
+captionRules.languagesSubtitle|Zgjidhni gjuhët sipas radhës që i preferoni
+captionRules.allowAuto|Përdor titrat e krijuara automatikisht
+captionRules.translate|Përkthe kur asgjë nuk përputhet
+captionRules.offWhenNative|Çaktivizo titrat kur audioja është në gjuhën time
+captionRules.skipMusic|Kalo kanalet me temë muzikore
+captionRules.skipShorts|Kalo videot nën 1 minutë
+pin.enter|Shkruani PIN-in
+pin.wrong|PIN i gabuar
+pin.wait|Shumë përpjekje. Prisni {{seconds}} sekonda.
+pin.choose|Zgjidhni një PIN me 4 shifra
+pin.repeat|Përsërisni PIN-in
+pin.mismatch|PIN-et nuk përputheshin. Asgjë nuk ndryshoi.
+pin.saved|PIN-i u caktua. Kërkohet sa herë që nis aplikacioni.
+pin.removed|PIN-i u hoq.
+pin.current|Shkruani PIN-in aktual
+pin.set.title|Cakto PIN
+pin.set.subtitle|Kërko një PIN me 4 shifra sa herë që nis aplikacioni
+pin.remove.title|Hiq PIN-in
+pin.remove.subtitle|Mos kërko më PIN
+sidebar.refresh|Rifresko
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versioni {{version}}. Hapni cilësimet e tube për të ndryshuar çfarëdo.
+welcomeMsg.tunedTitle|Përshtatur për televizorin tuaj
+welcomeMsg.tunedSubtitle|Pamjet paraprake të videove janë joaktive për ta mbajtur këtë televizor të rrjedhshëm. Mund t’i aktivizoni te cilësimet e tube.
+sponsorblock.segments.sponsor|segment i sponsorizuar
+sponsorblock.segments.intro|hyrje
+sponsorblock.segments.outro|mbyllje
+sponsorblock.segments.interaction|kujtesë për ndërveprim
+sponsorblock.segments.selfpromo|vetëpromovim
+sponsorblock.segments.preview|përmbledhje ose paraqitje
+sponsorblock.segments.filler|shmangie nga tema
+sponsorblock.segments.music_offtopic|pjesë jo muzikore
+sponsorblock.segments.poi_highlight|moment kryesor
+sponsorblock.toasts.skipping|Po kalohet {{segment}}
+sponsorblock.toasts.notSkipping|Nuk po kalohet {{segment}} (u kalua {{count}} herë)
+sponsorblock.toasts.skip|Kalo {{segment}}
+sponsorblock.toasts.skipToHighlight|Kalo te momenti kryesor
+player.blockChannel|Blloko kanalin
+player.playbackSpeed.title|Shpejtësia e luajtjes
+player.playbackSpeed.button|Kontrolli i shpejtësisë
+player.playbackSpeed.fixStuttering|Rregullo ngecjet (1.0001x)
+player.miniPlayer|Luajtësi i vogël
+player.pictureInPicture|Figurë brenda figure
+player.previous|Mëparshmi
+player.next|Tjetri
+player.withTizenTube|me tube
+player.share.title|Ndaj
+player.share.button|Ndaj
+player.share.qrCodeScanMessage|Skanoni kodin QR më poshtë për ta ndarë këtë video.
+player.screenOff|Fik ekranin
+player.endsAt|Mbaron në {{time}}
+player.likes|{{likes}} pëlqime, {{dislikes}} mospëlqime
+player.queue.title|Videot në radhë
+player.queue.clear|Pastro radhën
+player.subtitles.otherLanguages|Gjuhë të tjera
+videoMenu.notInterested|Nuk më intereson
+videoMenu.dontRecommendChannel|Mos e rekomando kanalin
+videoMenu.blockChannel|Blloko kanalin
+videoMenu.playNext|Luaj më pas
+videoMenu.shareQr|Ndaj lidhjen (kod QR)
+videoMenu.hideVideo|Fshih këtë video
+videoMenu.removeFromHistory|Hiq nga historiku
+videoMenu.subscribe|Abonohu te kanali
+videoMenu.unsubscribe|Çabonohu nga kanali
+videoMenu.play|Luaj
+videoMenu.saveToWatchLater|Ruaj te Shiko më vonë
+videoMenu.removeFromWatchLater|Hiq nga Shiko më vonë
+videoMenu.saveToPlaylist|Ruaj në listën e luajtjes
+videoMenu.addToQueue|Shto në radhë
+videoMenu.goToChannel|Shko te kanali
+videoMenu.videoOptions|Opsionet e videos
+toasts.staleBuild|tube {{latest}} ka dalë, por ky televizor ende përdor {{current}}. Memoria e modulit mund të zgjasë deri në 12 orë. Rinisni TizenBrew ose shtojeni modulin si whoisjayd/TizenTube@v{{latest}} për të përditësuar tani.
+toasts.languageRecached|Përkthimet e {{name}} u përditësuan ({{count}} vargje).
+toasts.languageRecacheFailed|{{name}} nuk u shkarkua dot. Kontrolloni lidhjen. Kopja e ruajtur ende përdoret.
+toasts.languageEnglish|Anglishtja është e integruar, ndaj nuk ka çfarë të shkarkohet.
+toasts.videoAddedToQueue|Videoja u shtua në radhë.
+toasts.videoHidden|Videoja u fsheh. Zhduket pasi faqja të rifreskohet.
+toasts.channelNotRecommended|Kanali nuk do të rekomandohet më.
+toasts.hiddenVideosCleared|Videot e fshehura u pastruan. Rishfaqen pasi faqja të rifreskohet.
+toasts.channelBlocked|{{name}} u bllokua. Videot e tij zhduken pasi faqja të rifreskohet.
+toasts.removedFromHistory|U hoq nga historiku.
+toasts.removeFromHistoryFailed|Nuk u hoq dot nga historiku.
+toasts.subscribed|U abonuat te {{name}}.
+toasts.unsubscribed|U çabonuat nga {{name}}.
+toasts.subscriptionFailed|Abonimi nuk u ndryshua dot. A jeni identifikuar?
+toasts.speedChanged|Shpejtësia e luajtjes {{speed}}x
+toasts.playNextAdded|Kjo video do të luhet më pas.
+toasts.keywordBlocked|Videot me “{{word}}” në titull fshihen pasi faqja të rifreskohet.
+toasts.keywordUnblocked|“{{word}}” nuk është më e bllokuar.
+toasts.videoQueueCleared|Radha e videove u pastrua.
+toasts.removedFromWatchLater|U hoq nga Shiko më vonë.
+toasts.sleepTimerDone|Kohëmatësi i fjetjes përfundoi. Luajtja është pezulluar.
+toasts.feedbackSent|Përshtypjet u dërguan.
+toasts.sidebarContentsUpdated.title|Përmbajtja e shiritit anësor u përditësua
+toasts.sidebarContentsUpdated.subtitle|Përmbajtja e shiritit anësor u përditësua.
+toasts.settingsRestored.title|Cilësimet u rikthyen
+toasts.settingsRestored.subtitle|U zbatuan {{count}} cilësime. Rinisni për t’i përdorur kudo.
+toasts.settingsRestoreFailed.title|Rikthimi dështoi
+toasts.settingsRestoreFailed.subtitle|Ky kod ose lidhje e kopjes rezervë nuk u lexua dot.

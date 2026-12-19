@@ -1,10 +1,16 @@
-import { configRead } from '../config.js';
-import Chapters from '../ui/chapters.js';
-import resolveCommand from '../resolveCommand.js';
-import { timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
+import { configRead, cloneJSON } from '../config.js';
+import { applyFormatPreferences } from '../utils/formatPreferences.js';
+import { previewLimits } from '../utils/deviceBudget.js';
+import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
+import { deArrowItem } from './deArrow.js';
+import { longPressExtras } from '../utils/longPressExtras.js';
+import { removeByType, isHomeHash } from '../utils/contentFilter.js';
+import { getVideoId, getChannelInfo, removeBlocked, parseKeywordCommand, addKeyword, removeKeyword } from '../utils/blocklist.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
+import { setCurrentChannelId } from '../utils/channelSpeed.js';
+import { restoreFromQuery } from '../utils/searchRestore.js';
 
 /**
  * This is a minimal reimplementation of the following uBlock Origin rule:
@@ -15,83 +21,100 @@ import { t } from 'i18next';
  *
  * Seems like for now dropping just the adPlacements is enough for YouTube TV
  */
-const origParse = JSON.parse;
-JSON.parse = function () {
-  const r = origParse.apply(this, arguments);
+function stripPlayerAds(obj) {
+  if (!obj || typeof obj !== 'object') return;
+  if (obj.adPlacements) obj.adPlacements = [];
+  // Also set playerAds to false, just incase.
+  if (obj.playerAds) obj.playerAds = false;
+  // Also set adSlots to an empty array, emptying only the adPlacements won't work.
+  if (obj.adSlots) obj.adSlots = [];
+}
+
+// Most JSON.parse calls are tiny blobs (settings, logging, captions). Walking those
+// allocates nothing useful and stalls the main thread on a 1 GB TV.
+function isInnertubePayload(r) {
+  if (Array.isArray(r)) {
+    const first = r[0];
+    return !!(first && typeof first === 'object' && (first.playerResponse || first.adPlacements || first.videoDetails || first.streamingData));
+  }
+  return !!(r.adPlacements || r.adSlots || r.playerAds || r.playerResponse || r.streamingData
+    || r.videoDetails || r.playbackContext || r.contents || r.continuationContents
+    || r.onResponseReceivedActions || r.entries || r.endscreen || r.playerOverlays
+    || r.transportControls || r.paidContentOverlay || r.messages || r.frameworkUpdates
+    || (r.title && r.title.runs));
+}
+
+const processedPayloads = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+function processInnertube(r) {
+  if (r === null || typeof r !== 'object') return r;
+  if (processedPayloads) {
+    if (processedPayloads.has(r)) return r;
+  }
+  if (!isInnertubePayload(r)) return r;
+  if (processedPayloads) processedPayloads.add(r);
   try {
     const adBlockEnabled = configRead('enableAdBlock');
     const signinReminderEnabled = configRead('enableSigninReminder');
 
-    if (r?.playbackContext?.contentPlaybackContext) {
-      // Handle inline playback without ads
-      console.log(r.playbackContext.contentPlaybackContext);
-    }
+    if (r?.videoDetails?.channelId) setCurrentChannelId(r.videoDetails.channelId);
 
-    if (r.adPlacements && adBlockEnabled) {
-      r.adPlacements = [];
-    }
-
-    // Also set playerAds to false, just incase.
-    if (r.playerAds && adBlockEnabled) {
-      r.playerAds = false;
-    }
-
-    // Also set adSlots to an empty array, emptying only the adPlacements won't work.
-    if (r.adSlots && adBlockEnabled) {
-      r.adSlots = [];
+    if (adBlockEnabled) {
+      stripPlayerAds(r);
+      // Some endpoints (e.g. get_watch) nest the player response, either directly
+      // or inside an array. Same paths as the uBlock Origin json-prune rule.
+      stripPlayerAds(r?.playerResponse);
+      if (Array.isArray(r)) {
+        for (const entry of r) stripPlayerAds(entry?.playerResponse);
+      }
     }
 
     if (r.paidContentOverlay && !configRead('enablePaidPromotionOverlay')) {
       r.paidContentOverlay = null;
     }
 
-    if (r?.streamingData?.adaptiveFormats && configRead('preferredVideoCodec') !== 'any') {
-      const preferredCodec = configRead('preferredVideoCodec');
-      const hasPreferredCodec = r.streamingData.adaptiveFormats.find(format => format.mimeType.includes(preferredCodec));
-      if (hasPreferredCodec) {
-        r.streamingData.adaptiveFormats = r.streamingData.adaptiveFormats.filter(format => {
-          if (format.mimeType.startsWith('audio/')) return true;
-          return format.mimeType.includes(preferredCodec);
-        });
-      }
+    if (Array.isArray(r?.streamingData?.adaptiveFormats)) {
+      r.streamingData.adaptiveFormats = applyFormatPreferences(r.streamingData.adaptiveFormats, {
+        videoCodec: configRead('preferredVideoCodec'),
+        audioCodec: configRead('preferredAudioCodec'),
+        audioQuality: configRead('preferredAudioQuality'),
+        maxResolution: configRead('maxVideoResolution'),
+        preferHighFrameRate: configRead('preferHighFrameRate'),
+        priority: configRead('formatPriority')
+      });
     }
 
     // Drop "masthead" ad from home screen
-    if (
-      r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content
-        ?.sectionListRenderer?.contents
-    ) {
+    const homeSections = r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content
+      ?.sectionListRenderer;
+    if (homeSections?.contents) {
       if (!signinReminderEnabled) {
-        r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents =
-          r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents.filter(
-            (elm) => !elm.feedNudgeRenderer
-          );
+        homeSections.contents = homeSections.contents.filter((elm) => !elm.feedNudgeRenderer);
       }
 
       if (adBlockEnabled) {
-        r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents =
-          r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents.filter(
-            (elm) => !elm.adSlotRenderer
-          );
+        homeSections.contents = homeSections.contents.filter((elm) => !elm.adSlotRenderer);
 
-        for (const shelve of r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents) {
-          if (shelve.shelfRenderer && shelve.shelfRenderer.content?.horizontalListRenderer?.items) {
-            shelve.shelfRenderer.content.horizontalListRenderer.items =
-              shelve.shelfRenderer.content.horizontalListRenderer.items.filter(
-                (item) => !item.adSlotRenderer
-              );
+        for (const shelve of homeSections.contents) {
+          const items = shelve.shelfRenderer?.content?.horizontalListRenderer?.items;
+          if (items) {
+            shelve.shelfRenderer.content.horizontalListRenderer.items = items.filter(
+              (item) => !item.adSlotRenderer
+            );
           }
         }
       }
 
-      processShelves(r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents);
+      processShelves(homeSections.contents);
     }
 
     if (
       r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content
         ?.gridRenderer?.items
     ) {
-      addLongPress(r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.gridRenderer.items);
+      const gridContent = r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.gridRenderer;
+      addLongPress(gridContent.items);
+      gridContent.items = filterGridItems(gridContent.items);
     }
 
     if (r.endscreen && configRead('enableHideEndScreenCards')) {
@@ -117,6 +140,12 @@ JSON.parse = function () {
       PatchSettings(r);
     }
 
+    // Refreshing the home feed returns a continuation instead of tvBrowseRenderer,
+    // so the filtering above never sees its ad slots.
+    if (adBlockEnabled && (r?.continuationContents || r?.onResponseReceivedActions || r?.contents)) {
+      stripAdSlots(r);
+    }
+
     // DeArrow Implementation. I think this is the best way to do it. (DOM manipulation would be a pain)
 
     if (r?.contents?.sectionListRenderer?.contents) {
@@ -127,58 +156,58 @@ JSON.parse = function () {
       processShelves(r.continuationContents.sectionListContinuation.contents);
     }
 
-    if (r?.continuationContents?.horizontalListContinuation?.items) {
-      deArrowify(r.continuationContents.horizontalListContinuation.items);
-      hqify(r.continuationContents.horizontalListContinuation.items);
-      addLongPress(r.continuationContents.horizontalListContinuation.items);
-      r.continuationContents.horizontalListContinuation.items = hideVideo(r.continuationContents.horizontalListContinuation.items);
+    const rowContinuation = r?.continuationContents?.horizontalListContinuation;
+    if (rowContinuation?.items) {
+      // Later tiles of a row arrive through this continuation; they need previews too.
+      rowContinuation.items = processTiles(rowContinuation.items);
     }
 
     if (r?.continuationContents?.gridContinuation?.items) {
       addLongPress(r.continuationContents.gridContinuation.items);
+      r.continuationContents.gridContinuation.items = filterGridItems(r.continuationContents.gridContinuation.items);
     }
 
-    if (r?.contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections) {
-      for (let i = 0; i < r.contents.tvBrowseRenderer.content.tvSecondaryNavRenderer.sections.length; i++) {
-        const section = r.contents.tvBrowseRenderer.content.tvSecondaryNavRenderer.sections[i].tvSecondaryNavSectionRenderer;
-        if (!section || !section.tabs) continue;
+    const secondaryNavSections = r?.contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections;
+    if (secondaryNavSections) {
+      const sortTabs = configRead('sortSubscriptionsByAlphabet');
+      for (const navSection of secondaryNavSections) {
+        const section = navSection?.tvSecondaryNavSectionRenderer;
+        if (!section || !Array.isArray(section.tabs)) continue;
 
-        if (configRead('sortSubscriptionsByAlphabet')) {
+        if (sortTabs) {
           section.tabs.sort((a, b) => {
-            if (a.tabRenderer.selected && !b.tabRenderer.selected) return -1;
-            if (!a.tabRenderer.selected && b.tabRenderer.selected) return 1;
-            return a.tabRenderer.title.localeCompare(b.tabRenderer.title);
+            if (a?.tabRenderer?.selected && !b?.tabRenderer?.selected) return -1;
+            if (!a?.tabRenderer?.selected && b?.tabRenderer?.selected) return 1;
+            return String(a?.tabRenderer?.title ?? '').localeCompare(String(b?.tabRenderer?.title ?? ''));
           });
         }
 
-        for (let j = 0; j < section.tabs.length; j++) {
-          const tab = section.tabs[j];
-          const content = tab.tabRenderer.content?.tvSurfaceContentRenderer?.content;
+        for (const tab of section.tabs) {
+          const content = tab?.tabRenderer?.content?.tvSurfaceContentRenderer?.content;
           if (content?.sectionListRenderer?.contents) {
-            const index = section.tabs.indexOf(tab);
-            const clone = content.sectionListRenderer.contents;
-            processShelves(clone);
-            section.tabs[index].tabRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents = clone;
+            processShelves(content.sectionListRenderer.contents);
           }
           if (content?.gridRenderer?.items) {
             addLongPress(content.gridRenderer.items);
+            content.gridRenderer.items = filterGridItems(content.gridRenderer.items);
           }
         }
       }
     }
 
-    if (r?.contents?.singleColumnWatchNextResults?.pivot?.sectionListRenderer) {
+    const watchNext = r?.contents?.singleColumnWatchNextResults?.pivot?.sectionListRenderer;
+    if (watchNext) {
       if (configRead('hideRelatedVideosPlayer')) {
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents = [{}]
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.continuations = []
+        watchNext.contents = [{}]
+        watchNext.continuations = []
       }
       if (!signinReminderEnabled) {
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents =
-          r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents.filter(
+        watchNext.contents =
+          watchNext.contents.filter(
             (elm) => !elm.alertWithActionsRenderer
           );
       }
-      processShelves(r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents, false);
+      processShelves(watchNext.contents, false);
       if (window.queuedVideos.videos.length > 0) {
         const queuedVideosClone = window.queuedVideos.videos.slice();
         queuedVideosClone.unshift(TileRenderer(
@@ -188,42 +217,23 @@ JSON.parse = function () {
               action: 'CLEAR_QUEUE'
             }
           }));
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents.unshift(ShelfRenderer(
+        watchNext.contents.unshift(ShelfRenderer(
           t('player.queue.title'),
           queuedVideosClone,
-          queuedVideosClone.findIndex(v => v.contentId === window.queuedVideos.lastVideoId) !== -1 ?
-            queuedVideosClone.findIndex(v => v.contentId === window.queuedVideos.lastVideoId)
-            : 0
+          // Queued videos are whole {tileRenderer|lockupViewModel} items, so contentId is nested.
+          Math.max(0, queuedVideosClone.findIndex(v =>
+            (v.tileRenderer?.contentId || v.lockupViewModel?.contentId || v.contentId) === window.queuedVideos.lastVideoId))
         ));
       }
     }
-    /*
-   
-    Chapters are disabled due to the API removing description data which was used to generate chapters
-   
-    if (r?.contents?.singleColumnWatchNextResults?.results?.results?.contents && configRead('enableChapters')) {
-      const chapterData = Chapters(r);
-      r.frameworkUpdates.entityBatchUpdate.mutations.push(chapterData);
-      resolveCommand({
-        "clickTrackingParams": "null",
-        "loadMarkersCommand": {
-          "visibleOnLoadKeys": [
-            chapterData.entityKey
-          ],
-          "entityKeys": [
-            chapterData.entityKey
-          ]
-        }
-      });
-    }*/
 
     // Manual SponsorBlock Skips
 
     if (r?.playerOverlays?.playerOverlayRenderer) {
       if (r.playerOverlays.playerOverlayRenderer.timelyActionRenderers) {
         r.playerOverlays.playerOverlayRenderer.timelyActionRenderers =
-          r.playerOverlays.playerOverlayRenderer.timelyActionRenderers.filter(a => a.timelyActionRenderer.type !== 'TIMELY_ACTION_TYPE_SHOPPING' &&
-            a.timelyActionRenderer.type !== 'TIMELY_ACTION_TYPE_NFL_WATERMARK');
+          r.playerOverlays.playerOverlayRenderer.timelyActionRenderers.filter(a => a?.timelyActionRenderer?.type !== 'TIMELY_ACTION_TYPE_SHOPPING' &&
+            a?.timelyActionRenderer?.type !== 'TIMELY_ACTION_TYPE_NFL_WATERMARK');
       } else r.playerOverlays.playerOverlayRenderer.timelyActionRenderers = [];
       if (configRead('sponsorBlockManualSkips').length > 0) {
         const manualSkippedSegments = configRead('sponsorBlockManualSkips');
@@ -282,9 +292,9 @@ JSON.parse = function () {
 
     if (r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.header?.channelHeaderRenderer?.buttons) {
       let browseId = null;
-      const title = r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.header.channelHeaderRenderer.title.simpleText;
-      for (const service of r.responseContext.serviceTrackingParams) {
-        for (const param of service.params) {
+      const title = r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.header.channelHeaderRenderer.title?.simpleText;
+      for (const service of r.responseContext?.serviceTrackingParams || []) {
+        for (const param of service.params || []) {
           if (param.key === 'browse_id') {
             browseId = param.value;
             break;
@@ -318,17 +328,54 @@ JSON.parse = function () {
   }
 
   return r;
+}
+
+const origParse = JSON.parse;
+JSON.parse = function () {
+  return processInnertube(origParse.apply(this, arguments));
 };
 
-// Fix playback issues
+// Fix playback issues. Set the flag on the object about to be sent instead of
+// cloning the whole player request through parse+stringify (that doubled the
+// allocation of every playback start).
+
+// Typing a backup command into the search box restores settings (see utils/searchRestore.js).
+function restoreFromSearch(query) {
+  // Cheap prefix test first: this runs for every serialized request that has a query.
+  if (query.length < 4 || (query.charAt(0) !== 't' && query.charAt(0) !== 'T')) return;
+  try {
+    const keyword = parseKeywordCommand(query);
+    if (keyword) {
+      const changed = keyword.remove ? removeKeyword(keyword.word) : addKeyword(keyword.word);
+      if (changed) showToast('TizenTube', t(keyword.remove ? 'toasts.keywordUnblocked' : 'toasts.keywordBlocked', { word: keyword.word.trim().toLowerCase() }));
+      return;
+    }
+    restoreFromQuery(query, {
+      fetchText: (url) => window.fetch(url).then((r) => r.text()),
+      notify: (ok, result) => showToast(
+        t(ok ? 'toasts.settingsRestored.title' : 'toasts.settingsRestoreFailed.title'),
+        ok ? t('toasts.settingsRestored.subtitle', { count: result.applied.length }) : t('toasts.settingsRestoreFailed.subtitle')
+      )
+    });
+  } catch (err) {
+    console.warn('Search restore failed:', err);
+  }
+}
 
 const origStringify = JSON.stringify;
 JSON.stringify = function (value, replacer, space) {
-  if (value?.playbackContext?.contentPlaybackContext) {
-    const copiedValue = JSON.parse(origStringify(value));
-    if (!copiedValue.playbackContext.contentPlaybackContext.isInlinePlaybackNoAd) {
-      copiedValue.playbackContext.contentPlaybackContext.isInlinePlaybackNoAd = true;
-      return origStringify.call(this, copiedValue, replacer, space);
+  if (typeof value?.query === 'string') restoreFromSearch(value.query);
+  const ctx = value?.playbackContext?.contentPlaybackContext;
+  if (ctx && !ctx.isInlinePlaybackNoAd) {
+    try {
+      ctx.isInlinePlaybackNoAd = true;
+    } catch {
+      const patched = Object.assign({}, value, {
+        playbackContext: Object.assign({}, value.playbackContext, {
+          contentPlaybackContext: Object.assign({}, ctx, { isInlinePlaybackNoAd: true })
+        })
+      });
+      return origStringify.call(this, patched, replacer, space);
     }
   }
   return origStringify.call(this, value, replacer, space);
@@ -338,36 +385,94 @@ window.JSON.stringify = JSON.stringify;
 
 // Patch JSON.parse to use the custom one
 window.JSON.parse = JSON.parse;
-for (const key in window._yttv) {
-  if (window._yttv[key] && window._yttv[key].JSON && window._yttv[key].JSON.parse) {
-    window._yttv[key].JSON.parse = JSON.parse;
+
+// YouTube may keep its own reference to JSON in window._yttv, and that object can be
+// populated after this script runs (or get its parse restored), which would let ad
+// responses bypass the filter until the app is restarted. Re-apply the patch for a while.
+function patchYttvJson() {
+  for (const key in window._yttv) {
+    const yttvJSON = window._yttv[key]?.JSON;
+    if (yttvJSON && yttvJSON.parse && yttvJSON.parse !== JSON.parse) {
+      yttvJSON.parse = JSON.parse;
+    }
   }
+}
+patchYttvJson();
+let yttvPatchRuns = 0;
+const yttvPatchTimer = setInterval(() => {
+  patchYttvJson();
+  if (++yttvPatchRuns >= 60) clearInterval(yttvPatchTimer);
+}, 1000);
+
+// fetch().json() uses the native parser and skips JSON.parse. Run the same filter on
+// the object it already built. Reading text() first would keep a second multi-megabyte
+// string alive next to the object, which is enough to OOM a 1 GB TV on /player.
+const INNERTUBE_JSON = /\/youtubei\/v1\/(player|browse|next|search|reel|guide|get_watch)\b/;
+if (window.Response?.prototype?.json) {
+  const origResponseJson = window.Response.prototype.json;
+  window.Response.prototype.json = function () {
+    const parsed = origResponseJson.apply(this, arguments);
+    if (typeof this.url === 'string' && INNERTUBE_JSON.test(this.url)) {
+      return parsed.then(processInnertube);
+    }
+    return parsed;
+  };
 }
 
 
+function isShortItem(item) {
+  return item?.tileRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS'
+    || item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT'
+    || !!item?.tileRenderer?.onSelectCommand?.reelWatchEndpoint;
+}
+
+// Shorts can be allowed everywhere except the home page.
+function shortsAllowed() {
+  return configRead('enableShorts') && !(configRead('hideShortsOnHome') && isHomeHash(window.location?.hash));
+}
+
+// Grid views (Subscriptions, channel pages) also carry Shorts, not just shelves.
+function filterGridItems(items) {
+  const visible = hideVideo(items);
+  if (!Array.isArray(visible) || shortsAllowed()) return visible;
+  return visible.filter((item) => !isShortItem(item));
+}
+
+// The per-tile pipeline shared by shelves and row continuations.
+function processTiles(items, shouldAddPreviews = true) {
+  deArrowify(items);
+  hqify(items);
+  addLongPress(items);
+  if (shouldAddPreviews) addPreviews(items);
+  return hideVideo(items);
+}
+
 function processShelves(shelves, shouldAddPreviews = true) {
-  for (const shelve of shelves) {
+  const allowShorts = shortsAllowed();
+  const disableEnlarge = configRead('disableEnlargingThumbnails');
+  const shrinkThumbs = configRead('enableShrinkingThumbnails');
+  // Iterate a copy: removing a shelf below would otherwise skip the one after it.
+  for (const shelve of shelves.slice()) {
     if (shelve.shelfRenderer) {
       if (!shelve.shelfRenderer.tvhtml5Style) shelve.shelfRenderer.tvhtml5Style = { effects: {} };
-      if (configRead('disableEnlargingThumbnails')) shelve.shelfRenderer.tvhtml5Style.effects.enlarge = false;
-      if (configRead('enableShrinkingThumbnails')) shelve.shelfRenderer.tvhtml5Style.effects.shrink = true;
+      if (disableEnlarge) shelve.shelfRenderer.tvhtml5Style.effects.enlarge = false;
+      if (shrinkThumbs) shelve.shelfRenderer.tvhtml5Style.effects.shrink = true;
       if (!shelve.shelfRenderer.content?.horizontalListRenderer?.items) continue;
-      deArrowify(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      hqify(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      addLongPress(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      if (shouldAddPreviews) {
-        addPreviews(shelve.shelfRenderer.content.horizontalListRenderer.items);
+      const row = shelve.shelfRenderer.content.horizontalListRenderer;
+      const hadItems = Array.isArray(row.items) && row.items.length > 0;
+      row.items = processTiles(row.items, shouldAddPreviews);
+      // A row whose videos were all hidden would show an empty titled shelf.
+      if (hadItems && Array.isArray(row.items) && row.items.length === 0) {
+        shelves.splice(shelves.indexOf(shelve), 1);
+        continue;
       }
-      shelve.shelfRenderer.content.horizontalListRenderer.items = hideVideo(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      if (!configRead('enableShorts')) {
+      if (!allowShorts) {
         if (shelve.shelfRenderer.tvhtml5ShelfRendererType === 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS') {
           shelves.splice(shelves.indexOf(shelve), 1);
           continue;
         }
-        shelve.shelfRenderer.content.horizontalListRenderer.items = shelve.shelfRenderer.content.horizontalListRenderer.items.filter(item => item.tileRenderer?.tvhtml5ShelfRendererType !== 'TVHTML5_TILE_RENDERER_TYPE_SHORTS');
-        shelve.shelfRenderer.content.horizontalListRenderer.items = shelve.shelfRenderer.content.horizontalListRenderer.items.filter(item => item.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_SHORT');
-
-        shelve.shelfRenderer.content.horizontalListRenderer.items = shelve.shelfRenderer.content.horizontalListRenderer.items.filter(item => !item.tileRenderer?.onSelectCommand?.reelWatchEndpoint);
+        shelve.shelfRenderer.content.horizontalListRenderer.items =
+          shelve.shelfRenderer.content.horizontalListRenderer.items.filter((item) => !isShortItem(item));
       }
     }
   }
@@ -375,19 +480,23 @@ function processShelves(shelves, shouldAddPreviews = true) {
 
 function addPreviews(items) {
   if (!configRead('enablePreviews')) return;
+  const limits = previewLimits();
+  if (!limits) return;
   for (const item of items) {
-    if (item.tileRenderer) {
-      const watchEndpoint = item.tileRenderer.onSelectCommand;
-      const copiedEndpoint = JSON.parse(JSON.stringify(watchEndpoint));
+    if (item?.tileRenderer) {
       if (item.tileRenderer?.onFocusCommand?.playbackEndpoint) continue;
       if (item.tileRenderer?.onFocusCommand?.commandExecutorCommand) continue;
+      const watchEndpoint = item.tileRenderer.onSelectCommand;
+      // Only videos can be previewed; a tile without a watch endpoint must not abort the whole response.
+      if (!watchEndpoint?.watchEndpoint) continue;
+      const copiedEndpoint = cloneJSON(watchEndpoint);
       item.tileRenderer.onFocusCommand = {
         startInlinePlaybackCommand: {
           blockAdoption: true,
           caption: false,
-          delayMs: 3000,
-          durationMs: 40000,
-          muted: false,
+          delayMs: limits.delayMs,
+          durationMs: limits.durationMs,
+          muted: limits.muted,
           restartPlaybackBeforeSeconds: 10,
           resumeVideo: true,
           playbackEndpoint: copiedEndpoint
@@ -398,52 +507,22 @@ function addPreviews(items) {
 }
 
 function deArrowify(items) {
-  for (const item of items) {
-    if (item.adSlotRenderer) {
+  // Iterate a copy: removing an ad slot below would otherwise skip the tile after it.
+  for (const item of items.slice()) {
+    if (item?.adSlotRenderer) {
       const index = items.indexOf(item);
       items.splice(index, 1);
       continue;
     }
-    if (!item.tileRenderer && item.lockupViewModel) continue;
-    if (!item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
-    if (configRead('enableDeArrow')) {
-      const videoID = item.tileRenderer.contentId || item.lockupViewModel.contentId;
-      fetch(`https://sponsor.ajay.app/api/branding?videoID=${videoID}`).then(res => res.json()).then(data => {
-        if (data.titles.length > 0) {
-          const mostVoted = data.titles.reduce((max, title) => max.votes > title.votes ? max : title);
-          item.tileRenderer ?
-            item.tileRenderer.metadata.tileMetadataRenderer.title.simpleText = mostVoted.title
-            : item.lockupViewModel.metadata.lockupMetadataViewModel.title.content = mostVoted.title;
-        }
-
-        if (data.thumbnails.length > 0 && configRead('enableDeArrowThumbnails')) {
-          const mostVotedThumbnail = data.thumbnails.reduce((max, thumbnail) => max.votes > thumbnail.votes ? max : thumbnail);
-          if (mostVotedThumbnail.timestamp) {
-            item.tileRenderer ?
-              item.tileRenderer.header.tileHeaderRenderer.thumbnail.thumbnails = [
-                {
-                  url: `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${videoID}&time=${mostVotedThumbnail.timestamp}`,
-                  width: 1280,
-                  height: 640
-                }
-              ] : item.lockupViewModel.contentImage.thumbnailViewModel.image.sources = [
-                {
-                  url: `https://dearrow-thumb.ajay.app/api/v1/getThumbnail?videoID=${videoID}&time=${mostVotedThumbnail.timestamp}`,
-                  width: 1280,
-                  height: 640
-                }
-              ]
-          }
-        }
-      }).catch(() => { });
-    }
+    if (!item.tileRenderer && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
+    deArrowItem(item);
   }
 }
 
 
 function hqify(items) {
   for (const item of items) {
-    if (!item.tileRenderer && !item.lockupViewModel) continue;
+    if (!item?.tileRenderer && !item?.lockupViewModel) continue;
     if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
     if (configRead('enableHqThumbnails')) {
       if (!item?.tileRenderer?.onSelectCommand?.watchEndpoint?.videoId && !item?.lockupViewModel?.contentId) continue;
@@ -469,11 +548,11 @@ function hqify(items) {
 
 function addLongPress(items) {
   for (const item of items) {
-    if (!item.tileRenderer && !item.lockupViewModel) continue;
+    if (!item?.tileRenderer && !item?.lockupViewModel) continue;
     if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
     if (item?.tileRenderer?.onLongPressCommand?.showMenuCommand?.menu?.menuRenderer?.items
       || item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress?.innertubeCommand?.showMenuCommand?.menu?.menuRenderer?.items) {
-      const copiedItem = JSON.parse(JSON.stringify(item));
+      const copiedItem = cloneJSON(item);
       const button = MenuServiceItemRenderer(t('videoMenu.addToQueue'), {
         clickTrackingParams: null,
         playlistEditEndpoint: {
@@ -486,7 +565,7 @@ function addLongPress(items) {
       const menuItems = item.tileRenderer ? item.tileRenderer.onLongPressCommand.showMenuCommand.menu.menuRenderer.items
         : item.lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand.showMenuCommand.menu.menuRenderer.items;
       menuItems.push(button);
-      restoreFeedbackMenuItems(item, menuItems);
+      addFeedbackMenuItems(item, menuItems);
       continue;
     }
     if (!configRead('enableLongPress')) continue;
@@ -495,7 +574,7 @@ function addLongPress(items) {
       !item.lockupViewModel?.contentImage?.thumbnailViewModel?.image?.sources) continue;
     if (!item?.tileRenderer?.onSelectCommand?.watchEndpoint &&
       !item?.lockupViewModel?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint) continue;
-    const copiedItem = JSON.parse(JSON.stringify(item));
+    const copiedItem = cloneJSON(item);
     const subtitleNode = copiedItem?.tileRenderer ? copiedItem.tileRenderer.metadata?.tileMetadataRenderer?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text :
       copiedItem.lockupViewModel.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0]?.text?.content
     ;
@@ -509,7 +588,7 @@ function addLongPress(items) {
       watchEndpointData: copiedItem?.tileRenderer?.onSelectCommand?.watchEndpoint || copiedItem?.lockupViewModel?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint,
       item: copiedItem
     });
-    restoreFeedbackMenuItems(item, data.showMenuCommand.menu.menuRenderer.items);
+    addFeedbackMenuItems(item, data.showMenuCommand.menu.menuRenderer.items);
     item.tileRenderer ? item.tileRenderer.onLongPressCommand = data
     : item.lockupViewModel.rendererContext.commandContext.onLongPress = {
       innertubeCommand: data
@@ -523,10 +602,14 @@ function addLongPress(items) {
 // carries such a panel reference and the menu doesn't already contain feedback items,
 // add them back. The actual token fetching / feedback sending happens on click via
 // the NOT_INTERESTED / DONT_RECOMMEND_CHANNEL custom actions (see resolveCommand.js).
-function getFeedbackPanel(item) {
-  const onLongPress = item?.tileRenderer
+function originalLongPress(item) {
+  return item?.tileRenderer
     ? item.tileRenderer.onLongPressCommand
     : item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress;
+}
+
+function getFeedbackPanel(item) {
+  const onLongPress = originalLongPress(item);
   const endpoint = onLongPress?.showEngagementPanelEndpoint
     ?? onLongPress?.innertubeCommand?.showEngagementPanelEndpoint;
   if (endpoint?.identifier?.tag && endpoint?.globalConfiguration?.params) {
@@ -538,11 +621,43 @@ function getFeedbackPanel(item) {
   return null;
 }
 
-function restoreFeedbackMenuItems(item, menuItems) {
+function addFeedbackMenuItems(item, menuItems) {
+  const hasBlockItem = menuItems?.some((menuItem) =>
+    menuItem?.menuServiceItemRenderer?.serviceEndpoint?.playlistEditEndpoint?.customAction?.action === 'BLOCK_CHANNEL');
+  if (hasBlockItem) return;
   const panel = getFeedbackPanel(item);
-  if (!panel || menuHasFeedbackItems(menuItems)) return;
-  for (const feedbackItem of feedbackMenuItems(panel)) {
-    menuItems.push(feedbackItem);
+  const channel = getChannelInfo(item);
+  if (!menuHasFeedbackItems(menuItems)) {
+    for (const feedbackItem of feedbackMenuItems(panel, getVideoId(item), channel)) {
+      menuItems.push(feedbackItem);
+    }
+  }
+  if (configRead('longPressExtras')) {
+    // On the History page the tile's own menu holds the "remove from history" token.
+    const historyToken = /FEhistory/i.test(window.location?.hash ?? '') ? findFeedbackToken(originalLongPress(item)) : null;
+    if (historyToken) {
+      menuItems.push(MenuServiceItemRenderer(t('videoMenu.removeFromHistory'), {
+        clickTrackingParams: null,
+        playlistEditEndpoint: { customAction: { action: 'REMOVE_FROM_HISTORY', parameters: { token: historyToken } } }
+      }));
+    }
+    for (const extra of longPressExtras({ videoId: getVideoId(item), item: cloneJSON(item), channel })) {
+      menuItems.push(MenuServiceItemRenderer(t(extra.label), {
+        clickTrackingParams: null,
+        playlistEditEndpoint: { customAction: { action: extra.action, parameters: extra.parameters } }
+      }));
+    }
+  }
+  if (channel) {
+    menuItems.push(MenuServiceItemRenderer(t('videoMenu.blockChannel'), {
+      clickTrackingParams: null,
+      playlistEditEndpoint: {
+        customAction: {
+          action: 'BLOCK_CHANNEL',
+          parameters: channel
+        }
+      }
+    }));
   }
 }
 
@@ -554,39 +669,95 @@ function menuHasFeedbackItems(menuItems) {
       || !!findFeedbackToken(menuItem?.menuNavigationItemRenderer?.navigationEndpoint));
 }
 
-function feedbackMenuItems(panel) {
+function feedbackMenuItems(panel, videoId, channel) {
   return [
     MenuServiceItemRenderer(t('videoMenu.notInterested'), {
       clickTrackingParams: null,
-      customAction: {
-        action: 'NOT_INTERESTED',
-        parameters: panel
+      playlistEditEndpoint: {
+        customAction: {
+          action: 'NOT_INTERESTED',
+          parameters: { panel, videoId }
+        }
       }
     }),
     MenuServiceItemRenderer(t('videoMenu.dontRecommendChannel'), {
       clickTrackingParams: null,
-      customAction: {
-        action: 'DONT_RECOMMEND_CHANNEL',
-        parameters: panel
+      playlistEditEndpoint: {
+        customAction: {
+          action: 'DONT_RECOMMEND_CHANNEL',
+          parameters: { panel, channel }
+        }
       }
     })
   ];
 }
 
-function hideVideo(items) {
-  return items.filter(item => {
-    if (!item.tileRenderer) return true;
-    const progressBar = item?.tileRenderer ? item.tileRenderer.header?.tileHeaderRenderer?.thumbnailOverlays?.find(overlay => overlay.thumbnailOverlayResumePlaybackRenderer)?.thumbnailOverlayResumePlaybackRenderer
-    : item.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays?.find(overlay => overlay.thumbnailBottomOverlayViewModel?.progressBar)?.thumbnailBottomOverlayViewModel?.progressBar. thumbnailOverlayProgressBarViewModel;
-    if (!progressBar) return true;
-    const pages = configRead('hideWatchedVideosPages');
-    if (!pages.length) return true;
-    const hash = location.hash.substring(1);
-    const pageName = hash === '/' ? 'home' : hash.startsWith('/search') ? 'search' : hash.split('?')[1]?.split('&')[0]?.split('=')[1]?.replace('FE', '')?.replace('topics_', '') ?? '';
-    if (!pages.includes(pageName)) return true;
+// A video counts as completely watched from this progress. YouTube shows the bar up to the last seconds and
+// credits, so exactly 100 would almost never match; partly watched videos stay visible.
+const FULLY_WATCHED_PERCENT = 95;
 
-    const percentWatched = (progressBar?.percentDurationWatched ||
-      progressBar?.startPercent || 0);
-    return percentWatched <= configRead('hideWatchedVideosThreshold');
+// Watched percentage of a tile (old tileRenderer or newer lockupViewModel layout); 0 when it has no progress bar.
+function watchedPercent(item) {
+  const resume = item?.tileRenderer?.header?.tileHeaderRenderer?.thumbnailOverlays
+    ?.find((overlay) => overlay?.thumbnailOverlayResumePlaybackRenderer)?.thumbnailOverlayResumePlaybackRenderer;
+  const bar = item?.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays
+    ?.find((overlay) => overlay?.thumbnailBottomOverlayViewModel?.progressBar)
+    ?.thumbnailBottomOverlayViewModel?.progressBar?.thumbnailOverlayProgressBarViewModel;
+  const percent = Number(resume?.percentDurationWatched ?? bar?.startPercent);
+  return percent > 0 ? percent : 0;
+}
+
+// Blocked channels, hidden videos, hidden video types and (when enabled) completely watched videos.
+function hideVideo(items) {
+  const visible = removeByType(removeBlocked(items), {
+    hideLive: configRead('hideLiveVideos'),
+    hideShort: configRead('hideShortVideos'),
   });
+  if (!Array.isArray(visible) || !configRead('enableHideWatchedVideos')) return visible;
+  return visible.filter((item) => watchedPercent(item) < FULLY_WATCHED_PERCENT);
+}
+
+// Keys that never contain an ad slot. A browse response is mostly tracking,
+// thumbnails and commands; walking those on every parse is what stalls the UI.
+const AD_WALK_SKIP = {
+  responseContext: 1,
+  playbackTracking: 1,
+  captions: 1,
+  storyboards: 1,
+  videoDetails: 1,
+  microformat: 1,
+  playerConfig: 1,
+  streamingData: 1,
+  attestation: 1,
+  frameworkUpdates: 1,
+  trackingParams: 1,
+  clickTrackingParams: 1,
+  thumbnail: 1,
+  thumbnails: 1,
+  navigationEndpoint: 1,
+  onSelectCommand: 1,
+  onLongPressCommand: 1,
+  loggingDirectives: 1,
+  menu: 1,
+  playbackEndpoint: 1,
+  watchEndpoint: 1,
+  browseEndpoint: 1,
+  commandMetadata: 1,
+  webCommandMetadata: 1
+};
+
+function stripAdSlots(node, depth = 0) {
+  if (!node || typeof node !== 'object' || depth > 32) return;
+  if (Array.isArray(node)) {
+    for (let i = node.length - 1; i >= 0; i--) {
+      if (node[i]?.adSlotRenderer) node.splice(i, 1);
+      else stripAdSlots(node[i], depth + 1);
+    }
+    return;
+  }
+  for (const key in node) {
+    if (AD_WALK_SKIP[key]) continue;
+    const child = node[key];
+    if (child && typeof child === 'object') stripAdSlots(child, depth + 1);
+  }
 }

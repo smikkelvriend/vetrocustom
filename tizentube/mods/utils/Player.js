@@ -5,11 +5,6 @@ const SELECTORS = {
     VIDEO: 'video',
 };
 
-const EVENTS = {
-    PLAYER_STATE_CHANGE: 'onStateChange',
-    PLAYBACK_START: 'onPlaybackStartExternal',
-};
-
 const PLAYER_POLL_MS = 100;
 
 /** @type {Element|null} */

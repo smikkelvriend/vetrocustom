@@ -1,14 +1,16 @@
 /*global navigate*/
 import '../spatial-navigation-polyfill.js';
 import css from './ui.css';
-import { configRead, configWrite } from '../config.js';
+import { configRead, configWrite, appliedRecommendations } from '../config.js';
+import { applyRuntimeBudget, isBackKey, isSelectKey } from '../utils/deviceBudget.js';
 import updateStyle from './theme.js';
 import { showToast } from './ytUI.js';
 import modernUI from './settings.js';
 import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
+import { APP_VERSION } from '../translations/i18n.js';
 
 // It just works, okay?
 const interval = setInterval(() => {
@@ -18,7 +20,7 @@ const interval = setInterval(() => {
     patchResolveCommand();
     clearInterval(interval);
   }
-}, 250);
+}, 1000);
 
 let keyTimeout = null;
 
@@ -50,17 +52,7 @@ function execute_once_dom_loaded() {
 
   // Fix UI issues.
   const ui = configRead('enableFixedUI');
-  if (ui) {
-    try {
-      window.tectonicConfig.featureSwitches.isLimitedMemory = false;
-      window.tectonicConfig.clientData.legacyApplicationQuality = 'full-animation';
-      window.tectonicConfig.featureSwitches.enableAnimations = true;
-      window.tectonicConfig.featureSwitches.enableOnScrollLinearAnimation = true;
-      window.tectonicConfig.featureSwitches.enableListAnimations = true;
-      window.tectonicConfig.featureSwitches.supportsLongPress = true;
-      window.tectonicConfig.featureSwitches.enableCaptionsPersistence = true;
-    } catch (e) { }
-  }
+  if (ui) applyRuntimeBudget(window);
 
   // We handle key events ourselves.
   window.__spatialNavigation__.keyMode = 'NONE';
@@ -89,7 +81,7 @@ function execute_once_dom_loaded() {
       if (evt.keyCode !== 404 && evt.keyCode !== 172) {
         if (evt.keyCode in ARROW_KEY_CODE) {
           navigate(ARROW_KEY_CODE[evt.keyCode]);
-        } else if (evt.keyCode === 13 || evt.keyCode === 32) {
+        } else if (isSelectKey(evt.keyCode)) {
           // "OK" button
           console.log('OK button pressed');
           const focusedElement = document.querySelector(':focus');
@@ -100,11 +92,11 @@ function execute_once_dom_loaded() {
           evt.preventDefault();
           evt.stopPropagation();
           return;
-        } else if (evt.keyCode === 27 && document.querySelector(':focus').type !== 'text') {
+        } else if (isBackKey(evt.keyCode) && document.querySelector(':focus').type !== 'text') {
           // Back button
           uiContainer.style.display = 'none';
           uiContainer.blur();
-        } else if (document.querySelector(':focus').type === 'text' && evt.keyCode === 27) {
+        } else if (document.querySelector(':focus').type === 'text' && isBackKey(evt.keyCode)) {
           const focusedElement = document.querySelector(':focus');
           focusedElement.value = focusedElement.value.slice(0, -1);
         }
@@ -141,7 +133,7 @@ function execute_once_dom_loaded() {
       configWrite('routeColor', evt.target.value);
       updateStyle();
     });
-  } catch (e) { }
+  } catch { }
 
   var eventHandler = (evt) => {
     // We handle key events ourselves.
@@ -156,7 +148,9 @@ function execute_once_dom_loaded() {
     if (evt.keyCode in keys) {
       const percentage = keys[evt.keyCode] * 10;
       const video = document.querySelector('video');
-      video.currentTime = (percentage / 100) * video.duration;
+      if (video && isFinite(video.duration)) {
+        video.currentTime = (percentage / 100) * video.duration;
+      }
     }
 
     const container = document.getElementById('container');
@@ -174,15 +168,15 @@ function execute_once_dom_loaded() {
       if (keyTimeout) {
         clearTimeout(keyTimeout);
       }
-      container.style.setProperty('opacity', '1', 'important');
+      container?.style.setProperty('opacity', '1', 'important');
       keyTimeout = setTimeout(() => {
         const videoPlayer = document.querySelector('.html5-video-player');
-        const playerStateObject = videoPlayer.getPlayerStateObject();
-        if (playerStateObject.isPlaying) return;
+        const playerStateObject = videoPlayer?.getPlayerStateObject?.();
+        if (!container || playerStateObject?.isPlaying) return;
         container.style.setProperty('opacity', (1 - configRead('dimmingOpacity')).toString(), 'important');
       }, configRead('dimmingTimeout') * 1000);
     }
-    if (evt.keyCode == 403) {
+    if (evt.keyCode === 403) {
       console.info('Taking over!');
       evt.preventDefault();
       evt.stopPropagation();
@@ -197,14 +191,14 @@ function execute_once_dom_loaded() {
             uiContainer.style.display = 'none';
             uiContainer.blur();
           }
-        } catch (e) { }
+        } catch { }
       }
       return false;
-    } else if (evt.keyCode == 404) {
+    } else if (evt.keyCode === 404) {
       if (evt.type === 'keydown') {
         modernUI();
       }
-    } else if (evt.keyCode == 39) {
+    } else if (evt.keyCode === 39) {
       // Right key, for PiP
       if (evt.type === 'keydown') {
         if (document.querySelector('ytlr-search-text-box > .zylon-focus') && window.isPipPlaying) {
@@ -213,7 +207,7 @@ function execute_once_dom_loaded() {
           pipToFullscreen();
         }
       }
-    };
+    }
     return true;
   }
 
@@ -225,13 +219,26 @@ function execute_once_dom_loaded() {
   document.addEventListener('keyup', eventHandler, true);
   if (configRead('showWelcomeToast')) {
     setTimeout(() => {
-      showToast(t('welcomeMsg.title'), t('welcomeMsg.subtitle'));
+      showToast(t('welcomeMsg.title'), t('welcomeMsg.subtitle', { version: APP_VERSION }));
     }, 2000);
+  }
+  if (appliedRecommendations.length) {
+    setTimeout(() => showToast(t('welcomeMsg.tunedTitle'), t('welcomeMsg.tunedSubtitle')), 6000);
   }
 
   if (configRead('reloadHomeOnStartup')) {
     if (configRead('launchToOnStartup')) {
-      resolveCommand(JSON.parse(configRead('launchToOnStartup')));
+      try {
+        resolveCommand(JSON.parse(configRead('launchToOnStartup')));
+      } catch (e) {
+        // A corrupt stored command must not abort the rest of the startup.
+        console.warn('Invalid launchToOnStartup, reloading home instead:', e);
+        resolveCommand({
+          signalAction: {
+            signal: 'SOFT_RELOAD_PAGE'
+          }
+        });
+      }
     } else {
       resolveCommand({
         signalAction: {
@@ -250,13 +257,13 @@ function execute_once_dom_loaded() {
 
   if (configRead('enableFixedUI')) {
     try {
-      const observer = new MutationObserver((_, _2) => {
+      const observer = new MutationObserver(() => {
         const body = document.body;
         if (body.classList.contains('app-quality-root')) {
           body.classList.remove('app-quality-root');
         }
       });
       observer.observe(document.body, { attributes: true, childList: false, subtree: false });
-    } catch (e) { }
+    } catch { }
   }
 }

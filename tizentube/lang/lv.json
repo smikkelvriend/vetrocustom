@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Atpakaļ"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Video kvalitāte",
+        "subtitle": "Izšķirtspēja, kodeki un kadru ātrums"
+      },
+      "playback": {
+        "title": "Atskaņošana un atskaņotājs",
+        "subtitle": "Ātrums, pārtīšana, atsākšana un atskaņotāja ekrāns"
+      },
+      "captions": {
+        "title": "Subtitri",
+        "subtitle": "Kuri subtitri tiek rādīti un kā tie izskatās"
+      },
+      "feed": {
+        "title": "Sākums, plūsmas un sānjosla",
+        "subtitle": "Kas tiek rādīts, kas ir paslēpts un ar ko lietotne sākas"
+      },
+      "appearance": {
+        "title": "Izskats",
+        "subtitle": "Krāsas, pulkstenis, sīktēli un ekrāna kopšana"
+      },
+      "security": {
+        "title": "Privātums un piekļuve",
+        "subtitle": "PIN bloķēšana, kas skatās un atgādinājumi pieteikties"
+      },
+      "device": {
+        "title": "Šis televizors",
+        "subtitle": "Miega taimeris, iestatījumu dublējums un sveiciena ziņa"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Par tube",
+        "subtitle": "Versija {{version}}",
+        "fork": "tube ir uzturēts TizenTube atzars, ko izveidojis Reis Can (reisxd), https://github.com/reisxd/TizenTube. Paldies par oriģinālo darbu.",
+        "license": "Brīvā programmatūra ar GNU Vispārējo publisko licenci v3.0. Oriģinālie autortiesību paziņojumi ir saglabāti, skatiet LICENSE un NOTICE.",
+        "source": "Pirmkods un problēmu ziņojumi: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Atbalstiet uzturēšanu: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Saites un atbalsts",
+        "qrCodeScanMessage": "Varat apmeklēt {{name}} lapu, noskenējot tālāk redzamo QR kodu.",
+        "announcements": "Paziņojumi",
+        "group": "Grupa",
+        "website": "Tīmekļa vietne",
+        "githubSponsors": "Atbalstīt pakalpojumā GitHub",
+        "issues": "Ziņot par problēmu",
+        "original": "Oriģinālais TizenTube, autors Reis Can"
+      },
+      "language": {
+        "title": "Valoda",
+        "subtitle": "Valoda tube izvēlnēm un ziņojumiem. YouTube izmanto jūsu YouTube konta valodu.",
+        "auto": "Automātiski",
+        "current": "Pašlaik: {{name}}",
+        "recache": {
+          "title": "Atjaunot tulkojumu kešatmiņu",
+          "subtitle": "Lejupielādēt šo valodu vēlreiz un aizstāt saglabāto kopiju.",
+          "lastUpdated": "Saglabāts {{date}}",
+          "never": "Šajā ierīcē vēl nav saglabāts"
+        }
+      },
+      "adBlock": "Reklāmu bloķēšana",
+      "sponsorblock": {
+        "title": "SponsorBlock iestatījumi",
+        "options": {
+          "enableSB": "Ieslēgt SponsorBlock",
+          "manualSkip": "SponsorBlock segmentu manuāla izlaišana",
+          "segments": "Segmenti",
+          "categories": {
+            "sponsor": "Izlaist sponsoru segmentus",
+            "intro": "Izlaist ievada segmentus",
+            "outro": "Izlaist nobeiguma segmentus",
+            "interaction": "Izlaist mijiedarbības atgādinājumu segmentus",
+            "selfpromo": "Izlaist pašreklāmas segmentus",
+            "preview": "Izlaist pārskata un kopsavilkuma segmentus",
+            "filler": "Izlaist atkāpju un joku segmentus",
+            "music_offtopic": "Izlaist ar tēmu nesaistītas mūzikas segmentus",
+            "highlights": "Ieslēgt izceltos brīžus"
+          },
+          "showSBToasts": "Rādīt SponsorBlock paziņojumus",
+          "minSegmentLength": {
+            "title": "Ignorēt īsus segmentus",
+            "subtitle": "Neizlaist segmentus, kas ir īsāki par šo",
+            "off": "Izslēgts (izlaist visus)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow iestatījumi",
+        "options": {
+          "enableDA": "Ieslēgt DeArrow",
+          "enableDAThumbnails": "Ieslēgt DeArrow sīktēlus"
+        }
+      },
+      "misc": {
+        "title": "Dažādi iestatījumi",
+        "options": {
+          "endScreenCards": "Paslēpt beigu ekrāna kartītes",
+          "youThereRenderer": "Ieslēgt jautājumu „Vai joprojām skatāties?”",
+          "paidPromoOverlay": "Ieslēgt uzlikumu „Ietver apmaksātu reklāmu”",
+          "whosWatching": {
+            "title": "Izvēlne „Kas skatās?”",
+            "options": {
+              "enableWW": "Ieslēgt izvēlni „Kas skatās?”",
+              "permaEnableWW": "Pastāvīgi ieslēgt izvēlni „Kas skatās?”",
+              "enableWWOnExit": "Ieslēgt izvēlni „Kas skatās?” aizverot lietotni"
+            }
+          },
+          "fixUI": "Labot saskarni",
+          "hqThumbnails": "Ieslēgt augstas kvalitātes sīktēlus",
+          "longPress": "Ieslēgt ilgās nospiešanas darbības",
+          "shorts": "Ieslēgt Shorts",
+          "videoPreviews": "Ieslēgt video priekšskatījumus",
+          "showVideoEndTime": "Rādīt, cikos video beidzas",
+          "showDislikes": "Rādīt atzīmju Patīk un Nepatīk skaitu",
+          "hideYouTubeLogo": "Paslēpt YouTube logotipu",
+          "sleepTimer": {
+            "title": "Miega taimeris",
+            "subtitle": "Apturēt atskaņošanu pēc kāda laika. Darbojas Samsung un Android TV.",
+            "off": "Izslēgts"
+          },
+          "ttWelcomeMsg": "Rādīt sveiciena ziņu",
+          "guestSignInReminder": "Rādīt viesa pieteikšanās atgādinājumu",
+          "reloadHomeOnStartup": "Startējot pārlādēt sākumu"
+        }
+      },
+      "subtitles": {
+        "title": "Subtitru iestatījumi",
+        "options": {
+          "showLocalSubtitle": "Rādīt vietējos subtitrus",
+          "showHiddenSubtitles": "Rādīt paslēptos subtitrus",
+          "persistCaptionStyle": "Atcerēties subtitru stilu"
+        }
+      },
+      "videoPlayer": {
+        "title": "Video atskaņotāja iestatījumi",
+        "subtitle": "Pielāgojiet video atskaņotāja funkcijas",
+        "options": {
+          "patching": {
+            "title": "Mainīt atskaņotāja saskarni",
+            "options": {
+              "enableVPUIPatching": "Ieslēgt atskaņotāja saskarnes maiņu",
+              "previousNextBtns": "Ieslēgt iepriekšējā un nākamā pogas",
+              "showSuperThxBtn": "Rādīt Super Thanks pogu",
+              "showAIAskBtn": "Rādīt pogu Jautāt",
+              "showSpeedCtrlBtn": "Rādīt ātruma vadības pogu",
+              "showBlockChannelBtn": "Rādīt kanāla bloķēšanas pogu",
+              "addMPBtn": "Rādīt mini atskaņotāja pogu",
+              "swapMPWithPIP": "Aizstāt mini atskaņotāja pogu ar PiP pogu"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Vēlamā video kvalitāte",
+            "subtitle": "Izvēlieties vēlamo vai nākamo labāko video kvalitāti, ko izmantot, sākot atskaņošanu"
+          },
+          "speedSettings": {
+            "title": "Ātruma maiņas soļi",
+            "subtitle": "Iestatiet soļus, ar kādiem mainās video atskaņošanas ātrums"
+          },
+          "preferredVideoCodec": {
+            "title": "Vēlamais video kodeks",
+            "subtitle": "Izvēlieties vēlamo video kodeku atskaņošanai"
+          },
+          "preferredAudioCodec": {
+            "title": "Vēlamais audio kodeks",
+            "subtitle": "Izvēlieties vēlamo audio kodeku. Ja video to nepiedāvā, automātiski tiek izvēlēts cits"
+          },
+          "preferredAudioQuality": {
+            "title": "Audio kvalitāte",
+            "subtitle": "Opcija „Augstākā” atskaņo tikai audio celiņu ar augstāko bitu pārraides ātrumu un nekad nepārslēdzas zemāk",
+            "auto": "Automātiski",
+            "highest": "Augstākā"
+          },
+          "maxVideoResolution": {
+            "title": "Maksimālā izšķirtspēja",
+            "subtitle": "Ierobežojiet augstāko atskaņotājam piedāvāto izšķirtspēju. Tiek ignorēts, ja zemākas nav",
+            "auto": "Bez ierobežojuma"
+          },
+          "formatPriority": {
+            "title": "Vispirms kodeks vai izšķirtspēja",
+            "subtitle": "Izvēlieties, kas ir svarīgāks, ja vēlamā video kodeka nav pieejams augstākajā izšķirtspējā",
+            "codec": "Vispirms kodeks",
+            "resolution": "Vispirms izšķirtspēja"
+          },
+          "preferHighFrameRate": "Dot priekšroku 60 kadriem/s",
+          "afr": "Automātisks kadru ātrums",
+          "afrPauseDuration": {
+            "title": "Automātiskā kadru ātruma pauzes ilgums",
+            "subtitle": "Iestatiet, cik sekundes video tiek apturēts, mainot kadru ātrumu"
+          },
+          "codecAny": "Jebkurš",
+          "qualityAuto": "Automātiski",
+          "hideRelatedVideosPlayer": "Paslēpt saistītos video"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekunde",
+        "seconds": "{{count}} sekundes",
+        "minute": "{{count}} minūte",
+        "minutes": "{{count}} minūtes"
+      },
+      "uiSettings": {
+        "title": "Lietotāja saskarnes iestatījumi",
+        "subtitle": "Pielāgojiet saskarni pēc saviem ieskatiem",
+        "options": {
+          "blockedChannels": {
+            "title": "Bloķētie kanāli",
+            "subtitle": "Atzīmētie kanāli ir paslēpti. Noņemiet atzīmi, lai kanālu atbloķētu.",
+            "none": "Neviens kanāls nav bloķēts. Video izvēlnē izmantojiet „Bloķēt kanālu”, lai kādu pievienotu."
+          },
+          "blockedKeywords": {
+            "title": "Bloķētie vārdi",
+            "subtitle": "Video, kuru nosaukumā ir atzīmēts vārds, ir paslēpti. Noņemiet atzīmi, lai vārdu noņemtu.",
+            "none": "Neviens vārds nav bloķēts. Meklēšanas lodziņā ierakstiet „ttblock vārds!”, lai pievienotu."
+          },
+          "hiddenVideos": {
+            "title": "Paslēptie video",
+            "subtitle": "Video, kas paslēpti ar „Neinteresē”, tiek glabāti vietējā sarakstā.",
+            "count_one": "{{count}} paslēpts video",
+            "count_other": "{{count}} paslēpti video",
+            "clear": "Atkal rādīt visus paslēptos video"
+          },
+          "hideWatchedVideos": "Paslēpt noskatītos video",
+          "longPressExtras": "Vairāk ilgās nospiešanas opciju",
+          "hideShortsOnHome": "Paslēpt Shorts tikai sākumlapā",
+          "resumeLocally": "Atsākt video no vietas, kur pārtraucu (šajā televizorā)",
+          "speedCycleKey": "Dzeltenā poga maina atskaņošanas ātrumu",
+          "seekButtons": {
+            "title": "Attīšanas un pārtīšanas pogas",
+            "subtitle": "Cik tālu pults attīšanas un pārtīšanas pogas pārlec.",
+            "off": "Noklusējums"
+          },
+          "pauseWhenHidden": "Apturēt, kad lietotne pāriet fonā",
+          "hideLiveVideos": "Paslēpt tiešraides",
+          "hideShortVideos": "Paslēpt video, kas īsāki par 4 minūtēm",
+          "sidebarRefresh": "Atsvaidzināšanas poga sānjoslā",
+          "autoRemoveWatchLater": "Noņemt noskatītos video no saraksta Skatīties vēlāk",
+          "trueBlackBackground": "Īsti melns fons",
+          "resetSpeedEachVideo": "Atiestatīt ātrumu katram video",
+          "rememberSpeedPerChannel": "Atcerēties ātrumu katram kanālam",
+          "progressBarColor": {
+            "title": "Norises joslas krāsa",
+            "subtitle": "Izvēlieties video norises joslas krāsu",
+            "colors": {
+              "default": "Noklusējums",
+              "red": "Sarkana",
+              "orange": "Oranža",
+              "yellow": "Dzeltena",
+              "green": "Zaļa",
+              "cyan": "Ciānzila",
+              "blue": "Zila",
+              "purple": "Violeta",
+              "pink": "Rozā",
+              "white": "Balta"
+            }
+          },
+          "screenDimming": {
+            "title": "Ekrāna aptumšošana",
+            "options": {
+              "enableScreenDimming": "Ieslēgt ekrāna aptumšošanu",
+              "dimmingTimeout": {
+                "title": "Aptumšošanas noildze",
+                "subtitle": "Iestatiet neaktivitātes laiku (sekundēs), pēc kura ekrāns aptumšojas"
+              },
+              "dimmingOpacity": {
+                "title": "Aptumšošanas caurspīdīgums",
+                "subtitle": "Iestatiet ekrāna aptumšošanas caurspīdīguma līmeni"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Atspējot sānjoslas saturu",
+            "subtitle": "Izvēlieties sānjoslas saturu, ko atspējot"
+          },
+          "sortSidebarContents": {
+            "title": "Kārtot sānjoslas saturu",
+            "subtitle": "Pārkārtojiet sānjoslas saturu pēc savas izvēles",
+            "moveUp": {
+              "title": "Pārvietot uz augšu",
+              "subtitle": "Pārvietot šo vienumu sānjoslā uz augšu"
+            },
+            "moveDown": {
+              "title": "Pārvietot uz leju",
+              "subtitle": "Pārvietot šo vienumu sānjoslā uz leju"
+            },
+            "addToSidebar": "Pievienot kanālu sānjoslai",
+            "removeFromSidebar": "Noņemt kanālu no sānjoslas"
+          },
+          "launchToOnStartup": {
+            "title": "Atvērt startēšanas brīdī",
+            "subtitle": "Izvēlieties noklusējuma lapu, ko tube atver startēšanas brīdī"
+          },
+          "categories": {
+            "search": "Meklēt",
+            "home": "Sākums",
+            "sports": "Sports",
+            "news": "Ziņas",
+            "music": "Mūzika",
+            "podcasts": "Podkāsti",
+            "moviesAndTv": "Filmas un TV",
+            "live": "Tiešraide",
+            "gaming": "Spēles",
+            "subscriptions": "Abonementi",
+            "library": "Bibliotēka",
+            "more": "Vairāk",
+            "shorts": "Shorts",
+            "searchResults": "Meklēšanas rezultāti"
+          },
+          "sortSubscriptionsByAlphabet": "Kārtot abonementus alfabētiskā secībā",
+          "disableChannelsOnSidebar": "Atspējot kanālus sānjoslā",
+          "clock": {
+            "title": "Pulkstenis",
+            "subtitle": "Rādīt pulksteni ekrānā",
+            "options": {
+              "enableClock": "Ieslēgt pulksteni",
+              "isClock12HourFormat": "Izmantot 12 stundu pulksteņa formātu",
+              "clockShowSeconds": "Rādīt sekundes pulkstenī",
+              "clockHideWhenVideoPlaying": "Paslēpt pulksteni, kamēr tiek atskaņots video",
+              "clockBurnInShift": "Pārbīdīt pulksteni, lai samazinātu OLED iedegšanu"
+            }
+          },
+          "disableEnlargingThumbnails": "Nepalielināt sīktēlus fokusa laikā",
+          "enableShrinkingThumbnails": "Samazināt sīktēlus"
+        }
+      },
+      "updater": {
+        "title": "tube atjauninātājs",
+        "menuSubtitle": "Pārbaudīt, vai ir jaunas tube versijas",
+        "versionSubtitle": "Pašreizējā versija: {{version}}",
+        "options": {
+          "checkForUpdates": "Pārbaudīt atjauninājumus",
+          "checkForUpdatesOnStartup": "Pārbaudīt atjauninājumus startēšanas brīdī"
+        },
+        "updateAvailable": {
+          "title": "Pieejams atjauninājums",
+          "subtitle": "Pieejama jauna tube versija: {{latestVersion}}, pašreizējā: {{currentVersion}}"
+        },
+        "releaseDate": "Izlaides datums: {{date}}",
+        "updateNow": {
+          "title": "Atjaunināt tagad",
+          "subtitle": "Lejupielādēt jauno versiju un to instalēt.",
+          "subtitleSize": "Lejupielādēt jauno versiju ({{size}}) un to instalēt."
+        },
+        "skipVersion": {
+          "title": "Izlaist versiju {{version}}",
+          "subtitle": "Vairs nejautāt par šo versiju. Par jaunāku versiju tik un tā tiks paziņots."
+        },
+        "howTo": {
+          "restart": "Aizveriet tube un atveriet to vēlreiz. Ja šis ekrāns atkal parādās, televizors joprojām izmanto vecās versijas saglabāto kopiju.",
+          "pin": "Lai to iegūtu tagad, noņemiet moduli TizenBrew un pievienojiet to vēlreiz kā whoisjayd/TizenTube@v{{version}}. Saglabātā kopija pati beidzas 12 stundu laikā."
+        },
+        "remindLater": {
+          "title": "Atgādināt vēlāk",
+          "subtitle": "Pārbaudīt atjauninājumus vēlāk."
+        },
+        "upToDate": {
+          "title": "tube ir atjaunināts",
+          "subtitle": "Jūs izmantojat jaunāko tube versiju ({{version}})."
+        },
+        "noCompatibleApk": "Šai ierīcei nav pieejams saderīgs atjauninājuma APK.",
+        "checkFailed": {
+          "title": "Neizdevās pārbaudīt tube atjauninājumus",
+          "subtitle": "Neizdevās pārbaudīt atjauninājumus."
+        },
+        "downloading": {
+          "title": "Atjauninājuma sagatavošana",
+          "subtitle": "Tiek atvērts lejupielādes un instalēšanas pārvaldnieks."
+        },
+        "startFailed": {
+          "title": "Neizdevās sākt atjaunināšanu",
+          "subtitle": "Lūdzu, mēģiniet vēlreiz."
+        }
+      },
+      "backup": {
+        "title": "Iestatījumu dublēšana",
+        "subtitle": "Rādīt kodu, kas atjauno jūsu iestatījumus jebkurā televizorā",
+        "instructions": "Noskenējiet QR kodu vai pierakstiet tālāk redzamo kodu. Lai atjaunotu, ierakstiet to meklēšanas lodziņā un meklējiet. Atstarpes tiek ignorētas. Varat arī ierakstīt ttrestore un saiti uz teksta failu, kurā tas ir.",
+        "instructionsNoQr": "Jūsu iestatījumi ir pārāk lieli vienam QR kodam. Pierakstiet tālāk redzamo kodu. Lai atjaunotu, ierakstiet to meklēšanas lodziņā un meklējiet. Atstarpes tiek ignorētas. Varat arī ierakstīt ttrestore un saiti uz teksta failu, kurā tas ir."
+      }
+    },
+    "ttSettings": {
+      "title": "tube iestatījumi",
+      "madeByText": "Versija {{version}}. Uzturēts TizenTube atzars, autors Reis Can.",
+      "summary": "Atvērt tube iestatījumus"
+    },
+    "supportTT": {
+      "title": "Atbalstīt tube",
+      "subtitle": "tube ir bezmaksas un atvērtā pirmkoda",
+      "content": {
+        "1": "tube ir bezmaksas, atvērtā pirmkoda un bez reklāmām. Tas ir uzturēts TizenTube atzars, ko izveidojis Reis Can (reisxd).",
+        "2": "1. Atzīmējiet projektu ar zvaigznīti: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Dalieties ar tube ar citiem un ziņojiet par problēmām pakalpojumā GitHub.",
+        "4": "Ja vēlaties atbalstīt uzturēšanu, varat kļūt par sponsoru:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Paldies. Oriģinālā autora darbs ir minēts ekrānā Par."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Subtitru noteikumi",
+    "auto": "Automātiski ieslēgt subtitrus",
+    "languages": "Subtitru valodas (prioritārā secībā)",
+    "languagesSubtitle": "Izvēlieties valodas sev vēlamajā secībā",
+    "allowAuto": "Izmantot automātiski ģenerētus subtitrus",
+    "translate": "Tulkot, ja nav piemērotu subtitru",
+    "offWhenNative": "Izslēgt subtitrus, ja audio ir manā valodā",
+    "skipMusic": "Izlaist mūzikas tematu kanālus",
+    "skipShorts": "Izlaist video, kas īsāki par 1 minūti"
+  },
+  "pin": {
+    "enter": "Ievadiet PIN",
+    "wrong": "Nepareizs PIN",
+    "wait": "Pārāk daudz mēģinājumu. Uzgaidiet {{seconds}} sekundes.",
+    "choose": "Izvēlieties 4 ciparu PIN",
+    "repeat": "Atkārtojiet PIN",
+    "mismatch": "PIN kodi nesakrita. Nekas netika mainīts.",
+    "saved": "PIN iestatīts. To prasīs katru reizi, kad lietotne tiks startēta.",
+    "removed": "PIN noņemts.",
+    "current": "Ievadiet pašreizējo PIN",
+    "set": {
+      "title": "Iestatīt PIN",
+      "subtitle": "Prasīt 4 ciparu PIN katru reizi, kad lietotne tiek startēta"
+    },
+    "remove": {
+      "title": "Noņemt PIN",
+      "subtitle": "Pārtraukt prasīt PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "Atsvaidzināt"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versija {{version}}. Atveriet tube iestatījumus, lai ko mainītu.",
+    "tunedTitle": "Pielāgots jūsu televizoram",
+    "tunedSubtitle": "Video priekšskatījumi ir izslēgti, lai šis televizors darbotos raiti. Tos var ieslēgt tube iestatījumos."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "sponsora segments",
+      "intro": "ievads",
+      "outro": "nobeigums",
+      "interaction": "mijiedarbības atgādinājums",
+      "selfpromo": "pašreklāma",
+      "preview": "kopsavilkums vai priekšskatījums",
+      "filler": "atkāpes",
+      "music_offtopic": "daļa bez mūzikas",
+      "poi_highlight": "izceltais brīdis"
+    },
+    "toasts": {
+      "skipping": "Izlaiž: {{segment}}",
+      "notSkipping": "Neizlaiž: {{segment}} (izlaists {{count}} reizes)",
+      "skip": "Izlaist: {{segment}}",
+      "skipToHighlight": "Pāriet uz izcelto brīdi"
+    }
+  },
+  "player": {
+    "blockChannel": "Bloķēt kanālu",
+    "playbackSpeed": {
+      "title": "Atskaņošanas ātrums",
+      "button": "Ātruma vadība",
+      "fixStuttering": "Novērst raustīšanos (1.0001x)"
+    },
+    "miniPlayer": "Mini atskaņotājs",
+    "pictureInPicture": "Attēls attēlā",
+    "previous": "Iepriekšējais",
+    "next": "Nākamais",
+    "withTizenTube": "ar tube",
+    "share": {
+      "title": "Kopīgot",
+      "button": "Kopīgot",
+      "qrCodeScanMessage": "Noskenējiet tālāk redzamo QR kodu, lai kopīgotu šo video."
+    },
+    "screenOff": "Izslēgt ekrānu",
+    "endsAt": "Beidzas {{time}}",
+    "likes": "Patīk: {{likes}}, nepatīk: {{dislikes}}",
+    "queue": {
+      "title": "Rindā esošie video",
+      "clear": "Notīrīt rindu"
+    },
+    "subtitles": {
+      "otherLanguages": "Citas valodas"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Neinteresē",
+    "dontRecommendChannel": "Neieteikt kanālu",
+    "blockChannel": "Bloķēt kanālu",
+    "playNext": "Atskaņot nākamo",
+    "shareQr": "Kopīgot saiti (QR kods)",
+    "hideVideo": "Paslēpt šo video",
+    "removeFromHistory": "Noņemt no vēstures",
+    "subscribe": "Abonēt kanālu",
+    "unsubscribe": "Atcelt kanāla abonēšanu",
+    "play": "Atskaņot",
+    "saveToWatchLater": "Saglabāt sarakstā Skatīties vēlāk",
+    "removeFromWatchLater": "Noņemt no saraksta Skatīties vēlāk",
+    "saveToPlaylist": "Saglabāt atskaņošanas sarakstā",
+    "addToQueue": "Pievienot rindai",
+    "goToChannel": "Pāriet uz kanālu",
+    "videoOptions": "Video opcijas"
+  },
+  "toasts": {
+    "staleBuild": "Iznācis tube {{latest}}, bet šis televizors joprojām izmanto {{current}}. Moduļa kešatmiņa var turēties līdz 12 stundām. Pārstartējiet TizenBrew vai pievienojiet moduli kā whoisjayd/TizenTube@v{{latest}}, lai atjauninātu tagad.",
+    "languageRecached": "{{name}} tulkojumi atjaunināti (tekstu skaits: {{count}}).",
+    "languageRecacheFailed": "Neizdevās lejupielādēt: {{name}}. Pārbaudiet savienojumu. Joprojām tiek izmantota saglabātā kopija.",
+    "languageEnglish": "Angļu valoda ir iebūvēta, tāpēc nav ko lejupielādēt.",
+    "videoAddedToQueue": "Video pievienots rindai.",
+    "videoHidden": "Video paslēpts. Tas pazudīs pēc lapas atsvaidzināšanas.",
+    "channelNotRecommended": "Kanāls vairs netiks ieteikts.",
+    "hiddenVideosCleared": "Paslēptie video notīrīti. Tie atkal parādīsies pēc lapas atsvaidzināšanas.",
+    "channelBlocked": "{{name}} bloķēts. Tā video pazudīs pēc lapas atsvaidzināšanas.",
+    "removedFromHistory": "Noņemts no vēstures.",
+    "removeFromHistoryFailed": "Neizdevās noņemt no vēstures.",
+    "subscribed": "Abonēts: {{name}}.",
+    "unsubscribed": "Abonements atcelts: {{name}}.",
+    "subscriptionFailed": "Neizdevās mainīt abonementu. Vai esat pieteicies?",
+    "speedChanged": "Atskaņošanas ātrums {{speed}}x",
+    "playNextAdded": "Šis video tiks atskaņots nākamais.",
+    "keywordBlocked": "Video ar „{{word}}” nosaukumā tiks paslēpti pēc lapas atsvaidzināšanas.",
+    "keywordUnblocked": "„{{word}}” vairs nav bloķēts.",
+    "videoQueueCleared": "Video rinda notīrīta.",
+    "removedFromWatchLater": "Noņemts no saraksta Skatīties vēlāk.",
+    "sleepTimerDone": "Miega taimeris beidzies. Atskaņošana apturēta.",
+    "feedbackSent": "Atsauksme nosūtīta.",
+    "sidebarContentsUpdated": {
+      "title": "Sānjoslas saturs atjaunināts",
+      "subtitle": "Sānjoslas saturs ir atjaunināts."
+    },
+    "settingsRestored": {
+      "title": "Iestatījumi atjaunoti",
+      "subtitle": "Pielietoti iestatījumi: {{count}}. Pārstartējiet, lai tie darbotos visur."
+    },
+    "settingsRestoreFailed": {
+      "title": "Atjaunošana neizdevās",
+      "subtitle": "Šo dublējuma kodu vai saiti nevarēja nolasīt."
+    }
+  }
+}

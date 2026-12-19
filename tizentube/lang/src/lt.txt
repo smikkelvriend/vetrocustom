@@ -1,0 +1,352 @@
+common.back|Atgal
+settings.groups.quality.title|Vaizdo kokybė
+settings.groups.quality.subtitle|Skiriamoji geba, kodekai ir kadrų dažnis
+settings.groups.playback.title|Atkūrimas ir grotuvas
+settings.groups.playback.subtitle|Greitis, prasukimas, tęsimas ir grotuvo ekranas
+settings.groups.captions.title|Subtitrai
+settings.groups.captions.subtitle|Kokie subtitrai rodomi ir kaip jie atrodo
+settings.groups.feed.title|Pradžia, srautai ir šoninė juosta
+settings.groups.feed.subtitle|Kas rodoma, kas paslėpta ir nuo ko programa prasideda
+settings.groups.appearance.title|Išvaizda
+settings.groups.appearance.subtitle|Spalvos, laikrodis, miniatiūros ir ekrano priežiūra
+settings.groups.security.title|Privatumas ir prieiga
+settings.groups.security.subtitle|PIN užraktas, kas žiūri ir priminimai prisijungti
+settings.groups.device.title|Šis televizorius
+settings.groups.device.subtitle|Miego laikmatis, nustatymų atsarginė kopija ir sveikinimo pranešimas
+settings.options.about.title|Apie tube
+settings.options.about.subtitle|Versija {{version}}
+settings.options.about.fork|tube yra prižiūrima TizenTube šaka, sukurta Reis Can (reisxd), https://github.com/reisxd/TizenTube. Dėkojame už originalų darbą.
+settings.options.about.license|Laisva programinė įranga pagal GNU bendrąją viešąją licenciją v3.0. Originalūs autorių teisių pranešimai išsaugoti, žr. LICENSE ir NOTICE.
+settings.options.about.source|Šaltinio kodas ir pranešimai apie klaidas: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Paremkite priežiūrą: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Nuorodos ir parama
+settings.options.socialMedia.qrCodeScanMessage|Galite aplankyti {{name}} puslapį nuskaitę toliau pateiktą QR kodą.
+settings.options.socialMedia.announcements|Skelbimai
+settings.options.socialMedia.group|Grupė
+settings.options.socialMedia.website|Svetainė
+settings.options.socialMedia.githubSponsors|Remti per GitHub
+settings.options.socialMedia.issues|Pranešti apie problemą
+settings.options.socialMedia.original|Originalus TizenTube, autorius Reis Can
+settings.options.language.title|Kalba
+settings.options.language.subtitle|Kalba tube meniu ir pranešimams. YouTube naudoja jūsų YouTube paskyros kalbą.
+settings.options.language.auto|Automatinė
+settings.options.language.current|Dabar: {{name}}
+settings.options.language.recache.title|Atnaujinti vertimų talpyklą
+settings.options.language.recache.subtitle|Atsisiųsti šią kalbą dar kartą ir pakeisti išsaugotą kopiją.
+settings.options.language.recache.lastUpdated|Išsaugota {{date}}
+settings.options.language.recache.never|Šiame įrenginyje dar neišsaugota
+settings.options.adBlock|Reklamų blokavimas
+settings.options.sponsorblock.title|SponsorBlock nustatymai
+settings.options.sponsorblock.options.enableSB|Įjungti SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Rankinis SponsorBlock segmentų praleidimas
+settings.options.sponsorblock.options.segments|Segmentai
+settings.options.sponsorblock.options.categories.sponsor|Praleisti rėmėjų segmentus
+settings.options.sponsorblock.options.categories.intro|Praleisti įžangos segmentus
+settings.options.sponsorblock.options.categories.outro|Praleisti pabaigos segmentus
+settings.options.sponsorblock.options.categories.interaction|Praleisti priminimų apie sąveiką segmentus
+settings.options.sponsorblock.options.categories.selfpromo|Praleisti savireklamos segmentus
+settings.options.sponsorblock.options.categories.preview|Praleisti apžvalgos ir santraukos segmentus
+settings.options.sponsorblock.options.categories.filler|Praleisti nukrypimų ir juokelių segmentus
+settings.options.sponsorblock.options.categories.music_offtopic|Praleisti ne tematinės muzikos segmentus
+settings.options.sponsorblock.options.categories.highlights|Įjungti akcentus
+settings.options.sponsorblock.options.showSBToasts|Rodyti SponsorBlock pranešimus
+settings.options.sponsorblock.options.minSegmentLength.title|Ignoruoti trumpus segmentus
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Nepraleisti segmentų, trumpesnių nei ši trukmė
+settings.options.sponsorblock.options.minSegmentLength.off|Išjungta (praleisti visus)
+settings.options.dearrow.title|DeArrow nustatymai
+settings.options.dearrow.options.enableDA|Įjungti DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Įjungti DeArrow miniatiūras
+settings.options.misc.title|Įvairūs nustatymai
+settings.options.misc.options.endScreenCards|Slėpti pabaigos ekrano korteles
+settings.options.misc.options.youThereRenderer|Įjungti „Ar vis dar žiūrite?“ langą
+settings.options.misc.options.paidPromoOverlay|Įjungti žymą „Yra mokamas reklamavimas“
+settings.options.misc.options.whosWatching.title|Meniu „Kas žiūri?“
+settings.options.misc.options.whosWatching.options.enableWW|Įjungti meniu „Kas žiūri?“
+settings.options.misc.options.whosWatching.options.permaEnableWW|Visada įjungti meniu „Kas žiūri?“
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Įjungti meniu „Kas žiūri?“ išeinant iš programos
+settings.options.misc.options.fixUI|Taisyti sąsają
+settings.options.misc.options.hqThumbnails|Įjungti aukštos kokybės miniatiūras
+settings.options.misc.options.longPress|Įjungti ilgo paspaudimo veiksmus
+settings.options.misc.options.shorts|Įjungti Shorts
+settings.options.misc.options.videoPreviews|Įjungti vaizdo įrašų peržiūras
+settings.options.misc.options.showVideoEndTime|Rodyti, kada vaizdo įrašas baigiasi
+settings.options.misc.options.showDislikes|Rodyti patiktukų ir nepatiktukų skaičių
+settings.options.misc.options.hideYouTubeLogo|Slėpti YouTube logotipą
+settings.options.misc.options.sleepTimer.title|Miego laikmatis
+settings.options.misc.options.sleepTimer.subtitle|Sustabdyti atkūrimą po tam tikro laiko. Veikia Samsung ir Android TV.
+settings.options.misc.options.sleepTimer.off|Išjungta
+settings.options.misc.options.ttWelcomeMsg|Rodyti sveikinimo pranešimą
+settings.options.misc.options.guestSignInReminder|Rodyti priminimą svečiui prisijungti
+settings.options.misc.options.reloadHomeOnStartup|Paleidžiant iš naujo įkelti pradžią
+settings.options.subtitles.title|Subtitrų nustatymai
+settings.options.subtitles.options.showLocalSubtitle|Rodyti vietinius subtitrus
+settings.options.subtitles.options.showHiddenSubtitles|Rodyti paslėptus subtitrus
+settings.options.subtitles.options.persistCaptionStyle|Prisiminti subtitrų stilių
+settings.options.videoPlayer.title|Vaizdo grotuvo nustatymai
+settings.options.videoPlayer.subtitle|Pritaikykite vaizdo grotuvo funkcijas
+settings.options.videoPlayer.options.patching.title|Pakeisti grotuvo sąsają
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Įjungti grotuvo sąsajos keitimą
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Įjungti ankstesnio ir kito mygtukus
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Rodyti Super Thanks mygtuką
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Rodyti mygtuką Klausti
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Rodyti greičio valdymo mygtuką
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Rodyti kanalo blokavimo mygtuką
+settings.options.videoPlayer.options.patching.options.addMPBtn|Rodyti mini grotuvo mygtuką
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Mini grotuvo mygtuką pakeisti PiP mygtuku
+settings.options.videoPlayer.options.preferredVideoQuality.title|Pageidaujama vaizdo kokybė
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Pasirinkite pageidaujamą arba artimiausią gerą vaizdo kokybę, taikomą pradėjus atkūrimą
+settings.options.videoPlayer.options.speedSettings.title|Greičio keitimo žingsniai
+settings.options.videoPlayer.options.speedSettings.subtitle|Nustatykite vaizdo įrašo atkūrimo greičio keitimo žingsnius
+settings.options.videoPlayer.options.preferredVideoCodec.title|Pageidaujamas vaizdo kodekas
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Pasirinkite pageidaujamą atkūrimo vaizdo kodeką
+settings.options.videoPlayer.options.preferredAudioCodec.title|Pageidaujamas garso kodekas
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Pasirinkite pageidaujamą garso kodeką. Jei vaizdo įrašas jo neturi, automatiškai pasirenkamas kitas
+settings.options.videoPlayer.options.preferredAudioQuality.title|Garso kokybė
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Pasirinkus „Aukščiausia“, groja tik didžiausios bitų spartos garso takelis ir niekada nepereina į žemesnį
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automatinė
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Aukščiausia
+settings.options.videoPlayer.options.maxVideoResolution.title|Didžiausia skiriamoji geba
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Apribokite didžiausią grotuvui siūlomą skiriamąją gebą. Ignoruojama, jei mažesnės nėra
+settings.options.videoPlayer.options.maxVideoResolution.auto|Be apribojimo
+settings.options.videoPlayer.options.formatPriority.title|Kodekas ar skiriamoji geba pirmiausia
+settings.options.videoPlayer.options.formatPriority.subtitle|Pasirinkite, kas laimi, kai pageidaujamo vaizdo kodeko nėra aukščiausios skiriamosios gebos formatu
+settings.options.videoPlayer.options.formatPriority.codec|Pirmiausia kodekas
+settings.options.videoPlayer.options.formatPriority.resolution|Pirmiausia skiriamoji geba
+settings.options.videoPlayer.options.preferHighFrameRate|Teikti pirmenybę 60 kadrų/s
+settings.options.videoPlayer.options.afr|Automatinis kadrų dažnis
+settings.options.videoPlayer.options.afrPauseDuration.title|Automatinio kadrų dažnio pauzės trukmė
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Nustatykite, kiek sekundžių vaizdo įrašas pristabdomas keičiant kadrų dažnį
+settings.options.videoPlayer.options.codecAny|Bet koks
+settings.options.videoPlayer.options.qualityAuto|Automatinė
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Slėpti susijusius vaizdo įrašus
+settings.options.time.second|{{count}} sekundė
+settings.options.time.seconds|{{count}} sek.
+settings.options.time.minute|{{count}} minutė
+settings.options.time.minutes|{{count}} min.
+settings.options.uiSettings.title|Naudotojo sąsajos nustatymai
+settings.options.uiSettings.subtitle|Pritaikykite sąsają pagal save
+settings.options.uiSettings.options.blockedChannels.title|Užblokuoti kanalai
+settings.options.uiSettings.options.blockedChannels.subtitle|Pažymėti kanalai paslėpti. Panaikinkite žymėjimą, kad atblokuotumėte kanalą.
+settings.options.uiSettings.options.blockedChannels.none|Kanalų neužblokuota. Vaizdo įrašo meniu naudokite „Blokuoti kanalą“, kad pridėtumėte.
+settings.options.uiSettings.options.blockedKeywords.title|Užblokuoti žodžiai
+settings.options.uiSettings.options.blockedKeywords.subtitle|Vaizdo įrašai su pažymėtu žodžiu pavadinime paslėpti. Panaikinkite žymėjimą, kad žodį pašalintumėte.
+settings.options.uiSettings.options.blockedKeywords.none|Žodžių neužblokuota. Paieškos laukelyje įveskite „ttblock žodis!“, kad pridėtumėte.
+settings.options.uiSettings.options.hiddenVideos.title|Paslėpti vaizdo įrašai
+settings.options.uiSettings.options.hiddenVideos.subtitle|Vaizdo įrašai, paslėpti pasirinkus „Nedomina“, saugomi vietiniame sąraše.
+settings.options.uiSettings.options.hiddenVideos.count_one|Paslėptas vaizdo įrašas: {{count}}
+settings.options.uiSettings.options.hiddenVideos.count_other|Paslėpta vaizdo įrašų: {{count}}
+settings.options.uiSettings.options.hiddenVideos.clear|Vėl rodyti visus paslėptus vaizdo įrašus
+settings.options.uiSettings.options.hideWatchedVideos|Slėpti peržiūrėtus vaizdo įrašus
+settings.options.uiSettings.options.longPressExtras|Daugiau ilgo paspaudimo parinkčių
+settings.options.uiSettings.options.hideShortsOnHome|Slėpti Shorts tik pradžios puslapyje
+settings.options.uiSettings.options.resumeLocally|Tęsti vaizdo įrašus nuo vietos, kur baigiau (šiame televizoriuje)
+settings.options.uiSettings.options.speedCycleKey|Geltonas mygtukas keičia atkūrimo greitį
+settings.options.uiSettings.options.seekButtons.title|Atsukimo ir prasukimo mygtukai
+settings.options.uiSettings.options.seekButtons.subtitle|Kiek toli peršoka nuotolinio valdymo pulto atsukimo ir prasukimo mygtukai.
+settings.options.uiSettings.options.seekButtons.off|Numatytasis
+settings.options.uiSettings.options.pauseWhenHidden|Pristabdyti, kai programa pereina į foną
+settings.options.uiSettings.options.hideLiveVideos|Slėpti tiesiogines transliacijas
+settings.options.uiSettings.options.hideShortVideos|Slėpti trumpesnius nei 4 min. vaizdo įrašus
+settings.options.uiSettings.options.sidebarRefresh|Atnaujinimo mygtukas šoninėje juostoje
+settings.options.uiSettings.options.autoRemoveWatchLater|Pašalinti peržiūrėtus vaizdo įrašus iš Žiūrėti vėliau
+settings.options.uiSettings.options.trueBlackBackground|Visiškai juodas fonas
+settings.options.uiSettings.options.resetSpeedEachVideo|Iš naujo nustatyti greitį kiekvienam vaizdo įrašui
+settings.options.uiSettings.options.rememberSpeedPerChannel|Prisiminti greitį kiekvienam kanalui
+settings.options.uiSettings.options.progressBarColor.title|Eigos juostos spalva
+settings.options.uiSettings.options.progressBarColor.subtitle|Pasirinkite vaizdo įrašo eigos juostos spalvą
+settings.options.uiSettings.options.progressBarColor.colors.default|Numatytoji
+settings.options.uiSettings.options.progressBarColor.colors.red|Raudona
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oranžinė
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Geltona
+settings.options.uiSettings.options.progressBarColor.colors.green|Žalia
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Žydra
+settings.options.uiSettings.options.progressBarColor.colors.blue|Mėlyna
+settings.options.uiSettings.options.progressBarColor.colors.purple|Violetinė
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rožinė
+settings.options.uiSettings.options.progressBarColor.colors.white|Balta
+settings.options.uiSettings.options.screenDimming.title|Ekrano pritemdymas
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Įjungti ekrano pritemdymą
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Pritemdymo laukimo laikas
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Nustatykite neveiklumo laiką (sekundėmis), po kurio ekranas pritemsta
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Pritemdymo skaidrumas
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Nustatykite ekrano pritemdymo skaidrumo lygį
+settings.options.uiSettings.options.disableSidebarContents.title|Išjungti šoninės juostos turinį
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Pasirinkite šoninės juostos turinį, kurį išjungti
+settings.options.uiSettings.options.sortSidebarContents.title|Rūšiuoti šoninės juostos turinį
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Pertvarkykite šoninės juostos turinį pagal savo pageidavimus
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Perkelti aukštyn
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Perkelti šį elementą šoninėje juostoje aukštyn
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Perkelti žemyn
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Perkelti šį elementą šoninėje juostoje žemyn
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Pridėti kanalą į šoninę juostą
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Pašalinti kanalą iš šoninės juostos
+settings.options.uiSettings.options.launchToOnStartup.title|Paleidimo puslapis
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Pasirinkite numatytąjį puslapį, kurį tube atidaro paleidus
+settings.options.uiSettings.options.categories.search|Paieška
+settings.options.uiSettings.options.categories.home|Pradžia
+settings.options.uiSettings.options.categories.sports|Sportas
+settings.options.uiSettings.options.categories.news|Naujienos
+settings.options.uiSettings.options.categories.music|Muzika
+settings.options.uiSettings.options.categories.podcasts|Podcast’ai
+settings.options.uiSettings.options.categories.moviesAndTv|Filmai ir TV
+settings.options.uiSettings.options.categories.live|Tiesiogiai
+settings.options.uiSettings.options.categories.gaming|Žaidimai
+settings.options.uiSettings.options.categories.subscriptions|Prenumeratos
+settings.options.uiSettings.options.categories.library|Biblioteka
+settings.options.uiSettings.options.categories.more|Daugiau
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Paieškos rezultatai
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Rūšiuoti prenumeratas abėcėlės tvarka
+settings.options.uiSettings.options.disableChannelsOnSidebar|Išjungti kanalus šoninėje juostoje
+settings.options.uiSettings.options.clock.title|Laikrodis
+settings.options.uiSettings.options.clock.subtitle|Rodyti laikrodį ekrane
+settings.options.uiSettings.options.clock.options.enableClock|Įjungti laikrodį
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Naudoti 12 valandų laikrodžio formatą
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Rodyti sekundes laikrodyje
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Slėpti laikrodį, kai groja vaizdo įrašas
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Stumdyti laikrodį, kad OLED neišdegtų
+settings.options.uiSettings.options.disableEnlargingThumbnails|Nedidinti miniatiūrų pasirinkus
+settings.options.uiSettings.options.enableShrinkingThumbnails|Sumažinti miniatiūras
+settings.options.updater.title|tube atnaujinimas
+settings.options.updater.menuSubtitle|Tikrinti, ar yra naujų tube versijų
+settings.options.updater.versionSubtitle|Dabartinė versija: {{version}}
+settings.options.updater.options.checkForUpdates|Tikrinti, ar yra atnaujinimų
+settings.options.updater.options.checkForUpdatesOnStartup|Tikrinti atnaujinimus paleidžiant
+settings.options.updater.updateAvailable.title|Yra atnaujinimas
+settings.options.updater.updateAvailable.subtitle|Yra nauja tube versija: {{latestVersion}}, dabartinė: {{currentVersion}}
+settings.options.updater.releaseDate|Išleidimo data: {{date}}
+settings.options.updater.updateNow.title|Atnaujinti dabar
+settings.options.updater.updateNow.subtitle|Atsisiųsti naują versiją ir ją įdiegti.
+settings.options.updater.updateNow.subtitleSize|Atsisiųsti naują versiją ({{size}}) ir ją įdiegti.
+settings.options.updater.skipVersion.title|Praleisti versiją {{version}}
+settings.options.updater.skipVersion.subtitle|Daugiau neklausti apie šią versiją. Apie naujesnę vis tiek bus pranešta.
+settings.options.updater.howTo.restart|Uždarykite tube ir atidarykite iš naujo. Jei šis ekranas vėl pasirodo, televizorius vis dar naudoja išsaugotą senos versijos kopiją.
+settings.options.updater.howTo.pin|Norėdami gauti dabar, pašalinkite modulį TizenBrew ir pridėkite jį iš naujo kaip whoisjayd/TizenTube@v{{version}}. Išsaugota kopija pati baigia galioti per 12 valandų.
+settings.options.updater.remindLater.title|Priminti vėliau
+settings.options.updater.remindLater.subtitle|Patikrinti atnaujinimus vėliau.
+settings.options.updater.upToDate.title|tube yra naujausios versijos
+settings.options.updater.upToDate.subtitle|Naudojate naujausią tube versiją ({{version}}).
+settings.options.updater.noCompatibleApk|Šiam įrenginiui nėra tinkamo atnaujinimo APK.
+settings.options.updater.checkFailed.title|Nepavyko patikrinti tube atnaujinimo
+settings.options.updater.checkFailed.subtitle|Nepavyko patikrinti atnaujinimų.
+settings.options.updater.downloading.title|Ruošiamas atnaujinimas
+settings.options.updater.downloading.subtitle|Atidaroma atsisiuntimo ir diegimo tvarkyklė.
+settings.options.updater.startFailed.title|Nepavyko pradėti atnaujinimo
+settings.options.updater.startFailed.subtitle|Bandykite dar kartą.
+settings.options.backup.title|Nustatymų atsarginė kopija
+settings.options.backup.subtitle|Rodyti kodą, kuris atkuria nustatymus bet kuriame televizoriuje
+settings.options.backup.instructions|Nuskaitykite QR kodą arba užsirašykite toliau pateiktą kodą. Norėdami atkurti, įveskite jį paieškos laukelyje ir ieškokite. Tarpai ignoruojami. Taip pat galite įvesti ttrestore ir nuorodą į tekstinį failą, kuriame jis yra.
+settings.options.backup.instructionsNoQr|Jūsų nustatymai per dideli vienam QR kodui. Užsirašykite toliau pateiktą kodą. Norėdami atkurti, įveskite jį paieškos laukelyje ir ieškokite. Tarpai ignoruojami. Taip pat galite įvesti ttrestore ir nuorodą į tekstinį failą, kuriame jis yra.
+settings.ttSettings.title|tube nustatymai
+settings.ttSettings.madeByText|Versija {{version}}. Prižiūrima TizenTube šaka, autorius Reis Can.
+settings.ttSettings.summary|Atidaryti tube nustatymus
+settings.supportTT.title|Paremkite tube
+settings.supportTT.subtitle|tube yra nemokama ir atvirojo kodo
+settings.supportTT.content.1|tube yra nemokama, atvirojo kodo ir be reklamų. Tai prižiūrima TizenTube šaka, sukurta Reis Can (reisxd).
+settings.supportTT.content.2|1. Pažymėkite projektą žvaigždute: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Pasidalykite tube su kitais ir pranešykite apie problemas GitHub.
+settings.supportTT.content.4|Jei norite paremti priežiūrą, galite tapti rėmėju:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Ačiū. Originalaus autoriaus darbas nurodytas ekrane Apie.
+captionRules.title|Subtitrų taisyklės
+captionRules.auto|Automatiškai įjungti subtitrus
+captionRules.languages|Subtitrų kalbos (pagal pirmenybę)
+captionRules.languagesSubtitle|Pasirinkite kalbas jums patinkama tvarka
+captionRules.allowAuto|Naudoti automatiškai sugeneruotus subtitrus
+captionRules.translate|Versti, kai nėra tinkamų subtitrų
+captionRules.offWhenNative|Išjungti subtitrus, kai garso takelis mano kalba
+captionRules.skipMusic|Praleisti muzikos temų kanalus
+captionRules.skipShorts|Praleisti trumpesnius nei 1 min. vaizdo įrašus
+pin.enter|Įveskite PIN
+pin.wrong|Neteisingas PIN
+pin.wait|Per daug bandymų. Palaukite {{seconds}} sek.
+pin.choose|Pasirinkite 4 skaitmenų PIN
+pin.repeat|Pakartokite PIN
+pin.mismatch|PIN kodai nesutapo. Niekas nepasikeitė.
+pin.saved|PIN nustatytas. Jis bus prašomas kaskart paleidus programą.
+pin.removed|PIN pašalintas.
+pin.current|Įveskite dabartinį PIN
+pin.set.title|Nustatyti PIN
+pin.set.subtitle|Prašyti 4 skaitmenų PIN kaskart paleidus programą
+pin.remove.title|Pašalinti PIN
+pin.remove.subtitle|Nustoti prašyti PIN
+sidebar.refresh|Atnaujinti
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versija {{version}}. Atidarykite tube nustatymus, kad ką nors pakeistumėte.
+welcomeMsg.tunedTitle|Pritaikyta jūsų televizoriui
+welcomeMsg.tunedSubtitle|Vaizdo įrašų peržiūros išjungtos, kad šis televizorius veiktų sklandžiai. Galite jas įjungti tube nustatymuose.
+sponsorblock.segments.sponsor|rėmėjų segmentas
+sponsorblock.segments.intro|įžanga
+sponsorblock.segments.outro|pabaiga
+sponsorblock.segments.interaction|priminimas apie sąveiką
+sponsorblock.segments.selfpromo|savireklama
+sponsorblock.segments.preview|santrauka ar peržiūra
+sponsorblock.segments.filler|nukrypimai
+sponsorblock.segments.music_offtopic|ne muzikos dalis
+sponsorblock.segments.poi_highlight|akcentas
+sponsorblock.toasts.skipping|Praleidžiama: {{segment}}
+sponsorblock.toasts.notSkipping|Nepraleidžiama: {{segment}} (praleista {{count}} k.)
+sponsorblock.toasts.skip|Praleisti: {{segment}}
+sponsorblock.toasts.skipToHighlight|Pereiti prie akcento
+player.blockChannel|Blokuoti kanalą
+player.playbackSpeed.title|Atkūrimo greitis
+player.playbackSpeed.button|Greičio valdymas
+player.playbackSpeed.fixStuttering|Ištaisyti trūkčiojimą (1.0001x)
+player.miniPlayer|Mini grotuvas
+player.pictureInPicture|Paveikslas paveiksle
+player.previous|Ankstesnis
+player.next|Kitas
+player.withTizenTube|su tube
+player.share.title|Bendrinti
+player.share.button|Bendrinti
+player.share.qrCodeScanMessage|Nuskaitykite toliau pateiktą QR kodą, kad pasidalytumėte šiuo vaizdo įrašu.
+player.screenOff|Išjungti ekraną
+player.endsAt|Baigiasi {{time}}
+player.likes|Patinka: {{likes}}, nepatinka: {{dislikes}}
+player.queue.title|Eilėje esantys vaizdo įrašai
+player.queue.clear|Išvalyti eilę
+player.subtitles.otherLanguages|Kitos kalbos
+videoMenu.notInterested|Nedomina
+videoMenu.dontRecommendChannel|Nerekomenduoti kanalo
+videoMenu.blockChannel|Blokuoti kanalą
+videoMenu.playNext|Groti toliau
+videoMenu.shareQr|Bendrinti nuorodą (QR kodas)
+videoMenu.hideVideo|Slėpti šį vaizdo įrašą
+videoMenu.removeFromHistory|Pašalinti iš istorijos
+videoMenu.subscribe|Prenumeruoti kanalą
+videoMenu.unsubscribe|Atsisakyti kanalo prenumeratos
+videoMenu.play|Groti
+videoMenu.saveToWatchLater|Išsaugoti į Žiūrėti vėliau
+videoMenu.removeFromWatchLater|Pašalinti iš Žiūrėti vėliau
+videoMenu.saveToPlaylist|Išsaugoti į grojaraštį
+videoMenu.addToQueue|Pridėti į eilę
+videoMenu.goToChannel|Eiti į kanalą
+videoMenu.videoOptions|Vaizdo įrašo parinktys
+toasts.staleBuild|Išleista tube {{latest}}, bet šis televizorius vis dar naudoja {{current}}. Modulio talpykla gali galioti iki 12 valandų. Iš naujo paleiskite TizenBrew arba pridėkite modulį kaip whoisjayd/TizenTube@v{{latest}}, kad atnaujintumėte dabar.
+toasts.languageRecached|{{name}} vertimai atnaujinti (eilučių: {{count}}).
+toasts.languageRecacheFailed|Nepavyko atsisiųsti: {{name}}. Patikrinkite ryšį. Vis dar naudojama išsaugota kopija.
+toasts.languageEnglish|Anglų kalba yra integruota, todėl nėra ko atsisiųsti.
+toasts.videoAddedToQueue|Vaizdo įrašas pridėtas į eilę.
+toasts.videoHidden|Vaizdo įrašas paslėptas. Jis išnyks atnaujinus puslapį.
+toasts.channelNotRecommended|Kanalas daugiau nebus rekomenduojamas.
+toasts.hiddenVideosCleared|Paslėpti vaizdo įrašai išvalyti. Jie vėl atsiras atnaujinus puslapį.
+toasts.channelBlocked|{{name}} užblokuotas. Jo vaizdo įrašai išnyks atnaujinus puslapį.
+toasts.removedFromHistory|Pašalinta iš istorijos.
+toasts.removeFromHistoryFailed|Nepavyko pašalinti iš istorijos.
+toasts.subscribed|Prenumeruojate: {{name}}.
+toasts.unsubscribed|Atsisakyta prenumeratos: {{name}}.
+toasts.subscriptionFailed|Nepavyko pakeisti prenumeratos. Ar prisijungėte?
+toasts.speedChanged|Atkūrimo greitis {{speed}}x
+toasts.playNextAdded|Šis vaizdo įrašas bus grojamas toliau.
+toasts.keywordBlocked|Vaizdo įrašai su „{{word}}“ pavadinime bus paslėpti atnaujinus puslapį.
+toasts.keywordUnblocked|„{{word}}“ nebėra blokuojamas.
+toasts.videoQueueCleared|Vaizdo įrašų eilė išvalyta.
+toasts.removedFromWatchLater|Pašalinta iš Žiūrėti vėliau.
+toasts.sleepTimerDone|Miego laikmatis baigėsi. Atkūrimas pristabdytas.
+toasts.feedbackSent|Atsiliepimas išsiųstas.
+toasts.sidebarContentsUpdated.title|Šoninės juostos turinys atnaujintas
+toasts.sidebarContentsUpdated.subtitle|Šoninės juostos turinys buvo atnaujintas.
+toasts.settingsRestored.title|Nustatymai atkurti
+toasts.settingsRestored.subtitle|Pritaikyta nustatymų: {{count}}. Paleiskite iš naujo, kad jie veiktų visur.
+toasts.settingsRestoreFailed.title|Atkurti nepavyko
+toasts.settingsRestoreFailed.subtitle|Nepavyko perskaityti to atsarginės kopijos kodo ar nuorodos.

@@ -1,118 +1,102 @@
-// TizenTube Cobalt Update Checker
+// Update check for the Android / Cobalt build: reads this repository's latest GitHub release and offers the matching APK.
+// Samsung and other builds have no installer; they use features/staleBuildNotice.js instead.
 
-import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
-import { configRead } from '../config.js';
-import { t } from 'i18next';
+import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
+import { configRead, configWrite } from '../config.js';
+import { t } from '../translations/t.js';
+import { compareVersions, getCompatibleApkUrl } from '../utils/updateRelease.js';
+import { REMIND_LATER_SECONDS, assetSize, formatSize, isCheckDue, plainNotes, shouldAnnounce } from '../utils/updatePolicy.js';
 
-// If TizenTube is not running on Cobalt, do nothing
-// Add a timeout since reloading the home page while the updater pop up is shown causes the pop up to instantly disappear.
+const LATEST_RELEASE_URL = 'https://api.github.com/repos/whoisjayd/TizenTube/releases/latest';
+
+// A few seconds after start, so the update pop-up is not wiped by the home page loading. Quiet when offline.
 setTimeout(() => {
-    if (window.h5vcc && window.h5vcc.tizentube && configRead('enableUpdater')) {
-        const currentEpoch = Math.floor(Date.now() / 1000);
-        if (configRead('dontCheckUpdateUntil') > currentEpoch) {
-            console.info('Skipping update check until', new Date(configRead('dontCheckUpdateUntil') * 1000).toLocaleString());
-        } else checkForUpdates();
+    if (!(window.h5vcc && window.h5vcc.tizentube && configRead('enableUpdater'))) return;
+    const now = Date.now();
+    if (!isCheckDue({ now, lastCheck: configRead('lastUpdateCheck'), remindUntilSeconds: configRead('dontCheckUpdateUntil') })) {
+        console.info('Skipping the update check until it is due again.');
+        return;
     }
+    checkForUpdates(false);
 }, 2500);
 
 function getLatestRelease() {
-    return fetch('https://api.github.com/repos/reisxd/TizenTubeCobalt/releases/latest')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.json();
-        });
+    return fetch(LATEST_RELEASE_URL, { headers: { Accept: 'application/vnd.github+json' } }).then((response) => {
+        if (!response.ok) throw new Error('GitHub answered ' + response.status);
+        return response.json();
+    });
 }
 
-function checkForUpdates(showNoUpdateToast) {
+function closePopup() {
+    return { signalAction: { signal: 'POPUP_BACK' } };
+}
+
+function updateButtons(downloadUrl, latestVersion, size) {
+    const subtitle = size ? t('settings.options.updater.updateNow.subtitleSize', { size }) : t('settings.options.updater.updateNow.subtitle');
+    return [
+        buttonItem({ title: t('settings.options.updater.updateNow.title'), subtitle }, { icon: 'DOWN_ARROW' }, [
+            { customAction: { action: 'UPDATE_DOWNLOAD', parameters: downloadUrl } },
+            closePopup(),
+        ]),
+        buttonItem({ title: t('settings.options.updater.remindLater.title'), subtitle: t('settings.options.updater.remindLater.subtitle') }, { icon: 'SEARCH_HISTORY' }, [
+            { customAction: { action: 'UPDATE_REMIND_LATER', parameters: Math.floor(Date.now() / 1000) + REMIND_LATER_SECONDS } },
+            closePopup(),
+        ]),
+        buttonItem({ title: t('settings.options.updater.skipVersion.title', { version: latestVersion }), subtitle: t('settings.options.updater.skipVersion.subtitle') }, { icon: 'BLOCK' }, [
+            { customAction: { action: 'UPDATE_SKIP_VERSION', parameters: latestVersion } },
+            closePopup(),
+        ]),
+    ];
+}
+
+// manual = the person pressed "Check for updates": ignore the 12 hour limit and any skipped version, and always answer.
+function checkForUpdates(manual) {
     const currentAppVersion = window.h5vcc.tizentube.GetVersion();
-    const currentEpoch = Math.floor(Date.now() / 1000);
+    configWrite('lastUpdateCheck', Date.now());
 
-    getLatestRelease()
-        .then(release => {
-            const latestVersion = release.tag_name.replace('v', '');
-            const releaseDate = new Date(release.published_at).getTime() / 1000;
+    return getLatestRelease()
+        .then((release) => {
+            const latestVersion = release.tag_name.replace(/^v/, '');
 
-            let architecture;
-            let downloadUrl;
-
-            if (window.h5vcc.tizentube.GetArchitecture) {
-                architecture = window.h5vcc.tizentube.GetArchitecture();
+            if (compareVersions(latestVersion, currentAppVersion) <= 0) {
+                console.info('You are using the latest version of tube.');
+                if (manual) showToast(t('settings.options.updater.upToDate.title'), t('settings.options.updater.upToDate.subtitle', { version: currentAppVersion }), null);
+                return;
             }
-
-            if (architecture) {
-                if (architecture === 'arm64-v8a') {
-                    downloadUrl = release.assets.find(asset => asset.name.includes('arm64.apk')).browser_download_url;
-                } else {
-                    downloadUrl = release.assets.find(asset => asset.name.includes('arm.apk')).browser_download_url;
-                }
-            } else downloadUrl = release.assets[0].browser_download_url;
-
-            if (latestVersion !== currentAppVersion) {
-                console.info(`New version available: ${latestVersion} (current: ${currentAppVersion})`);
-                const msg = `${t('settings.options.updater.releaseDate', { date: new Date(releaseDate * 1000).toLocaleString() })}\n${release.body}`.replace(/#/g, '').replace(/\*/g, '').trim();
-
-                const buttons = [
-                    buttonItem(
-                        { title: t('settings.options.updater.updateNow.title'), subtitle: t('settings.options.updater.updateNow.subtitle') },
-                        { icon: 'DOWN_ARROW' },
-                        [
-                            {
-                                customAction: {
-                                    action: 'UPDATE_DOWNLOAD',
-                                    parameters: downloadUrl
-                                }
-                            },
-                            {
-                                signalAction: {
-                                    signal: 'POPUP_BACK'
-                                }
-                            }
-                        ]
-                    ),
-                    buttonItem(
-                        { title: t('settings.options.updater.remindLater.title'), subtitle: t('settings.options.updater.remindLater.subtitle') },
-                        { icon: 'SEARCH_HISTORY' },
-                        [
-                            {
-                                customAction: {
-                                    action: 'UPDATE_REMIND_LATER',
-                                    parameters: currentEpoch + 86400
-                                }
-                            },
-                            {
-                                signalAction: {
-                                    signal: 'POPUP_BACK'
-                                }
-                            }
-                        ]
-                    )
-                ];
-
-                // Add an empty message so the CSS doesn't get screwed after user input
-                buttons.push(overlayMessageRenderer(' '));
-                buttons.push(overlayMessageRenderer(msg));
-
-                showModal(
-                    {
-                        title: t('settings.options.updater.updateAvailable.title'),
-                        subtitle: t('settings.options.updater.updateAvailable.subtitle', { latestVersion, currentVersion: currentAppVersion })
-                    },
-                    overlayPanelItemListRenderer(buttons),
-                    'tt-update-modal',
-                    false
-                )
-            } else {
-                console.info('You are using the latest version of TizenTube.');
-                if (showNoUpdateToast) {
-                    showToast(t('settings.options.updater.upToDate.title'), t('settings.options.updater.upToDate.subtitle', { version: currentAppVersion }), null);
-                }
+            if (!shouldAnnounce(latestVersion, configRead('skipUpdateVersion'), manual)) {
+                console.info('Version ' + latestVersion + ' was skipped by the user.');
+                return;
             }
+            const architecture = window.h5vcc.tizentube.GetArchitecture ? window.h5vcc.tizentube.GetArchitecture() : null;
+            const downloadUrl = getCompatibleApkUrl(release.assets, architecture);
+            if (!downloadUrl) {
+                console.error('No compatible update APK available for architecture:', architecture);
+                if (manual) showToast(t('settings.options.updater.checkFailed.title'), t('settings.options.updater.noCompatibleApk'), null);
+                return;
+            }
+            console.info(`New version available: ${latestVersion} (current: ${currentAppVersion})`);
+            const published = release.published_at ? new Date(release.published_at).toLocaleDateString() : '';
+            const notes = plainNotes(release.body);
+            const buttons = updateButtons(downloadUrl, latestVersion, formatSize(assetSize(release.assets, downloadUrl)));
+            // An empty message keeps the overlay CSS from breaking after the first button press.
+            buttons.push(overlayMessageRenderer(' '));
+            if (published) buttons.push(overlayMessageRenderer(t('settings.options.updater.releaseDate', { date: published })));
+            if (notes) buttons.push(overlayMessageRenderer(notes));
+
+            showModal(
+                {
+                    title: t('settings.options.updater.updateAvailable.title'),
+                    subtitle: t('settings.options.updater.updateAvailable.subtitle', { latestVersion, currentVersion: currentAppVersion }),
+                },
+                overlayPanelItemListRenderer(buttons),
+                'tt-update-modal',
+                false
+            );
         })
-        .catch(error => {
+        .catch((error) => {
             console.error('Error fetching the latest release:', error);
-            showToast(t('settings.options.updater.checkFailed.title'), t('settings.options.updater.checkFailed.subtitle'), null);
+            // Being offline at startup is normal; only a person who asked gets told.
+            if (manual) showToast(t('settings.options.updater.checkFailed.title'), t('settings.options.updater.checkFailed.subtitle'), null);
         });
 }
 

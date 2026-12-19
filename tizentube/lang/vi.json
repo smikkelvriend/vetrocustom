@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Quay lại"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Chất lượng video",
+        "subtitle": "Độ phân giải, bộ mã hóa và tốc độ khung hình"
+      },
+      "playback": {
+        "title": "Phát và trình phát",
+        "subtitle": "Tốc độ, tua, tiếp tục xem và màn hình trình phát"
+      },
+      "captions": {
+        "title": "Phụ đề",
+        "subtitle": "Phụ đề nào được hiển thị và hiển thị ra sao"
+      },
+      "feed": {
+        "title": "Trang chủ, bảng tin và thanh bên",
+        "subtitle": "Những gì hiển thị, những gì bị ẩn và nơi ứng dụng bắt đầu"
+      },
+      "appearance": {
+        "title": "Giao diện",
+        "subtitle": "Màu sắc, đồng hồ, hình thu nhỏ và bảo vệ màn hình"
+      },
+      "security": {
+        "title": "Quyền riêng tư và truy cập",
+        "subtitle": "Khóa mã PIN, ai đang xem và lời nhắc đăng nhập"
+      },
+      "device": {
+        "title": "TV này",
+        "subtitle": "Hẹn giờ ngủ, sao lưu cài đặt và lời chào"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Giới thiệu về tube",
+        "subtitle": "Phiên bản {{version}}",
+        "fork": "tube là bản fork được duy trì của TizenTube do Reis Can (reisxd) phát triển, https://github.com/reisxd/TizenTube. Cảm ơn công trình gốc.",
+        "license": "Phần mềm tự do theo Giấy phép Công cộng GNU v3.0. Các thông báo bản quyền gốc được giữ nguyên, xem LICENSE và NOTICE.",
+        "source": "Mã nguồn và báo lỗi: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Ủng hộ việc duy trì: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Liên kết và ủng hộ",
+        "qrCodeScanMessage": "Bạn có thể truy cập trang {{name}} bằng cách quét mã QR bên dưới.",
+        "announcements": "Thông báo",
+        "group": "Nhóm",
+        "website": "Trang web",
+        "githubSponsors": "Ủng hộ trên GitHub",
+        "issues": "Báo cáo sự cố",
+        "original": "TizenTube gốc của Reis Can"
+      },
+      "language": {
+        "title": "Ngôn ngữ",
+        "subtitle": "Ngôn ngữ cho menu và thông báo của tube. YouTube theo tài khoản YouTube của bạn.",
+        "auto": "Tự động",
+        "current": "Hiện tại: {{name}}",
+        "recache": {
+          "title": "Tải lại bản dịch",
+          "subtitle": "Tải lại ngôn ngữ này và thay thế bản đã lưu.",
+          "lastUpdated": "Đã lưu lúc {{date}}",
+          "never": "Chưa được lưu trên thiết bị này"
+        }
+      },
+      "adBlock": "Chặn quảng cáo",
+      "sponsorblock": {
+        "title": "Cài đặt SponsorBlock",
+        "options": {
+          "enableSB": "Bật SponsorBlock",
+          "manualSkip": "Bỏ qua phân đoạn SponsorBlock thủ công",
+          "segments": "Phân đoạn",
+          "categories": {
+            "sponsor": "Bỏ qua phân đoạn được tài trợ",
+            "intro": "Bỏ qua đoạn mở đầu",
+            "outro": "Bỏ qua đoạn kết",
+            "interaction": "Bỏ qua lời nhắc tương tác",
+            "selfpromo": "Bỏ qua phần tự quảng bá",
+            "preview": "Bỏ qua đoạn xem trước và tóm tắt",
+            "filler": "Bỏ qua đoạn lạc đề và đùa vui",
+            "music_offtopic": "Bỏ qua nhạc lạc đề",
+            "highlights": "Bật phần nổi bật"
+          },
+          "showSBToasts": "Hiện thông báo SponsorBlock",
+          "minSegmentLength": {
+            "title": "Bỏ qua các phân đoạn ngắn",
+            "subtitle": "Không bỏ qua các phân đoạn ngắn hơn mức này",
+            "off": "Tắt (bỏ qua tất cả)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Cài đặt DeArrow",
+        "options": {
+          "enableDA": "Bật DeArrow",
+          "enableDAThumbnails": "Bật hình thu nhỏ của DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Cài đặt khác",
+        "options": {
+          "endScreenCards": "Ẩn thẻ màn hình kết thúc",
+          "youThereRenderer": "Bật lời nhắc \"Bạn vẫn đang xem chứ?\"",
+          "paidPromoOverlay": "Bật nhãn \"Có chứa quảng cáo trả phí\"",
+          "whosWatching": {
+            "title": "Menu \"Ai đang xem?\"",
+            "options": {
+              "enableWW": "Bật menu \"Ai đang xem?\"",
+              "permaEnableWW": "Luôn bật menu \"Ai đang xem?\"",
+              "enableWWOnExit": "Bật menu \"Ai đang xem?\" khi thoát ứng dụng"
+            }
+          },
+          "fixUI": "Sửa giao diện",
+          "hqThumbnails": "Bật hình thu nhỏ chất lượng cao",
+          "longPress": "Bật thao tác nhấn giữ",
+          "shorts": "Bật Shorts",
+          "videoPreviews": "Bật xem trước video",
+          "showVideoEndTime": "Hiện thời điểm video kết thúc",
+          "showDislikes": "Hiện số lượt thích và không thích",
+          "hideYouTubeLogo": "Ẩn biểu tượng YouTube",
+          "sleepTimer": {
+            "title": "Hẹn giờ ngủ",
+            "subtitle": "Tạm dừng phát sau một khoảng thời gian. Hoạt động trên Samsung và Android TV.",
+            "off": "Tắt"
+          },
+          "ttWelcomeMsg": "Hiện lời chào",
+          "guestSignInReminder": "Hiện lời nhắc đăng nhập cho khách",
+          "reloadHomeOnStartup": "Tải lại trang chủ khi khởi động"
+        }
+      },
+      "subtitles": {
+        "title": "Cài đặt phụ đề",
+        "options": {
+          "showLocalSubtitle": "Hiện phụ đề cục bộ",
+          "showHiddenSubtitles": "Hiện phụ đề ẩn",
+          "persistCaptionStyle": "Nhớ kiểu phụ đề"
+        }
+      },
+      "videoPlayer": {
+        "title": "Cài đặt trình phát video",
+        "subtitle": "Tùy chỉnh các tính năng của trình phát video",
+        "options": {
+          "patching": {
+            "title": "Chỉnh sửa giao diện trình phát",
+            "options": {
+              "enableVPUIPatching": "Bật chỉnh sửa giao diện trình phát",
+              "previousNextBtns": "Bật nút Trước và Tiếp theo",
+              "showSuperThxBtn": "Hiện nút Super Thanks",
+              "showAIAskBtn": "Hiện nút Hỏi",
+              "showSpeedCtrlBtn": "Hiện nút điều khiển tốc độ",
+              "showBlockChannelBtn": "Hiện nút Chặn kênh",
+              "addMPBtn": "Hiện nút trình phát thu nhỏ",
+              "swapMPWithPIP": "Thay nút trình phát thu nhỏ bằng nút Hình trong hình"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Chất lượng video ưu tiên",
+            "subtitle": "Chọn chất lượng video ưu tiên hoặc chất lượng tốt nhất kế tiếp, được áp dụng khi bắt đầu phát"
+          },
+          "speedSettings": {
+            "title": "Mức tăng tốc độ",
+            "subtitle": "Đặt mức tăng khi điều chỉnh tốc độ phát"
+          },
+          "preferredVideoCodec": {
+            "title": "Bộ mã hóa video ưu tiên",
+            "subtitle": "Chọn bộ mã hóa video ưu tiên để phát"
+          },
+          "preferredAudioCodec": {
+            "title": "Bộ mã hóa âm thanh ưu tiên",
+            "subtitle": "Chọn bộ mã hóa âm thanh ưu tiên. Sẽ tự động dùng bộ khác nếu video không có"
+          },
+          "preferredAudioQuality": {
+            "title": "Chất lượng âm thanh",
+            "subtitle": "\"Cao nhất\" luôn phát luồng âm thanh có tốc độ bit tốt nhất và không bao giờ giảm xuống",
+            "auto": "Tự động",
+            "highest": "Cao nhất"
+          },
+          "maxVideoResolution": {
+            "title": "Độ phân giải tối đa",
+            "subtitle": "Giới hạn độ phân giải cao nhất cung cấp cho trình phát. Bị bỏ qua nếu không có độ phân giải thấp hơn",
+            "auto": "Không giới hạn"
+          },
+          "formatPriority": {
+            "title": "Ưu tiên bộ mã hóa hay độ phân giải",
+            "subtitle": "Chọn mục được ưu tiên khi thiếu bộ mã hóa video ưu tiên ở độ phân giải cao nhất",
+            "codec": "Ưu tiên bộ mã hóa",
+            "resolution": "Ưu tiên độ phân giải"
+          },
+          "preferHighFrameRate": "Ưu tiên 60 khung hình/giây",
+          "afr": "Tốc độ khung hình tự động",
+          "afrPauseDuration": {
+            "title": "Thời gian tạm dừng khi đổi tốc độ khung hình",
+            "subtitle": "Đặt thời gian (giây) tạm dừng phát khi điều chỉnh tốc độ khung hình"
+          },
+          "codecAny": "Bất kỳ",
+          "qualityAuto": "Tự động",
+          "hideRelatedVideosPlayer": "Ẩn video liên quan"
+        }
+      },
+      "time": {
+        "second": "{{count}} giây",
+        "seconds": "{{count}} giây",
+        "minute": "{{count}} phút",
+        "minutes": "{{count}} phút"
+      },
+      "uiSettings": {
+        "title": "Cài đặt giao diện người dùng",
+        "subtitle": "Tùy chỉnh giao diện theo ý bạn",
+        "options": {
+          "blockedChannels": {
+            "title": "Kênh đã chặn",
+            "subtitle": "Các kênh được chọn sẽ bị ẩn. Bỏ chọn một kênh để bỏ chặn.",
+            "none": "Chưa chặn kênh nào. Dùng \"Chặn kênh\" trong menu của video để thêm kênh."
+          },
+          "blockedKeywords": {
+            "title": "Từ đã chặn",
+            "subtitle": "Video có từ được chọn trong tiêu đề sẽ bị ẩn. Bỏ chọn một từ để xóa.",
+            "none": "Chưa chặn từ nào. Nhập \"ttblock từ!\" vào ô tìm kiếm để thêm từ."
+          },
+          "hiddenVideos": {
+            "title": "Video đã ẩn",
+            "subtitle": "Video bị ẩn bằng \"Không quan tâm\" được lưu trong danh sách cục bộ.",
+            "count_one": "Đã ẩn {{count}} video",
+            "count_other": "Đã ẩn {{count}} video",
+            "clear": "Hiện lại tất cả video đã ẩn"
+          },
+          "hideWatchedVideos": "Ẩn video đã xem",
+          "longPressExtras": "Thêm tùy chọn khi nhấn giữ",
+          "hideShortsOnHome": "Chỉ ẩn Shorts ở trang chủ",
+          "resumeLocally": "Tiếp tục video từ chỗ tôi đã dừng (trên TV này)",
+          "speedCycleKey": "Nút màu vàng đổi tốc độ phát",
+          "seekButtons": {
+            "title": "Nút tua lại và tua nhanh",
+            "subtitle": "Khoảng nhảy của nút tua lại và tua nhanh trên điều khiển từ xa.",
+            "off": "Mặc định"
+          },
+          "pauseWhenHidden": "Tạm dừng khi ứng dụng chuyển xuống nền",
+          "hideLiveVideos": "Ẩn video phát trực tiếp",
+          "hideShortVideos": "Ẩn video ngắn hơn 4 phút",
+          "sidebarRefresh": "Nút làm mới trên thanh bên",
+          "autoRemoveWatchLater": "Xóa video đã xem xong khỏi Xem sau",
+          "trueBlackBackground": "Nền đen tuyền",
+          "resetSpeedEachVideo": "Đặt lại tốc độ cho từng video",
+          "rememberSpeedPerChannel": "Nhớ tốc độ theo từng kênh",
+          "progressBarColor": {
+            "title": "Màu thanh tiến trình",
+            "subtitle": "Chọn màu cho thanh tiến trình video",
+            "colors": {
+              "default": "Mặc định",
+              "red": "Đỏ",
+              "orange": "Cam",
+              "yellow": "Vàng",
+              "green": "Xanh lục",
+              "cyan": "Lục lam",
+              "blue": "Xanh dương",
+              "purple": "Tím",
+              "pink": "Hồng",
+              "white": "Trắng"
+            }
+          },
+          "screenDimming": {
+            "title": "Làm tối màn hình",
+            "options": {
+              "enableScreenDimming": "Bật làm tối màn hình",
+              "dimmingTimeout": {
+                "title": "Thời gian chờ làm tối",
+                "subtitle": "Đặt thời gian không hoạt động (giây) trước khi màn hình tối đi"
+              },
+              "dimmingOpacity": {
+                "title": "Độ tối",
+                "subtitle": "Đặt mức độ mờ đục khi làm tối màn hình"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Tắt nội dung thanh bên",
+            "subtitle": "Chọn nội dung thanh bên cần tắt"
+          },
+          "sortSidebarContents": {
+            "title": "Sắp xếp nội dung thanh bên",
+            "subtitle": "Sắp xếp lại nội dung thanh bên theo ý bạn",
+            "moveUp": {
+              "title": "Di chuyển lên",
+              "subtitle": "Di chuyển mục này lên trên trong thanh bên"
+            },
+            "moveDown": {
+              "title": "Di chuyển xuống",
+              "subtitle": "Di chuyển mục này xuống dưới trong thanh bên"
+            },
+            "addToSidebar": "Thêm kênh vào thanh bên",
+            "removeFromSidebar": "Xóa kênh khỏi thanh bên"
+          },
+          "launchToOnStartup": {
+            "title": "Trang mở khi khởi động",
+            "subtitle": "Chọn trang mà tube mở mặc định khi khởi động"
+          },
+          "categories": {
+            "search": "Tìm kiếm",
+            "home": "Trang chủ",
+            "sports": "Thể thao",
+            "news": "Tin tức",
+            "music": "Âm nhạc",
+            "podcasts": "Podcast",
+            "moviesAndTv": "Phim và TV",
+            "live": "Trực tiếp",
+            "gaming": "Trò chơi",
+            "subscriptions": "Kênh đăng ký",
+            "library": "Thư viện",
+            "more": "Thêm",
+            "shorts": "Shorts",
+            "searchResults": "Kết quả tìm kiếm"
+          },
+          "sortSubscriptionsByAlphabet": "Sắp xếp kênh đăng ký theo bảng chữ cái",
+          "disableChannelsOnSidebar": "Tắt các kênh trên thanh bên",
+          "clock": {
+            "title": "Đồng hồ",
+            "subtitle": "Hiện đồng hồ trên màn hình",
+            "options": {
+              "enableClock": "Bật đồng hồ",
+              "isClock12HourFormat": "Dùng định dạng 12 giờ cho đồng hồ",
+              "clockShowSeconds": "Hiện giây trên đồng hồ",
+              "clockHideWhenVideoPlaying": "Ẩn đồng hồ khi đang phát video",
+              "clockBurnInShift": "Dịch chuyển đồng hồ để giảm hiện tượng lưu ảnh OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "Không phóng to hình thu nhỏ khi chọn",
+          "enableShrinkingThumbnails": "Thu nhỏ hình thu nhỏ"
+        }
+      },
+      "updater": {
+        "title": "Trình cập nhật tube",
+        "menuSubtitle": "Kiểm tra các phiên bản tube mới",
+        "versionSubtitle": "Phiên bản hiện tại: {{version}}",
+        "options": {
+          "checkForUpdates": "Kiểm tra bản cập nhật",
+          "checkForUpdatesOnStartup": "Kiểm tra bản cập nhật khi khởi động"
+        },
+        "updateAvailable": {
+          "title": "Có bản cập nhật",
+          "subtitle": "Đã có phiên bản tube mới: {{latestVersion}}, hiện tại: {{currentVersion}}"
+        },
+        "releaseDate": "Ngày phát hành: {{date}}",
+        "updateNow": {
+          "title": "Cập nhật ngay",
+          "subtitle": "Tải phiên bản mới xuống và cài đặt.",
+          "subtitleSize": "Tải phiên bản mới ({{size}}) xuống và cài đặt."
+        },
+        "skipVersion": {
+          "title": "Bỏ qua phiên bản {{version}}",
+          "subtitle": "Không hỏi lại về phiên bản này. Phiên bản mới hơn vẫn sẽ được thông báo."
+        },
+        "howTo": {
+          "restart": "Đóng tube rồi mở lại. Nếu màn hình này xuất hiện lại, TV vẫn đang dùng bản sao đã lưu của phiên bản cũ.",
+          "pin": "Để có ngay, hãy gỡ mô-đun trong TizenBrew rồi thêm lại là whoisjayd/TizenTube@v{{version}}. Bản sao đã lưu sẽ tự hết hạn trong vòng 12 giờ."
+        },
+        "remindLater": {
+          "title": "Nhắc tôi sau",
+          "subtitle": "Kiểm tra bản cập nhật sau."
+        },
+        "upToDate": {
+          "title": "tube đã là bản mới nhất",
+          "subtitle": "Bạn đang dùng phiên bản mới nhất ({{version}}) của tube."
+        },
+        "noCompatibleApk": "Không có APK cập nhật tương thích với thiết bị này.",
+        "checkFailed": {
+          "title": "Kiểm tra bản cập nhật tube không thành công",
+          "subtitle": "Không thể kiểm tra bản cập nhật."
+        },
+        "downloading": {
+          "title": "Đang chuẩn bị cập nhật",
+          "subtitle": "Đang mở trình quản lý tải xuống và cài đặt."
+        },
+        "startFailed": {
+          "title": "Không thể bắt đầu cập nhật",
+          "subtitle": "Vui lòng thử lại."
+        }
+      },
+      "backup": {
+        "title": "Sao lưu cài đặt",
+        "subtitle": "Hiện một mã để khôi phục cài đặt của bạn trên mọi TV",
+        "instructions": "Quét mã QR hoặc ghi lại mã bên dưới. Để khôi phục, nhập mã vào ô tìm kiếm rồi tìm kiếm. Dấu cách sẽ bị bỏ qua. Bạn cũng có thể nhập ttrestore cùng liên kết đến tệp văn bản chứa mã.",
+        "instructionsNoQr": "Cài đặt của bạn quá lớn so với một mã QR. Hãy ghi lại mã bên dưới. Để khôi phục, nhập mã vào ô tìm kiếm rồi tìm kiếm. Dấu cách sẽ bị bỏ qua. Bạn cũng có thể nhập ttrestore cùng liên kết đến tệp văn bản chứa mã."
+      }
+    },
+    "ttSettings": {
+      "title": "Cài đặt tube",
+      "madeByText": "Phiên bản {{version}}. Bản fork được duy trì của TizenTube do Reis Can phát triển.",
+      "summary": "Mở cài đặt tube"
+    },
+    "supportTT": {
+      "title": "Ủng hộ tube",
+      "subtitle": "tube miễn phí và mã nguồn mở",
+      "content": {
+        "1": "tube miễn phí, mã nguồn mở và không có quảng cáo. Đây là bản fork được duy trì của TizenTube do Reis Can (reisxd) phát triển.",
+        "2": "1. Tặng dự án một sao: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Giới thiệu tube cho người khác và báo cáo sự cố trên GitHub.",
+        "4": "Nếu muốn ủng hộ việc duy trì, bạn có thể tài trợ:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Xin cảm ơn. Công sức của tác giả gốc được ghi nhận trong màn hình Giới thiệu."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Quy tắc phụ đề",
+    "auto": "Tự động bật phụ đề",
+    "languages": "Ngôn ngữ phụ đề (theo thứ tự ưu tiên)",
+    "languagesSubtitle": "Chọn ngôn ngữ theo thứ tự bạn ưu tiên",
+    "allowAuto": "Dùng phụ đề tự động tạo",
+    "translate": "Dịch khi không có phụ đề phù hợp",
+    "offWhenNative": "Tắt phụ đề khi âm thanh bằng ngôn ngữ của tôi",
+    "skipMusic": "Bỏ qua kênh chủ đề âm nhạc",
+    "skipShorts": "Bỏ qua video ngắn hơn 1 phút"
+  },
+  "pin": {
+    "enter": "Nhập mã PIN",
+    "wrong": "Mã PIN sai",
+    "wait": "Thử quá nhiều lần. Hãy đợi {{seconds}} giây.",
+    "choose": "Chọn mã PIN gồm 4 chữ số",
+    "repeat": "Nhập lại mã PIN",
+    "mismatch": "Hai mã PIN không khớp. Không có gì thay đổi.",
+    "saved": "Đã đặt mã PIN. Mã sẽ được hỏi mỗi lần ứng dụng khởi động.",
+    "removed": "Đã xóa mã PIN.",
+    "current": "Nhập mã PIN hiện tại",
+    "set": {
+      "title": "Đặt mã PIN",
+      "subtitle": "Hỏi mã PIN 4 chữ số mỗi lần ứng dụng khởi động"
+    },
+    "remove": {
+      "title": "Xóa mã PIN",
+      "subtitle": "Không hỏi mã PIN nữa"
+    }
+  },
+  "sidebar": {
+    "refresh": "Làm mới"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Phiên bản {{version}}. Mở cài đặt tube để thay đổi bất cứ điều gì.",
+    "tunedTitle": "Đã tinh chỉnh cho TV của bạn",
+    "tunedSubtitle": "Tính năng xem trước video đang tắt để TV này chạy mượt. Bạn có thể bật trong cài đặt tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "phân đoạn được tài trợ",
+      "intro": "đoạn mở đầu",
+      "outro": "đoạn kết",
+      "interaction": "lời nhắc tương tác",
+      "selfpromo": "tự quảng bá",
+      "preview": "tóm tắt hoặc xem trước",
+      "filler": "đoạn lạc đề",
+      "music_offtopic": "phần không phải nhạc",
+      "poi_highlight": "phần nổi bật"
+    },
+    "toasts": {
+      "skipping": "Đang bỏ qua: {{segment}}",
+      "notSkipping": "Không bỏ qua {{segment}} (đã bỏ qua {{count}} lần)",
+      "skip": "Bỏ qua: {{segment}}",
+      "skipToHighlight": "Chuyển đến phần nổi bật"
+    }
+  },
+  "player": {
+    "blockChannel": "Chặn kênh",
+    "playbackSpeed": {
+      "title": "Tốc độ phát",
+      "button": "Điều khiển tốc độ",
+      "fixStuttering": "Sửa lỗi giật (1,0001x)"
+    },
+    "miniPlayer": "Trình phát thu nhỏ",
+    "pictureInPicture": "Hình trong hình",
+    "previous": "Trước",
+    "next": "Tiếp theo",
+    "withTizenTube": "với tube",
+    "share": {
+      "title": "Chia sẻ",
+      "button": "Chia sẻ",
+      "qrCodeScanMessage": "Quét mã QR bên dưới để chia sẻ video này."
+    },
+    "screenOff": "Tắt màn hình",
+    "endsAt": "Kết thúc lúc {{time}}",
+    "likes": "{{likes}} lượt thích, {{dislikes}} lượt không thích",
+    "queue": {
+      "title": "Video trong hàng đợi",
+      "clear": "Xóa hàng đợi"
+    },
+    "subtitles": {
+      "otherLanguages": "Ngôn ngữ khác"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Không quan tâm",
+    "dontRecommendChannel": "Không đề xuất kênh",
+    "blockChannel": "Chặn kênh",
+    "playNext": "Phát tiếp theo",
+    "shareQr": "Chia sẻ liên kết (mã QR)",
+    "hideVideo": "Ẩn video này",
+    "removeFromHistory": "Xóa khỏi lịch sử",
+    "subscribe": "Đăng ký kênh",
+    "unsubscribe": "Hủy đăng ký kênh",
+    "play": "Phát",
+    "saveToWatchLater": "Lưu vào Xem sau",
+    "removeFromWatchLater": "Xóa khỏi Xem sau",
+    "saveToPlaylist": "Lưu vào danh sách phát",
+    "addToQueue": "Thêm vào hàng đợi",
+    "goToChannel": "Đi tới kênh",
+    "videoOptions": "Tùy chọn video"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} đã ra mắt nhưng TV này vẫn đang chạy {{current}}. Bộ nhớ đệm của mô-đun có thể kéo dài đến 12 giờ. Hãy khởi động lại TizenBrew hoặc thêm mô-đun là whoisjayd/TizenTube@v{{latest}} để cập nhật ngay.",
+    "languageRecached": "Đã cập nhật bản dịch {{name}} ({{count}} chuỗi).",
+    "languageRecacheFailed": "Không thể tải {{name}}. Hãy kiểm tra kết nối. Bản sao đã lưu vẫn đang được dùng.",
+    "languageEnglish": "Tiếng Anh đã được tích hợp sẵn nên không cần tải xuống.",
+    "videoAddedToQueue": "Đã thêm video vào hàng đợi.",
+    "videoHidden": "Đã ẩn video. Video sẽ biến mất sau khi trang được làm mới.",
+    "channelNotRecommended": "Kênh sẽ không còn được đề xuất.",
+    "hiddenVideosCleared": "Đã xóa danh sách video ẩn. Chúng sẽ hiện lại sau khi trang được làm mới.",
+    "channelBlocked": "Đã chặn {{name}}. Video của kênh sẽ biến mất sau khi trang được làm mới.",
+    "removedFromHistory": "Đã xóa khỏi lịch sử.",
+    "removeFromHistoryFailed": "Không thể xóa khỏi lịch sử.",
+    "subscribed": "Đã đăng ký {{name}}.",
+    "unsubscribed": "Đã hủy đăng ký {{name}}.",
+    "subscriptionFailed": "Không thể thay đổi đăng ký. Bạn đã đăng nhập chưa?",
+    "speedChanged": "Tốc độ phát {{speed}}x",
+    "playNextAdded": "Video này sẽ phát tiếp theo.",
+    "keywordBlocked": "Video có \"{{word}}\" trong tiêu đề sẽ bị ẩn sau khi trang được làm mới.",
+    "keywordUnblocked": "\"{{word}}\" không còn bị chặn.",
+    "videoQueueCleared": "Đã xóa hàng đợi video.",
+    "removedFromWatchLater": "Đã xóa khỏi Xem sau.",
+    "sleepTimerDone": "Hẹn giờ ngủ đã kết thúc. Phát đang tạm dừng.",
+    "feedbackSent": "Đã gửi phản hồi.",
+    "sidebarContentsUpdated": {
+      "title": "Đã cập nhật thanh bên",
+      "subtitle": "Nội dung thanh bên đã được cập nhật."
+    },
+    "settingsRestored": {
+      "title": "Đã khôi phục cài đặt",
+      "subtitle": "Đã áp dụng {{count}} cài đặt. Khởi động lại để dùng ở mọi nơi."
+    },
+    "settingsRestoreFailed": {
+      "title": "Khôi phục không thành công",
+      "subtitle": "Không thể đọc mã hoặc liên kết sao lưu đó."
+    }
+  }
+}

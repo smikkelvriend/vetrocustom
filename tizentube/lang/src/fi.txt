@@ -1,0 +1,352 @@
+common.back|Takaisin
+settings.groups.quality.title|Videon laatu
+settings.groups.quality.subtitle|Tarkkuus, koodekit ja kuvataajuus
+settings.groups.playback.title|Toisto ja soitin
+settings.groups.playback.subtitle|Nopeus, kelaus, jatkaminen ja soittimen näyttö
+settings.groups.captions.title|Tekstitykset
+settings.groups.captions.subtitle|Mitkä tekstitykset näytetään ja miltä ne näyttävät
+settings.groups.feed.title|Etusivu, syötteet ja sivupalkki
+settings.groups.feed.subtitle|Mitä näkyy, mitä piilotetaan ja mistä sovellus käynnistyy
+settings.groups.appearance.title|Ulkoasu
+settings.groups.appearance.subtitle|Värit, kello, pikkukuvat ja näytön suojaus
+settings.groups.security.title|Yksityisyys ja pääsy
+settings.groups.security.subtitle|PIN-lukitus, kuka katsoo ja kirjautumismuistutukset
+settings.groups.device.title|Tämä televisio
+settings.groups.device.subtitle|Uniajastin, asetusten varmuuskopio ja tervetuloviesti
+settings.options.about.title|Tietoja: tube
+settings.options.about.subtitle|Versio {{version}}
+settings.options.about.fork|tube on ylläpidetty haarautuma Reis Canin (reisxd) TizenTubesta, https://github.com/reisxd/TizenTube. Kiitos alkuperäisestä työstä.
+settings.options.about.license|Vapaa ohjelmisto GNU General Public License v3.0 -lisenssillä. Alkuperäiset tekijänoikeusilmoitukset on säilytetty, katso LICENSE ja NOTICE.
+settings.options.about.source|Lähdekoodi ja ongelmat: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Tue ylläpitoa: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Linkit ja tuki
+settings.options.socialMedia.qrCodeScanMessage|Voit avata sivun {{name}} skannaamalla alla olevan QR-koodin.
+settings.options.socialMedia.announcements|Tiedotteet
+settings.options.socialMedia.group|Ryhmä
+settings.options.socialMedia.website|Verkkosivusto
+settings.options.socialMedia.githubSponsors|Tue GitHubissa
+settings.options.socialMedia.issues|Ilmoita ongelmasta
+settings.options.socialMedia.original|Alkuperäinen TizenTube, Reis Can
+settings.options.language.title|Kieli
+settings.options.language.subtitle|tuben omien valikoiden ja viestien kieli. YouTube noudattaa YouTube-tilisi kieltä.
+settings.options.language.auto|Automaattinen
+settings.options.language.current|Nyt: {{name}}
+settings.options.language.recache.title|Lataa käännökset uudelleen
+settings.options.language.recache.subtitle|Lataa tämä kieli uudelleen ja korvaa tallennettu kopio.
+settings.options.language.recache.lastUpdated|Tallennettu {{date}}
+settings.options.language.recache.never|Ei vielä tallennettu tälle laitteelle
+settings.options.adBlock|Mainosten esto
+settings.options.sponsorblock.title|SponsorBlock-asetukset
+settings.options.sponsorblock.options.enableSB|Ota SponsorBlock käyttöön
+settings.options.sponsorblock.options.manualSkip|Ohita SponsorBlock-jaksot manuaalisesti
+settings.options.sponsorblock.options.segments|Jaksot
+settings.options.sponsorblock.options.categories.sponsor|Ohita sponsorijaksot
+settings.options.sponsorblock.options.categories.intro|Ohita introjaksot
+settings.options.sponsorblock.options.categories.outro|Ohita lopetusjaksot
+settings.options.sponsorblock.options.categories.interaction|Ohita vuorovaikutusmuistutusjaksot
+settings.options.sponsorblock.options.categories.selfpromo|Ohita omamainontajaksot
+settings.options.sponsorblock.options.categories.preview|Ohita esikatselu- ja kertausjaksot
+settings.options.sponsorblock.options.categories.filler|Ohita sivupolku- ja vitsijaksot
+settings.options.sponsorblock.options.categories.music_offtopic|Ohita aiheeseen kuulumattomat musiikkijaksot
+settings.options.sponsorblock.options.categories.highlights|Ota kohokohdat käyttöön
+settings.options.sponsorblock.options.showSBToasts|Näytä SponsorBlock-ilmoitukset
+settings.options.sponsorblock.options.minSegmentLength.title|Jätä lyhyet jaksot huomiotta
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Älä ohita tätä lyhyempiä jaksoja
+settings.options.sponsorblock.options.minSegmentLength.off|Pois (ohita kaikki)
+settings.options.dearrow.title|DeArrow-asetukset
+settings.options.dearrow.options.enableDA|Ota DeArrow käyttöön
+settings.options.dearrow.options.enableDAThumbnails|Ota DeArrow-pikkukuvat käyttöön
+settings.options.misc.title|Muut asetukset
+settings.options.misc.options.endScreenCards|Piilota loppuruudun kortit
+settings.options.misc.options.youThereRenderer|Ota käyttöön "Katsotko vielä?" -näkymä
+settings.options.misc.options.paidPromoOverlay|Ota käyttöön "Sisältää maksetun mainonnan" -kerros
+settings.options.misc.options.whosWatching.title|Kuka katsoo -valikko
+settings.options.misc.options.whosWatching.options.enableWW|Ota Kuka katsoo -valikko käyttöön
+settings.options.misc.options.whosWatching.options.permaEnableWW|Ota Kuka katsoo -valikko käyttöön pysyvästi
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Ota Kuka katsoo -valikko käyttöön sovelluksesta poistuttaessa
+settings.options.misc.options.fixUI|Korjaa käyttöliittymä
+settings.options.misc.options.hqThumbnails|Ota korkealaatuiset pikkukuvat käyttöön
+settings.options.misc.options.longPress|Ota pitkän painalluksen toiminnot käyttöön
+settings.options.misc.options.shorts|Ota Shorts käyttöön
+settings.options.misc.options.videoPreviews|Ota videoiden esikatselut käyttöön
+settings.options.misc.options.showVideoEndTime|Näytä, mihin aikaan video päättyy
+settings.options.misc.options.showDislikes|Näytä tykkäys- ja ei-tykkäysmäärät
+settings.options.misc.options.hideYouTubeLogo|Piilota YouTube-logo
+settings.options.misc.options.sleepTimer.title|Uniajastin
+settings.options.misc.options.sleepTimer.subtitle|Keskeytä toisto tietyn ajan kuluttua. Toimii Samsungilla ja Android TV:llä.
+settings.options.misc.options.sleepTimer.off|Pois
+settings.options.misc.options.ttWelcomeMsg|Näytä tervetuloviesti
+settings.options.misc.options.guestSignInReminder|Näytä vieraan kirjautumismuistutus
+settings.options.misc.options.reloadHomeOnStartup|Lataa etusivu uudelleen käynnistyksessä
+settings.options.subtitles.title|Tekstitysasetukset
+settings.options.subtitles.options.showLocalSubtitle|Näytä paikallinen tekstitys
+settings.options.subtitles.options.showHiddenSubtitles|Näytä piilotetut tekstitykset
+settings.options.subtitles.options.persistCaptionStyle|Muista tekstityksen tyyli
+settings.options.videoPlayer.title|Videosoittimen asetukset
+settings.options.videoPlayer.subtitle|Mukauta videosoittimen ominaisuuksia
+settings.options.videoPlayer.options.patching.title|Muokkaa videosoittimen käyttöliittymää
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Ota videosoittimen käyttöliittymän muokkaus käyttöön
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Ota Edellinen- ja Seuraava-painikkeet käyttöön
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Näytä Super Thanks -painike
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Näytä Kysy-painike
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Näytä nopeudensäätöpainike
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Näytä kanavan estopainike
+settings.options.videoPlayer.options.patching.options.addMPBtn|Näytä minisoittimen painike
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Vaihda minisoittimen painike kuva kuvassa -painikkeeseen
+settings.options.videoPlayer.options.preferredVideoQuality.title|Ensisijainen videon laatu
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Valitse ensisijainen tai seuraavaksi paras videon laatu, jota käytetään toiston alussa
+settings.options.videoPlayer.options.speedSettings.title|Nopeuden säätöaskel
+settings.options.videoPlayer.options.speedSettings.subtitle|Aseta videon toistonopeuden säädön askeleet
+settings.options.videoPlayer.options.preferredVideoCodec.title|Ensisijainen videokoodekki
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Valitse toistossa ensisijaisesti käytettävä videokoodekki
+settings.options.videoPlayer.options.preferredAudioCodec.title|Ensisijainen äänikoodekki
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Valitse ensisijainen äänikoodekki. Vaihtuu automaattisesti, jos video ei tarjoa sitä
+settings.options.videoPlayer.options.preferredAudioQuality.title|Äänen laatu
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Korkein toistaa vain parhaan bittinopeuden ääniraidan eikä koskaan vaihda alemmas
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automaattinen
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Korkein
+settings.options.videoPlayer.options.maxVideoResolution.title|Enimmäistarkkuus
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Rajoita soittimelle tarjottava korkein tarkkuus. Ohitetaan, jos pienempää tarkkuutta ei ole
+settings.options.videoPlayer.options.maxVideoResolution.auto|Ei rajaa
+settings.options.videoPlayer.options.formatPriority.title|Koodekki vai tarkkuus ensin
+settings.options.videoPlayer.options.formatPriority.subtitle|Valitse, kumpi voittaa, kun ensisijaista videokoodekkia ei ole korkeimmalla tarkkuudella
+settings.options.videoPlayer.options.formatPriority.codec|Koodekki ensin
+settings.options.videoPlayer.options.formatPriority.resolution|Tarkkuus ensin
+settings.options.videoPlayer.options.preferHighFrameRate|Suosi 60 FPS
+settings.options.videoPlayer.options.afr|Automaattinen kuvataajuus
+settings.options.videoPlayer.options.afrPauseDuration.title|Automaattisen kuvataajuuden taukon kesto
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Aseta videon toiston tauon kesto (sekunteina) kuvataajuutta säädettäessä
+settings.options.videoPlayer.options.codecAny|Mikä tahansa
+settings.options.videoPlayer.options.qualityAuto|Automaattinen
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Piilota aiheeseen liittyvät videot
+settings.options.time.second|{{count}} sekunti
+settings.options.time.seconds|{{count}} sekuntia
+settings.options.time.minute|{{count}} minuutti
+settings.options.time.minutes|{{count}} minuuttia
+settings.options.uiSettings.title|Käyttöliittymän asetukset
+settings.options.uiSettings.subtitle|Mukauta käyttöliittymä mieleiseksesi
+settings.options.uiSettings.options.blockedChannels.title|Estetyt kanavat
+settings.options.uiSettings.options.blockedChannels.subtitle|Valitut kanavat on piilotettu. Poista kanavan valinta poistaaksesi eston.
+settings.options.uiSettings.options.blockedChannels.none|Yhtään kanavaa ei ole estetty. Lisää kanava käyttämällä videon valikon kohtaa "Estä kanava".
+settings.options.uiSettings.options.blockedKeywords.title|Estetyt sanat
+settings.options.uiSettings.options.blockedKeywords.subtitle|Videot, joiden otsikossa on valittu sana, piilotetaan. Poista sanan valinta poistaaksesi sen.
+settings.options.uiSettings.options.blockedKeywords.none|Yhtään sanaa ei ole estetty. Lisää sana kirjoittamalla hakukenttään "ttblock sana!".
+settings.options.uiSettings.options.hiddenVideos.title|Piilotetut videot
+settings.options.uiSettings.options.hiddenVideos.subtitle|Valinnalla "Ei kiinnosta" piilotetut videot säilytetään paikallisessa luettelossa.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video piilotettu
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} videota piilotettu
+settings.options.uiSettings.options.hiddenVideos.clear|Näytä kaikki piilotetut videot uudelleen
+settings.options.uiSettings.options.hideWatchedVideos|Piilota katsotut videot
+settings.options.uiSettings.options.longPressExtras|Lisää pitkän painalluksen vaihtoehtoja
+settings.options.uiSettings.options.hideShortsOnHome|Piilota Shorts vain etusivulta
+settings.options.uiSettings.options.resumeLocally|Jatka videoita siitä, mihin jäin (tällä televisiolla)
+settings.options.uiSettings.options.speedCycleKey|Keltainen painike vaihtaa toistonopeutta
+settings.options.uiSettings.options.seekButtons.title|Taakse- ja eteenpäinkelauspainikkeet
+settings.options.uiSettings.options.seekButtons.subtitle|Kuinka pitkälle kaukosäätimen taakse- ja eteenpäinkelauspainikkeet hyppäävät.
+settings.options.uiSettings.options.seekButtons.off|Oletus
+settings.options.uiSettings.options.pauseWhenHidden|Keskeytä, kun sovellus siirtyy taustalle
+settings.options.uiSettings.options.hideLiveVideos|Piilota suorat lähetykset
+settings.options.uiSettings.options.hideShortVideos|Piilota alle 4 minuutin videot
+settings.options.uiSettings.options.sidebarRefresh|Päivityspainike sivupalkissa
+settings.options.uiSettings.options.autoRemoveWatchLater|Poista katsotut videot Katso myöhemmin -listalta
+settings.options.uiSettings.options.trueBlackBackground|Aidosti musta tausta
+settings.options.uiSettings.options.resetSpeedEachVideo|Palauta nopeus jokaiselle videolle
+settings.options.uiSettings.options.rememberSpeedPerChannel|Muista nopeus kanavakohtaisesti
+settings.options.uiSettings.options.progressBarColor.title|Edistymispalkin väri
+settings.options.uiSettings.options.progressBarColor.subtitle|Valitse videon edistymispalkin väri
+settings.options.uiSettings.options.progressBarColor.colors.default|Oletus
+settings.options.uiSettings.options.progressBarColor.colors.red|Punainen
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oranssi
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Keltainen
+settings.options.uiSettings.options.progressBarColor.colors.green|Vihreä
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Turkoosi
+settings.options.uiSettings.options.progressBarColor.colors.blue|Sininen
+settings.options.uiSettings.options.progressBarColor.colors.purple|Violetti
+settings.options.uiSettings.options.progressBarColor.colors.pink|Vaaleanpunainen
+settings.options.uiSettings.options.progressBarColor.colors.white|Valkoinen
+settings.options.uiSettings.options.screenDimming.title|Näytön himmennys
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Ota näytön himmennys käyttöön
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Himmennyksen viive
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Aseta käyttämättömyysaika (sekunteina), jonka jälkeen näyttö himmenee
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Himmennyksen peittävyys
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Aseta näytön himmennyksen peittävyystaso
+settings.options.uiSettings.options.disableSidebarContents.title|Poista sivupalkin sisältöjä käytöstä
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Valitse käytöstä poistettavat sivupalkin sisällöt
+settings.options.uiSettings.options.sortSidebarContents.title|Järjestä sivupalkin sisällöt
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Järjestä sivupalkin sisällöt mieleiseesi järjestykseen
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Siirrä ylös
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Siirrä tämä kohde ylös sivupalkissa
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Siirrä alas
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Siirrä tämä kohde alas sivupalkissa
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Lisää kanava sivupalkkiin
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Poista kanava sivupalkista
+settings.options.uiSettings.options.launchToOnStartup.title|Avautuva sivu käynnistyksessä
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Valitse oletussivu, jonka tube avaa käynnistyessään
+settings.options.uiSettings.options.categories.search|Haku
+settings.options.uiSettings.options.categories.home|Etusivu
+settings.options.uiSettings.options.categories.sports|Urheilu
+settings.options.uiSettings.options.categories.news|Uutiset
+settings.options.uiSettings.options.categories.music|Musiikki
+settings.options.uiSettings.options.categories.podcasts|Podcastit
+settings.options.uiSettings.options.categories.moviesAndTv|Elokuvat ja TV
+settings.options.uiSettings.options.categories.live|Suora
+settings.options.uiSettings.options.categories.gaming|Pelit
+settings.options.uiSettings.options.categories.subscriptions|Tilaukset
+settings.options.uiSettings.options.categories.library|Kirjasto
+settings.options.uiSettings.options.categories.more|Lisää
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Hakutulokset
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Järjestä tilaukset aakkosjärjestykseen
+settings.options.uiSettings.options.disableChannelsOnSidebar|Poista kanavat käytöstä sivupalkissa
+settings.options.uiSettings.options.clock.title|Kello
+settings.options.uiSettings.options.clock.subtitle|Näytä kello näytöllä
+settings.options.uiSettings.options.clock.options.enableClock|Ota kello käyttöön
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Käytä kellossa 12 tunnin esitystapaa
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Näytä sekunnit kellossa
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Piilota kello videon toiston aikana
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Siirrä kelloa OLED-näytön palamisen vähentämiseksi
+settings.options.uiSettings.options.disableEnlargingThumbnails|Älä suurenna pikkukuvia kohdistettaessa
+settings.options.uiSettings.options.enableShrinkingThumbnails|Pienennä pikkukuvia
+settings.options.updater.title|tuben päivitys
+settings.options.updater.menuSubtitle|Tarkista tuben uudet versiot
+settings.options.updater.versionSubtitle|Nykyinen versio: {{version}}
+settings.options.updater.options.checkForUpdates|Tarkista päivitykset
+settings.options.updater.options.checkForUpdatesOnStartup|Tarkista päivitykset käynnistyksessä
+settings.options.updater.updateAvailable.title|Päivitys saatavilla
+settings.options.updater.updateAvailable.subtitle|Uusi tuben versio on saatavilla: {{latestVersion}}, nykyinen: {{currentVersion}}
+settings.options.updater.releaseDate|Julkaisupäivä: {{date}}
+settings.options.updater.updateNow.title|Päivitä nyt
+settings.options.updater.updateNow.subtitle|Lataa uusi versio ja asenna se.
+settings.options.updater.updateNow.subtitleSize|Lataa uusi versio ({{size}}) ja asenna se.
+settings.options.updater.skipVersion.title|Ohita versio {{version}}
+settings.options.updater.skipVersion.subtitle|Älä kysy tästä versiosta uudelleen. Uudempi versio ilmoitetaan silti.
+settings.options.updater.howTo.restart|Sulje tube ja avaa se uudelleen. Jos tämä näkymä palaa, televisio käyttää yhä vanhan version tallennettua kopiota.
+settings.options.updater.howTo.pin|Saadaksesi sen heti, poista moduuli TizenBrewistä ja lisää se uudelleen nimellä whoisjayd/TizenTube@v{{version}}. Tallennettu kopio vanhenee itsestään 12 tunnin kuluessa.
+settings.options.updater.remindLater.title|Muistuta myöhemmin
+settings.options.updater.remindLater.subtitle|Tarkista päivitykset myöhemmin.
+settings.options.updater.upToDate.title|tube on ajan tasalla
+settings.options.updater.upToDate.subtitle|Käytät tuben uusinta versiota ({{version}}).
+settings.options.updater.noCompatibleApk|Tälle laitteelle ei ole saatavilla yhteensopivaa päivitys-APK:ta.
+settings.options.updater.checkFailed.title|tuben päivitystarkistus epäonnistui
+settings.options.updater.checkFailed.subtitle|Päivityksiä ei voitu tarkistaa.
+settings.options.updater.downloading.title|Valmistellaan päivitystä
+settings.options.updater.downloading.subtitle|Avataan lataus- ja asennushallintaa.
+settings.options.updater.startFailed.title|Päivitystä ei voitu aloittaa
+settings.options.updater.startFailed.subtitle|Yritä uudelleen.
+settings.options.backup.title|Varmuuskopioi asetukset
+settings.options.backup.subtitle|Näytä koodi, joka palauttaa asetuksesi millä tahansa televisiolla
+settings.options.backup.instructions|Skannaa QR-koodi tai kirjoita alla oleva koodi muistiin. Palauta kirjoittamalla se hakukenttään ja hakemalla. Välilyönnit ohitetaan. Voit myös kirjoittaa ttrestore ja linkin tekstitiedostoon, jossa koodi on.
+settings.options.backup.instructionsNoQr|Asetuksesi ovat liian suuret yhteen QR-koodiin. Kirjoita alla oleva koodi muistiin. Palauta kirjoittamalla se hakukenttään ja hakemalla. Välilyönnit ohitetaan. Voit myös kirjoittaa ttrestore ja linkin tekstitiedostoon, jossa koodi on.
+settings.ttSettings.title|tuben asetukset
+settings.ttSettings.madeByText|Versio {{version}}. Ylläpidetty haarautuma Reis Canin TizenTubesta.
+settings.ttSettings.summary|Avaa tuben asetukset
+settings.supportTT.title|Tue tubea
+settings.supportTT.subtitle|tube on ilmainen ja avoimen lähdekoodin ohjelma
+settings.supportTT.content.1|tube on ilmainen, avoimen lähdekoodin ja mainokseton. Se on ylläpidetty haarautuma Reis Canin (reisxd) TizenTubesta.
+settings.supportTT.content.2|1. Anna projektille tähti: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Kerro tubesta muille ja ilmoita ongelmista GitHubissa.
+settings.supportTT.content.4|Jos haluat tukea ylläpitoa, voit lahjoittaa:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Kiitos. Alkuperäisen tekijän työ mainitaan Tietoja-näytössä.
+captionRules.title|Tekstityssäännöt
+captionRules.auto|Ota tekstitykset käyttöön automaattisesti
+captionRules.languages|Tekstityskielet (tärkeysjärjestyksessä)
+captionRules.languagesSubtitle|Valitse kielet haluamassasi järjestyksessä
+captionRules.allowAuto|Käytä automaattisesti luotuja tekstityksiä
+captionRules.translate|Käännä, kun mikään ei täsmää
+captionRules.offWhenNative|Poista tekstitykset käytöstä, kun ääni on omalla kielelläni
+captionRules.skipMusic|Ohita musiikkiaiheiset kanavat
+captionRules.skipShorts|Ohita alle 1 minuutin videot
+pin.enter|Anna PIN
+pin.wrong|Väärä PIN
+pin.wait|Liian monta yritystä. Odota {{seconds}} sekuntia.
+pin.choose|Valitse nelinumeroinen PIN
+pin.repeat|Toista PIN
+pin.mismatch|PIN-koodit eivät täsmänneet. Mitään ei muutettu.
+pin.saved|PIN asetettu. Se kysytään aina, kun sovellus käynnistyy.
+pin.removed|PIN poistettu.
+pin.current|Anna nykyinen PIN
+pin.set.title|Aseta PIN
+pin.set.subtitle|Kysy nelinumeroinen PIN aina sovelluksen käynnistyessä
+pin.remove.title|Poista PIN
+pin.remove.subtitle|Lopeta PIN-koodin kysyminen
+sidebar.refresh|Päivitä
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versio {{version}}. Muuta asetuksia avaamalla tuben asetukset.
+welcomeMsg.tunedTitle|Sovitettu televisiollesi
+welcomeMsg.tunedSubtitle|Videoiden esikatselut ovat pois päältä, jotta televisio toimii sujuvasti. Voit ottaa ne käyttöön tuben asetuksissa.
+sponsorblock.segments.sponsor|sponsoroitu jakso
+sponsorblock.segments.intro|intro
+sponsorblock.segments.outro|lopetus
+sponsorblock.segments.interaction|vuorovaikutusmuistutus
+sponsorblock.segments.selfpromo|omamainonta
+sponsorblock.segments.preview|kertaus tai esikatselu
+sponsorblock.segments.filler|sivupolut
+sponsorblock.segments.music_offtopic|muu kuin musiikkiosa
+sponsorblock.segments.poi_highlight|kohokohta
+sponsorblock.toasts.skipping|Ohitetaan: {{segment}}
+sponsorblock.toasts.notSkipping|Ei ohiteta: {{segment}} (ohitettu {{count}} kertaa)
+sponsorblock.toasts.skip|Ohita: {{segment}}
+sponsorblock.toasts.skipToHighlight|Siirry kohokohtaan
+player.blockChannel|Estä kanava
+player.playbackSpeed.title|Toistonopeus
+player.playbackSpeed.button|Nopeudensäätö
+player.playbackSpeed.fixStuttering|Korjaa pätkiminen (1.0001x)
+player.miniPlayer|Minisoitin
+player.pictureInPicture|Kuva kuvassa
+player.previous|Edellinen
+player.next|Seuraava
+player.withTizenTube|tubella
+player.share.title|Jaa
+player.share.button|Jaa
+player.share.qrCodeScanMessage|Skannaa alla oleva QR-koodi jakaaksesi tämän videon.
+player.screenOff|Sammuta näyttö
+player.endsAt|Päättyy {{time}}
+player.likes|{{likes}} tykkäystä, {{dislikes}} ei-tykkäystä
+player.queue.title|Jonossa olevat videot
+player.queue.clear|Tyhjennä jono
+player.subtitles.otherLanguages|Muut kielet
+videoMenu.notInterested|Ei kiinnosta
+videoMenu.dontRecommendChannel|Älä suosittele kanavaa
+videoMenu.blockChannel|Estä kanava
+videoMenu.playNext|Toista seuraavaksi
+videoMenu.shareQr|Jaa linkki (QR-koodi)
+videoMenu.hideVideo|Piilota tämä video
+videoMenu.removeFromHistory|Poista historiasta
+videoMenu.subscribe|Tilaa kanava
+videoMenu.unsubscribe|Peruuta kanavan tilaus
+videoMenu.play|Toista
+videoMenu.saveToWatchLater|Tallenna Katso myöhemmin -listalle
+videoMenu.removeFromWatchLater|Poista Katso myöhemmin -listalta
+videoMenu.saveToPlaylist|Tallenna soittolistalle
+videoMenu.addToQueue|Lisää jonoon
+videoMenu.goToChannel|Siirry kanavalle
+videoMenu.videoOptions|Videon asetukset
+toasts.staleBuild|tube {{latest}} on julkaistu, mutta tämä televisio käyttää yhä versiota {{current}}. Moduulin välimuisti voi kestää jopa 12 tuntia. Käynnistä TizenBrew uudelleen tai lisää moduuli nimellä whoisjayd/TizenTube@v{{latest}} päivittääksesi heti.
+toasts.languageRecached|Kielen {{name}} käännökset päivitetty ({{count}} tekstiä).
+toasts.languageRecacheFailed|Kielen {{name}} lataus epäonnistui. Tarkista yhteytesi. Tallennettua kopiota käytetään edelleen.
+toasts.languageEnglish|Englanti on sisäänrakennettu, joten ladattavaa ei ole.
+toasts.videoAddedToQueue|Video lisätty jonoon.
+toasts.videoHidden|Video piilotettu. Se katoaa sivun päivityksen jälkeen.
+toasts.channelNotRecommended|Kanavaa ei suositella enää.
+toasts.hiddenVideosCleared|Piilotetut videot tyhjennetty. Ne palaavat näkyviin sivun päivityksen jälkeen.
+toasts.channelBlocked|{{name}} estetty. Sen videot katoavat sivun päivityksen jälkeen.
+toasts.removedFromHistory|Poistettu historiasta.
+toasts.removeFromHistoryFailed|Historiasta poistaminen epäonnistui.
+toasts.subscribed|Tilattu: {{name}}.
+toasts.unsubscribed|Tilaus peruttu: {{name}}.
+toasts.subscriptionFailed|Tilauksen muuttaminen epäonnistui. Oletko kirjautunut sisään?
+toasts.speedChanged|Toistonopeus {{speed}}x
+toasts.playNextAdded|Tämä video toistetaan seuraavaksi.
+toasts.keywordBlocked|Videot, joiden otsikossa on "{{word}}", piilotetaan sivun päivityksen jälkeen.
+toasts.keywordUnblocked|"{{word}}" ei ole enää estetty.
+toasts.videoQueueCleared|Videojono tyhjennetty.
+toasts.removedFromWatchLater|Poistettu Katso myöhemmin -listalta.
+toasts.sleepTimerDone|Uniajastin päättyi. Toisto on keskeytetty.
+toasts.feedbackSent|Palaute lähetetty.
+toasts.sidebarContentsUpdated.title|Sivupalkin sisällöt päivitetty
+toasts.sidebarContentsUpdated.subtitle|Sivupalkin sisällöt on päivitetty.
+toasts.settingsRestored.title|Asetukset palautettu
+toasts.settingsRestored.subtitle|{{count}} asetusta otettu käyttöön. Käynnistä uudelleen, niin ne ovat käytössä kaikkialla.
+toasts.settingsRestoreFailed.title|Palautus epäonnistui
+toasts.settingsRestoreFailed.subtitle|Tuota varmuuskopiokoodia tai linkkiä ei voitu lukea.

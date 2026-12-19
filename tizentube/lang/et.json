@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Tagasi"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Videokvaliteet",
+        "subtitle": "Eraldusvõime, koodekid ja kaadrisagedus"
+      },
+      "playback": {
+        "title": "Esitus ja mängija",
+        "subtitle": "Kiirus, kerimine, jätkamine ja mängija ekraan"
+      },
+      "captions": {
+        "title": "Subtiitrid",
+        "subtitle": "Millised subtiitrid kuvatakse ja kuidas need välja näevad"
+      },
+      "feed": {
+        "title": "Avaleht, voogud ja külgriba",
+        "subtitle": "Mis kuvatakse, mis on peidetud ja kust rakendus käivitub"
+      },
+      "appearance": {
+        "title": "Välimus",
+        "subtitle": "Värvid, kell, pisipildid ja ekraanihooldus"
+      },
+      "security": {
+        "title": "Privaatsus ja juurdepääs",
+        "subtitle": "PIN-kood, kes vaatab ja sisselogimise meeldetuletused"
+      },
+      "device": {
+        "title": "See teler",
+        "subtitle": "Unetaimer, seadete varukoopia ja tervitussõnum"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Teave tube'i kohta",
+        "subtitle": "Versioon {{version}}",
+        "fork": "tube on TizenTube'i hooldatav haru (fork), autor Reis Can (reisxd), https://github.com/reisxd/TizenTube. Täname algse töö eest.",
+        "license": "Vaba tarkvara GNU General Public License v3.0 all. Algsed autoriõiguse märked on säilitatud, vaata faile LICENSE ja NOTICE.",
+        "source": "Lähtekood ja probleemid: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Toeta hooldust: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Lingid ja toetus",
+        "qrCodeScanMessage": "Lehe {{name}} avamiseks skanni allolev QR-kood.",
+        "announcements": "Teadaanded",
+        "group": "Grupp",
+        "website": "Veebisait",
+        "githubSponsors": "Toeta GitHubis",
+        "issues": "Teata probleemist",
+        "original": "Algne TizenTube, autor Reis Can"
+      },
+      "language": {
+        "title": "Keel",
+        "subtitle": "tube'i enda menüüde ja teadete keel. YouTube järgib sinu YouTube'i kontot.",
+        "auto": "Automaatne",
+        "current": "Praegu: {{name}}",
+        "recache": {
+          "title": "Salvesta tõlked uuesti vahemällu",
+          "subtitle": "Laadi see keel uuesti alla ja asenda salvestatud koopia.",
+          "lastUpdated": "Salvestatud {{date}}",
+          "never": "Sellesse seadmesse pole veel salvestatud"
+        }
+      },
+      "adBlock": "Reklaamiblokeerija",
+      "sponsorblock": {
+        "title": "SponsorBlocki seaded",
+        "options": {
+          "enableSB": "Luba SponsorBlock",
+          "manualSkip": "Jäta SponsorBlocki lõigud käsitsi vahele",
+          "segments": "Lõigud",
+          "categories": {
+            "sponsor": "Jäta sponsorlõigud vahele",
+            "intro": "Jäta sissejuhatused vahele",
+            "outro": "Jäta lõpuosad vahele",
+            "interaction": "Jäta suhtlusele kutsuvad lõigud vahele",
+            "selfpromo": "Jäta enesereklaami lõigud vahele",
+            "preview": "Jäta eelvaated ja kokkuvõtted vahele",
+            "filler": "Jäta kõrvalepõiked ja naljad vahele",
+            "music_offtopic": "Jäta teemaväline muusika vahele",
+            "highlights": "Luba tipphetked"
+          },
+          "showSBToasts": "Näita SponsorBlocki teateid",
+          "minSegmentLength": {
+            "title": "Eira lühikesi lõike",
+            "subtitle": "Ära jäta vahele sellest lühemaid lõike",
+            "off": "Väljas (jäta kõik vahele)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow seaded",
+        "options": {
+          "enableDA": "Luba DeArrow",
+          "enableDAThumbnails": "Luba DeArrow pisipildid"
+        }
+      },
+      "misc": {
+        "title": "Muud seaded",
+        "options": {
+          "endScreenCards": "Peida lõppekraani kaardid",
+          "youThereRenderer": "Luba kuva „Kas vaatate veel?“",
+          "paidPromoOverlay": "Luba ülekate „Sisaldab tasulist reklaami“",
+          "whosWatching": {
+            "title": "Menüü „Kes vaatab?“",
+            "options": {
+              "enableWW": "Luba menüü „Kes vaatab?“",
+              "permaEnableWW": "Luba menüü „Kes vaatab?“ püsivalt",
+              "enableWWOnExit": "Luba menüü „Kes vaatab?“ rakendusest väljumisel"
+            }
+          },
+          "fixUI": "Paranda kasutajaliides",
+          "hqThumbnails": "Luba kvaliteetsed pisipildid",
+          "longPress": "Luba pika vajutuse toimingud",
+          "shorts": "Luba Shorts",
+          "videoPreviews": "Luba videoeelvaated",
+          "showVideoEndTime": "Näita, mis kell video lõpeb",
+          "showDislikes": "Näita meeldimiste ja mittemeeldimiste arvu",
+          "hideYouTubeLogo": "Peida YouTube'i logo",
+          "sleepTimer": {
+            "title": "Unetaimer",
+            "subtitle": "Peatab esituse mõne aja pärast. Töötab Samsungis ja Android TV-s.",
+            "off": "Väljas"
+          },
+          "ttWelcomeMsg": "Näita tervitussõnumit",
+          "guestSignInReminder": "Näita külalise sisselogimise meeldetuletust",
+          "reloadHomeOnStartup": "Laadi avaleht käivitamisel uuesti"
+        }
+      },
+      "subtitles": {
+        "title": "Subtiitrite seaded",
+        "options": {
+          "showLocalSubtitle": "Näita kohalikke subtiitreid",
+          "showHiddenSubtitles": "Näita peidetud subtiitreid",
+          "persistCaptionStyle": "Jäta subtiitrite stiil meelde"
+        }
+      },
+      "videoPlayer": {
+        "title": "Videomängija seaded",
+        "subtitle": "Kohanda videomängija funktsioone",
+        "options": {
+          "patching": {
+            "title": "Muuda videomängija liidest",
+            "options": {
+              "enableVPUIPatching": "Luba videomängija liidese muutmine",
+              "previousNextBtns": "Luba nupud Eelmine ja Järgmine",
+              "showSuperThxBtn": "Näita nuppu Super Thanks",
+              "showAIAskBtn": "Näita nuppu Küsi",
+              "showSpeedCtrlBtn": "Näita kiiruse juhtnuppu",
+              "showBlockChannelBtn": "Näita kanali blokeerimise nuppu",
+              "addMPBtn": "Näita minimängija nuppu",
+              "swapMPWithPIP": "Asenda minimängija nupp nupuga Pilt pildis"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Eelistatud videokvaliteet",
+            "subtitle": "Vali eelistatud või sellele järgmine parim videokvaliteet, mida esituse alustamisel rakendatakse"
+          },
+          "speedSettings": {
+            "title": "Kiiruse sammud",
+            "subtitle": "Määra videoesituse kiiruse kohandamise sammud"
+          },
+          "preferredVideoCodec": {
+            "title": "Eelistatud videokoodek",
+            "subtitle": "Vali esituseks eelistatud videokoodek"
+          },
+          "preferredAudioCodec": {
+            "title": "Eelistatud helikoodek",
+            "subtitle": "Vali eelistatud helikoodek. Kui video seda ei paku, vahetatakse automaatselt"
+          },
+          "preferredAudioQuality": {
+            "title": "Helikvaliteet",
+            "subtitle": "Kõrgeim esitab ainult parima bitikiirusega helirada ja ei lülitu kunagi madalamale",
+            "auto": "Automaatne",
+            "highest": "Kõrgeim"
+          },
+          "maxVideoResolution": {
+            "title": "Maksimaalne eraldusvõime",
+            "subtitle": "Piira mängijale pakutavat kõrgeimat eraldusvõimet. Eiratakse, kui madalamat eraldusvõimet pole",
+            "auto": "Piirangut pole"
+          },
+          "formatPriority": {
+            "title": "Esmalt koodek või eraldusvõime",
+            "subtitle": "Vali, kumb võidab, kui eelistatud videokoodek puudub kõrgeimal eraldusvõimel",
+            "codec": "Esmalt koodek",
+            "resolution": "Esmalt eraldusvõime"
+          },
+          "preferHighFrameRate": "Eelista 60 kaadrit sekundis",
+          "afr": "Automaatne kaadrisagedus",
+          "afrPauseDuration": {
+            "title": "Automaatse kaadrisageduse pausi kestus",
+            "subtitle": "Määra videoesituse pausi kestus (sekundites) kaadrisageduse kohandamisel"
+          },
+          "codecAny": "Mis tahes",
+          "qualityAuto": "Automaatne",
+          "hideRelatedVideosPlayer": "Peida seotud videod"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekund",
+        "seconds": "{{count}} sekundit",
+        "minute": "{{count}} minut",
+        "minutes": "{{count}} minutit"
+      },
+      "uiSettings": {
+        "title": "Kasutajaliidese seaded",
+        "subtitle": "Kohanda kasutajaliides oma maitse järgi",
+        "options": {
+          "blockedChannels": {
+            "title": "Blokeeritud kanalid",
+            "subtitle": "Märgitud kanalid on peidetud. Kanali blokeeringu tühistamiseks eemalda märge.",
+            "none": "Ühtegi kanalit pole blokeeritud. Lisamiseks kasuta video menüüs valikut „Blokeeri kanal“."
+          },
+          "blockedKeywords": {
+            "title": "Blokeeritud sõnad",
+            "subtitle": "Videod, mille pealkirjas on märgitud sõna, on peidetud. Sõna eemaldamiseks eemalda märge.",
+            "none": "Ühtegi sõna pole blokeeritud. Lisamiseks sisesta otsinguväljale „ttblock sõna!“."
+          },
+          "hiddenVideos": {
+            "title": "Peidetud videod",
+            "subtitle": "Valikuga „Ei huvita“ peidetud videod hoitakse kohalikus loendis.",
+            "count_one": "{{count}} video peidetud",
+            "count_other": "{{count}} videot peidetud",
+            "clear": "Näita kõiki peidetud videoid uuesti"
+          },
+          "hideWatchedVideos": "Peida vaadatud videod",
+          "longPressExtras": "Rohkem pika vajutuse valikuid",
+          "hideShortsOnHome": "Peida Shorts ainult avalehel",
+          "resumeLocally": "Jätka videoid sealt, kus pooleli jäin (selles teleris)",
+          "speedCycleKey": "Kollane nupp vahetab esituskiirust",
+          "seekButtons": {
+            "title": "Tagasi- ja edasikerimise nupud",
+            "subtitle": "Kui kaugele kaugjuhtimispuldi tagasi- ja edasikerimise nupud hüppavad.",
+            "off": "Vaikimisi"
+          },
+          "pauseWhenHidden": "Peata, kui rakendus läheb taustale",
+          "hideLiveVideos": "Peida otseülekanded",
+          "hideShortVideos": "Peida alla 4-minutilised videod",
+          "sidebarRefresh": "Värskendusnupp külgribal",
+          "autoRemoveWatchLater": "Eemalda vaadatud videod loendist Vaata hiljem",
+          "trueBlackBackground": "Täiesti must taust",
+          "resetSpeedEachVideo": "Lähtesta kiirus iga video jaoks",
+          "rememberSpeedPerChannel": "Jäta kiirus kanali kaupa meelde",
+          "progressBarColor": {
+            "title": "Edenemisriba värv",
+            "subtitle": "Vali video edenemisriba värv",
+            "colors": {
+              "default": "Vaikimisi",
+              "red": "Punane",
+              "orange": "Oranž",
+              "yellow": "Kollane",
+              "green": "Roheline",
+              "cyan": "Tsüaan",
+              "blue": "Sinine",
+              "purple": "Lilla",
+              "pink": "Roosa",
+              "white": "Valge"
+            }
+          },
+          "screenDimming": {
+            "title": "Ekraani hämardamine",
+            "options": {
+              "enableScreenDimming": "Luba ekraani hämardamine",
+              "dimmingTimeout": {
+                "title": "Hämardamise ooteaeg",
+                "subtitle": "Määra tegevusetuse ooteaeg (sekundites), enne kui ekraan hämardub"
+              },
+              "dimmingOpacity": {
+                "title": "Hämardamise läbipaistmatus",
+                "subtitle": "Määra ekraani hämardamise läbipaistmatuse tase"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Keela külgriba sisu",
+            "subtitle": "Vali külgriba sisu, mis keelata"
+          },
+          "sortSidebarContents": {
+            "title": "Sorteeri külgriba sisu",
+            "subtitle": "Järjesta külgriba sisu oma eelistuse järgi ümber",
+            "moveUp": {
+              "title": "Liiguta üles",
+              "subtitle": "Liiguta see üksus külgribal üles"
+            },
+            "moveDown": {
+              "title": "Liiguta alla",
+              "subtitle": "Liiguta see üksus külgribal alla"
+            },
+            "addToSidebar": "Lisa kanal külgribale",
+            "removeFromSidebar": "Eemalda kanal külgribalt"
+          },
+          "launchToOnStartup": {
+            "title": "Käivitamisel avatav leht",
+            "subtitle": "Vali vaikeleht, mille tube käivitamisel avab"
+          },
+          "categories": {
+            "search": "Otsing",
+            "home": "Avaleht",
+            "sports": "Sport",
+            "news": "Uudised",
+            "music": "Muusika",
+            "podcasts": "Podcastid",
+            "moviesAndTv": "Filmid ja TV",
+            "live": "Otse",
+            "gaming": "Mängud",
+            "subscriptions": "Tellimused",
+            "library": "Teek",
+            "more": "Veel",
+            "shorts": "Shorts",
+            "searchResults": "Otsingutulemused"
+          },
+          "sortSubscriptionsByAlphabet": "Sorteeri tellimused tähestikuliselt",
+          "disableChannelsOnSidebar": "Keela kanalid külgribal",
+          "clock": {
+            "title": "Kell",
+            "subtitle": "Kuva ekraanil kell",
+            "options": {
+              "enableClock": "Luba kell",
+              "isClock12HourFormat": "Kasuta kellal 12-tunnist vormingut",
+              "clockShowSeconds": "Näita kellal sekundeid",
+              "clockHideWhenVideoPlaying": "Peida kell video esitamise ajal",
+              "clockBurnInShift": "Nihuta kella OLED-i sissepõlemise vähendamiseks"
+            }
+          },
+          "disableEnlargingThumbnails": "Ära suurenda pisipilte fookuses",
+          "enableShrinkingThumbnails": "Vähenda pisipilte"
+        }
+      },
+      "updater": {
+        "title": "tube'i uuendaja",
+        "menuSubtitle": "Otsi tube'i uusi versioone",
+        "versionSubtitle": "Praegune versioon: {{version}}",
+        "options": {
+          "checkForUpdates": "Otsi uuendusi",
+          "checkForUpdatesOnStartup": "Otsi käivitamisel uuendusi"
+        },
+        "updateAvailable": {
+          "title": "Uuendus saadaval",
+          "subtitle": "tube'i uus versioon on saadaval: {{latestVersion}}, praegune: {{currentVersion}}"
+        },
+        "releaseDate": "Väljalaskekuupäev: {{date}}",
+        "updateNow": {
+          "title": "Uuenda kohe",
+          "subtitle": "Laadi uus versioon alla ja installi see.",
+          "subtitleSize": "Laadi uus versioon ({{size}}) alla ja installi see."
+        },
+        "skipVersion": {
+          "title": "Jäta versioon {{version}} vahele",
+          "subtitle": "Ära küsi selle versiooni kohta enam. Uuemast teavitatakse siiski."
+        },
+        "howTo": {
+          "restart": "Sulge tube ja ava see uuesti. Kui see ekraan tuleb tagasi, kasutab teler endiselt vana versiooni salvestatud koopiat.",
+          "pin": "Selle kohe saamiseks eemalda moodul TizenBrewis ja lisa see uuesti kujul whoisjayd/TizenTube@v{{version}}. Salvestatud koopia aegub ise 12 tunni jooksul."
+        },
+        "remindLater": {
+          "title": "Tuleta hiljem meelde",
+          "subtitle": "Otsi uuendusi hiljem."
+        },
+        "upToDate": {
+          "title": "tube on ajakohane",
+          "subtitle": "Kasutad tube'i uusimat versiooni ({{version}})."
+        },
+        "noCompatibleApk": "Selle seadme jaoks pole ühilduvat uuendus-APK-d.",
+        "checkFailed": {
+          "title": "tube'i uuenduste kontroll ebaõnnestus",
+          "subtitle": "Uuenduste kontrollimine ei õnnestunud."
+        },
+        "downloading": {
+          "title": "Uuenduse ettevalmistamine",
+          "subtitle": "Allalaadimise ja installimise haldur avatakse."
+        },
+        "startFailed": {
+          "title": "Uuenduse käivitamine ei õnnestunud",
+          "subtitle": "Proovi uuesti."
+        }
+      },
+      "backup": {
+        "title": "Varunda seaded",
+        "subtitle": "Näita koodi, mis taastab sinu seaded mis tahes teleris",
+        "instructions": "Skanni QR-kood või kirjuta allolev kood üles. Taastamiseks sisesta see otsinguväljale ja otsi. Tühikuid eiratakse. Võid sisestada ka ttrestore ja lingi tekstifailile, mis seda sisaldab.",
+        "instructionsNoQr": "Sinu seaded on ühe QR-koodi jaoks liiga suured. Kirjuta allolev kood üles. Taastamiseks sisesta see otsinguväljale ja otsi. Tühikuid eiratakse. Võid sisestada ka ttrestore ja lingi tekstifailile, mis seda sisaldab."
+      }
+    },
+    "ttSettings": {
+      "title": "tube'i seaded",
+      "madeByText": "Versioon {{version}}. TizenTube'i hooldatav haru, autor Reis Can.",
+      "summary": "Ava tube'i seaded"
+    },
+    "supportTT": {
+      "title": "Toeta tube'i",
+      "subtitle": "tube on tasuta ja avatud lähtekoodiga",
+      "content": {
+        "1": "tube on tasuta, avatud lähtekoodiga ja reklaamivaba. See on TizenTube'i hooldatav haru, autor Reis Can (reisxd).",
+        "2": "1. Märgi projekt tähega: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Jaga tube'i teistega ja teata probleemidest GitHubis.",
+        "4": "Kui soovid hooldust toetada, saad seda sponsoreerida:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Täname. Algse autori töö on ära toodud ekraanil Teave."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Subtiitrite reeglid",
+    "auto": "Lülita subtiitrid automaatselt sisse",
+    "languages": "Subtiitrite keeled (prioriteedi järjekorras)",
+    "languagesSubtitle": "Vali keeled sellises järjekorras, nagu neid eelistad",
+    "allowAuto": "Kasuta automaatselt loodud subtiitreid",
+    "translate": "Tõlgi, kui miski ei sobi",
+    "offWhenNative": "Lülita subtiitrid välja, kui heli on minu keeles",
+    "skipMusic": "Jäta vahele muusikateemalised kanalid",
+    "skipShorts": "Jäta vahele alla 1-minutilised videod"
+  },
+  "pin": {
+    "enter": "Sisesta PIN-kood",
+    "wrong": "Vale PIN-kood",
+    "wait": "Liiga palju katseid. Oota {{seconds}} sekundit.",
+    "choose": "Vali 4-kohaline PIN-kood",
+    "repeat": "Korda PIN-koodi",
+    "mismatch": "PIN-koodid ei kattunud. Midagi ei muudetud.",
+    "saved": "PIN-kood on määratud. Seda küsitakse iga kord, kui rakendus käivitub.",
+    "removed": "PIN-kood eemaldati.",
+    "current": "Sisesta praegune PIN-kood",
+    "set": {
+      "title": "Määra PIN-kood",
+      "subtitle": "Küsi 4-kohalist PIN-koodi iga kord, kui rakendus käivitub"
+    },
+    "remove": {
+      "title": "Eemalda PIN-kood",
+      "subtitle": "Ära küsi enam PIN-koodi"
+    }
+  },
+  "sidebar": {
+    "refresh": "Värskenda"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versioon {{version}}. Millegi muutmiseks ava tube'i seaded.",
+    "tunedTitle": "Sinu teleri jaoks häälestatud",
+    "tunedSubtitle": "Videoeelvaated on välja lülitatud, et teler töötaks sujuvalt. Saad need tube'i seadetes sisse lülitada."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "sponsorlõik",
+      "intro": "sissejuhatus",
+      "outro": "lõpuosa",
+      "interaction": "suhtlusele kutsuv lõik",
+      "selfpromo": "enesereklaam",
+      "preview": "kokkuvõte või eelvaade",
+      "filler": "kõrvalepõiked",
+      "music_offtopic": "muusikavaba osa",
+      "poi_highlight": "tipphetk"
+    },
+    "toasts": {
+      "skipping": "Jätan vahele: {{segment}}",
+      "notSkipping": "Ei jäta vahele: {{segment}} (jäeti vahele {{count}} korda)",
+      "skip": "Jäta vahele: {{segment}}",
+      "skipToHighlight": "Hüppa tipphetkele"
+    }
+  },
+  "player": {
+    "blockChannel": "Blokeeri kanal",
+    "playbackSpeed": {
+      "title": "Esituskiirus",
+      "button": "Kiiruse juhtnupud",
+      "fixStuttering": "Paranda tõrkuv esitus (1,0001x)"
+    },
+    "miniPlayer": "Minimängija",
+    "pictureInPicture": "Pilt pildis",
+    "previous": "Eelmine",
+    "next": "Järgmine",
+    "withTizenTube": "tube'iga",
+    "share": {
+      "title": "Jaga",
+      "button": "Jaga",
+      "qrCodeScanMessage": "Selle video jagamiseks skanni allolev QR-kood."
+    },
+    "screenOff": "Lülita ekraan välja",
+    "endsAt": "Lõpeb kell {{time}}",
+    "likes": "{{likes}} meeldimist, {{dislikes}} mittemeeldimist",
+    "queue": {
+      "title": "Järjekorras videod",
+      "clear": "Tühjenda järjekord"
+    },
+    "subtitles": {
+      "otherLanguages": "Muud keeled"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Ei huvita",
+    "dontRecommendChannel": "Ära soovita kanalit",
+    "blockChannel": "Blokeeri kanal",
+    "playNext": "Esita järgmisena",
+    "shareQr": "Jaga linki (QR-kood)",
+    "hideVideo": "Peida see video",
+    "removeFromHistory": "Eemalda ajaloost",
+    "subscribe": "Telli kanal",
+    "unsubscribe": "Tühista kanali tellimus",
+    "play": "Esita",
+    "saveToWatchLater": "Salvesta loendisse Vaata hiljem",
+    "removeFromWatchLater": "Eemalda loendist Vaata hiljem",
+    "saveToPlaylist": "Salvesta esitusloendisse",
+    "addToQueue": "Lisa järjekorda",
+    "goToChannel": "Ava kanal",
+    "videoOptions": "Video valikud"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} on välja tulnud, aga see teler kasutab endiselt versiooni {{current}}. Mooduli vahemälu võib kesta kuni 12 tundi. Taaskäivita TizenBrew või lisa moodul kujul whoisjayd/TizenTube@v{{latest}}, et kohe uuendada.",
+    "languageRecached": "Keele {{name}} tõlked uuendati ({{count}} teksti).",
+    "languageRecacheFailed": "Keele {{name}} allalaadimine ei õnnestunud. Kontrolli ühendust. Salvestatud koopiat kasutatakse endiselt.",
+    "languageEnglish": "Inglise keel on sisseehitatud, seega pole midagi alla laadida.",
+    "videoAddedToQueue": "Video lisati järjekorda.",
+    "videoHidden": "Video peideti. See kaob pärast lehe värskendamist.",
+    "channelNotRecommended": "Kanalit enam ei soovitata.",
+    "hiddenVideosCleared": "Peidetud videod tühjendati. Need ilmuvad uuesti pärast lehe värskendamist.",
+    "channelBlocked": "{{name}} blokeeriti. Selle videod kaovad pärast lehe värskendamist.",
+    "removedFromHistory": "Eemaldati ajaloost.",
+    "removeFromHistoryFailed": "Ajaloost eemaldamine ei õnnestunud.",
+    "subscribed": "Tellisid kanali {{name}}.",
+    "unsubscribed": "Kanali {{name}} tellimus tühistati.",
+    "subscriptionFailed": "Tellimuse muutmine ei õnnestunud. Kas oled sisse logitud?",
+    "speedChanged": "Esituskiirus {{speed}}x",
+    "playNextAdded": "See video esitatakse järgmisena.",
+    "keywordBlocked": "Videod, mille pealkirjas on „{{word}}“, peidetakse pärast lehe värskendamist.",
+    "keywordUnblocked": "„{{word}}“ pole enam blokeeritud.",
+    "videoQueueCleared": "Videojärjekord tühjendati.",
+    "removedFromWatchLater": "Eemaldati loendist Vaata hiljem.",
+    "sleepTimerDone": "Unetaimer lõppes. Esitus on peatatud.",
+    "feedbackSent": "Tagasiside saadetud.",
+    "sidebarContentsUpdated": {
+      "title": "Külgriba sisu uuendatud",
+      "subtitle": "Külgriba sisu on uuendatud."
+    },
+    "settingsRestored": {
+      "title": "Seaded taastatud",
+      "subtitle": "{{count}} seadet rakendati. Taaskäivita, et neid kõikjal kasutada."
+    },
+    "settingsRestoreFailed": {
+      "title": "Taastamine ebaõnnestus",
+      "subtitle": "Seda varukoodi või linki ei õnnestunud lugeda."
+    }
+  }
+}

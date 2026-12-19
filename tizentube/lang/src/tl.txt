@@ -1,0 +1,352 @@
+common.back|Bumalik
+settings.groups.quality.title|Kalidad ng video
+settings.groups.quality.subtitle|Resolusyon, mga codec at frame rate
+settings.groups.playback.title|Pag-play at player
+settings.groups.playback.subtitle|Bilis, pag-seek, pagpapatuloy at screen ng player
+settings.groups.captions.title|Mga caption
+settings.groups.captions.subtitle|Aling mga caption ang ipapakita at kung ano ang itsura nila
+settings.groups.feed.title|Home, mga feed at sidebar
+settings.groups.feed.subtitle|Ano ang lumalabas, ano ang nakatago at saan magsisimula ang app
+settings.groups.appearance.title|Hitsura
+settings.groups.appearance.subtitle|Mga kulay, orasan, mga thumbnail at pangangalaga sa screen
+settings.groups.security.title|Privacy at access
+settings.groups.security.subtitle|PIN lock, sino ang nanonood at mga paalala sa pag-sign in
+settings.groups.device.title|Ang TV na ito
+settings.groups.device.subtitle|Sleep timer, backup ng mga setting at mensahe ng pagbati
+settings.options.about.title|Tungkol sa tube
+settings.options.about.subtitle|Bersyon {{version}}
+settings.options.about.fork|Ang tube ay isang fork ng TizenTube ni Reis Can (reisxd) na patuloy na minementena, https://github.com/reisxd/TizenTube. Salamat sa orihinal na gawa.
+settings.options.about.license|Libreng software sa ilalim ng GNU General Public License v3.0. Pinapanatili ang mga orihinal na abiso ng copyright, tingnan ang LICENSE at NOTICE.
+settings.options.about.source|Source code at mga isyu: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Suportahan ang pagpapanatili: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Mga link at sponsor
+settings.options.socialMedia.qrCodeScanMessage|Mabibisita mo ang pahina ng {{name}} sa pag-scan ng QR code sa ibaba.
+settings.options.socialMedia.announcements|Mga anunsyo
+settings.options.socialMedia.group|Grupo
+settings.options.socialMedia.website|Website
+settings.options.socialMedia.githubSponsors|Mag-sponsor sa GitHub
+settings.options.socialMedia.issues|Mag-ulat ng isyu
+settings.options.socialMedia.original|Orihinal na TizenTube ni Reis Can
+settings.options.language.title|Wika
+settings.options.language.subtitle|Wika para sa sariling mga menu at mensahe ng tube. Sinusunod ng YouTube ang iyong YouTube account.
+settings.options.language.auto|Awtomatiko
+settings.options.language.current|Ngayon: {{name}}
+settings.options.language.recache.title|I-cache muli ang mga salin
+settings.options.language.recache.subtitle|I-download muli ang wikang ito at palitan ang naka-save na kopya.
+settings.options.language.recache.lastUpdated|Na-save noong {{date}}
+settings.options.language.recache.never|Hindi pa naka-save sa device na ito
+settings.options.adBlock|Ad Block
+settings.options.sponsorblock.title|Mga setting ng SponsorBlock
+settings.options.sponsorblock.options.enableSB|I-enable ang SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Manu-manong laktawan ang mga segment ng SponsorBlock
+settings.options.sponsorblock.options.segments|Mga segment
+settings.options.sponsorblock.options.categories.sponsor|Laktawan ang mga segment ng sponsor
+settings.options.sponsorblock.options.categories.intro|Laktawan ang mga segment ng intro
+settings.options.sponsorblock.options.categories.outro|Laktawan ang mga segment ng outro
+settings.options.sponsorblock.options.categories.interaction|Laktawan ang mga segment ng paalala sa interaksyon
+settings.options.sponsorblock.options.categories.selfpromo|Laktawan ang mga segment ng pag-promote sa sarili
+settings.options.sponsorblock.options.categories.preview|Laktawan ang mga segment ng preview/recap
+settings.options.sponsorblock.options.categories.filler|Laktawan ang mga segment ng paglihis sa usapan/biro
+settings.options.sponsorblock.options.categories.music_offtopic|Laktawan ang mga segment ng musikang wala sa paksa
+settings.options.sponsorblock.options.categories.highlights|I-enable ang mga highlight
+settings.options.sponsorblock.options.showSBToasts|Ipakita ang mga toast ng SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Huwag pansinin ang maiikling segment
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Huwag laktawan ang mga segment na mas maikli rito
+settings.options.sponsorblock.options.minSegmentLength.off|Naka-off (laktawan lahat)
+settings.options.dearrow.title|Mga setting ng DeArrow
+settings.options.dearrow.options.enableDA|I-enable ang DeArrow
+settings.options.dearrow.options.enableDAThumbnails|I-enable ang mga thumbnail ng DeArrow
+settings.options.misc.title|Iba pang mga setting
+settings.options.misc.options.endScreenCards|Itago ang mga card sa end screen
+settings.options.misc.options.youThereRenderer|I-enable ang dialog na 'Nanonood ka pa ba?'
+settings.options.misc.options.paidPromoOverlay|I-enable ang overlay na 'May bayad na promosyon'
+settings.options.misc.options.whosWatching.title|Menu ng Sino ang Nanonood
+settings.options.misc.options.whosWatching.options.enableWW|I-enable ang menu ng Sino ang Nanonood
+settings.options.misc.options.whosWatching.options.permaEnableWW|Permanenteng i-enable ang menu ng Sino ang Nanonood
+settings.options.misc.options.whosWatching.options.enableWWOnExit|I-enable ang menu ng Sino ang Nanonood sa paglabas sa app
+settings.options.misc.options.fixUI|Ayusin ang UI
+settings.options.misc.options.hqThumbnails|I-enable ang mga thumbnail na mataas ang kalidad
+settings.options.misc.options.longPress|I-enable ang mga aksyon sa matagal na pagpindot
+settings.options.misc.options.shorts|I-enable ang Shorts
+settings.options.misc.options.videoPreviews|I-enable ang mga preview ng video
+settings.options.misc.options.showVideoEndTime|Ipakita kung anong oras matatapos ang video
+settings.options.misc.options.showDislikes|Ipakita ang bilang ng like at dislike
+settings.options.misc.options.hideYouTubeLogo|Itago ang logo ng YouTube
+settings.options.misc.options.sleepTimer.title|Sleep timer
+settings.options.misc.options.sleepTimer.subtitle|I-pause ang pag-play pagkatapos ng ilang sandali. Gumagana sa Samsung at Android TV.
+settings.options.misc.options.sleepTimer.off|Naka-off
+settings.options.misc.options.ttWelcomeMsg|Ipakita ang mensahe ng pagbati
+settings.options.misc.options.guestSignInReminder|Ipakita ang paalala sa pag-sign in ng bisita
+settings.options.misc.options.reloadHomeOnStartup|I-reload ang Home sa pagsisimula
+settings.options.subtitles.title|Mga setting ng subtitle
+settings.options.subtitles.options.showLocalSubtitle|Ipakita ang lokal na subtitle
+settings.options.subtitles.options.showHiddenSubtitles|Ipakita ang mga nakatagong subtitle
+settings.options.subtitles.options.persistCaptionStyle|Tandaan ang istilo ng caption
+settings.options.videoPlayer.title|Mga setting ng video player
+settings.options.videoPlayer.subtitle|I-customize ang mga feature ng video player
+settings.options.videoPlayer.options.patching.title|I-patch ang UI ng video player
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|I-enable ang pag-patch ng UI ng video player
+settings.options.videoPlayer.options.patching.options.previousNextBtns|I-enable ang mga button na Nakaraan at Susunod
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Ipakita ang button na Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Ipakita ang button na Magtanong
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Ipakita ang button ng mga kontrol sa bilis
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Ipakita ang button na I-block ang channel
+settings.options.videoPlayer.options.patching.options.addMPBtn|Ipakita ang button ng mini player
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Palitan ang button ng mini player ng button na PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Gustong kalidad ng video
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Piliin ang gustong kalidad ng video o ang susunod na pinakamahusay na ilalapat sa pagsisimula ng pag-play
+settings.options.videoPlayer.options.speedSettings.title|Hakbang ng pagbabago sa bilis
+settings.options.videoPlayer.options.speedSettings.subtitle|Itakda ang hakbang para sa pagsasaayos ng bilis ng pag-play ng video
+settings.options.videoPlayer.options.preferredVideoCodec.title|Gustong video codec
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Piliin ang gustong video codec para sa pag-play
+settings.options.videoPlayer.options.preferredAudioCodec.title|Gustong audio codec
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Piliin ang gustong audio codec. Awtomatikong lilipat kung hindi ito iniaalok ng video
+settings.options.videoPlayer.options.preferredAudioQuality.title|Kalidad ng audio
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Ang Pinakamataas ay ipe-play lang ang audio track na may pinakamahusay na bitrate at hindi kailanman bababa
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Awtomatiko
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Pinakamataas
+settings.options.videoPlayer.options.maxVideoResolution.title|Pinakamataas na resolusyon
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Limitahan ang pinakamataas na resolusyong iaalok sa player. Hindi papansinin kung walang mas mababang resolusyon
+settings.options.videoPlayer.options.maxVideoResolution.auto|Walang limitasyon
+settings.options.videoPlayer.options.formatPriority.title|Codec o resolusyon muna
+settings.options.videoPlayer.options.formatPriority.subtitle|Piliin kung ano ang uunahin kapag wala ang gustong video codec sa pinakamataas na resolusyon
+settings.options.videoPlayer.options.formatPriority.codec|Codec muna
+settings.options.videoPlayer.options.formatPriority.resolution|Resolusyon muna
+settings.options.videoPlayer.options.preferHighFrameRate|Mas gusto ang 60 FPS
+settings.options.videoPlayer.options.afr|Awtomatikong frame rate
+settings.options.videoPlayer.options.afrPauseDuration.title|Tagal ng pag-pause ng awtomatikong frame rate
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Itakda ang tagal (sa segundo) ng pag-pause ng video habang inaayos ang frame rate
+settings.options.videoPlayer.options.codecAny|Alinman
+settings.options.videoPlayer.options.qualityAuto|Awtomatiko
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Itago ang mga kaugnay na video
+settings.options.time.second|{{count}} segundo
+settings.options.time.seconds|{{count}} segundo
+settings.options.time.minute|{{count}} minuto
+settings.options.time.minutes|{{count}} minuto
+settings.options.uiSettings.title|Mga setting ng user interface
+settings.options.uiSettings.subtitle|I-customize ang UI ayon sa gusto mo
+settings.options.uiSettings.options.blockedChannels.title|Mga na-block na channel
+settings.options.uiSettings.options.blockedChannels.subtitle|Nakatago ang mga naka-check na channel. Alisin ang check sa channel para i-unblock ito.
+settings.options.uiSettings.options.blockedChannels.none|Walang na-block na channel. Gamitin ang "I-block ang channel" sa menu ng video para magdagdag.
+settings.options.uiSettings.options.blockedKeywords.title|Mga na-block na salita
+settings.options.uiSettings.options.blockedKeywords.subtitle|Nakatago ang mga video na may naka-check na salita sa pamagat. Alisin ang check sa salita para alisin ito.
+settings.options.uiSettings.options.blockedKeywords.none|Walang na-block na salita. I-type ang "ttblock salita!" sa search box para magdagdag.
+settings.options.uiSettings.options.hiddenVideos.title|Mga nakatagong video
+settings.options.uiSettings.options.hiddenVideos.subtitle|Ang mga video na itinago gamit ang "Hindi interesado" ay itinatabi sa lokal na listahan.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video ang nakatago
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} video ang nakatago
+settings.options.uiSettings.options.hiddenVideos.clear|Ipakitang muli ang lahat ng nakatagong video
+settings.options.uiSettings.options.hideWatchedVideos|Itago ang mga napanood na video
+settings.options.uiSettings.options.longPressExtras|Higit pang opsyon sa matagal na pagpindot
+settings.options.uiSettings.options.hideShortsOnHome|Itago ang Shorts sa Home page lang
+settings.options.uiSettings.options.resumeLocally|Ituloy ang mga video kung saan ako huminto (sa TV na ito)
+settings.options.uiSettings.options.speedCycleKey|Pinapalit-palit ng dilaw na button ang bilis ng pag-play
+settings.options.uiSettings.options.seekButtons.title|Mga button na Rewind at Fast-Forward
+settings.options.uiSettings.options.seekButtons.subtitle|Gaano kalayo ang lalaktawan ng mga button na rewind at fast-forward ng remote.
+settings.options.uiSettings.options.seekButtons.off|Default
+settings.options.uiSettings.options.pauseWhenHidden|I-pause kapag napunta sa background ang app
+settings.options.uiSettings.options.hideLiveVideos|Itago ang mga live stream
+settings.options.uiSettings.options.hideShortVideos|Itago ang mga video na wala pang 4 na minuto
+settings.options.uiSettings.options.sidebarRefresh|Button na Refresh sa sidebar
+settings.options.uiSettings.options.autoRemoveWatchLater|Alisin ang mga natapos na video sa Panoorin Mamaya
+settings.options.uiSettings.options.trueBlackBackground|Tunay na itim na background
+settings.options.uiSettings.options.resetSpeedEachVideo|I-reset ang bilis sa bawat video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Tandaan ang bilis sa bawat channel
+settings.options.uiSettings.options.progressBarColor.title|Kulay ng progress bar
+settings.options.uiSettings.options.progressBarColor.subtitle|Piliin ang kulay ng progress bar ng video
+settings.options.uiSettings.options.progressBarColor.colors.default|Default
+settings.options.uiSettings.options.progressBarColor.colors.red|Pula
+settings.options.uiSettings.options.progressBarColor.colors.orange|Kahel
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Dilaw
+settings.options.uiSettings.options.progressBarColor.colors.green|Berde
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Cyan
+settings.options.uiSettings.options.progressBarColor.colors.blue|Asul
+settings.options.uiSettings.options.progressBarColor.colors.purple|Lila
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rosas
+settings.options.uiSettings.options.progressBarColor.colors.white|Puti
+settings.options.uiSettings.options.screenDimming.title|Pagdilim ng screen
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|I-enable ang pagdilim ng screen
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Timeout ng pagdilim
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Itakda ang timeout ng kawalan ng aktibidad (sa segundo) bago dumilim ang screen
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Opacity ng pagdilim
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Itakda ang antas ng opacity para sa pagdilim ng screen
+settings.options.uiSettings.options.disableSidebarContents.title|I-disable ang nilalaman ng sidebar
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Piliin ang nilalaman ng sidebar na ide-disable
+settings.options.uiSettings.options.sortSidebarContents.title|Ayusin ang nilalaman ng sidebar
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Muling ayusin ang nilalaman ng sidebar ayon sa gusto mo
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Ilipat pataas
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Ilipat pataas ang item na ito sa sidebar
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Ilipat pababa
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Ilipat pababa ang item na ito sa sidebar
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Magdagdag ng channel sa sidebar
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Alisin ang channel sa sidebar
+settings.options.uiSettings.options.launchToOnStartup.title|Buksan sa pagsisimula
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Piliin ang default na pahinang bubuksan ng tube sa pagsisimula
+settings.options.uiSettings.options.categories.search|Hanapin
+settings.options.uiSettings.options.categories.home|Home
+settings.options.uiSettings.options.categories.sports|Sports
+settings.options.uiSettings.options.categories.news|Balita
+settings.options.uiSettings.options.categories.music|Musika
+settings.options.uiSettings.options.categories.podcasts|Mga podcast
+settings.options.uiSettings.options.categories.moviesAndTv|Mga pelikula at TV
+settings.options.uiSettings.options.categories.live|Live
+settings.options.uiSettings.options.categories.gaming|Gaming
+settings.options.uiSettings.options.categories.subscriptions|Mga subscription
+settings.options.uiSettings.options.categories.library|Library
+settings.options.uiSettings.options.categories.more|Higit pa
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Mga resulta ng paghahanap
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Ayusin ang mga subscription ayon sa alpabeto
+settings.options.uiSettings.options.disableChannelsOnSidebar|I-disable ang mga channel sa sidebar
+settings.options.uiSettings.options.clock.title|Orasan
+settings.options.uiSettings.options.clock.subtitle|Magpakita ng orasan sa screen
+settings.options.uiSettings.options.clock.options.enableClock|I-enable ang orasan
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Gamitin ang 12-oras na format para sa orasan
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Ipakita ang mga segundo sa orasan
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Itago ang orasan habang nagpe-play ang video
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Ilipat-lipat ang orasan para bawasan ang OLED burn-in
+settings.options.uiSettings.options.disableEnlargingThumbnails|Huwag palakihin ang mga thumbnail kapag naka-focus
+settings.options.uiSettings.options.enableShrinkingThumbnails|Paliitin ang mga thumbnail
+settings.options.updater.title|Updater ng tube
+settings.options.updater.menuSubtitle|Tingnan kung may bagong bersyon ng tube
+settings.options.updater.versionSubtitle|Kasalukuyang bersyon: {{version}}
+settings.options.updater.options.checkForUpdates|Tingnan kung may update
+settings.options.updater.options.checkForUpdatesOnStartup|Tingnan kung may update sa pagsisimula
+settings.options.updater.updateAvailable.title|May available na update
+settings.options.updater.updateAvailable.subtitle|May bagong bersyon ng tube: {{latestVersion}}, kasalukuyan: {{currentVersion}}
+settings.options.updater.releaseDate|Petsa ng release: {{date}}
+settings.options.updater.updateNow.title|I-update ngayon
+settings.options.updater.updateNow.subtitle|I-download ang bagong bersyon at i-install ito.
+settings.options.updater.updateNow.subtitleSize|I-download ang bagong bersyon ({{size}}) at i-install ito.
+settings.options.updater.skipVersion.title|Laktawan ang bersyon {{version}}
+settings.options.updater.skipVersion.subtitle|Huwag nang magtanong tungkol sa bersyong ito. Aanunsyo pa rin ang mas bago.
+settings.options.updater.howTo.restart|Isara ang tube at buksan itong muli. Kung bumalik ang screen na ito, gumagamit pa rin ang TV ng naka-save na kopya ng lumang bersyon.
+settings.options.updater.howTo.pin|Para makuha ito ngayon, alisin ang module sa TizenBrew at idagdag itong muli bilang whoisjayd/TizenTube@v{{version}}. Mag-e-expire ang naka-save na kopya nang kusa sa loob ng 12 oras.
+settings.options.updater.remindLater.title|Paalalahanan ako mamaya
+settings.options.updater.remindLater.subtitle|Tingnan kung may update mamaya.
+settings.options.updater.upToDate.title|Updated na ang tube
+settings.options.updater.upToDate.subtitle|Ginagamit mo ang pinakabagong bersyon ({{version}}) ng tube.
+settings.options.updater.noCompatibleApk|Walang compatible na update APK para sa device na ito.
+settings.options.updater.checkFailed.title|Nabigo ang pagsusuri ng update ng tube
+settings.options.updater.checkFailed.subtitle|Hindi matingnan kung may update.
+settings.options.updater.downloading.title|Inihahanda ang update
+settings.options.updater.downloading.subtitle|Binubuksan ang download at installation manager.
+settings.options.updater.startFailed.title|Hindi masimulan ang update
+settings.options.updater.startFailed.subtitle|Pakisubukang muli.
+settings.options.backup.title|I-back up ang mga setting
+settings.options.backup.subtitle|Magpakita ng code na nagbabalik ng iyong mga setting sa anumang TV
+settings.options.backup.instructions|I-scan ang QR code, o isulat ang code sa ibaba. Para ibalik, i-type ito sa search box at maghanap. Hindi pinapansin ang mga espasyo. Maaari mo ring i-type ang ttrestore at link sa text file na naglalaman nito.
+settings.options.backup.instructionsNoQr|Masyadong malaki ang iyong mga setting para sa isang QR code. Isulat ang code sa ibaba. Para ibalik, i-type ito sa search box at maghanap. Hindi pinapansin ang mga espasyo. Maaari mo ring i-type ang ttrestore at link sa text file na naglalaman nito.
+settings.ttSettings.title|Mga setting ng tube
+settings.ttSettings.madeByText|Bersyon {{version}}. Isang fork ng TizenTube ni Reis Can na patuloy na minementena.
+settings.ttSettings.summary|Buksan ang mga setting ng tube
+settings.supportTT.title|Suportahan ang tube
+settings.supportTT.subtitle|Libre at open source ang tube
+settings.supportTT.content.1|Libre, open source at walang ad ang tube. Isa itong fork ng TizenTube ni Reis Can (reisxd) na patuloy na minementena.
+settings.supportTT.content.2|1. I-star ang proyekto: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Ibahagi ang tube sa iba, at mag-ulat ng mga problema sa GitHub.
+settings.supportTT.content.4|Kung nais mong suportahan ang pagpapanatili, maaari kang mag-sponsor:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Salamat. Kinikilala ang gawa ng orihinal na may-akda sa screen na Tungkol.
+captionRules.title|Mga patakaran ng caption
+captionRules.auto|Awtomatikong i-on ang mga caption
+captionRules.languages|Mga wika ng caption (ayon sa priyoridad)
+captionRules.languagesSubtitle|Piliin ang mga wika ayon sa pagkakasunod-sunod na gusto mo
+captionRules.allowAuto|Gamitin ang awtomatikong nabuong mga caption
+captionRules.translate|Isalin kapag walang tumugma
+captionRules.offWhenNative|I-off ang mga caption kapag nasa wika ko ang audio
+captionRules.skipMusic|Laktawan ang mga channel ng paksang musika
+captionRules.skipShorts|Laktawan ang mga video na wala pang 1 minuto
+pin.enter|Ilagay ang PIN
+pin.wrong|Maling PIN
+pin.wait|Masyadong maraming subok. Maghintay ng {{seconds}} segundo.
+pin.choose|Pumili ng 4-digit na PIN
+pin.repeat|Ulitin ang PIN
+pin.mismatch|Hindi nagtugma ang mga PIN. Walang nagbago.
+pin.saved|Naitakda ang PIN. Hihingin ito sa bawat pagsisimula ng app.
+pin.removed|Naalis ang PIN.
+pin.current|Ilagay ang kasalukuyang PIN
+pin.set.title|Magtakda ng PIN
+pin.set.subtitle|Humingi ng 4-digit na PIN sa bawat pagsisimula ng app
+pin.remove.title|Alisin ang PIN
+pin.remove.subtitle|Huwag nang humingi ng PIN
+sidebar.refresh|I-refresh
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Bersyon {{version}}. Buksan ang mga setting ng tube para baguhin ang anuman.
+welcomeMsg.tunedTitle|Inayos para sa iyong TV
+welcomeMsg.tunedSubtitle|Naka-off ang mga preview ng video para manatiling maayos ang TV na ito. Maaari mo silang i-on sa mga setting ng tube.
+sponsorblock.segments.sponsor|segment ng sponsor
+sponsorblock.segments.intro|intro
+sponsorblock.segments.outro|outro
+sponsorblock.segments.interaction|paalala sa interaksyon
+sponsorblock.segments.selfpromo|pag-promote sa sarili
+sponsorblock.segments.preview|recap o preview
+sponsorblock.segments.filler|paglihis sa usapan
+sponsorblock.segments.music_offtopic|bahaging hindi musika
+sponsorblock.segments.poi_highlight|highlight
+sponsorblock.toasts.skipping|Nilalaktawan ang {{segment}}
+sponsorblock.toasts.notSkipping|Hindi nilalaktawan ang {{segment}} (nalaktawan na ng {{count}} beses)
+sponsorblock.toasts.skip|Laktawan ang {{segment}}
+sponsorblock.toasts.skipToHighlight|Lumaktaw sa highlight
+player.blockChannel|I-block ang channel
+player.playbackSpeed.title|Bilis ng pag-play
+player.playbackSpeed.button|Mga kontrol sa bilis
+player.playbackSpeed.fixStuttering|Ayusin ang pag-lag (1.0001x)
+player.miniPlayer|Mini player
+player.pictureInPicture|Picture in Picture
+player.previous|Nakaraan
+player.next|Susunod
+player.withTizenTube|gamit ang tube
+player.share.title|Ibahagi
+player.share.button|Ibahagi
+player.share.qrCodeScanMessage|I-scan ang QR code sa ibaba para ibahagi ang video na ito.
+player.screenOff|I-off ang screen
+player.endsAt|Matatapos {{time}}
+player.likes|{{likes}} like, {{dislikes}} dislike
+player.queue.title|Mga video sa pila
+player.queue.clear|I-clear ang pila
+player.subtitles.otherLanguages|Iba pang wika
+videoMenu.notInterested|Hindi interesado
+videoMenu.dontRecommendChannel|Huwag irekomenda ang channel
+videoMenu.blockChannel|I-block ang channel
+videoMenu.playNext|I-play ang susunod
+videoMenu.shareQr|Ibahagi ang link (QR code)
+videoMenu.hideVideo|Itago ang video na ito
+videoMenu.removeFromHistory|Alisin sa history
+videoMenu.subscribe|Mag-subscribe sa channel
+videoMenu.unsubscribe|Mag-unsubscribe sa channel
+videoMenu.play|I-play
+videoMenu.saveToWatchLater|I-save sa Panoorin Mamaya
+videoMenu.removeFromWatchLater|Alisin sa Panoorin Mamaya
+videoMenu.saveToPlaylist|I-save sa playlist
+videoMenu.addToQueue|Idagdag sa pila
+videoMenu.goToChannel|Pumunta sa channel
+videoMenu.videoOptions|Mga opsyon ng video
+toasts.staleBuild|Inilabas na ang tube {{latest}}, pero {{current}} pa rin ang tumatakbo sa TV na ito. Maaaring abutin ng hanggang 12 oras ang cache ng module. I-restart ang TizenBrew, o idagdag ang module bilang whoisjayd/TizenTube@v{{latest}} para mag-update ngayon.
+toasts.languageRecached|Na-update ang mga salin sa {{name}} ({{count}} string).
+toasts.languageRecacheFailed|Hindi ma-download ang {{name}}. Tingnan ang iyong koneksyon. Ginagamit pa rin ang naka-save na kopya.
+toasts.languageEnglish|Built-in ang Ingles, kaya walang ida-download.
+toasts.videoAddedToQueue|Naidagdag ang video sa pila.
+toasts.videoHidden|Naitago ang video. Mawawala ito pagkatapos mag-refresh ng pahina.
+toasts.channelNotRecommended|Hindi na irerekomenda ang channel.
+toasts.hiddenVideosCleared|Na-clear ang mga nakatagong video. Lalabas silang muli pagkatapos mag-refresh ng pahina.
+toasts.channelBlocked|Na-block ang {{name}}. Mawawala ang mga video nito pagkatapos mag-refresh ng pahina.
+toasts.removedFromHistory|Naalis sa history.
+toasts.removeFromHistoryFailed|Hindi maalis sa history.
+toasts.subscribed|Naka-subscribe na sa {{name}}.
+toasts.unsubscribed|Hindi na naka-subscribe sa {{name}}.
+toasts.subscriptionFailed|Hindi mabago ang subscription. Naka-sign in ka ba?
+toasts.speedChanged|Bilis ng pag-play {{speed}}x
+toasts.playNextAdded|Ang video na ito ang susunod na ipe-play.
+toasts.keywordBlocked|Itatago ang mga video na may "{{word}}" sa pamagat pagkatapos mag-refresh ng pahina.
+toasts.keywordUnblocked|Hindi na naka-block ang "{{word}}".
+toasts.videoQueueCleared|Na-clear ang pila ng video.
+toasts.removedFromWatchLater|Naalis sa Panoorin Mamaya.
+toasts.sleepTimerDone|Tapos na ang sleep timer. Naka-pause ang pag-play.
+toasts.feedbackSent|Naipadala ang feedback.
+toasts.sidebarContentsUpdated.title|Na-update ang nilalaman ng sidebar
+toasts.sidebarContentsUpdated.subtitle|Na-update ang nilalaman ng sidebar.
+toasts.settingsRestored.title|Naibalik ang mga setting
+toasts.settingsRestored.subtitle|{{count}} setting ang inilapat. I-restart para magamit ang mga ito saanman.
+toasts.settingsRestoreFailed.title|Nabigo ang pagbabalik
+toasts.settingsRestoreFailed.subtitle|Hindi mabasa ang backup code o link na iyon.

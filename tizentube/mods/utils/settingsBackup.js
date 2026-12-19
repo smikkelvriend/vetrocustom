@@ -1,0 +1,82 @@
+import { configRead, configWrite, defaultConfig } from '../config.js';
+
+// A backup code is "tt1." plus the base64url of a JSON object holding only the settings that differ
+// from their defaults, so it stays short enough to scan as a QR code.
+const PREFIX = 'tt1.';
+const PARAM = 'ttSettings';
+
+// Per-device or time-based state that must not travel to another TV (or back in time).
+const EXCLUDED = new Set(['listeners', 'lastAnnouncementCheck', 'dontCheckUpdateUntil', 'lastUpdateCheck', 'lastVersionCheck', 'skipUpdateVersion', 'captionRawKeyBackups', 'pinHash']);
+
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+function toBase64Url(text) {
+  return btoa(unescape(encodeURIComponent(text))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(code) {
+  const padded = code.replace(/-/g, '+').replace(/_/g, '/');
+  return decodeURIComponent(escape(atob(padded + '='.repeat((4 - (padded.length % 4)) % 4))));
+}
+
+// A value is accepted only when it has the same shape as the key's default.
+function hasDefaultShape(value, fallback) {
+  if (Array.isArray(fallback)) return Array.isArray(value);
+  if (isPlainObject(fallback)) return isPlainObject(value);
+  if (typeof fallback === 'number') return typeof value === 'number' && isFinite(value);
+  return typeof value === typeof fallback;
+}
+
+export function exportSettings() {
+  const changed = {};
+  for (const key of Object.keys(defaultConfig)) {
+    if (EXCLUDED.has(key)) continue;
+    const value = configRead(key);
+    if (!same(value, defaultConfig[key])) changed[key] = value;
+  }
+  return PREFIX + toBase64Url(JSON.stringify(changed));
+}
+
+/**
+ * Applies a backup code. Never throws: an unreadable code applies nothing.
+ * @returns {{ok: boolean, applied: string[], skipped: string[]}}
+ */
+export function importSettings(code) {
+  const result = { ok: false, applied: [], skipped: [] };
+  let parsed;
+  try {
+    const text = String(code || '').replace(/\s+/g, '');
+    if (!text.startsWith(PREFIX)) return result;
+    parsed = JSON.parse(fromBase64Url(text.slice(PREFIX.length)));
+  } catch {
+    return result;
+  }
+  if (!isPlainObject(parsed)) return result;
+
+  for (const key of Object.keys(parsed)) {
+    const known = Object.prototype.hasOwnProperty.call(defaultConfig, key) && !EXCLUDED.has(key);
+    if (known && hasDefaultShape(parsed[key], defaultConfig[key])) {
+      configWrite(key, parsed[key]);
+      result.applied.push(key);
+    } else {
+      result.skipped.push(key);
+    }
+  }
+  result.ok = true;
+  return result;
+}
+
+// Finds a backup code passed as a launch parameter (?ttSettings=... or #ttSettings=...).
+export function readLaunchCode(loc) {
+  const pattern = new RegExp('[?&#]' + PARAM + '=([^&#]+)');
+  const match = pattern.exec((loc && loc.search) || '') || pattern.exec((loc && loc.hash) || '');
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return null;
+  }
+}
+
+export const LAUNCH_PARAM = PARAM;

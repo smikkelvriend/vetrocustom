@@ -1,0 +1,352 @@
+common.back|กลับ
+settings.groups.quality.title|คุณภาพวิดีโอ
+settings.groups.quality.subtitle|ความละเอียด ตัวแปลงรหัส และอัตราเฟรม
+settings.groups.playback.title|การเล่นและเครื่องเล่น
+settings.groups.playback.subtitle|ความเร็ว การข้าม การเล่นต่อ และหน้าจอเครื่องเล่น
+settings.groups.captions.title|คำบรรยาย
+settings.groups.captions.subtitle|คำบรรยายที่จะแสดงและรูปแบบการแสดง
+settings.groups.feed.title|หน้าแรก ฟีด และแถบด้านข้าง
+settings.groups.feed.subtitle|สิ่งที่แสดง สิ่งที่ซ่อน และหน้าที่แอปเริ่มต้น
+settings.groups.appearance.title|การแสดงผล
+settings.groups.appearance.subtitle|สี นาฬิกา ภาพขนาดย่อ และการถนอมหน้าจอ
+settings.groups.security.title|ความเป็นส่วนตัวและการเข้าถึง
+settings.groups.security.subtitle|ล็อก PIN ผู้ที่กำลังดู และการเตือนให้เข้าสู่ระบบ
+settings.groups.device.title|ทีวีเครื่องนี้
+settings.groups.device.subtitle|ตั้งเวลาปิดเครื่อง การสำรองการตั้งค่า และข้อความต้อนรับ
+settings.options.about.title|เกี่ยวกับ tube
+settings.options.about.subtitle|เวอร์ชัน {{version}}
+settings.options.about.fork|tube เป็นฟอร์กของ TizenTube โดย Reis Can (reisxd) ที่ยังคงได้รับการดูแล https://github.com/reisxd/TizenTube ขอบคุณสำหรับผลงานต้นฉบับ
+settings.options.about.license|ซอฟต์แวร์เสรีภายใต้ GNU General Public License v3.0 ยังคงรักษาประกาศลิขสิทธิ์ดั้งเดิมไว้ ดู LICENSE และ NOTICE
+settings.options.about.source|ซอร์สโค้ดและการแจ้งปัญหา: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|สนับสนุนการดูแลโครงการ: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|ลิงก์และการสนับสนุน
+settings.options.socialMedia.qrCodeScanMessage|สแกนคิวอาร์โค้ดด้านล่างเพื่อเข้าสู่หน้า{{name}}
+settings.options.socialMedia.announcements|ประกาศ
+settings.options.socialMedia.group|กลุ่ม
+settings.options.socialMedia.website|เว็บไซต์
+settings.options.socialMedia.githubSponsors|สนับสนุนบน GitHub
+settings.options.socialMedia.issues|แจ้งปัญหา
+settings.options.socialMedia.original|TizenTube ต้นฉบับโดย Reis Can
+settings.options.language.title|ภาษา
+settings.options.language.subtitle|ภาษาสำหรับเมนูและข้อความของ tube ส่วน YouTube จะใช้ตามบัญชี YouTube ของคุณ
+settings.options.language.auto|อัตโนมัติ
+settings.options.language.current|ตอนนี้: {{name}}
+settings.options.language.recache.title|แคชคำแปลใหม่
+settings.options.language.recache.subtitle|ดาวน์โหลดภาษานี้อีกครั้งและแทนที่สำเนาที่บันทึกไว้
+settings.options.language.recache.lastUpdated|บันทึกเมื่อ {{date}}
+settings.options.language.recache.never|ยังไม่ได้บันทึกบนอุปกรณ์นี้
+settings.options.adBlock|ตัวบล็อกโฆษณา
+settings.options.sponsorblock.title|การตั้งค่า SponsorBlock
+settings.options.sponsorblock.options.enableSB|เปิดใช้ SponsorBlock
+settings.options.sponsorblock.options.manualSkip|ข้ามช่วงของ SponsorBlock ด้วยตนเอง
+settings.options.sponsorblock.options.segments|ช่วง
+settings.options.sponsorblock.options.categories.sponsor|ข้ามช่วงที่มีสปอนเซอร์
+settings.options.sponsorblock.options.categories.intro|ข้ามช่วงเปิดเรื่อง
+settings.options.sponsorblock.options.categories.outro|ข้ามช่วงปิดท้าย
+settings.options.sponsorblock.options.categories.interaction|ข้ามช่วงเตือนให้มีส่วนร่วม
+settings.options.sponsorblock.options.categories.selfpromo|ข้ามช่วงโปรโมตตัวเอง
+settings.options.sponsorblock.options.categories.preview|ข้ามช่วงตัวอย่างและสรุป
+settings.options.sponsorblock.options.categories.filler|ข้ามช่วงออกนอกเรื่องและมุกตลก
+settings.options.sponsorblock.options.categories.music_offtopic|ข้ามช่วงเพลงที่ไม่เกี่ยวกับเรื่อง
+settings.options.sponsorblock.options.categories.highlights|เปิดใช้ไฮไลต์
+settings.options.sponsorblock.options.showSBToasts|แสดงการแจ้งเตือนของ SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|ละเว้นช่วงสั้น
+settings.options.sponsorblock.options.minSegmentLength.subtitle|ไม่ข้ามช่วงที่สั้นกว่าค่านี้
+settings.options.sponsorblock.options.minSegmentLength.off|ปิด (ข้ามทั้งหมด)
+settings.options.dearrow.title|การตั้งค่า DeArrow
+settings.options.dearrow.options.enableDA|เปิดใช้ DeArrow
+settings.options.dearrow.options.enableDAThumbnails|เปิดใช้ภาพขนาดย่อของ DeArrow
+settings.options.misc.title|การตั้งค่าอื่น ๆ
+settings.options.misc.options.endScreenCards|ซ่อนการ์ดหน้าจอสุดท้าย
+settings.options.misc.options.youThereRenderer|เปิดใช้ข้อความ "ยังดูอยู่หรือไม่"
+settings.options.misc.options.paidPromoOverlay|เปิดใช้ป้าย "มีการโปรโมตแบบชำระเงิน"
+settings.options.misc.options.whosWatching.title|เมนู "ใครกำลังดู"
+settings.options.misc.options.whosWatching.options.enableWW|เปิดใช้เมนู "ใครกำลังดู"
+settings.options.misc.options.whosWatching.options.permaEnableWW|เปิดใช้เมนู "ใครกำลังดู" ตลอดเวลา
+settings.options.misc.options.whosWatching.options.enableWWOnExit|เปิดใช้เมนู "ใครกำลังดู" เมื่อออกจากแอป
+settings.options.misc.options.fixUI|แก้ไขหน้าจอ
+settings.options.misc.options.hqThumbnails|เปิดใช้ภาพขนาดย่อคุณภาพสูง
+settings.options.misc.options.longPress|เปิดใช้การกดค้าง
+settings.options.misc.options.shorts|เปิดใช้ Shorts
+settings.options.misc.options.videoPreviews|เปิดใช้ตัวอย่างวิดีโอ
+settings.options.misc.options.showVideoEndTime|แสดงเวลาที่วิดีโอจบ
+settings.options.misc.options.showDislikes|แสดงจำนวนถูกใจและไม่ถูกใจ
+settings.options.misc.options.hideYouTubeLogo|ซ่อนโลโก้ YouTube
+settings.options.misc.options.sleepTimer.title|ตั้งเวลาปิดเครื่อง
+settings.options.misc.options.sleepTimer.subtitle|หยุดเล่นชั่วคราวหลังจากผ่านไปสักพัก ใช้ได้กับ Samsung และ Android TV
+settings.options.misc.options.sleepTimer.off|ปิด
+settings.options.misc.options.ttWelcomeMsg|แสดงข้อความต้อนรับ
+settings.options.misc.options.guestSignInReminder|แสดงการเตือนให้ผู้เยี่ยมชมเข้าสู่ระบบ
+settings.options.misc.options.reloadHomeOnStartup|โหลดหน้าแรกใหม่เมื่อเริ่มต้น
+settings.options.subtitles.title|การตั้งค่าคำบรรยาย
+settings.options.subtitles.options.showLocalSubtitle|แสดงคำบรรยายในเครื่อง
+settings.options.subtitles.options.showHiddenSubtitles|แสดงคำบรรยายที่ซ่อนอยู่
+settings.options.subtitles.options.persistCaptionStyle|จดจำรูปแบบคำบรรยาย
+settings.options.videoPlayer.title|การตั้งค่าเครื่องเล่นวิดีโอ
+settings.options.videoPlayer.subtitle|ปรับแต่งคุณสมบัติของเครื่องเล่นวิดีโอ
+settings.options.videoPlayer.options.patching.title|ปรับเปลี่ยนหน้าจอเครื่องเล่น
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|เปิดใช้การปรับเปลี่ยนหน้าจอเครื่องเล่น
+settings.options.videoPlayer.options.patching.options.previousNextBtns|เปิดใช้ปุ่มก่อนหน้าและถัดไป
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|แสดงปุ่ม Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|แสดงปุ่มถาม
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|แสดงปุ่มควบคุมความเร็ว
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|แสดงปุ่มบล็อกช่อง
+settings.options.videoPlayer.options.patching.options.addMPBtn|แสดงปุ่มมินิเพลเยอร์
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|สลับปุ่มมินิเพลเยอร์เป็นปุ่มภาพซ้อนภาพ
+settings.options.videoPlayer.options.preferredVideoQuality.title|คุณภาพวิดีโอที่ต้องการ
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|เลือกคุณภาพวิดีโอที่ต้องการหรือคุณภาพที่ดีที่สุดถัดไป ซึ่งจะใช้เมื่อเริ่มเล่น
+settings.options.videoPlayer.options.speedSettings.title|ช่วงปรับความเร็ว
+settings.options.videoPlayer.options.speedSettings.subtitle|ตั้งค่าช่วงที่ใช้ปรับความเร็วในการเล่น
+settings.options.videoPlayer.options.preferredVideoCodec.title|ตัวแปลงรหัสวิดีโอที่ต้องการ
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|เลือกตัวแปลงรหัสวิดีโอที่ต้องการสำหรับการเล่น
+settings.options.videoPlayer.options.preferredAudioCodec.title|ตัวแปลงรหัสเสียงที่ต้องการ
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|เลือกตัวแปลงรหัสเสียงที่ต้องการ หากวิดีโอไม่มีให้ จะใช้ตัวอื่นโดยอัตโนมัติ
+settings.options.videoPlayer.options.preferredAudioQuality.title|คุณภาพเสียง
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|"สูงสุด" จะเล่นแทร็กเสียงที่มีบิตเรตดีที่สุดเสมอและไม่ลดลง
+settings.options.videoPlayer.options.preferredAudioQuality.auto|อัตโนมัติ
+settings.options.videoPlayer.options.preferredAudioQuality.highest|สูงสุด
+settings.options.videoPlayer.options.maxVideoResolution.title|ความละเอียดสูงสุด
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|จำกัดความละเอียดสูงสุดที่เสนอให้เครื่องเล่น จะถูกละเว้นหากไม่มีความละเอียดที่ต่ำกว่า
+settings.options.videoPlayer.options.maxVideoResolution.auto|ไม่จำกัด
+settings.options.videoPlayer.options.formatPriority.title|ตัวแปลงรหัสหรือความละเอียดก่อน
+settings.options.videoPlayer.options.formatPriority.subtitle|เลือกว่าจะให้อะไรมาก่อนเมื่อไม่มีตัวแปลงรหัสวิดีโอที่ต้องการในความละเอียดสูงสุด
+settings.options.videoPlayer.options.formatPriority.codec|ตัวแปลงรหัสก่อน
+settings.options.videoPlayer.options.formatPriority.resolution|ความละเอียดก่อน
+settings.options.videoPlayer.options.preferHighFrameRate|ให้ความสำคัญกับ 60 เฟรมต่อวินาที
+settings.options.videoPlayer.options.afr|อัตราเฟรมอัตโนมัติ
+settings.options.videoPlayer.options.afrPauseDuration.title|ระยะเวลาหยุดชั่วคราวของอัตราเฟรมอัตโนมัติ
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|ตั้งค่าระยะเวลา (วินาที) ที่หยุดเล่นชั่วคราวเมื่อปรับอัตราเฟรม
+settings.options.videoPlayer.options.codecAny|ใดก็ได้
+settings.options.videoPlayer.options.qualityAuto|อัตโนมัติ
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|ซ่อนวิดีโอที่เกี่ยวข้อง
+settings.options.time.second|{{count}} วินาที
+settings.options.time.seconds|{{count}} วินาที
+settings.options.time.minute|{{count}} นาที
+settings.options.time.minutes|{{count}} นาที
+settings.options.uiSettings.title|การตั้งค่าส่วนติดต่อผู้ใช้
+settings.options.uiSettings.subtitle|ปรับแต่งหน้าจอตามที่คุณชอบ
+settings.options.uiSettings.options.blockedChannels.title|ช่องที่ถูกบล็อก
+settings.options.uiSettings.options.blockedChannels.subtitle|ช่องที่เลือกไว้จะถูกซ่อน ยกเลิกการเลือกช่องเพื่อเลิกบล็อก
+settings.options.uiSettings.options.blockedChannels.none|ไม่มีช่องที่ถูกบล็อก ใช้ "บล็อกช่อง" ในเมนูของวิดีโอเพื่อเพิ่ม
+settings.options.uiSettings.options.blockedKeywords.title|คำที่ถูกบล็อก
+settings.options.uiSettings.options.blockedKeywords.subtitle|วิดีโอที่มีคำที่เลือกไว้ในชื่อจะถูกซ่อน ยกเลิกการเลือกคำเพื่อนำออก
+settings.options.uiSettings.options.blockedKeywords.none|ไม่มีคำที่ถูกบล็อก พิมพ์ "ttblock คำ!" ในช่องค้นหาเพื่อเพิ่ม
+settings.options.uiSettings.options.hiddenVideos.title|วิดีโอที่ซ่อนไว้
+settings.options.uiSettings.options.hiddenVideos.subtitle|วิดีโอที่ซ่อนด้วย "ไม่สนใจ" จะเก็บไว้ในรายการในเครื่อง
+settings.options.uiSettings.options.hiddenVideos.count_one|ซ่อนวิดีโอแล้ว {{count}} รายการ
+settings.options.uiSettings.options.hiddenVideos.count_other|ซ่อนวิดีโอแล้ว {{count}} รายการ
+settings.options.uiSettings.options.hiddenVideos.clear|แสดงวิดีโอที่ซ่อนทั้งหมดอีกครั้ง
+settings.options.uiSettings.options.hideWatchedVideos|ซ่อนวิดีโอที่ดูแล้ว
+settings.options.uiSettings.options.longPressExtras|ตัวเลือกกดค้างเพิ่มเติม
+settings.options.uiSettings.options.hideShortsOnHome|ซ่อน Shorts เฉพาะหน้าแรก
+settings.options.uiSettings.options.resumeLocally|เล่นวิดีโอต่อจากจุดที่ค้างไว้ (บนทีวีเครื่องนี้)
+settings.options.uiSettings.options.speedCycleKey|ปุ่มสีเหลืองสลับความเร็วในการเล่น
+settings.options.uiSettings.options.seekButtons.title|ปุ่มกรอกลับและกรอไปข้างหน้า
+settings.options.uiSettings.options.seekButtons.subtitle|ระยะที่ปุ่มกรอกลับและกรอไปข้างหน้าบนรีโมตจะข้าม
+settings.options.uiSettings.options.seekButtons.off|ค่าเริ่มต้น
+settings.options.uiSettings.options.pauseWhenHidden|หยุดชั่วคราวเมื่อแอปไปทำงานเบื้องหลัง
+settings.options.uiSettings.options.hideLiveVideos|ซ่อนการถ่ายทอดสด
+settings.options.uiSettings.options.hideShortVideos|ซ่อนวิดีโอที่สั้นกว่า 4 นาที
+settings.options.uiSettings.options.sidebarRefresh|ปุ่มรีเฟรชในแถบด้านข้าง
+settings.options.uiSettings.options.autoRemoveWatchLater|นำวิดีโอที่ดูจบแล้วออกจากรายการดูภายหลัง
+settings.options.uiSettings.options.trueBlackBackground|พื้นหลังสีดำสนิท
+settings.options.uiSettings.options.resetSpeedEachVideo|รีเซ็ตความเร็วทุกครั้งที่เปลี่ยนวิดีโอ
+settings.options.uiSettings.options.rememberSpeedPerChannel|จดจำความเร็วแยกตามช่อง
+settings.options.uiSettings.options.progressBarColor.title|สีแถบความคืบหน้า
+settings.options.uiSettings.options.progressBarColor.subtitle|เลือกสีของแถบความคืบหน้าของวิดีโอ
+settings.options.uiSettings.options.progressBarColor.colors.default|ค่าเริ่มต้น
+settings.options.uiSettings.options.progressBarColor.colors.red|แดง
+settings.options.uiSettings.options.progressBarColor.colors.orange|ส้ม
+settings.options.uiSettings.options.progressBarColor.colors.yellow|เหลือง
+settings.options.uiSettings.options.progressBarColor.colors.green|เขียว
+settings.options.uiSettings.options.progressBarColor.colors.cyan|ฟ้าอมเขียว
+settings.options.uiSettings.options.progressBarColor.colors.blue|น้ำเงิน
+settings.options.uiSettings.options.progressBarColor.colors.purple|ม่วง
+settings.options.uiSettings.options.progressBarColor.colors.pink|ชมพู
+settings.options.uiSettings.options.progressBarColor.colors.white|ขาว
+settings.options.uiSettings.options.screenDimming.title|หรี่หน้าจอ
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|เปิดใช้การหรี่หน้าจอ
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|เวลาก่อนหรี่หน้าจอ
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|ตั้งค่าเวลาที่ไม่มีการใช้งาน (วินาที) ก่อนหน้าจอจะหรี่ลง
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|ระดับการหรี่
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|ตั้งค่าระดับความทึบของการหรี่หน้าจอ
+settings.options.uiSettings.options.disableSidebarContents.title|ปิดใช้เนื้อหาในแถบด้านข้าง
+settings.options.uiSettings.options.disableSidebarContents.subtitle|เลือกเนื้อหาในแถบด้านข้างที่จะปิดใช้
+settings.options.uiSettings.options.sortSidebarContents.title|จัดเรียงเนื้อหาในแถบด้านข้าง
+settings.options.uiSettings.options.sortSidebarContents.subtitle|จัดลำดับเนื้อหาในแถบด้านข้างใหม่ตามที่คุณต้องการ
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|เลื่อนขึ้น
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|เลื่อนรายการนี้ขึ้นในแถบด้านข้าง
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|เลื่อนลง
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|เลื่อนรายการนี้ลงในแถบด้านข้าง
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|เพิ่มช่องในแถบด้านข้าง
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|นำช่องออกจากแถบด้านข้าง
+settings.options.uiSettings.options.launchToOnStartup.title|หน้าที่เปิดเมื่อเริ่มต้น
+settings.options.uiSettings.options.launchToOnStartup.subtitle|เลือกหน้าที่ tube จะเปิดเป็นค่าเริ่มต้นเมื่อเริ่มต้น
+settings.options.uiSettings.options.categories.search|ค้นหา
+settings.options.uiSettings.options.categories.home|หน้าแรก
+settings.options.uiSettings.options.categories.sports|กีฬา
+settings.options.uiSettings.options.categories.news|ข่าว
+settings.options.uiSettings.options.categories.music|เพลง
+settings.options.uiSettings.options.categories.podcasts|พอดแคสต์
+settings.options.uiSettings.options.categories.moviesAndTv|ภาพยนตร์และทีวี
+settings.options.uiSettings.options.categories.live|สด
+settings.options.uiSettings.options.categories.gaming|เกม
+settings.options.uiSettings.options.categories.subscriptions|การสมัครสมาชิก
+settings.options.uiSettings.options.categories.library|คลัง
+settings.options.uiSettings.options.categories.more|เพิ่มเติม
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|ผลการค้นหา
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|เรียงรายการสมัครสมาชิกตามตัวอักษร
+settings.options.uiSettings.options.disableChannelsOnSidebar|ปิดใช้ช่องในแถบด้านข้าง
+settings.options.uiSettings.options.clock.title|นาฬิกา
+settings.options.uiSettings.options.clock.subtitle|แสดงนาฬิกาบนหน้าจอ
+settings.options.uiSettings.options.clock.options.enableClock|เปิดใช้นาฬิกา
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|ใช้รูปแบบ 12 ชั่วโมงสำหรับนาฬิกา
+settings.options.uiSettings.options.clock.options.clockShowSeconds|แสดงวินาทีบนนาฬิกา
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|ซ่อนนาฬิกาขณะเล่นวิดีโอ
+settings.options.uiSettings.options.clock.options.clockBurnInShift|ขยับนาฬิกาเพื่อลดภาพค้างบนจอ OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|ไม่ขยายภาพขนาดย่อเมื่อโฟกัส
+settings.options.uiSettings.options.enableShrinkingThumbnails|ย่อภาพขนาดย่อ
+settings.options.updater.title|ตัวอัปเดต tube
+settings.options.updater.menuSubtitle|ตรวจหา tube เวอร์ชันใหม่
+settings.options.updater.versionSubtitle|เวอร์ชันปัจจุบัน: {{version}}
+settings.options.updater.options.checkForUpdates|ตรวจหาการอัปเดต
+settings.options.updater.options.checkForUpdatesOnStartup|ตรวจหาการอัปเดตเมื่อเริ่มต้น
+settings.options.updater.updateAvailable.title|มีการอัปเดต
+settings.options.updater.updateAvailable.subtitle|มี tube เวอร์ชันใหม่: {{latestVersion}} เวอร์ชันปัจจุบัน: {{currentVersion}}
+settings.options.updater.releaseDate|วันที่เผยแพร่: {{date}}
+settings.options.updater.updateNow.title|อัปเดตทันที
+settings.options.updater.updateNow.subtitle|ดาวน์โหลดเวอร์ชันใหม่และติดตั้ง
+settings.options.updater.updateNow.subtitleSize|ดาวน์โหลดเวอร์ชันใหม่ ({{size}}) และติดตั้ง
+settings.options.updater.skipVersion.title|ข้ามเวอร์ชัน {{version}}
+settings.options.updater.skipVersion.subtitle|ไม่ต้องถามอีกสำหรับเวอร์ชันนี้ แต่เวอร์ชันที่ใหม่กว่าจะยังคงแจ้งให้ทราบ
+settings.options.updater.howTo.restart|ปิด tube แล้วเปิดใหม่ หากหน้าจอนี้กลับมาอีก แสดงว่าทีวียังใช้สำเนาที่บันทึกไว้ของเวอร์ชันเก่า
+settings.options.updater.howTo.pin|หากต้องการรับทันที ให้นำโมดูลออกใน TizenBrew แล้วเพิ่มใหม่เป็น whoisjayd/TizenTube@v{{version}} สำเนาที่บันทึกไว้จะหมดอายุเองภายใน 12 ชั่วโมง
+settings.options.updater.remindLater.title|เตือนฉันภายหลัง
+settings.options.updater.remindLater.subtitle|ตรวจหาการอัปเดตภายหลัง
+settings.options.updater.upToDate.title|tube เป็นเวอร์ชันล่าสุดแล้ว
+settings.options.updater.upToDate.subtitle|คุณใช้ tube เวอร์ชันล่าสุด ({{version}}) อยู่
+settings.options.updater.noCompatibleApk|ไม่มี APK อัปเดตที่รองรับอุปกรณ์นี้
+settings.options.updater.checkFailed.title|ตรวจหาการอัปเดต tube ไม่สำเร็จ
+settings.options.updater.checkFailed.subtitle|ไม่สามารถตรวจหาการอัปเดตได้
+settings.options.updater.downloading.title|กำลังเตรียมการอัปเดต
+settings.options.updater.downloading.subtitle|กำลังเปิดตัวจัดการการดาวน์โหลดและการติดตั้ง
+settings.options.updater.startFailed.title|ไม่สามารถเริ่มการอัปเดตได้
+settings.options.updater.startFailed.subtitle|โปรดลองอีกครั้ง
+settings.options.backup.title|สำรองการตั้งค่า
+settings.options.backup.subtitle|แสดงรหัสที่ใช้กู้คืนการตั้งค่าของคุณบนทีวีเครื่องใดก็ได้
+settings.options.backup.instructions|สแกนคิวอาร์โค้ดหรือจดรหัสด้านล่างไว้ หากต้องการกู้คืน ให้พิมพ์รหัสในช่องค้นหาแล้วค้นหา ช่องว่างจะถูกละเว้น คุณยังพิมพ์ ttrestore ตามด้วยลิงก์ไปยังไฟล์ข้อความที่มีรหัสได้ด้วย
+settings.options.backup.instructionsNoQr|การตั้งค่าของคุณมีขนาดใหญ่เกินกว่าจะใส่ในคิวอาร์โค้ดเดียว โปรดจดรหัสด้านล่างไว้ หากต้องการกู้คืน ให้พิมพ์รหัสในช่องค้นหาแล้วค้นหา ช่องว่างจะถูกละเว้น คุณยังพิมพ์ ttrestore ตามด้วยลิงก์ไปยังไฟล์ข้อความที่มีรหัสได้ด้วย
+settings.ttSettings.title|การตั้งค่า tube
+settings.ttSettings.madeByText|เวอร์ชัน {{version}} ฟอร์กของ TizenTube โดย Reis Can ที่ยังคงได้รับการดูแล
+settings.ttSettings.summary|เปิดการตั้งค่า tube
+settings.supportTT.title|สนับสนุน tube
+settings.supportTT.subtitle|tube ใช้ได้ฟรีและเป็นโอเพนซอร์ส
+settings.supportTT.content.1|tube ใช้ได้ฟรี เป็นโอเพนซอร์ส และไม่มีโฆษณา เป็นฟอร์กของ TizenTube โดย Reis Can (reisxd) ที่ยังคงได้รับการดูแล
+settings.supportTT.content.2|1. กดดาวให้โครงการ: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. แนะนำ tube ให้ผู้อื่น และแจ้งปัญหาบน GitHub
+settings.supportTT.content.4|หากต้องการสนับสนุนการดูแลโครงการ คุณเป็นผู้สนับสนุนได้ที่:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|ขอบคุณ ผลงานของผู้เขียนต้นฉบับได้รับการกล่าวถึงในหน้าเกี่ยวกับ
+captionRules.title|กฎของคำบรรยาย
+captionRules.auto|เปิดคำบรรยายโดยอัตโนมัติ
+captionRules.languages|ภาษาของคำบรรยาย (ตามลำดับความสำคัญ)
+captionRules.languagesSubtitle|เลือกภาษาตามลำดับที่คุณต้องการ
+captionRules.allowAuto|ใช้คำบรรยายที่สร้างโดยอัตโนมัติ
+captionRules.translate|แปลเมื่อไม่มีคำบรรยายที่ตรงกัน
+captionRules.offWhenNative|ปิดคำบรรยายเมื่อเสียงเป็นภาษาของฉัน
+captionRules.skipMusic|ข้ามช่องที่มีหัวข้อเป็นเพลง
+captionRules.skipShorts|ข้ามวิดีโอที่สั้นกว่า 1 นาที
+pin.enter|ป้อน PIN
+pin.wrong|PIN ไม่ถูกต้อง
+pin.wait|ลองหลายครั้งเกินไป โปรดรอ {{seconds}} วินาที
+pin.choose|เลือก PIN 4 หลัก
+pin.repeat|ป้อน PIN อีกครั้ง
+pin.mismatch|PIN ไม่ตรงกัน ไม่มีการเปลี่ยนแปลง
+pin.saved|ตั้งค่า PIN แล้ว ระบบจะถามทุกครั้งที่เริ่มแอป
+pin.removed|ลบ PIN แล้ว
+pin.current|ป้อน PIN ปัจจุบัน
+pin.set.title|ตั้งค่า PIN
+pin.set.subtitle|ถาม PIN 4 หลักทุกครั้งที่เริ่มแอป
+pin.remove.title|ลบ PIN
+pin.remove.subtitle|เลิกถาม PIN
+sidebar.refresh|รีเฟรช
+welcomeMsg.title|tube
+welcomeMsg.subtitle|เวอร์ชัน {{version}} เปิดการตั้งค่า tube เพื่อเปลี่ยนอะไรก็ได้
+welcomeMsg.tunedTitle|ปรับแต่งให้เหมาะกับทีวีของคุณแล้ว
+welcomeMsg.tunedSubtitle|ตัวอย่างวิดีโอปิดอยู่เพื่อให้ทีวีเครื่องนี้ทำงานลื่นไหล คุณเปิดได้ในการตั้งค่า tube
+sponsorblock.segments.sponsor|ช่วงที่มีสปอนเซอร์
+sponsorblock.segments.intro|ช่วงเปิดเรื่อง
+sponsorblock.segments.outro|ช่วงปิดท้าย
+sponsorblock.segments.interaction|ช่วงเตือนให้มีส่วนร่วม
+sponsorblock.segments.selfpromo|ช่วงโปรโมตตัวเอง
+sponsorblock.segments.preview|ช่วงสรุปหรือตัวอย่าง
+sponsorblock.segments.filler|ช่วงออกนอกเรื่อง
+sponsorblock.segments.music_offtopic|ส่วนที่ไม่ใช่เพลง
+sponsorblock.segments.poi_highlight|ไฮไลต์
+sponsorblock.toasts.skipping|กำลังข้าม: {{segment}}
+sponsorblock.toasts.notSkipping|ไม่ข้าม{{segment}} (ข้ามไปแล้ว {{count}} ครั้ง)
+sponsorblock.toasts.skip|ข้าม: {{segment}}
+sponsorblock.toasts.skipToHighlight|ไปที่ไฮไลต์
+player.blockChannel|บล็อกช่อง
+player.playbackSpeed.title|ความเร็วในการเล่น
+player.playbackSpeed.button|ควบคุมความเร็ว
+player.playbackSpeed.fixStuttering|แก้อาการสะดุด (1.0001x)
+player.miniPlayer|มินิเพลเยอร์
+player.pictureInPicture|ภาพซ้อนภาพ
+player.previous|ก่อนหน้า
+player.next|ถัดไป
+player.withTizenTube|ด้วย tube
+player.share.title|แชร์
+player.share.button|แชร์
+player.share.qrCodeScanMessage|สแกนคิวอาร์โค้ดด้านล่างเพื่อแชร์วิดีโอนี้
+player.screenOff|ปิดหน้าจอ
+player.endsAt|จบเวลา {{time}}
+player.likes|ถูกใจ {{likes}} ไม่ถูกใจ {{dislikes}}
+player.queue.title|วิดีโอในคิว
+player.queue.clear|ล้างคิว
+player.subtitles.otherLanguages|ภาษาอื่น ๆ
+videoMenu.notInterested|ไม่สนใจ
+videoMenu.dontRecommendChannel|ไม่แนะนำช่อง
+videoMenu.blockChannel|บล็อกช่อง
+videoMenu.playNext|เล่นถัดไป
+videoMenu.shareQr|แชร์ลิงก์ (คิวอาร์โค้ด)
+videoMenu.hideVideo|ซ่อนวิดีโอนี้
+videoMenu.removeFromHistory|นำออกจากประวัติ
+videoMenu.subscribe|สมัครสมาชิกช่อง
+videoMenu.unsubscribe|เลิกสมัครสมาชิกช่อง
+videoMenu.play|เล่น
+videoMenu.saveToWatchLater|บันทึกลงในดูภายหลัง
+videoMenu.removeFromWatchLater|นำออกจากดูภายหลัง
+videoMenu.saveToPlaylist|บันทึกลงในเพลย์ลิสต์
+videoMenu.addToQueue|เพิ่มในคิว
+videoMenu.goToChannel|ไปที่ช่อง
+videoMenu.videoOptions|ตัวเลือกวิดีโอ
+toasts.staleBuild|tube {{latest}} เปิดตัวแล้ว แต่ทีวีเครื่องนี้ยังใช้ {{current}} อยู่ แคชของโมดูลอาจอยู่ได้นานถึง 12 ชั่วโมง รีสตาร์ต TizenBrew หรือเพิ่มโมดูลเป็น whoisjayd/TizenTube@v{{latest}} เพื่ออัปเดตทันที
+toasts.languageRecached|อัปเดตคำแปล{{name}}แล้ว ({{count}} ข้อความ)
+toasts.languageRecacheFailed|ดาวน์โหลด{{name}}ไม่สำเร็จ ตรวจสอบการเชื่อมต่อของคุณ ยังคงใช้สำเนาที่บันทึกไว้
+toasts.languageEnglish|มีภาษาอังกฤษในตัวอยู่แล้ว จึงไม่ต้องดาวน์โหลด
+toasts.videoAddedToQueue|เพิ่มวิดีโอในคิวแล้ว
+toasts.videoHidden|ซ่อนวิดีโอแล้ว วิดีโอจะหายไปหลังจากรีเฟรชหน้า
+toasts.channelNotRecommended|จะไม่แนะนำช่องนี้อีก
+toasts.hiddenVideosCleared|ล้างวิดีโอที่ซ่อนแล้ว วิดีโอจะกลับมาแสดงหลังจากรีเฟรชหน้า
+toasts.channelBlocked|บล็อก {{name}} แล้ว วิดีโอของช่องจะหายไปหลังจากรีเฟรชหน้า
+toasts.removedFromHistory|นำออกจากประวัติแล้ว
+toasts.removeFromHistoryFailed|นำออกจากประวัติไม่สำเร็จ
+toasts.subscribed|สมัครสมาชิก {{name}} แล้ว
+toasts.unsubscribed|เลิกสมัครสมาชิก {{name}} แล้ว
+toasts.subscriptionFailed|เปลี่ยนการสมัครสมาชิกไม่สำเร็จ คุณเข้าสู่ระบบอยู่หรือไม่
+toasts.speedChanged|ความเร็วในการเล่น {{speed}}x
+toasts.playNextAdded|วิดีโอนี้จะเล่นถัดไป
+toasts.keywordBlocked|วิดีโอที่มี "{{word}}" ในชื่อจะถูกซ่อนหลังจากรีเฟรชหน้า
+toasts.keywordUnblocked|"{{word}}" ไม่ถูกบล็อกอีกต่อไป
+toasts.videoQueueCleared|ล้างคิววิดีโอแล้ว
+toasts.removedFromWatchLater|นำออกจากดูภายหลังแล้ว
+toasts.sleepTimerDone|ตัวตั้งเวลาปิดเครื่องสิ้นสุดแล้ว หยุดเล่นชั่วคราว
+toasts.feedbackSent|ส่งความคิดเห็นแล้ว
+toasts.sidebarContentsUpdated.title|อัปเดตแถบด้านข้างแล้ว
+toasts.sidebarContentsUpdated.subtitle|อัปเดตเนื้อหาในแถบด้านข้างแล้ว
+toasts.settingsRestored.title|กู้คืนการตั้งค่าแล้ว
+toasts.settingsRestored.subtitle|ใช้การตั้งค่า {{count}} รายการแล้ว รีสตาร์ตเพื่อให้มีผลทุกที่
+toasts.settingsRestoreFailed.title|กู้คืนไม่สำเร็จ
+toasts.settingsRestoreFailed.subtitle|ไม่สามารถอ่านรหัสหรือลิงก์สำรองนั้นได้

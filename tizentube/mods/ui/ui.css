@@ -14,7 +14,10 @@
 }
 
 .ytaf-ui-container :focus {
-  outline: 4px red solid;
+  /* Visible from a sofa: thick ring, offset so it never clips the text, white inner line for contrast on any theme. */
+  outline: 4px solid red;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px #fff;
 }
 
 .ytaf-ui-container h1 {
@@ -53,6 +56,8 @@
   margin: 0.5em;
   transition: all 0.3s ease-in-out;
   opacity: 1;
+  max-width: 40vw;
+  word-wrap: break-word;
   line-height: 1;
   border-right: 10px solid rgba(50, 255, 50, 0.3);
   display: inline-block;

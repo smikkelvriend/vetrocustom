@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "กลับ"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "คุณภาพวิดีโอ",
+        "subtitle": "ความละเอียด ตัวแปลงรหัส และอัตราเฟรม"
+      },
+      "playback": {
+        "title": "การเล่นและเครื่องเล่น",
+        "subtitle": "ความเร็ว การข้าม การเล่นต่อ และหน้าจอเครื่องเล่น"
+      },
+      "captions": {
+        "title": "คำบรรยาย",
+        "subtitle": "คำบรรยายที่จะแสดงและรูปแบบการแสดง"
+      },
+      "feed": {
+        "title": "หน้าแรก ฟีด และแถบด้านข้าง",
+        "subtitle": "สิ่งที่แสดง สิ่งที่ซ่อน และหน้าที่แอปเริ่มต้น"
+      },
+      "appearance": {
+        "title": "การแสดงผล",
+        "subtitle": "สี นาฬิกา ภาพขนาดย่อ และการถนอมหน้าจอ"
+      },
+      "security": {
+        "title": "ความเป็นส่วนตัวและการเข้าถึง",
+        "subtitle": "ล็อก PIN ผู้ที่กำลังดู และการเตือนให้เข้าสู่ระบบ"
+      },
+      "device": {
+        "title": "ทีวีเครื่องนี้",
+        "subtitle": "ตั้งเวลาปิดเครื่อง การสำรองการตั้งค่า และข้อความต้อนรับ"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "เกี่ยวกับ tube",
+        "subtitle": "เวอร์ชัน {{version}}",
+        "fork": "tube เป็นฟอร์กของ TizenTube โดย Reis Can (reisxd) ที่ยังคงได้รับการดูแล https://github.com/reisxd/TizenTube ขอบคุณสำหรับผลงานต้นฉบับ",
+        "license": "ซอฟต์แวร์เสรีภายใต้ GNU General Public License v3.0 ยังคงรักษาประกาศลิขสิทธิ์ดั้งเดิมไว้ ดู LICENSE และ NOTICE",
+        "source": "ซอร์สโค้ดและการแจ้งปัญหา: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "สนับสนุนการดูแลโครงการ: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "ลิงก์และการสนับสนุน",
+        "qrCodeScanMessage": "สแกนคิวอาร์โค้ดด้านล่างเพื่อเข้าสู่หน้า{{name}}",
+        "announcements": "ประกาศ",
+        "group": "กลุ่ม",
+        "website": "เว็บไซต์",
+        "githubSponsors": "สนับสนุนบน GitHub",
+        "issues": "แจ้งปัญหา",
+        "original": "TizenTube ต้นฉบับโดย Reis Can"
+      },
+      "language": {
+        "title": "ภาษา",
+        "subtitle": "ภาษาสำหรับเมนูและข้อความของ tube ส่วน YouTube จะใช้ตามบัญชี YouTube ของคุณ",
+        "auto": "อัตโนมัติ",
+        "current": "ตอนนี้: {{name}}",
+        "recache": {
+          "title": "แคชคำแปลใหม่",
+          "subtitle": "ดาวน์โหลดภาษานี้อีกครั้งและแทนที่สำเนาที่บันทึกไว้",
+          "lastUpdated": "บันทึกเมื่อ {{date}}",
+          "never": "ยังไม่ได้บันทึกบนอุปกรณ์นี้"
+        }
+      },
+      "adBlock": "ตัวบล็อกโฆษณา",
+      "sponsorblock": {
+        "title": "การตั้งค่า SponsorBlock",
+        "options": {
+          "enableSB": "เปิดใช้ SponsorBlock",
+          "manualSkip": "ข้ามช่วงของ SponsorBlock ด้วยตนเอง",
+          "segments": "ช่วง",
+          "categories": {
+            "sponsor": "ข้ามช่วงที่มีสปอนเซอร์",
+            "intro": "ข้ามช่วงเปิดเรื่อง",
+            "outro": "ข้ามช่วงปิดท้าย",
+            "interaction": "ข้ามช่วงเตือนให้มีส่วนร่วม",
+            "selfpromo": "ข้ามช่วงโปรโมตตัวเอง",
+            "preview": "ข้ามช่วงตัวอย่างและสรุป",
+            "filler": "ข้ามช่วงออกนอกเรื่องและมุกตลก",
+            "music_offtopic": "ข้ามช่วงเพลงที่ไม่เกี่ยวกับเรื่อง",
+            "highlights": "เปิดใช้ไฮไลต์"
+          },
+          "showSBToasts": "แสดงการแจ้งเตือนของ SponsorBlock",
+          "minSegmentLength": {
+            "title": "ละเว้นช่วงสั้น",
+            "subtitle": "ไม่ข้ามช่วงที่สั้นกว่าค่านี้",
+            "off": "ปิด (ข้ามทั้งหมด)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "การตั้งค่า DeArrow",
+        "options": {
+          "enableDA": "เปิดใช้ DeArrow",
+          "enableDAThumbnails": "เปิดใช้ภาพขนาดย่อของ DeArrow"
+        }
+      },
+      "misc": {
+        "title": "การตั้งค่าอื่น ๆ",
+        "options": {
+          "endScreenCards": "ซ่อนการ์ดหน้าจอสุดท้าย",
+          "youThereRenderer": "เปิดใช้ข้อความ \"ยังดูอยู่หรือไม่\"",
+          "paidPromoOverlay": "เปิดใช้ป้าย \"มีการโปรโมตแบบชำระเงิน\"",
+          "whosWatching": {
+            "title": "เมนู \"ใครกำลังดู\"",
+            "options": {
+              "enableWW": "เปิดใช้เมนู \"ใครกำลังดู\"",
+              "permaEnableWW": "เปิดใช้เมนู \"ใครกำลังดู\" ตลอดเวลา",
+              "enableWWOnExit": "เปิดใช้เมนู \"ใครกำลังดู\" เมื่อออกจากแอป"
+            }
+          },
+          "fixUI": "แก้ไขหน้าจอ",
+          "hqThumbnails": "เปิดใช้ภาพขนาดย่อคุณภาพสูง",
+          "longPress": "เปิดใช้การกดค้าง",
+          "shorts": "เปิดใช้ Shorts",
+          "videoPreviews": "เปิดใช้ตัวอย่างวิดีโอ",
+          "showVideoEndTime": "แสดงเวลาที่วิดีโอจบ",
+          "showDislikes": "แสดงจำนวนถูกใจและไม่ถูกใจ",
+          "hideYouTubeLogo": "ซ่อนโลโก้ YouTube",
+          "sleepTimer": {
+            "title": "ตั้งเวลาปิดเครื่อง",
+            "subtitle": "หยุดเล่นชั่วคราวหลังจากผ่านไปสักพัก ใช้ได้กับ Samsung และ Android TV",
+            "off": "ปิด"
+          },
+          "ttWelcomeMsg": "แสดงข้อความต้อนรับ",
+          "guestSignInReminder": "แสดงการเตือนให้ผู้เยี่ยมชมเข้าสู่ระบบ",
+          "reloadHomeOnStartup": "โหลดหน้าแรกใหม่เมื่อเริ่มต้น"
+        }
+      },
+      "subtitles": {
+        "title": "การตั้งค่าคำบรรยาย",
+        "options": {
+          "showLocalSubtitle": "แสดงคำบรรยายในเครื่อง",
+          "showHiddenSubtitles": "แสดงคำบรรยายที่ซ่อนอยู่",
+          "persistCaptionStyle": "จดจำรูปแบบคำบรรยาย"
+        }
+      },
+      "videoPlayer": {
+        "title": "การตั้งค่าเครื่องเล่นวิดีโอ",
+        "subtitle": "ปรับแต่งคุณสมบัติของเครื่องเล่นวิดีโอ",
+        "options": {
+          "patching": {
+            "title": "ปรับเปลี่ยนหน้าจอเครื่องเล่น",
+            "options": {
+              "enableVPUIPatching": "เปิดใช้การปรับเปลี่ยนหน้าจอเครื่องเล่น",
+              "previousNextBtns": "เปิดใช้ปุ่มก่อนหน้าและถัดไป",
+              "showSuperThxBtn": "แสดงปุ่ม Super Thanks",
+              "showAIAskBtn": "แสดงปุ่มถาม",
+              "showSpeedCtrlBtn": "แสดงปุ่มควบคุมความเร็ว",
+              "showBlockChannelBtn": "แสดงปุ่มบล็อกช่อง",
+              "addMPBtn": "แสดงปุ่มมินิเพลเยอร์",
+              "swapMPWithPIP": "สลับปุ่มมินิเพลเยอร์เป็นปุ่มภาพซ้อนภาพ"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "คุณภาพวิดีโอที่ต้องการ",
+            "subtitle": "เลือกคุณภาพวิดีโอที่ต้องการหรือคุณภาพที่ดีที่สุดถัดไป ซึ่งจะใช้เมื่อเริ่มเล่น"
+          },
+          "speedSettings": {
+            "title": "ช่วงปรับความเร็ว",
+            "subtitle": "ตั้งค่าช่วงที่ใช้ปรับความเร็วในการเล่น"
+          },
+          "preferredVideoCodec": {
+            "title": "ตัวแปลงรหัสวิดีโอที่ต้องการ",
+            "subtitle": "เลือกตัวแปลงรหัสวิดีโอที่ต้องการสำหรับการเล่น"
+          },
+          "preferredAudioCodec": {
+            "title": "ตัวแปลงรหัสเสียงที่ต้องการ",
+            "subtitle": "เลือกตัวแปลงรหัสเสียงที่ต้องการ หากวิดีโอไม่มีให้ จะใช้ตัวอื่นโดยอัตโนมัติ"
+          },
+          "preferredAudioQuality": {
+            "title": "คุณภาพเสียง",
+            "subtitle": "\"สูงสุด\" จะเล่นแทร็กเสียงที่มีบิตเรตดีที่สุดเสมอและไม่ลดลง",
+            "auto": "อัตโนมัติ",
+            "highest": "สูงสุด"
+          },
+          "maxVideoResolution": {
+            "title": "ความละเอียดสูงสุด",
+            "subtitle": "จำกัดความละเอียดสูงสุดที่เสนอให้เครื่องเล่น จะถูกละเว้นหากไม่มีความละเอียดที่ต่ำกว่า",
+            "auto": "ไม่จำกัด"
+          },
+          "formatPriority": {
+            "title": "ตัวแปลงรหัสหรือความละเอียดก่อน",
+            "subtitle": "เลือกว่าจะให้อะไรมาก่อนเมื่อไม่มีตัวแปลงรหัสวิดีโอที่ต้องการในความละเอียดสูงสุด",
+            "codec": "ตัวแปลงรหัสก่อน",
+            "resolution": "ความละเอียดก่อน"
+          },
+          "preferHighFrameRate": "ให้ความสำคัญกับ 60 เฟรมต่อวินาที",
+          "afr": "อัตราเฟรมอัตโนมัติ",
+          "afrPauseDuration": {
+            "title": "ระยะเวลาหยุดชั่วคราวของอัตราเฟรมอัตโนมัติ",
+            "subtitle": "ตั้งค่าระยะเวลา (วินาที) ที่หยุดเล่นชั่วคราวเมื่อปรับอัตราเฟรม"
+          },
+          "codecAny": "ใดก็ได้",
+          "qualityAuto": "อัตโนมัติ",
+          "hideRelatedVideosPlayer": "ซ่อนวิดีโอที่เกี่ยวข้อง"
+        }
+      },
+      "time": {
+        "second": "{{count}} วินาที",
+        "seconds": "{{count}} วินาที",
+        "minute": "{{count}} นาที",
+        "minutes": "{{count}} นาที"
+      },
+      "uiSettings": {
+        "title": "การตั้งค่าส่วนติดต่อผู้ใช้",
+        "subtitle": "ปรับแต่งหน้าจอตามที่คุณชอบ",
+        "options": {
+          "blockedChannels": {
+            "title": "ช่องที่ถูกบล็อก",
+            "subtitle": "ช่องที่เลือกไว้จะถูกซ่อน ยกเลิกการเลือกช่องเพื่อเลิกบล็อก",
+            "none": "ไม่มีช่องที่ถูกบล็อก ใช้ \"บล็อกช่อง\" ในเมนูของวิดีโอเพื่อเพิ่ม"
+          },
+          "blockedKeywords": {
+            "title": "คำที่ถูกบล็อก",
+            "subtitle": "วิดีโอที่มีคำที่เลือกไว้ในชื่อจะถูกซ่อน ยกเลิกการเลือกคำเพื่อนำออก",
+            "none": "ไม่มีคำที่ถูกบล็อก พิมพ์ \"ttblock คำ!\" ในช่องค้นหาเพื่อเพิ่ม"
+          },
+          "hiddenVideos": {
+            "title": "วิดีโอที่ซ่อนไว้",
+            "subtitle": "วิดีโอที่ซ่อนด้วย \"ไม่สนใจ\" จะเก็บไว้ในรายการในเครื่อง",
+            "count_one": "ซ่อนวิดีโอแล้ว {{count}} รายการ",
+            "count_other": "ซ่อนวิดีโอแล้ว {{count}} รายการ",
+            "clear": "แสดงวิดีโอที่ซ่อนทั้งหมดอีกครั้ง"
+          },
+          "hideWatchedVideos": "ซ่อนวิดีโอที่ดูแล้ว",
+          "longPressExtras": "ตัวเลือกกดค้างเพิ่มเติม",
+          "hideShortsOnHome": "ซ่อน Shorts เฉพาะหน้าแรก",
+          "resumeLocally": "เล่นวิดีโอต่อจากจุดที่ค้างไว้ (บนทีวีเครื่องนี้)",
+          "speedCycleKey": "ปุ่มสีเหลืองสลับความเร็วในการเล่น",
+          "seekButtons": {
+            "title": "ปุ่มกรอกลับและกรอไปข้างหน้า",
+            "subtitle": "ระยะที่ปุ่มกรอกลับและกรอไปข้างหน้าบนรีโมตจะข้าม",
+            "off": "ค่าเริ่มต้น"
+          },
+          "pauseWhenHidden": "หยุดชั่วคราวเมื่อแอปไปทำงานเบื้องหลัง",
+          "hideLiveVideos": "ซ่อนการถ่ายทอดสด",
+          "hideShortVideos": "ซ่อนวิดีโอที่สั้นกว่า 4 นาที",
+          "sidebarRefresh": "ปุ่มรีเฟรชในแถบด้านข้าง",
+          "autoRemoveWatchLater": "นำวิดีโอที่ดูจบแล้วออกจากรายการดูภายหลัง",
+          "trueBlackBackground": "พื้นหลังสีดำสนิท",
+          "resetSpeedEachVideo": "รีเซ็ตความเร็วทุกครั้งที่เปลี่ยนวิดีโอ",
+          "rememberSpeedPerChannel": "จดจำความเร็วแยกตามช่อง",
+          "progressBarColor": {
+            "title": "สีแถบความคืบหน้า",
+            "subtitle": "เลือกสีของแถบความคืบหน้าของวิดีโอ",
+            "colors": {
+              "default": "ค่าเริ่มต้น",
+              "red": "แดง",
+              "orange": "ส้ม",
+              "yellow": "เหลือง",
+              "green": "เขียว",
+              "cyan": "ฟ้าอมเขียว",
+              "blue": "น้ำเงิน",
+              "purple": "ม่วง",
+              "pink": "ชมพู",
+              "white": "ขาว"
+            }
+          },
+          "screenDimming": {
+            "title": "หรี่หน้าจอ",
+            "options": {
+              "enableScreenDimming": "เปิดใช้การหรี่หน้าจอ",
+              "dimmingTimeout": {
+                "title": "เวลาก่อนหรี่หน้าจอ",
+                "subtitle": "ตั้งค่าเวลาที่ไม่มีการใช้งาน (วินาที) ก่อนหน้าจอจะหรี่ลง"
+              },
+              "dimmingOpacity": {
+                "title": "ระดับการหรี่",
+                "subtitle": "ตั้งค่าระดับความทึบของการหรี่หน้าจอ"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "ปิดใช้เนื้อหาในแถบด้านข้าง",
+            "subtitle": "เลือกเนื้อหาในแถบด้านข้างที่จะปิดใช้"
+          },
+          "sortSidebarContents": {
+            "title": "จัดเรียงเนื้อหาในแถบด้านข้าง",
+            "subtitle": "จัดลำดับเนื้อหาในแถบด้านข้างใหม่ตามที่คุณต้องการ",
+            "moveUp": {
+              "title": "เลื่อนขึ้น",
+              "subtitle": "เลื่อนรายการนี้ขึ้นในแถบด้านข้าง"
+            },
+            "moveDown": {
+              "title": "เลื่อนลง",
+              "subtitle": "เลื่อนรายการนี้ลงในแถบด้านข้าง"
+            },
+            "addToSidebar": "เพิ่มช่องในแถบด้านข้าง",
+            "removeFromSidebar": "นำช่องออกจากแถบด้านข้าง"
+          },
+          "launchToOnStartup": {
+            "title": "หน้าที่เปิดเมื่อเริ่มต้น",
+            "subtitle": "เลือกหน้าที่ tube จะเปิดเป็นค่าเริ่มต้นเมื่อเริ่มต้น"
+          },
+          "categories": {
+            "search": "ค้นหา",
+            "home": "หน้าแรก",
+            "sports": "กีฬา",
+            "news": "ข่าว",
+            "music": "เพลง",
+            "podcasts": "พอดแคสต์",
+            "moviesAndTv": "ภาพยนตร์และทีวี",
+            "live": "สด",
+            "gaming": "เกม",
+            "subscriptions": "การสมัครสมาชิก",
+            "library": "คลัง",
+            "more": "เพิ่มเติม",
+            "shorts": "Shorts",
+            "searchResults": "ผลการค้นหา"
+          },
+          "sortSubscriptionsByAlphabet": "เรียงรายการสมัครสมาชิกตามตัวอักษร",
+          "disableChannelsOnSidebar": "ปิดใช้ช่องในแถบด้านข้าง",
+          "clock": {
+            "title": "นาฬิกา",
+            "subtitle": "แสดงนาฬิกาบนหน้าจอ",
+            "options": {
+              "enableClock": "เปิดใช้นาฬิกา",
+              "isClock12HourFormat": "ใช้รูปแบบ 12 ชั่วโมงสำหรับนาฬิกา",
+              "clockShowSeconds": "แสดงวินาทีบนนาฬิกา",
+              "clockHideWhenVideoPlaying": "ซ่อนนาฬิกาขณะเล่นวิดีโอ",
+              "clockBurnInShift": "ขยับนาฬิกาเพื่อลดภาพค้างบนจอ OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "ไม่ขยายภาพขนาดย่อเมื่อโฟกัส",
+          "enableShrinkingThumbnails": "ย่อภาพขนาดย่อ"
+        }
+      },
+      "updater": {
+        "title": "ตัวอัปเดต tube",
+        "menuSubtitle": "ตรวจหา tube เวอร์ชันใหม่",
+        "versionSubtitle": "เวอร์ชันปัจจุบัน: {{version}}",
+        "options": {
+          "checkForUpdates": "ตรวจหาการอัปเดต",
+          "checkForUpdatesOnStartup": "ตรวจหาการอัปเดตเมื่อเริ่มต้น"
+        },
+        "updateAvailable": {
+          "title": "มีการอัปเดต",
+          "subtitle": "มี tube เวอร์ชันใหม่: {{latestVersion}} เวอร์ชันปัจจุบัน: {{currentVersion}}"
+        },
+        "releaseDate": "วันที่เผยแพร่: {{date}}",
+        "updateNow": {
+          "title": "อัปเดตทันที",
+          "subtitle": "ดาวน์โหลดเวอร์ชันใหม่และติดตั้ง",
+          "subtitleSize": "ดาวน์โหลดเวอร์ชันใหม่ ({{size}}) และติดตั้ง"
+        },
+        "skipVersion": {
+          "title": "ข้ามเวอร์ชัน {{version}}",
+          "subtitle": "ไม่ต้องถามอีกสำหรับเวอร์ชันนี้ แต่เวอร์ชันที่ใหม่กว่าจะยังคงแจ้งให้ทราบ"
+        },
+        "howTo": {
+          "restart": "ปิด tube แล้วเปิดใหม่ หากหน้าจอนี้กลับมาอีก แสดงว่าทีวียังใช้สำเนาที่บันทึกไว้ของเวอร์ชันเก่า",
+          "pin": "หากต้องการรับทันที ให้นำโมดูลออกใน TizenBrew แล้วเพิ่มใหม่เป็น whoisjayd/TizenTube@v{{version}} สำเนาที่บันทึกไว้จะหมดอายุเองภายใน 12 ชั่วโมง"
+        },
+        "remindLater": {
+          "title": "เตือนฉันภายหลัง",
+          "subtitle": "ตรวจหาการอัปเดตภายหลัง"
+        },
+        "upToDate": {
+          "title": "tube เป็นเวอร์ชันล่าสุดแล้ว",
+          "subtitle": "คุณใช้ tube เวอร์ชันล่าสุด ({{version}}) อยู่"
+        },
+        "noCompatibleApk": "ไม่มี APK อัปเดตที่รองรับอุปกรณ์นี้",
+        "checkFailed": {
+          "title": "ตรวจหาการอัปเดต tube ไม่สำเร็จ",
+          "subtitle": "ไม่สามารถตรวจหาการอัปเดตได้"
+        },
+        "downloading": {
+          "title": "กำลังเตรียมการอัปเดต",
+          "subtitle": "กำลังเปิดตัวจัดการการดาวน์โหลดและการติดตั้ง"
+        },
+        "startFailed": {
+          "title": "ไม่สามารถเริ่มการอัปเดตได้",
+          "subtitle": "โปรดลองอีกครั้ง"
+        }
+      },
+      "backup": {
+        "title": "สำรองการตั้งค่า",
+        "subtitle": "แสดงรหัสที่ใช้กู้คืนการตั้งค่าของคุณบนทีวีเครื่องใดก็ได้",
+        "instructions": "สแกนคิวอาร์โค้ดหรือจดรหัสด้านล่างไว้ หากต้องการกู้คืน ให้พิมพ์รหัสในช่องค้นหาแล้วค้นหา ช่องว่างจะถูกละเว้น คุณยังพิมพ์ ttrestore ตามด้วยลิงก์ไปยังไฟล์ข้อความที่มีรหัสได้ด้วย",
+        "instructionsNoQr": "การตั้งค่าของคุณมีขนาดใหญ่เกินกว่าจะใส่ในคิวอาร์โค้ดเดียว โปรดจดรหัสด้านล่างไว้ หากต้องการกู้คืน ให้พิมพ์รหัสในช่องค้นหาแล้วค้นหา ช่องว่างจะถูกละเว้น คุณยังพิมพ์ ttrestore ตามด้วยลิงก์ไปยังไฟล์ข้อความที่มีรหัสได้ด้วย"
+      }
+    },
+    "ttSettings": {
+      "title": "การตั้งค่า tube",
+      "madeByText": "เวอร์ชัน {{version}} ฟอร์กของ TizenTube โดย Reis Can ที่ยังคงได้รับการดูแล",
+      "summary": "เปิดการตั้งค่า tube"
+    },
+    "supportTT": {
+      "title": "สนับสนุน tube",
+      "subtitle": "tube ใช้ได้ฟรีและเป็นโอเพนซอร์ส",
+      "content": {
+        "1": "tube ใช้ได้ฟรี เป็นโอเพนซอร์ส และไม่มีโฆษณา เป็นฟอร์กของ TizenTube โดย Reis Can (reisxd) ที่ยังคงได้รับการดูแล",
+        "2": "1. กดดาวให้โครงการ: https://github.com/whoisjayd/TizenTube",
+        "3": "2. แนะนำ tube ให้ผู้อื่น และแจ้งปัญหาบน GitHub",
+        "4": "หากต้องการสนับสนุนการดูแลโครงการ คุณเป็นผู้สนับสนุนได้ที่:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "ขอบคุณ ผลงานของผู้เขียนต้นฉบับได้รับการกล่าวถึงในหน้าเกี่ยวกับ"
+      }
+    }
+  },
+  "captionRules": {
+    "title": "กฎของคำบรรยาย",
+    "auto": "เปิดคำบรรยายโดยอัตโนมัติ",
+    "languages": "ภาษาของคำบรรยาย (ตามลำดับความสำคัญ)",
+    "languagesSubtitle": "เลือกภาษาตามลำดับที่คุณต้องการ",
+    "allowAuto": "ใช้คำบรรยายที่สร้างโดยอัตโนมัติ",
+    "translate": "แปลเมื่อไม่มีคำบรรยายที่ตรงกัน",
+    "offWhenNative": "ปิดคำบรรยายเมื่อเสียงเป็นภาษาของฉัน",
+    "skipMusic": "ข้ามช่องที่มีหัวข้อเป็นเพลง",
+    "skipShorts": "ข้ามวิดีโอที่สั้นกว่า 1 นาที"
+  },
+  "pin": {
+    "enter": "ป้อน PIN",
+    "wrong": "PIN ไม่ถูกต้อง",
+    "wait": "ลองหลายครั้งเกินไป โปรดรอ {{seconds}} วินาที",
+    "choose": "เลือก PIN 4 หลัก",
+    "repeat": "ป้อน PIN อีกครั้ง",
+    "mismatch": "PIN ไม่ตรงกัน ไม่มีการเปลี่ยนแปลง",
+    "saved": "ตั้งค่า PIN แล้ว ระบบจะถามทุกครั้งที่เริ่มแอป",
+    "removed": "ลบ PIN แล้ว",
+    "current": "ป้อน PIN ปัจจุบัน",
+    "set": {
+      "title": "ตั้งค่า PIN",
+      "subtitle": "ถาม PIN 4 หลักทุกครั้งที่เริ่มแอป"
+    },
+    "remove": {
+      "title": "ลบ PIN",
+      "subtitle": "เลิกถาม PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "รีเฟรช"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "เวอร์ชัน {{version}} เปิดการตั้งค่า tube เพื่อเปลี่ยนอะไรก็ได้",
+    "tunedTitle": "ปรับแต่งให้เหมาะกับทีวีของคุณแล้ว",
+    "tunedSubtitle": "ตัวอย่างวิดีโอปิดอยู่เพื่อให้ทีวีเครื่องนี้ทำงานลื่นไหล คุณเปิดได้ในการตั้งค่า tube"
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "ช่วงที่มีสปอนเซอร์",
+      "intro": "ช่วงเปิดเรื่อง",
+      "outro": "ช่วงปิดท้าย",
+      "interaction": "ช่วงเตือนให้มีส่วนร่วม",
+      "selfpromo": "ช่วงโปรโมตตัวเอง",
+      "preview": "ช่วงสรุปหรือตัวอย่าง",
+      "filler": "ช่วงออกนอกเรื่อง",
+      "music_offtopic": "ส่วนที่ไม่ใช่เพลง",
+      "poi_highlight": "ไฮไลต์"
+    },
+    "toasts": {
+      "skipping": "กำลังข้าม: {{segment}}",
+      "notSkipping": "ไม่ข้าม{{segment}} (ข้ามไปแล้ว {{count}} ครั้ง)",
+      "skip": "ข้าม: {{segment}}",
+      "skipToHighlight": "ไปที่ไฮไลต์"
+    }
+  },
+  "player": {
+    "blockChannel": "บล็อกช่อง",
+    "playbackSpeed": {
+      "title": "ความเร็วในการเล่น",
+      "button": "ควบคุมความเร็ว",
+      "fixStuttering": "แก้อาการสะดุด (1.0001x)"
+    },
+    "miniPlayer": "มินิเพลเยอร์",
+    "pictureInPicture": "ภาพซ้อนภาพ",
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "withTizenTube": "ด้วย tube",
+    "share": {
+      "title": "แชร์",
+      "button": "แชร์",
+      "qrCodeScanMessage": "สแกนคิวอาร์โค้ดด้านล่างเพื่อแชร์วิดีโอนี้"
+    },
+    "screenOff": "ปิดหน้าจอ",
+    "endsAt": "จบเวลา {{time}}",
+    "likes": "ถูกใจ {{likes}} ไม่ถูกใจ {{dislikes}}",
+    "queue": {
+      "title": "วิดีโอในคิว",
+      "clear": "ล้างคิว"
+    },
+    "subtitles": {
+      "otherLanguages": "ภาษาอื่น ๆ"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "ไม่สนใจ",
+    "dontRecommendChannel": "ไม่แนะนำช่อง",
+    "blockChannel": "บล็อกช่อง",
+    "playNext": "เล่นถัดไป",
+    "shareQr": "แชร์ลิงก์ (คิวอาร์โค้ด)",
+    "hideVideo": "ซ่อนวิดีโอนี้",
+    "removeFromHistory": "นำออกจากประวัติ",
+    "subscribe": "สมัครสมาชิกช่อง",
+    "unsubscribe": "เลิกสมัครสมาชิกช่อง",
+    "play": "เล่น",
+    "saveToWatchLater": "บันทึกลงในดูภายหลัง",
+    "removeFromWatchLater": "นำออกจากดูภายหลัง",
+    "saveToPlaylist": "บันทึกลงในเพลย์ลิสต์",
+    "addToQueue": "เพิ่มในคิว",
+    "goToChannel": "ไปที่ช่อง",
+    "videoOptions": "ตัวเลือกวิดีโอ"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} เปิดตัวแล้ว แต่ทีวีเครื่องนี้ยังใช้ {{current}} อยู่ แคชของโมดูลอาจอยู่ได้นานถึง 12 ชั่วโมง รีสตาร์ต TizenBrew หรือเพิ่มโมดูลเป็น whoisjayd/TizenTube@v{{latest}} เพื่ออัปเดตทันที",
+    "languageRecached": "อัปเดตคำแปล{{name}}แล้ว ({{count}} ข้อความ)",
+    "languageRecacheFailed": "ดาวน์โหลด{{name}}ไม่สำเร็จ ตรวจสอบการเชื่อมต่อของคุณ ยังคงใช้สำเนาที่บันทึกไว้",
+    "languageEnglish": "มีภาษาอังกฤษในตัวอยู่แล้ว จึงไม่ต้องดาวน์โหลด",
+    "videoAddedToQueue": "เพิ่มวิดีโอในคิวแล้ว",
+    "videoHidden": "ซ่อนวิดีโอแล้ว วิดีโอจะหายไปหลังจากรีเฟรชหน้า",
+    "channelNotRecommended": "จะไม่แนะนำช่องนี้อีก",
+    "hiddenVideosCleared": "ล้างวิดีโอที่ซ่อนแล้ว วิดีโอจะกลับมาแสดงหลังจากรีเฟรชหน้า",
+    "channelBlocked": "บล็อก {{name}} แล้ว วิดีโอของช่องจะหายไปหลังจากรีเฟรชหน้า",
+    "removedFromHistory": "นำออกจากประวัติแล้ว",
+    "removeFromHistoryFailed": "นำออกจากประวัติไม่สำเร็จ",
+    "subscribed": "สมัครสมาชิก {{name}} แล้ว",
+    "unsubscribed": "เลิกสมัครสมาชิก {{name}} แล้ว",
+    "subscriptionFailed": "เปลี่ยนการสมัครสมาชิกไม่สำเร็จ คุณเข้าสู่ระบบอยู่หรือไม่",
+    "speedChanged": "ความเร็วในการเล่น {{speed}}x",
+    "playNextAdded": "วิดีโอนี้จะเล่นถัดไป",
+    "keywordBlocked": "วิดีโอที่มี \"{{word}}\" ในชื่อจะถูกซ่อนหลังจากรีเฟรชหน้า",
+    "keywordUnblocked": "\"{{word}}\" ไม่ถูกบล็อกอีกต่อไป",
+    "videoQueueCleared": "ล้างคิววิดีโอแล้ว",
+    "removedFromWatchLater": "นำออกจากดูภายหลังแล้ว",
+    "sleepTimerDone": "ตัวตั้งเวลาปิดเครื่องสิ้นสุดแล้ว หยุดเล่นชั่วคราว",
+    "feedbackSent": "ส่งความคิดเห็นแล้ว",
+    "sidebarContentsUpdated": {
+      "title": "อัปเดตแถบด้านข้างแล้ว",
+      "subtitle": "อัปเดตเนื้อหาในแถบด้านข้างแล้ว"
+    },
+    "settingsRestored": {
+      "title": "กู้คืนการตั้งค่าแล้ว",
+      "subtitle": "ใช้การตั้งค่า {{count}} รายการแล้ว รีสตาร์ตเพื่อให้มีผลทุกที่"
+    },
+    "settingsRestoreFailed": {
+      "title": "กู้คืนไม่สำเร็จ",
+      "subtitle": "ไม่สามารถอ่านรหัสหรือลิงก์สำรองนั้นได้"
+    }
+  }
+}

@@ -1,0 +1,352 @@
+common.back|Vissza
+settings.groups.quality.title|Videóminőség
+settings.groups.quality.subtitle|Felbontás, kodekek és képkockasebesség
+settings.groups.playback.title|Lejátszás és lejátszó
+settings.groups.playback.subtitle|Sebesség, tekerés, folytatás és a lejátszó képernyője
+settings.groups.captions.title|Feliratok
+settings.groups.captions.subtitle|Mely feliratok jelenjenek meg, és hogyan nézzenek ki
+settings.groups.feed.title|Kezdőlap, hírfolyamok és oldalsáv
+settings.groups.feed.subtitle|Mi jelenik meg, mi van elrejtve, és hol indul az alkalmazás
+settings.groups.appearance.title|Megjelenés
+settings.groups.appearance.subtitle|Színek, óra, miniatűrök és a képernyő kímélése
+settings.groups.security.title|Adatvédelem és hozzáférés
+settings.groups.security.subtitle|PIN-zár, ki nézi és bejelentkezési emlékeztetők
+settings.groups.device.title|Ez a tévé
+settings.groups.device.subtitle|Alvásidőzítő, beállítások mentése és üdvözlőüzenet
+settings.options.about.title|A tube névjegye
+settings.options.about.subtitle|{{version}} verzió
+settings.options.about.fork|A tube a TizenTube karbantartott elágazása, készítette: Reis Can (reisxd), https://github.com/reisxd/TizenTube. Köszönjük az eredeti munkát.
+settings.options.about.license|Szabad szoftver a GNU General Public License v3.0 alatt. Az eredeti szerzői jogi közlemények megmaradtak, lásd: LICENSE és NOTICE.
+settings.options.about.source|Forráskód és hibajelentések: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Támogasd a karbantartást: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Hivatkozások és támogatás
+settings.options.socialMedia.qrCodeScanMessage|A(z) {{name}} oldalát az alábbi QR-kód beolvasásával érheted el.
+settings.options.socialMedia.announcements|Közlemények
+settings.options.socialMedia.group|Csoport
+settings.options.socialMedia.website|Weboldal
+settings.options.socialMedia.githubSponsors|Támogatás a GitHubon
+settings.options.socialMedia.issues|Hiba jelentése
+settings.options.socialMedia.original|Az eredeti TizenTube, készítette: Reis Can
+settings.options.language.title|Nyelv
+settings.options.language.subtitle|A tube saját menüinek és üzeneteinek nyelve. A YouTube a YouTube-fiókod beállítását követi.
+settings.options.language.auto|Automatikus
+settings.options.language.current|Jelenleg: {{name}}
+settings.options.language.recache.title|Fordítások gyorsítótárának frissítése
+settings.options.language.recache.subtitle|A nyelv újbóli letöltése, és a mentett másolat lecserélése.
+settings.options.language.recache.lastUpdated|Mentve: {{date}}
+settings.options.language.recache.never|Még nincs mentve ezen az eszközön
+settings.options.adBlock|Hirdetésblokkoló
+settings.options.sponsorblock.title|SponsorBlock beállításai
+settings.options.sponsorblock.options.enableSB|SponsorBlock engedélyezése
+settings.options.sponsorblock.options.manualSkip|SponsorBlock-szakaszok kézi átugrása
+settings.options.sponsorblock.options.segments|Szakaszok
+settings.options.sponsorblock.options.categories.sponsor|Szponzorált szakaszok átugrása
+settings.options.sponsorblock.options.categories.intro|Bevezető szakaszok átugrása
+settings.options.sponsorblock.options.categories.outro|Zárórész szakaszok átugrása
+settings.options.sponsorblock.options.categories.interaction|Interakcióra felkérő szakaszok átugrása
+settings.options.sponsorblock.options.categories.selfpromo|Önreklám szakaszok átugrása
+settings.options.sponsorblock.options.categories.preview|Előzetes/összefoglaló szakaszok átugrása
+settings.options.sponsorblock.options.categories.filler|Kitérők/viccek szakaszainak átugrása
+settings.options.sponsorblock.options.categories.music_offtopic|Témán kívüli zenei szakaszok átugrása
+settings.options.sponsorblock.options.categories.highlights|Kiemelések engedélyezése
+settings.options.sponsorblock.options.showSBToasts|SponsorBlock-értesítések megjelenítése
+settings.options.sponsorblock.options.minSegmentLength.title|Rövid szakaszok figyelmen kívül hagyása
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Ennél rövidebb szakaszokat ne ugorjon át
+settings.options.sponsorblock.options.minSegmentLength.off|Ki (mind átugrása)
+settings.options.dearrow.title|DeArrow beállításai
+settings.options.dearrow.options.enableDA|DeArrow engedélyezése
+settings.options.dearrow.options.enableDAThumbnails|DeArrow-miniatűrök engedélyezése
+settings.options.misc.title|Egyéb beállítások
+settings.options.misc.options.endScreenCards|Záróképernyő-kártyák elrejtése
+settings.options.misc.options.youThereRenderer|A „Még nézed?” üzenet engedélyezése
+settings.options.misc.options.paidPromoOverlay|A „Fizetett promóciót tartalmaz” átfedés engedélyezése
+settings.options.misc.options.whosWatching.title|„Ki nézi?” menü
+settings.options.misc.options.whosWatching.options.enableWW|„Ki nézi?” menü engedélyezése
+settings.options.misc.options.whosWatching.options.permaEnableWW|„Ki nézi?” menü végleges engedélyezése
+settings.options.misc.options.whosWatching.options.enableWWOnExit|„Ki nézi?” menü engedélyezése az alkalmazásból való kilépéskor
+settings.options.misc.options.fixUI|Kezelőfelület javítása
+settings.options.misc.options.hqThumbnails|Jó minőségű miniatűrök engedélyezése
+settings.options.misc.options.longPress|Hosszú megnyomásos műveletek engedélyezése
+settings.options.misc.options.shorts|Shorts engedélyezése
+settings.options.misc.options.videoPreviews|Videóelőnézetek engedélyezése
+settings.options.misc.options.showVideoEndTime|Annak megjelenítése, hogy mikor ér véget a videó
+settings.options.misc.options.showDislikes|Tetszik és nem tetszik számok megjelenítése
+settings.options.misc.options.hideYouTubeLogo|A YouTube-logó elrejtése
+settings.options.misc.options.sleepTimer.title|Alvásidőzítő
+settings.options.misc.options.sleepTimer.subtitle|Egy idő után szünetelteti a lejátszást. Samsung és Android TV készüléken működik.
+settings.options.misc.options.sleepTimer.off|Ki
+settings.options.misc.options.ttWelcomeMsg|Üdvözlőüzenet megjelenítése
+settings.options.misc.options.guestSignInReminder|Vendég bejelentkezési emlékeztető megjelenítése
+settings.options.misc.options.reloadHomeOnStartup|Kezdőlap újratöltése indításkor
+settings.options.subtitles.title|Felirat beállításai
+settings.options.subtitles.options.showLocalSubtitle|Helyi felirat megjelenítése
+settings.options.subtitles.options.showHiddenSubtitles|Rejtett feliratok megjelenítése
+settings.options.subtitles.options.persistCaptionStyle|Feliratstílus megjegyzése
+settings.options.videoPlayer.title|Videólejátszó beállításai
+settings.options.videoPlayer.subtitle|A videólejátszó funkcióinak testreszabása
+settings.options.videoPlayer.options.patching.title|Videólejátszó felületének módosítása
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Videólejátszó felület módosításának engedélyezése
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Előző és Következő gombok engedélyezése
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Super Thanks gomb megjelenítése
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Kérdezés gomb megjelenítése
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Sebességvezérlő gomb megjelenítése
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Csatornatiltó gomb megjelenítése
+settings.options.videoPlayer.options.patching.options.addMPBtn|Minilejátszó gomb megjelenítése
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Minilejátszó gomb felcserélése a Kép a képben gombbal
+settings.options.videoPlayer.options.preferredVideoQuality.title|Előnyben részesített videóminőség
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Válaszd ki az előnyben részesített vagy a következő legjobb videóminőséget, amelyet a lejátszás indulásakor használ
+settings.options.videoPlayer.options.speedSettings.title|Sebesség lépésköze
+settings.options.videoPlayer.options.speedSettings.subtitle|Állítsd be a videólejátszás sebességének lépésközét
+settings.options.videoPlayer.options.preferredVideoCodec.title|Előnyben részesített videókodek
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Válaszd ki a lejátszáshoz előnyben részesített videókodeket
+settings.options.videoPlayer.options.preferredAudioCodec.title|Előnyben részesített hangkodek
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Válaszd ki az előnyben részesített hangkodeket. Automatikusan visszavált, ha a videó nem kínálja
+settings.options.videoPlayer.options.preferredAudioQuality.title|Hangminőség
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|A „Legmagasabb” csak a legjobb bitrátájú hangsávot játssza le, és soha nem vált lejjebb
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automatikus
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Legmagasabb
+settings.options.videoPlayer.options.maxVideoResolution.title|Maximális felbontás
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Korlátozza a lejátszónak felkínált legmagasabb felbontást. Figyelmen kívül marad, ha nincs alacsonyabb felbontás
+settings.options.videoPlayer.options.maxVideoResolution.auto|Nincs korlát
+settings.options.videoPlayer.options.formatPriority.title|Először kodek vagy felbontás
+settings.options.videoPlayer.options.formatPriority.subtitle|Válaszd ki, mi élvez elsőbbséget, ha a legmagasabb felbontásnál hiányzik az előnyben részesített videókodek
+settings.options.videoPlayer.options.formatPriority.codec|Először a kodek
+settings.options.videoPlayer.options.formatPriority.resolution|Először a felbontás
+settings.options.videoPlayer.options.preferHighFrameRate|60 FPS előnyben részesítése
+settings.options.videoPlayer.options.afr|Automatikus képkockasebesség
+settings.options.videoPlayer.options.afrPauseDuration.title|Automatikus képkockasebesség szüneteltetési ideje
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Add meg, mennyi ideig (másodpercben) álljon a lejátszás a képkockasebesség átállításakor
+settings.options.videoPlayer.options.codecAny|Bármelyik
+settings.options.videoPlayer.options.qualityAuto|Automatikus
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Kapcsolódó videók elrejtése
+settings.options.time.second|{{count}} másodperc
+settings.options.time.seconds|{{count}} másodperc
+settings.options.time.minute|{{count}} perc
+settings.options.time.minutes|{{count}} perc
+settings.options.uiSettings.title|Felhasználói felület beállításai
+settings.options.uiSettings.subtitle|Szabd testre a felületet az ízlésed szerint
+settings.options.uiSettings.options.blockedChannels.title|Letiltott csatornák
+settings.options.uiSettings.options.blockedChannels.subtitle|A bejelölt csatornák el vannak rejtve. Töröld a jelölést a csatorna feloldásához.
+settings.options.uiSettings.options.blockedChannels.none|Nincs letiltott csatorna. Hozzáadáshoz használd a „Csatorna letiltása” lehetőséget a videó menüjében.
+settings.options.uiSettings.options.blockedKeywords.title|Letiltott szavak
+settings.options.uiSettings.options.blockedKeywords.subtitle|Azok a videók el vannak rejtve, amelyek címében bejelölt szó szerepel. Töröld a jelölést a szó eltávolításához.
+settings.options.uiSettings.options.blockedKeywords.none|Nincs letiltott szó. Hozzáadáshoz írd a keresőmezőbe: „ttblock szó!”.
+settings.options.uiSettings.options.hiddenVideos.title|Elrejtett videók
+settings.options.uiSettings.options.hiddenVideos.subtitle|A „Nem érdekel” opcióval elrejtett videókat egy helyi lista őrzi.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} videó elrejtve
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} videó elrejtve
+settings.options.uiSettings.options.hiddenVideos.clear|Az összes elrejtett videó újbóli megjelenítése
+settings.options.uiSettings.options.hideWatchedVideos|Megnézett videók elrejtése
+settings.options.uiSettings.options.longPressExtras|További hosszú megnyomásos lehetőségek
+settings.options.uiSettings.options.hideShortsOnHome|Shorts elrejtése csak a kezdőlapon
+settings.options.uiSettings.options.resumeLocally|Videók folytatása ott, ahol abbahagytam (ezen a tévén)
+settings.options.uiSettings.options.speedCycleKey|A sárga gomb váltja a lejátszási sebességet
+settings.options.uiSettings.options.seekButtons.title|Visszatekerés és előretekerés gombok
+settings.options.uiSettings.options.seekButtons.subtitle|Mennyit ugrik a távirányító visszatekerés és előretekerés gombja.
+settings.options.uiSettings.options.seekButtons.off|Alapértelmezett
+settings.options.uiSettings.options.pauseWhenHidden|Szünet, ha az alkalmazás a háttérbe kerül
+settings.options.uiSettings.options.hideLiveVideos|Élő közvetítések elrejtése
+settings.options.uiSettings.options.hideShortVideos|4 percnél rövidebb videók elrejtése
+settings.options.uiSettings.options.sidebarRefresh|Frissítés gomb az oldalsávon
+settings.options.uiSettings.options.autoRemoveWatchLater|Befejezett videók eltávolítása a Megnézendők közül
+settings.options.uiSettings.options.trueBlackBackground|Valódi fekete háttér
+settings.options.uiSettings.options.resetSpeedEachVideo|Sebesség visszaállítása minden videónál
+settings.options.uiSettings.options.rememberSpeedPerChannel|Sebesség megjegyzése csatornánként
+settings.options.uiSettings.options.progressBarColor.title|Folyamatjelző sáv színe
+settings.options.uiSettings.options.progressBarColor.subtitle|Válaszd ki a videó folyamatjelző sávjának színét
+settings.options.uiSettings.options.progressBarColor.colors.default|Alapértelmezett
+settings.options.uiSettings.options.progressBarColor.colors.red|Piros
+settings.options.uiSettings.options.progressBarColor.colors.orange|Narancssárga
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Sárga
+settings.options.uiSettings.options.progressBarColor.colors.green|Zöld
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Ciánkék
+settings.options.uiSettings.options.progressBarColor.colors.blue|Kék
+settings.options.uiSettings.options.progressBarColor.colors.purple|Lila
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rózsaszín
+settings.options.uiSettings.options.progressBarColor.colors.white|Fehér
+settings.options.uiSettings.options.screenDimming.title|Képernyő elsötétítése
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Képernyő elsötétítésének engedélyezése
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Elsötétítés időzítése
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Add meg a tétlenségi időt (másodpercben), mielőtt a képernyő elsötétül
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Elsötétítés átlátszatlansága
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Add meg a képernyő elsötétítésének átlátszatlansági szintjét
+settings.options.uiSettings.options.disableSidebarContents.title|Oldalsáv tartalmainak letiltása
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Válaszd ki a letiltandó oldalsáv-tartalmakat
+settings.options.uiSettings.options.sortSidebarContents.title|Oldalsáv tartalmainak rendezése
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Rendezd át az oldalsáv tartalmait tetszés szerint
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Feljebb
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Az elem feljebb helyezése az oldalsávon
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Lejjebb
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Az elem lejjebb helyezése az oldalsávon
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Csatorna hozzáadása az oldalsávhoz
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Csatorna eltávolítása az oldalsávról
+settings.options.uiSettings.options.launchToOnStartup.title|Indításkor megnyíló oldal
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Válaszd ki az alapértelmezett oldalt, amelyet a tube indításkor megnyit
+settings.options.uiSettings.options.categories.search|Keresés
+settings.options.uiSettings.options.categories.home|Kezdőlap
+settings.options.uiSettings.options.categories.sports|Sport
+settings.options.uiSettings.options.categories.news|Hírek
+settings.options.uiSettings.options.categories.music|Zene
+settings.options.uiSettings.options.categories.podcasts|Podcastok
+settings.options.uiSettings.options.categories.moviesAndTv|Filmek és TV
+settings.options.uiSettings.options.categories.live|Élő
+settings.options.uiSettings.options.categories.gaming|Játékok
+settings.options.uiSettings.options.categories.subscriptions|Feliratkozások
+settings.options.uiSettings.options.categories.library|Könyvtár
+settings.options.uiSettings.options.categories.more|Továbbiak
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Keresési találatok
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Feliratkozások rendezése ábécésorrendbe
+settings.options.uiSettings.options.disableChannelsOnSidebar|Csatornák letiltása az oldalsávon
+settings.options.uiSettings.options.clock.title|Óra
+settings.options.uiSettings.options.clock.subtitle|Óra megjelenítése a képernyőn
+settings.options.uiSettings.options.clock.options.enableClock|Óra engedélyezése
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|12 órás formátum használata az órán
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Másodpercek megjelenítése az órán
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Óra elrejtése videólejátszás közben
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Óra eltolása az OLED-beégés csökkentéséhez
+settings.options.uiSettings.options.disableEnlargingThumbnails|Miniatűrök nagyításának tiltása fókuszáláskor
+settings.options.uiSettings.options.enableShrinkingThumbnails|Miniatűrök kicsinyítése
+settings.options.updater.title|tube frissítő
+settings.options.updater.menuSubtitle|A tube új verzióinak keresése
+settings.options.updater.versionSubtitle|Jelenlegi verzió: {{version}}
+settings.options.updater.options.checkForUpdates|Frissítések keresése
+settings.options.updater.options.checkForUpdatesOnStartup|Frissítések keresése indításkor
+settings.options.updater.updateAvailable.title|Frissítés érhető el
+settings.options.updater.updateAvailable.subtitle|A tube új verziója érhető el: {{latestVersion}}, jelenlegi: {{currentVersion}}
+settings.options.updater.releaseDate|Kiadás dátuma: {{date}}
+settings.options.updater.updateNow.title|Frissítés most
+settings.options.updater.updateNow.subtitle|Az új verzió letöltése és telepítése.
+settings.options.updater.updateNow.subtitleSize|Az új verzió ({{size}}) letöltése és telepítése.
+settings.options.updater.skipVersion.title|A(z) {{version}} verzió kihagyása
+settings.options.updater.skipVersion.subtitle|Ne kérdezzen többé erről a verzióról. Egy újabbat továbbra is jelezni fog.
+settings.options.updater.howTo.restart|Zárd be a tube-ot, és nyisd meg újra. Ha ez a képernyő visszatér, a tévé még mindig a régi verzió mentett másolatát használja.
+settings.options.updater.howTo.pin|Ha azonnal meg szeretnéd kapni, távolítsd el a modult a TizenBrew-ban, és add hozzá újra whoisjayd/TizenTube@v{{version}} néven. A mentett másolat 12 órán belül magától lejár.
+settings.options.updater.remindLater.title|Emlékeztess később
+settings.options.updater.remindLater.subtitle|Frissítések keresése később.
+settings.options.updater.upToDate.title|A tube naprakész
+settings.options.updater.upToDate.subtitle|A tube legújabb verzióját ({{version}}) használod.
+settings.options.updater.noCompatibleApk|Ehhez az eszközhöz nem érhető el kompatibilis frissítési APK.
+settings.options.updater.checkFailed.title|A tube frissítéskeresése sikertelen
+settings.options.updater.checkFailed.subtitle|Nem sikerült frissítéseket keresni.
+settings.options.updater.downloading.title|Frissítés előkészítése
+settings.options.updater.downloading.subtitle|A letöltési és telepítési kezelő megnyitása.
+settings.options.updater.startFailed.title|Nem sikerült elindítani a frissítést
+settings.options.updater.startFailed.subtitle|Próbáld újra.
+settings.options.backup.title|Beállítások mentése
+settings.options.backup.subtitle|Olyan kód megjelenítése, amely bármely tévén visszaállítja a beállításaidat
+settings.options.backup.instructions|Olvasd be a QR-kódot, vagy írd fel az alábbi kódot. A visszaállításhoz írd be a keresőmezőbe, és keress rá. A szóközöket figyelmen kívül hagyja. Beírhatod azt is, hogy ttrestore, majd egy szöveges fájl hivatkozását, amely tartalmazza.
+settings.options.backup.instructionsNoQr|A beállításaid túl nagyok egyetlen QR-kódhoz. Írd fel az alábbi kódot. A visszaállításhoz írd be a keresőmezőbe, és keress rá. A szóközöket figyelmen kívül hagyja. Beírhatod azt is, hogy ttrestore, majd egy szöveges fájl hivatkozását, amely tartalmazza.
+settings.ttSettings.title|tube beállítások
+settings.ttSettings.madeByText|{{version}} verzió. A TizenTube karbantartott elágazása, készítette: Reis Can.
+settings.ttSettings.summary|tube beállítások megnyitása
+settings.supportTT.title|A tube támogatása
+settings.supportTT.subtitle|A tube ingyenes és nyílt forráskódú
+settings.supportTT.content.1|A tube ingyenes, nyílt forráskódú és nincsenek benne hirdetések. A TizenTube karbantartott elágazása, készítette: Reis Can (reisxd).
+settings.supportTT.content.2|1. Csillagozd meg a projektet: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Oszd meg a tube-ot másokkal, és jelentsd a hibákat a GitHubon.
+settings.supportTT.content.4|Ha támogatnád a karbantartást, szponzorálhatod:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Köszönjük. Az eredeti szerző munkáját a Névjegy képernyő említi.
+captionRules.title|Feliratszabályok
+captionRules.auto|Feliratok automatikus bekapcsolása
+captionRules.languages|Feliratnyelvek (elsőbbségi sorrendben)
+captionRules.languagesSubtitle|Válaszd ki a nyelveket a kívánt sorrendben
+captionRules.allowAuto|Automatikusan létrehozott feliratok használata
+captionRules.translate|Fordítás, ha semmi sem egyezik
+captionRules.offWhenNative|Feliratok kikapcsolása, ha a hang az én nyelvemen van
+captionRules.skipMusic|Zenei témájú csatornák kihagyása
+captionRules.skipShorts|1 percnél rövidebb videók kihagyása
+pin.enter|Add meg a PIN-kódot
+pin.wrong|Hibás PIN-kód
+pin.wait|Túl sok próbálkozás. Várj {{seconds}} másodpercet.
+pin.choose|Válassz egy 4 számjegyű PIN-kódot
+pin.repeat|Ismételd meg a PIN-kódot
+pin.mismatch|A PIN-kódok nem egyeznek. Semmi sem változott.
+pin.saved|PIN-kód beállítva. Az alkalmazás minden indításakor el fogja kérni.
+pin.removed|PIN-kód eltávolítva.
+pin.current|Add meg a jelenlegi PIN-kódot
+pin.set.title|PIN-kód beállítása
+pin.set.subtitle|4 számjegyű PIN-kód kérése az alkalmazás minden indításakor
+pin.remove.title|PIN-kód eltávolítása
+pin.remove.subtitle|A PIN-kód kérésének leállítása
+sidebar.refresh|Frissítés
+welcomeMsg.title|tube
+welcomeMsg.subtitle|{{version}} verzió. Bármi módosításához nyisd meg a tube beállításait.
+welcomeMsg.tunedTitle|A tévédre hangolva
+welcomeMsg.tunedSubtitle|A videóelőnézetek ki vannak kapcsolva, hogy a tévé gördülékeny maradjon. A tube beállításaiban bekapcsolhatod őket.
+sponsorblock.segments.sponsor|szponzorált szakasz
+sponsorblock.segments.intro|bevezető
+sponsorblock.segments.outro|zárórész
+sponsorblock.segments.interaction|interakcióra felkérés
+sponsorblock.segments.selfpromo|önreklám
+sponsorblock.segments.preview|összefoglaló vagy előzetes
+sponsorblock.segments.filler|kitérők
+sponsorblock.segments.music_offtopic|nem zenei rész
+sponsorblock.segments.poi_highlight|kiemelés
+sponsorblock.toasts.skipping|Átugrás: {{segment}}
+sponsorblock.toasts.notSkipping|Nem kerül átugrásra: {{segment}} ({{count}}× átugorva)
+sponsorblock.toasts.skip|{{segment}} átugrása
+sponsorblock.toasts.skipToHighlight|Ugrás a kiemelésre
+player.blockChannel|Csatorna letiltása
+player.playbackSpeed.title|Lejátszási sebesség
+player.playbackSpeed.button|Sebességvezérlők
+player.playbackSpeed.fixStuttering|Akadozás javítása (1.0001x)
+player.miniPlayer|Minilejátszó
+player.pictureInPicture|Kép a képben
+player.previous|Előző
+player.next|Következő
+player.withTizenTube|tube-bal
+player.share.title|Megosztás
+player.share.button|Megosztás
+player.share.qrCodeScanMessage|Olvasd be az alábbi QR-kódot a videó megosztásához.
+player.screenOff|Képernyő kikapcsolása
+player.endsAt|Vége: {{time}}
+player.likes|{{likes}} tetszik, {{dislikes}} nem tetszik
+player.queue.title|Várólistán lévő videók
+player.queue.clear|Várólista törlése
+player.subtitles.otherLanguages|Más nyelvek
+videoMenu.notInterested|Nem érdekel
+videoMenu.dontRecommendChannel|A csatorna ne legyen ajánlva
+videoMenu.blockChannel|Csatorna letiltása
+videoMenu.playNext|Lejátszás következőként
+videoMenu.shareQr|Hivatkozás megosztása (QR-kód)
+videoMenu.hideVideo|Videó elrejtése
+videoMenu.removeFromHistory|Eltávolítás az előzményekből
+videoMenu.subscribe|Feliratkozás a csatornára
+videoMenu.unsubscribe|Leiratkozás a csatornáról
+videoMenu.play|Lejátszás
+videoMenu.saveToWatchLater|Mentés a Megnézendők közé
+videoMenu.removeFromWatchLater|Eltávolítás a Megnézendők közül
+videoMenu.saveToPlaylist|Mentés lejátszási listába
+videoMenu.addToQueue|Hozzáadás a várólistához
+videoMenu.goToChannel|Ugrás a csatornához
+videoMenu.videoOptions|Videó beállításai
+toasts.staleBuild|Megjelent a tube {{latest}}, de ez a tévé még a(z) {{current}} verziót futtatja. A modul gyorsítótára akár 12 órán át is megmaradhat. Indítsd újra a TizenBrew-t, vagy add hozzá a modult whoisjayd/TizenTube@v{{latest}} néven az azonnali frissítéshez.
+toasts.languageRecached|A(z) {{name}} fordításai frissítve ({{count}} szöveg).
+toasts.languageRecacheFailed|A(z) {{name}} letöltése nem sikerült. Ellenőrizd a kapcsolatot. A mentett másolat továbbra is használatban van.
+toasts.languageEnglish|Az angol beépített, ezért nincs mit letölteni.
+toasts.videoAddedToQueue|A videó hozzáadva a várólistához.
+toasts.videoHidden|Videó elrejtve. Az oldal frissítése után eltűnik.
+toasts.channelNotRecommended|A csatorna többé nem lesz ajánlva.
+toasts.hiddenVideosCleared|Az elrejtett videók törölve. Az oldal frissítése után újra megjelennek.
+toasts.channelBlocked|{{name}} letiltva. A videói az oldal frissítése után eltűnnek.
+toasts.removedFromHistory|Eltávolítva az előzményekből.
+toasts.removeFromHistoryFailed|Nem sikerült eltávolítani az előzményekből.
+toasts.subscribed|Feliratkozás: {{name}}.
+toasts.unsubscribed|Leiratkozás: {{name}}.
+toasts.subscriptionFailed|Nem sikerült módosítani a feliratkozást. Be vagy jelentkezve?
+toasts.speedChanged|Lejátszási sebesség: {{speed}}x
+toasts.playNextAdded|Ez a videó következőként lesz lejátszva.
+toasts.keywordBlocked|A(z) „{{word}}” szót a címben tartalmazó videók az oldal frissítése után el lesznek rejtve.
+toasts.keywordUnblocked|A(z) „{{word}}” már nincs letiltva.
+toasts.videoQueueCleared|Videó-várólista törölve.
+toasts.removedFromWatchLater|Eltávolítva a Megnézendők közül.
+toasts.sleepTimerDone|Az alvásidőzítő lejárt. A lejátszás szünetel.
+toasts.feedbackSent|Visszajelzés elküldve.
+toasts.sidebarContentsUpdated.title|Oldalsáv tartalma frissítve
+toasts.sidebarContentsUpdated.subtitle|Az oldalsáv tartalma frissítve lett.
+toasts.settingsRestored.title|Beállítások visszaállítva
+toasts.settingsRestored.subtitle|{{count}} beállítás alkalmazva. Indítsd újra, hogy mindenhol érvényesüljenek.
+toasts.settingsRestoreFailed.title|A visszaállítás sikertelen
+toasts.settingsRestoreFailed.subtitle|Ez a mentési kód vagy hivatkozás nem olvasható.

@@ -3,10 +3,11 @@ if (window.location.hostname === 'localhost') {
     initPatches();
 }
 import "./features/userAgentSpoofing.js";
-import "whatwg-fetch";
+import "./translations/languageStartup.js";
 import "core-js/proposals/object-getownpropertydescriptors";
 
-import './translations/index.js'
+import "./features/launchRestore.js";
+import "./features/pinLock.js";
 import "./domrect-polyfill";
 import "./features/adblock.js";
 import "./features/sponsorblock.js";
@@ -17,7 +18,10 @@ import "./ui/settings.js";
 import "./ui/disableWhosWatching.js";
 import "./features/moreSubtitles.js";
 import "./features/captionStylePersistence.js";
+import "./features/captionAutoSelect.js";
+import "./features/watchLaterCleanup.js";
 import "./features/updater.js";
+import "./features/staleBuildNotice.js";
 import "./features/pictureInPicture.js";
 import "./features/preferredVideoQuality.js";
 import "./features/videoQueuing.js";
@@ -26,3 +30,7 @@ import "./ui/customUI.js";
 import "./ui/customGuideAction.js";
 import "./features/autoFrameRate.js";
 import "./ui/clock.js";
+import "./features/playbackExtras.js";
+import "./features/pauseWhenHidden.js";
+import "./features/localResume.js";
+import "./features/remoteKeys.js";

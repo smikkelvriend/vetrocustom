@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Prapa"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Cilësia e videos",
+        "subtitle": "Rezolucioni, kodekët dhe shpejtësia e kuadrove"
+      },
+      "playback": {
+        "title": "Luajtja dhe luajtësi",
+        "subtitle": "Shpejtësia, kalimi, vazhdimi dhe ekrani i luajtësit"
+      },
+      "captions": {
+        "title": "Titrat",
+        "subtitle": "Cilat titra shfaqen dhe si duken"
+      },
+      "feed": {
+        "title": "Kryefaqja, burimet dhe shiriti anësor",
+        "subtitle": "Çfarë shfaqet, çfarë fshihet dhe ku nis aplikacioni"
+      },
+      "appearance": {
+        "title": "Pamja",
+        "subtitle": "Ngjyrat, ora, miniaturat dhe kujdesi për ekranin"
+      },
+      "security": {
+        "title": "Privatësia dhe qasja",
+        "subtitle": "Kyçja me PIN, kush po shikon dhe kujtesat e hyrjes"
+      },
+      "device": {
+        "title": "Ky televizor",
+        "subtitle": "Kohëmatësi i fjetjes, kopja rezervë e cilësimeve dhe mesazhi i mirëseardhjes"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Rreth tube",
+        "subtitle": "Versioni {{version}}",
+        "fork": "tube është një fork i mirëmbajtur i TizenTube nga Reis Can (reisxd), https://github.com/reisxd/TizenTube. Faleminderit për punën origjinale.",
+        "license": "Softuer i lirë nën Licencën Publike të Përgjithshme GNU v3.0. Njoftimet origjinale të të drejtave të autorit janë ruajtur, shihni LICENSE dhe NOTICE.",
+        "source": "Kodi burimor dhe problemet: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Mbështesni mirëmbajtjen: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Lidhjet dhe sponsorizimi",
+        "qrCodeScanMessage": "Mund ta vizitoni faqen e {{name}} duke skanuar kodin QR më poshtë.",
+        "announcements": "Njoftimet",
+        "group": "Grupi",
+        "website": "Faqja e internetit",
+        "githubSponsors": "Sponsorizo në GitHub",
+        "issues": "Raporto një problem",
+        "original": "TizenTube origjinal nga Reis Can"
+      },
+      "language": {
+        "title": "Gjuha",
+        "subtitle": "Gjuha për menytë dhe mesazhet e vetë tube. YouTube ndjek llogarinë tuaj YouTube.",
+        "auto": "Automatike",
+        "current": "Tani: {{name}}",
+        "recache": {
+          "title": "Ruaj përsëri përkthimet në memorie",
+          "subtitle": "Shkarko përsëri këtë gjuhë dhe zëvendëso kopjen e ruajtur.",
+          "lastUpdated": "Ruajtur {{date}}",
+          "never": "Ende nuk është ruajtur në këtë pajisje"
+        }
+      },
+      "adBlock": "Bllokimi i reklamave",
+      "sponsorblock": {
+        "title": "Cilësimet e SponsorBlock",
+        "options": {
+          "enableSB": "Aktivizo SponsorBlock",
+          "manualSkip": "Kalim manual i segmenteve të SponsorBlock",
+          "segments": "Segmentet",
+          "categories": {
+            "sponsor": "Kalo segmentet e sponsorizuara",
+            "intro": "Kalo segmentet e hyrjes",
+            "outro": "Kalo segmentet e mbylljes",
+            "interaction": "Kalo segmentet e kujtesës për ndërveprim",
+            "selfpromo": "Kalo segmentet e vetëpromovimit",
+            "preview": "Kalo segmentet e paraqitjes/përmbledhjes",
+            "filler": "Kalo segmentet e shmangieve/shakave",
+            "music_offtopic": "Kalo segmentet muzikore jashtë temës",
+            "highlights": "Aktivizo momentet kryesore"
+          },
+          "showSBToasts": "Shfaq njoftimet e SponsorBlock",
+          "minSegmentLength": {
+            "title": "Shpërfill segmentet e shkurtra",
+            "subtitle": "Mos i kalo segmentet më të shkurtra se kjo vlerë",
+            "off": "Joaktiv (kalo të gjitha)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Cilësimet e DeArrow",
+        "options": {
+          "enableDA": "Aktivizo DeArrow",
+          "enableDAThumbnails": "Aktivizo miniaturat e DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Cilësime të ndryshme",
+        "options": {
+          "endScreenCards": "Fshih kartat e fundit të videos",
+          "youThereRenderer": "Aktivizo shfaqjen e “Po vazhdoni të shikoni?”",
+          "paidPromoOverlay": "Aktivizo mbivendosjen “Përfshin promovim të paguar”",
+          "whosWatching": {
+            "title": "Menyja Kush po shikon",
+            "options": {
+              "enableWW": "Aktivizo menynë Kush po shikon",
+              "permaEnableWW": "Aktivizo përgjithmonë menynë Kush po shikon",
+              "enableWWOnExit": "Aktivizo menynë Kush po shikon kur dilni nga aplikacioni"
+            }
+          },
+          "fixUI": "Rregullo ndërfaqen",
+          "hqThumbnails": "Aktivizo miniaturat me cilësi të lartë",
+          "longPress": "Aktivizo veprimet me shtypje të gjatë",
+          "shorts": "Aktivizo Shorts",
+          "videoPreviews": "Aktivizo pamjet paraprake të videove",
+          "showVideoEndTime": "Shfaq se në ç’orë mbaron videoja",
+          "showDislikes": "Shfaq numrin e pëlqimeve dhe mospëlqimeve",
+          "hideYouTubeLogo": "Fshih logon e YouTube",
+          "sleepTimer": {
+            "title": "Kohëmatësi i fjetjes",
+            "subtitle": "Pezullon luajtjen pas njëfarë kohe. Funksionon në Samsung dhe Android TV.",
+            "off": "Joaktiv"
+          },
+          "ttWelcomeMsg": "Shfaq mesazhin e mirëseardhjes",
+          "guestSignInReminder": "Shfaq kujtesën e hyrjes për mysafirët",
+          "reloadHomeOnStartup": "Ringarko kryefaqen gjatë nisjes"
+        }
+      },
+      "subtitles": {
+        "title": "Cilësimet e titrave",
+        "options": {
+          "showLocalSubtitle": "Shfaq titrin lokal",
+          "showHiddenSubtitles": "Shfaq titrat e fshehur",
+          "persistCaptionStyle": "Mbaj mend stilin e titrave"
+        }
+      },
+      "videoPlayer": {
+        "title": "Cilësimet e luajtësit të videos",
+        "subtitle": "Personalizoni veçoritë e luajtësit të videos",
+        "options": {
+          "patching": {
+            "title": "Rregullo ndërfaqen e luajtësit të videos",
+            "options": {
+              "enableVPUIPatching": "Aktivizo rregullimin e ndërfaqes së luajtësit të videos",
+              "previousNextBtns": "Aktivizo butonat Mëparshëm dhe Tjetër",
+              "showSuperThxBtn": "Shfaq butonin Super Thanks",
+              "showAIAskBtn": "Shfaq butonin Pyet",
+              "showSpeedCtrlBtn": "Shfaq butonin e kontrollit të shpejtësisë",
+              "showBlockChannelBtn": "Shfaq butonin e bllokimit të kanalit",
+              "addMPBtn": "Shfaq butonin Luajtësi i vogël",
+              "swapMPWithPIP": "Zëvendëso butonin Luajtësi i vogël me butonin PiP"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Cilësia e preferuar e videos",
+            "subtitle": "Zgjidhni cilësinë e preferuar ose më të mirën pasuese të videos që zbatohet kur nis luajtja"
+          },
+          "speedSettings": {
+            "title": "Hapat e shpejtësisë",
+            "subtitle": "Caktoni hapat për rregullimin e shpejtësisë së luajtjes së videos"
+          },
+          "preferredVideoCodec": {
+            "title": "Kodeku i preferuar i videos",
+            "subtitle": "Zgjidhni kodekun e preferuar të videos për luajtje"
+          },
+          "preferredAudioCodec": {
+            "title": "Kodeku i preferuar i audios",
+            "subtitle": "Zgjidhni kodekun e preferuar të audios. Kalon automatikisht te një tjetër nëse videoja nuk e ofron"
+          },
+          "preferredAudioQuality": {
+            "title": "Cilësia e audios",
+            "subtitle": "E larta luan vetëm pistën audio me shpejtësinë më të mirë të bitëve dhe nuk kalon kurrë në më të ulët",
+            "auto": "Automatike",
+            "highest": "Më e larta"
+          },
+          "maxVideoResolution": {
+            "title": "Rezolucioni maksimal",
+            "subtitle": "Kufizoni rezolucionin më të lartë që i ofrohet luajtësit. Shpërfillet nëse nuk ekziston rezolucion më i ulët",
+            "auto": "Pa kufi"
+          },
+          "formatPriority": {
+            "title": "Së pari kodeku ose rezolucioni",
+            "subtitle": "Zgjidhni çfarë ka përparësi kur kodeku i preferuar mungon në rezolucionin më të lartë",
+            "codec": "Së pari kodeku",
+            "resolution": "Së pari rezolucioni"
+          },
+          "preferHighFrameRate": "Preferoj 60 FPS",
+          "afr": "Shpejtësia automatike e kuadrove",
+          "afrPauseDuration": {
+            "title": "Kohëzgjatja e pauzës për shpejtësinë automatike të kuadrove",
+            "subtitle": "Caktoni kohëzgjatjen (në sekonda) për pauzën e luajtjes gjatë rregullimit të shpejtësisë së kuadrove"
+          },
+          "codecAny": "Çfarëdo",
+          "qualityAuto": "Automatike",
+          "hideRelatedVideosPlayer": "Fshih videot e ngjashme"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekondë",
+        "seconds": "{{count}} sekonda",
+        "minute": "{{count}} minutë",
+        "minutes": "{{count}} minuta"
+      },
+      "uiSettings": {
+        "title": "Cilësimet e ndërfaqes së përdoruesit",
+        "subtitle": "Personalizoni ndërfaqen sipas dëshirës",
+        "options": {
+          "blockedChannels": {
+            "title": "Kanalet e bllokuara",
+            "subtitle": "Kanalet e zgjedhura janë të fshehura. Hiqni zgjedhjen e një kanali për ta zhbllokuar.",
+            "none": "Asnjë kanal nuk është i bllokuar. Përdorni “Blloko kanalin” te menyja e një videoje për të shtuar një."
+          },
+          "blockedKeywords": {
+            "title": "Fjalët e bllokuara",
+            "subtitle": "Videot me një fjalë të zgjedhur në titull janë të fshehura. Hiqni zgjedhjen e një fjale për ta hequr.",
+            "none": "Asnjë fjalë nuk është e bllokuar. Shkruani “ttblock fjalë!” te kutia e kërkimit për të shtuar një."
+          },
+          "hiddenVideos": {
+            "title": "Videot e fshehura",
+            "subtitle": "Videot e fshehura me “Nuk më intereson” ruhen në një listë lokale.",
+            "count_one": "{{count}} video e fshehur",
+            "count_other": "{{count}} video të fshehura",
+            "clear": "Shfaq përsëri të gjitha videot e fshehura"
+          },
+          "hideWatchedVideos": "Fshih videot e parë",
+          "longPressExtras": "Më shumë opsione me shtypje të gjatë",
+          "hideShortsOnHome": "Fshih Shorts vetëm në kryefaqe",
+          "resumeLocally": "Vazhdo videot ku i lashë (në këtë televizor)",
+          "speedCycleKey": "Butoni i verdhë ndërron shpejtësinë e luajtjes",
+          "seekButtons": {
+            "title": "Butonat e kthimit pas dhe të përparimit",
+            "subtitle": "Sa larg kalojnë butonat e kthimit pas dhe të përparimit të telekomandës.",
+            "off": "Parazgjedhje"
+          },
+          "pauseWhenHidden": "Pezullo kur aplikacioni kalon në sfond",
+          "hideLiveVideos": "Fshih transmetimet e drejtpërdrejta",
+          "hideShortVideos": "Fshih videot nën 4 minuta",
+          "sidebarRefresh": "Butoni i rifreskimit në shiritin anësor",
+          "autoRemoveWatchLater": "Hiq videot e përfunduara nga Shiko më vonë",
+          "trueBlackBackground": "Sfond plotësisht i zi",
+          "resetSpeedEachVideo": "Rivendos shpejtësinë për çdo video",
+          "rememberSpeedPerChannel": "Mbaj mend shpejtësinë për çdo kanal",
+          "progressBarColor": {
+            "title": "Ngjyra e shiritit të përparimit",
+            "subtitle": "Zgjidhni ngjyrën e shiritit të përparimit të videos",
+            "colors": {
+              "default": "Parazgjedhje",
+              "red": "E kuqe",
+              "orange": "Portokalli",
+              "yellow": "E verdhë",
+              "green": "E gjelbër",
+              "cyan": "Cian",
+              "blue": "Blu",
+              "purple": "Vjollcë",
+              "pink": "Rozë",
+              "white": "E bardhë"
+            }
+          },
+          "screenDimming": {
+            "title": "Errësimi i ekranit",
+            "options": {
+              "enableScreenDimming": "Aktivizo errësimin e ekranit",
+              "dimmingTimeout": {
+                "title": "Koha e pritjes për errësim",
+                "subtitle": "Caktoni kohën e pasivitetit (në sekonda) përpara se ekrani të errësohet"
+              },
+              "dimmingOpacity": {
+                "title": "Patejdukshmëria e errësimit",
+                "subtitle": "Caktoni nivelin e patejdukshmërisë për errësimin e ekranit"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Çaktivizo përmbajtjen e shiritit anësor",
+            "subtitle": "Zgjidhni përmbajtjen e shiritit anësor që do të çaktivizohet"
+          },
+          "sortSidebarContents": {
+            "title": "Rendit përmbajtjen e shiritit anësor",
+            "subtitle": "Riorganizoni përmbajtjen e shiritit anësor sipas dëshirës",
+            "moveUp": {
+              "title": "Lëviz lart",
+              "subtitle": "Lëvize këtë element lart në shiritin anësor"
+            },
+            "moveDown": {
+              "title": "Lëviz poshtë",
+              "subtitle": "Lëvize këtë element poshtë në shiritin anësor"
+            },
+            "addToSidebar": "Shto kanalin te shiriti anësor",
+            "removeFromSidebar": "Hiq kanalin nga shiriti anësor"
+          },
+          "launchToOnStartup": {
+            "title": "Faqja e nisjes",
+            "subtitle": "Zgjidhni faqen parazgjedhur që hap tube gjatë nisjes"
+          },
+          "categories": {
+            "search": "Kërko",
+            "home": "Kryefaqja",
+            "sports": "Sport",
+            "news": "Lajme",
+            "music": "Muzikë",
+            "podcasts": "Podkaste",
+            "moviesAndTv": "Filma dhe TV",
+            "live": "Drejtpërdrejt",
+            "gaming": "Lojëra",
+            "subscriptions": "Abonimet",
+            "library": "Biblioteka",
+            "more": "Më shumë",
+            "shorts": "Shorts",
+            "searchResults": "Rezultatet e kërkimit"
+          },
+          "sortSubscriptionsByAlphabet": "Rendit abonimet sipas alfabetit",
+          "disableChannelsOnSidebar": "Çaktivizo kanalet në shiritin anësor",
+          "clock": {
+            "title": "Ora",
+            "subtitle": "Shfaq një orë në ekran",
+            "options": {
+              "enableClock": "Aktivizo orën",
+              "isClock12HourFormat": "Përdor formatin 12-orësh për orën",
+              "clockShowSeconds": "Shfaq sekondat në orë",
+              "clockHideWhenVideoPlaying": "Fshih orën gjatë luajtjes së videos",
+              "clockBurnInShift": "Zhvendos orën për të zvogëluar djegien e OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "Mos i zmadho miniaturat kur zgjidhen",
+          "enableShrinkingThumbnails": "Zvogëlo miniaturat"
+        }
+      },
+      "updater": {
+        "title": "Përditësuesi i tube",
+        "menuSubtitle": "Kontrollo për versione të reja të tube",
+        "versionSubtitle": "Versioni aktual: {{version}}",
+        "options": {
+          "checkForUpdates": "Kontrollo për përditësime",
+          "checkForUpdatesOnStartup": "Kontrollo për përditësime gjatë nisjes"
+        },
+        "updateAvailable": {
+          "title": "Ka përditësim të disponueshëm",
+          "subtitle": "Ka një version të ri të tube: {{latestVersion}}, aktual: {{currentVersion}}"
+        },
+        "releaseDate": "Data e publikimit: {{date}}",
+        "updateNow": {
+          "title": "Përditëso tani",
+          "subtitle": "Shkarko versionin e ri dhe instaloje.",
+          "subtitleSize": "Shkarko versionin e ri ({{size}}) dhe instaloje."
+        },
+        "skipVersion": {
+          "title": "Anashkalo versionin {{version}}",
+          "subtitle": "Mos pyet më për këtë version. Një version më i ri do të njoftohet prapë."
+        },
+        "howTo": {
+          "restart": "Mbyllni tube dhe hapeni përsëri. Nëse ky ekran kthehet, televizori ende përdor një kopje të ruajtur të versionit të vjetër.",
+          "pin": "Për ta marrë tani, hiqeni modulin në TizenBrew dhe shtojeni përsëri si whoisjayd/TizenTube@v{{version}}. Një kopje e ruajtur skadon vetë brenda 12 orësh."
+        },
+        "remindLater": {
+          "title": "Më kujto më vonë",
+          "subtitle": "Kontrollo për përditësime më vonë."
+        },
+        "upToDate": {
+          "title": "tube është i përditësuar",
+          "subtitle": "Po përdorni versionin më të ri ({{version}}) të tube."
+        },
+        "noCompatibleApk": "Nuk ka APK përditësimi të përputhshme për këtë pajisje.",
+        "checkFailed": {
+          "title": "Kontrolli i përditësimit të tube dështoi",
+          "subtitle": "Nuk u kontrollua dot për përditësime."
+        },
+        "downloading": {
+          "title": "Po përgatitet përditësimi",
+          "subtitle": "Po hapet menaxheri i shkarkimit dhe instalimit."
+        },
+        "startFailed": {
+          "title": "Përditësimi nuk u nis dot",
+          "subtitle": "Provoni përsëri."
+        }
+      },
+      "backup": {
+        "title": "Kopje rezervë e cilësimeve",
+        "subtitle": "Shfaq një kod që rikthen cilësimet tuaja në çdo televizor",
+        "instructions": "Skanoni kodin QR ose shkruajeni kodin më poshtë. Për ta rikthyer, shkruajeni në kutinë e kërkimit dhe kërkoni. Hapësirat shpërfillen. Mund të shkruani edhe ttrestore dhe një lidhje drejt një skedari teksti që e përmban.",
+        "instructionsNoQr": "Cilësimet tuaja janë shumë të mëdha për një kod QR. Shkruani kodin më poshtë. Për ta rikthyer, shkruajeni në kutinë e kërkimit dhe kërkoni. Hapësirat shpërfillen. Mund të shkruani edhe ttrestore dhe një lidhje drejt një skedari teksti që e përmban."
+      }
+    },
+    "ttSettings": {
+      "title": "Cilësimet e tube",
+      "madeByText": "Versioni {{version}}. Një fork i mirëmbajtur i TizenTube nga Reis Can.",
+      "summary": "Hap cilësimet e tube"
+    },
+    "supportTT": {
+      "title": "Mbështet tube",
+      "subtitle": "tube është falas dhe me kod të hapur",
+      "content": {
+        "1": "tube është falas, me kod të hapur dhe pa reklama. Është një fork i mirëmbajtur i TizenTube nga Reis Can (reisxd).",
+        "2": "1. Vendosni një yll projektit: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Ndani tube me të tjerët dhe raportoni problemet në GitHub.",
+        "4": "Nëse dëshironi të mbështesni mirëmbajtjen, mund ta sponsorizoni:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Faleminderit. Puna e autorit origjinal përmendet te ekrani Rreth tube."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Rregullat e titrave",
+    "auto": "Aktivizo titrat automatikisht",
+    "languages": "Gjuhët e titrave (sipas përparësisë)",
+    "languagesSubtitle": "Zgjidhni gjuhët sipas radhës që i preferoni",
+    "allowAuto": "Përdor titrat e krijuara automatikisht",
+    "translate": "Përkthe kur asgjë nuk përputhet",
+    "offWhenNative": "Çaktivizo titrat kur audioja është në gjuhën time",
+    "skipMusic": "Kalo kanalet me temë muzikore",
+    "skipShorts": "Kalo videot nën 1 minutë"
+  },
+  "pin": {
+    "enter": "Shkruani PIN-in",
+    "wrong": "PIN i gabuar",
+    "wait": "Shumë përpjekje. Prisni {{seconds}} sekonda.",
+    "choose": "Zgjidhni një PIN me 4 shifra",
+    "repeat": "Përsërisni PIN-in",
+    "mismatch": "PIN-et nuk përputheshin. Asgjë nuk ndryshoi.",
+    "saved": "PIN-i u caktua. Kërkohet sa herë që nis aplikacioni.",
+    "removed": "PIN-i u hoq.",
+    "current": "Shkruani PIN-in aktual",
+    "set": {
+      "title": "Cakto PIN",
+      "subtitle": "Kërko një PIN me 4 shifra sa herë që nis aplikacioni"
+    },
+    "remove": {
+      "title": "Hiq PIN-in",
+      "subtitle": "Mos kërko më PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "Rifresko"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versioni {{version}}. Hapni cilësimet e tube për të ndryshuar çfarëdo.",
+    "tunedTitle": "Përshtatur për televizorin tuaj",
+    "tunedSubtitle": "Pamjet paraprake të videove janë joaktive për ta mbajtur këtë televizor të rrjedhshëm. Mund t’i aktivizoni te cilësimet e tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "segment i sponsorizuar",
+      "intro": "hyrje",
+      "outro": "mbyllje",
+      "interaction": "kujtesë për ndërveprim",
+      "selfpromo": "vetëpromovim",
+      "preview": "përmbledhje ose paraqitje",
+      "filler": "shmangie nga tema",
+      "music_offtopic": "pjesë jo muzikore",
+      "poi_highlight": "moment kryesor"
+    },
+    "toasts": {
+      "skipping": "Po kalohet {{segment}}",
+      "notSkipping": "Nuk po kalohet {{segment}} (u kalua {{count}} herë)",
+      "skip": "Kalo {{segment}}",
+      "skipToHighlight": "Kalo te momenti kryesor"
+    }
+  },
+  "player": {
+    "blockChannel": "Blloko kanalin",
+    "playbackSpeed": {
+      "title": "Shpejtësia e luajtjes",
+      "button": "Kontrolli i shpejtësisë",
+      "fixStuttering": "Rregullo ngecjet (1.0001x)"
+    },
+    "miniPlayer": "Luajtësi i vogël",
+    "pictureInPicture": "Figurë brenda figure",
+    "previous": "Mëparshmi",
+    "next": "Tjetri",
+    "withTizenTube": "me tube",
+    "share": {
+      "title": "Ndaj",
+      "button": "Ndaj",
+      "qrCodeScanMessage": "Skanoni kodin QR më poshtë për ta ndarë këtë video."
+    },
+    "screenOff": "Fik ekranin",
+    "endsAt": "Mbaron në {{time}}",
+    "likes": "{{likes}} pëlqime, {{dislikes}} mospëlqime",
+    "queue": {
+      "title": "Videot në radhë",
+      "clear": "Pastro radhën"
+    },
+    "subtitles": {
+      "otherLanguages": "Gjuhë të tjera"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Nuk më intereson",
+    "dontRecommendChannel": "Mos e rekomando kanalin",
+    "blockChannel": "Blloko kanalin",
+    "playNext": "Luaj më pas",
+    "shareQr": "Ndaj lidhjen (kod QR)",
+    "hideVideo": "Fshih këtë video",
+    "removeFromHistory": "Hiq nga historiku",
+    "subscribe": "Abonohu te kanali",
+    "unsubscribe": "Çabonohu nga kanali",
+    "play": "Luaj",
+    "saveToWatchLater": "Ruaj te Shiko më vonë",
+    "removeFromWatchLater": "Hiq nga Shiko më vonë",
+    "saveToPlaylist": "Ruaj në listën e luajtjes",
+    "addToQueue": "Shto në radhë",
+    "goToChannel": "Shko te kanali",
+    "videoOptions": "Opsionet e videos"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} ka dalë, por ky televizor ende përdor {{current}}. Memoria e modulit mund të zgjasë deri në 12 orë. Rinisni TizenBrew ose shtojeni modulin si whoisjayd/TizenTube@v{{latest}} për të përditësuar tani.",
+    "languageRecached": "Përkthimet e {{name}} u përditësuan ({{count}} vargje).",
+    "languageRecacheFailed": "{{name}} nuk u shkarkua dot. Kontrolloni lidhjen. Kopja e ruajtur ende përdoret.",
+    "languageEnglish": "Anglishtja është e integruar, ndaj nuk ka çfarë të shkarkohet.",
+    "videoAddedToQueue": "Videoja u shtua në radhë.",
+    "videoHidden": "Videoja u fsheh. Zhduket pasi faqja të rifreskohet.",
+    "channelNotRecommended": "Kanali nuk do të rekomandohet më.",
+    "hiddenVideosCleared": "Videot e fshehura u pastruan. Rishfaqen pasi faqja të rifreskohet.",
+    "channelBlocked": "{{name}} u bllokua. Videot e tij zhduken pasi faqja të rifreskohet.",
+    "removedFromHistory": "U hoq nga historiku.",
+    "removeFromHistoryFailed": "Nuk u hoq dot nga historiku.",
+    "subscribed": "U abonuat te {{name}}.",
+    "unsubscribed": "U çabonuat nga {{name}}.",
+    "subscriptionFailed": "Abonimi nuk u ndryshua dot. A jeni identifikuar?",
+    "speedChanged": "Shpejtësia e luajtjes {{speed}}x",
+    "playNextAdded": "Kjo video do të luhet më pas.",
+    "keywordBlocked": "Videot me “{{word}}” në titull fshihen pasi faqja të rifreskohet.",
+    "keywordUnblocked": "“{{word}}” nuk është më e bllokuar.",
+    "videoQueueCleared": "Radha e videove u pastrua.",
+    "removedFromWatchLater": "U hoq nga Shiko më vonë.",
+    "sleepTimerDone": "Kohëmatësi i fjetjes përfundoi. Luajtja është pezulluar.",
+    "feedbackSent": "Përshtypjet u dërguan.",
+    "sidebarContentsUpdated": {
+      "title": "Përmbajtja e shiritit anësor u përditësua",
+      "subtitle": "Përmbajtja e shiritit anësor u përditësua."
+    },
+    "settingsRestored": {
+      "title": "Cilësimet u rikthyen",
+      "subtitle": "U zbatuan {{count}} cilësime. Rinisni për t’i përdorur kudo."
+    },
+    "settingsRestoreFailed": {
+      "title": "Rikthimi dështoi",
+      "subtitle": "Ky kod ose lidhje e kopjes rezervë nuk u lexua dot."
+    }
+  }
+}

@@ -1,0 +1,352 @@
+common.back|Siar
+settings.groups.quality.title|Cáilíocht físe
+settings.groups.quality.subtitle|Taifeach, códcanna agus ráta fráma
+settings.groups.playback.title|Seinm agus seinnteoir
+settings.groups.playback.subtitle|Luas, cuardach, atosú agus scáileán an tseinnteora
+settings.groups.captions.title|Fotheidil
+settings.groups.captions.subtitle|Cé na fotheidil a thaispeántar agus cén chuma atá orthu
+settings.groups.feed.title|Baile, fothaí agus barra taoibh
+settings.groups.feed.subtitle|Cad a thaispeántar, cad atá i bhfolach agus cá dtosaíonn an aip
+settings.groups.appearance.title|Cuma
+settings.groups.appearance.subtitle|Dathanna, clog, mionsamhlacha agus cosaint scáileáin
+settings.groups.security.title|Príobháideacht agus rochtain
+settings.groups.security.subtitle|Glas PIN, cé atá ag féachaint agus meabhrúcháin logála isteach
+settings.groups.device.title|An teilifís seo
+settings.groups.device.subtitle|Uainitheoir codlata, cúltaca socruithe agus teachtaireacht fáilte
+settings.options.about.title|Maidir le tube
+settings.options.about.subtitle|Leagan {{version}}
+settings.options.about.fork|Is forc a chothaítear de TizenTube le Reis Can (reisxd) é tube, https://github.com/reisxd/TizenTube. Go raibh maith agat as an obair bhunaidh.
+settings.options.about.license|Bogearraí saora faoin GNU General Public License v3.0. Coinníodh na fógraí bunaidh cóipchirt, féach LICENSE agus NOTICE.
+settings.options.about.source|Cód foinseach agus fadhbanna: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Tacaigh leis an gcothabháil: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Naisc agus tacaíocht
+settings.options.socialMedia.qrCodeScanMessage|Is féidir leat leathanach {{name}} a bhaint amach tríd an gcód QR thíos a scanadh.
+settings.options.socialMedia.announcements|Fógraí
+settings.options.socialMedia.group|Grúpa
+settings.options.socialMedia.website|Suíomh gréasáin
+settings.options.socialMedia.githubSponsors|Tacaigh ar GitHub
+settings.options.socialMedia.issues|Tuairiscigh fadhb
+settings.options.socialMedia.original|TizenTube bunaidh le Reis Can
+settings.options.language.title|Teanga
+settings.options.language.subtitle|Teanga do roghchláir agus teachtaireachtaí tube. Leanann YouTube do chuntas YouTube.
+settings.options.language.auto|Uathoibríoch
+settings.options.language.current|Anois: {{name}}
+settings.options.language.recache.title|Íoslódáil na haistriúcháin arís
+settings.options.language.recache.subtitle|Íoslódáil an teanga seo arís agus cuir an chóip shábháilte ina háit.
+settings.options.language.recache.lastUpdated|Sábháilte {{date}}
+settings.options.language.recache.never|Níl sé sábháilte ar an ngléas seo fós
+settings.options.adBlock|Bloc fógraí
+settings.options.sponsorblock.title|Socruithe SponsorBlock
+settings.options.sponsorblock.options.enableSB|Cumasaigh SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Scipeáil míreanna SponsorBlock de láimh
+settings.options.sponsorblock.options.segments|Míreanna
+settings.options.sponsorblock.options.categories.sponsor|Scipeáil míreanna urraithe
+settings.options.sponsorblock.options.categories.intro|Scipeáil míreanna réamhrá
+settings.options.sponsorblock.options.categories.outro|Scipeáil míreanna deiridh
+settings.options.sponsorblock.options.categories.interaction|Scipeáil meabhrúcháin idirghníomhaíochta
+settings.options.sponsorblock.options.categories.selfpromo|Scipeáil féinfhógraíocht
+settings.options.sponsorblock.options.categories.preview|Scipeáil réamhamhairc agus achoimrí
+settings.options.sponsorblock.options.categories.filler|Scipeáil fánaíocht agus greann
+settings.options.sponsorblock.options.categories.music_offtopic|Scipeáil ceol nach mbaineann leis an ábhar
+settings.options.sponsorblock.options.categories.highlights|Cumasaigh buaicphointí
+settings.options.sponsorblock.options.showSBToasts|Taispeáin fógraí SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Déan neamhaird de mhíreanna gearra
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Ná scipeáil míreanna atá níos giorra ná seo
+settings.options.sponsorblock.options.minSegmentLength.off|As (scipeáil gach rud)
+settings.options.dearrow.title|Socruithe DeArrow
+settings.options.dearrow.options.enableDA|Cumasaigh DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Cumasaigh mionsamhlacha DeArrow
+settings.options.misc.title|Socruithe éagsúla
+settings.options.misc.options.endScreenCards|Folaigh cártaí an scáileáin dheiridh
+settings.options.misc.options.youThereRenderer|Cumasaigh an cheist "An bhfuil tú fós ag féachaint?"
+settings.options.misc.options.paidPromoOverlay|Cumasaigh an lipéad "Cuimsíonn sé fógraíocht íoctha"
+settings.options.misc.options.whosWatching.title|Roghchlár "Cé atá ag féachaint?"
+settings.options.misc.options.whosWatching.options.enableWW|Cumasaigh an roghchlár "Cé atá ag féachaint?"
+settings.options.misc.options.whosWatching.options.permaEnableWW|Cumasaigh an roghchlár "Cé atá ag féachaint?" go buan
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Cumasaigh an roghchlár "Cé atá ag féachaint?" nuair a fhágann tú an aip
+settings.options.misc.options.fixUI|Deisigh an comhéadan
+settings.options.misc.options.hqThumbnails|Cumasaigh mionsamhlacha ardchaighdeáin
+settings.options.misc.options.longPress|Cumasaigh gníomhartha brú fada
+settings.options.misc.options.shorts|Cumasaigh Shorts
+settings.options.misc.options.videoPreviews|Cumasaigh réamhamhairc físe
+settings.options.misc.options.showVideoEndTime|Taispeáin cén t-am a chríochnaíonn an físeán
+settings.options.misc.options.showDislikes|Taispeáin líon na "Is maith liom" agus na "Ní maith liom"
+settings.options.misc.options.hideYouTubeLogo|Folaigh lógó YouTube
+settings.options.misc.options.sleepTimer.title|Uainitheoir codlata
+settings.options.misc.options.sleepTimer.subtitle|Cuireann sé an seinm ar sos tar éis tamaill. Oibríonn sé ar Samsung agus Android TV.
+settings.options.misc.options.sleepTimer.off|As
+settings.options.misc.options.ttWelcomeMsg|Taispeáin teachtaireacht fáilte
+settings.options.misc.options.guestSignInReminder|Taispeáin meabhrúchán logála isteach do aíonna
+settings.options.misc.options.reloadHomeOnStartup|Athluchtaigh an baile ag am tosaithe
+settings.options.subtitles.title|Socruithe fotheideal
+settings.options.subtitles.options.showLocalSubtitle|Taispeáin fotheidil áitiúla
+settings.options.subtitles.options.showHiddenSubtitles|Taispeáin fotheidil fholaithe
+settings.options.subtitles.options.persistCaptionStyle|Cuimhnigh ar stíl na bhfotheideal
+settings.options.videoPlayer.title|Socruithe an tseinnteora físe
+settings.options.videoPlayer.subtitle|Saincheap gnéithe an tseinnteora físe
+settings.options.videoPlayer.options.patching.title|Athraigh comhéadan an tseinnteora
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Cumasaigh athrú comhéadan an tseinnteora
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Cumasaigh na cnaipí Roimhe seo agus Ar aghaidh
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Taispeáin cnaipe Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Taispeáin cnaipe Fiafraigh
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Taispeáin cnaipe rialaithe luais
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Taispeáin cnaipe Bac an cainéal
+settings.options.videoPlayer.options.patching.options.addMPBtn|Taispeáin cnaipe an mhionseinnteora
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Cuir cnaipe Pictiúr i bPictiúr in ionad chnaipe an mhionseinnteora
+settings.options.videoPlayer.options.preferredVideoQuality.title|Cáilíocht físe is fearr leat
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Roghnaigh an cháilíocht físe is fearr leat nó an chéad cheann eile is fearr, a chuirtear i bhfeidhm nuair a thosaíonn an seinm
+settings.options.videoPlayer.options.speedSettings.title|Céimeanna luais
+settings.options.videoPlayer.options.speedSettings.subtitle|Socraigh na céimeanna le haghaidh luas an tseinm a athrú
+settings.options.videoPlayer.options.preferredVideoCodec.title|Códcán físe is fearr leat
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Roghnaigh an códcán físe is fearr leat don seinm
+settings.options.videoPlayer.options.preferredAudioCodec.title|Códcán fuaime is fearr leat
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Roghnaigh an códcán fuaime is fearr leat. Úsáidtear ceann eile go huathoibríoch mura dtugann an físeán é
+settings.options.videoPlayer.options.preferredAudioQuality.title|Cáilíocht fuaime
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Seineann "Is airde" an rian fuaime leis an mbitráta is fearr i gcónaí agus ní théann sé síos riamh
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Uathoibríoch
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Is airde
+settings.options.videoPlayer.options.maxVideoResolution.title|Uastaifeach
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Cuireann sé teorainn leis an taifeach is airde a thairgtear don seinnteoir. Déantar neamhaird de mura bhfuil taifeach is ísle ann
+settings.options.videoPlayer.options.maxVideoResolution.auto|Gan teorainn
+settings.options.videoPlayer.options.formatPriority.title|Códcán nó taifeach ar dtús
+settings.options.videoPlayer.options.formatPriority.subtitle|Roghnaigh cé acu is tábhachtaí nuair nach bhfuil an códcán físe is fearr leat ar fáil ag an taifeach is airde
+settings.options.videoPlayer.options.formatPriority.codec|Códcán ar dtús
+settings.options.videoPlayer.options.formatPriority.resolution|Taifeach ar dtús
+settings.options.videoPlayer.options.preferHighFrameRate|Is fearr 60 FPS
+settings.options.videoPlayer.options.afr|Ráta fráma uathoibríoch
+settings.options.videoPlayer.options.afrPauseDuration.title|Fad an tsosa ráta fráma uathoibríoch
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Socraigh fad (i soicindí) an tsosa seinm nuair a athraítear an ráta fráma
+settings.options.videoPlayer.options.codecAny|Aon cheann
+settings.options.videoPlayer.options.qualityAuto|Uathoibríoch
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Folaigh físeáin ghaolmhara
+settings.options.time.second|{{count}} soicind
+settings.options.time.seconds|{{count}} soicind
+settings.options.time.minute|{{count}} nóiméad
+settings.options.time.minutes|{{count}} nóiméad
+settings.options.uiSettings.title|Socruithe an chomhéadain úsáideora
+settings.options.uiSettings.subtitle|Saincheap an comhéadan de réir do thola
+settings.options.uiSettings.options.blockedChannels.title|Cainéil bhactha
+settings.options.uiSettings.options.blockedChannels.subtitle|Tá na cainéil atá marcáilte i bhfolach. Díthiceáil cainéal chun é a dhíbhacadh.
+settings.options.uiSettings.options.blockedChannels.none|Níl aon chainéal bactha. Úsáid "Bac an cainéal" i roghchlár físeáin chun ceann a chur leis.
+settings.options.uiSettings.options.blockedKeywords.title|Focail bhactha
+settings.options.uiSettings.options.blockedKeywords.subtitle|Tá físeáin a bhfuil focal marcáilte ina dteideal i bhfolach. Díthiceáil focal chun é a bhaint.
+settings.options.uiSettings.options.blockedKeywords.none|Níl aon fhocal bactha. Clóscríobh "ttblock focal!" sa bhosca cuardaigh chun ceann a chur leis.
+settings.options.uiSettings.options.hiddenVideos.title|Físeáin fholaithe
+settings.options.uiSettings.options.hiddenVideos.subtitle|Coinnítear na físeáin a cuireadh i bhfolach le "Níl suim agam" ar liosta áitiúil.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} físeán i bhfolach
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} físeán i bhfolach
+settings.options.uiSettings.options.hiddenVideos.clear|Taispeáin na físeáin fholaithe go léir arís
+settings.options.uiSettings.options.hideWatchedVideos|Folaigh físeáin a bhfuil féachta orthu
+settings.options.uiSettings.options.longPressExtras|Tuilleadh roghanna brú fada
+settings.options.uiSettings.options.hideShortsOnHome|Folaigh Shorts ar an leathanach baile amháin
+settings.options.uiSettings.options.resumeLocally|Atosaigh físeáin san áit ar stop mé (ar an teilifís seo)
+settings.options.uiSettings.options.speedCycleKey|Athraíonn an cnaipe buí luas an tseinm
+settings.options.uiSettings.options.seekButtons.title|Cnaipí cúlú agus ar aghaidh go tapa
+settings.options.uiSettings.options.seekButtons.subtitle|Cé chomh fada a scipeálann cnaipí cúlú agus ar aghaidh go tapa an chianrialaithe.
+settings.options.uiSettings.options.seekButtons.off|Réamhshocrú
+settings.options.uiSettings.options.pauseWhenHidden|Cuir ar sos nuair a théann an aip sa chúlra
+settings.options.uiSettings.options.hideLiveVideos|Folaigh sruthanna beo
+settings.options.uiSettings.options.hideShortVideos|Folaigh físeáin atá níos giorra ná 4 nóiméad
+settings.options.uiSettings.options.sidebarRefresh|Cnaipe athnuachana sa bharra taoibh
+settings.options.uiSettings.options.autoRemoveWatchLater|Bain físeáin chríochnaithe de Féach níos déanaí
+settings.options.uiSettings.options.trueBlackBackground|Cúlra dubh glan
+settings.options.uiSettings.options.resetSpeedEachVideo|Athshocraigh an luas do gach físeán
+settings.options.uiSettings.options.rememberSpeedPerChannel|Cuimhnigh ar an luas do gach cainéal
+settings.options.uiSettings.options.progressBarColor.title|Dath an bharra dul chun cinn
+settings.options.uiSettings.options.progressBarColor.subtitle|Roghnaigh dath bharra dul chun cinn an fhíseáin
+settings.options.uiSettings.options.progressBarColor.colors.default|Réamhshocrú
+settings.options.uiSettings.options.progressBarColor.colors.red|Dearg
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oráiste
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Buí
+settings.options.uiSettings.options.progressBarColor.colors.green|Glas
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Mothallghorm
+settings.options.uiSettings.options.progressBarColor.colors.blue|Gorm
+settings.options.uiSettings.options.progressBarColor.colors.purple|Corcra
+settings.options.uiSettings.options.progressBarColor.colors.pink|Bándearg
+settings.options.uiSettings.options.progressBarColor.colors.white|Bán
+settings.options.uiSettings.options.screenDimming.title|Dorchú scáileáin
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Cumasaigh dorchú scáileáin
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Moill dorchaithe
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Socraigh an t-am neamhghníomhach (i soicindí) sula ndubhaítear an scáileán
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Déine an dorchaithe
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Socraigh déine dhorchú an scáileáin
+settings.options.uiSettings.options.disableSidebarContents.title|Díchumasaigh ábhar an bharra taoibh
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Roghnaigh ábhar an bharra taoibh atá le díchumasú
+settings.options.uiSettings.options.sortSidebarContents.title|Sórtáil ábhar an bharra taoibh
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Athordaigh ábhar an bharra taoibh de réir do thola
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Bog suas
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Bog an mhír seo suas sa bharra taoibh
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Bog síos
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Bog an mhír seo síos sa bharra taoibh
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Cuir cainéal leis an mbarra taoibh
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Bain cainéal den bharra taoibh
+settings.options.uiSettings.options.launchToOnStartup.title|Leathanach ag am tosaithe
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Roghnaigh an leathanach a osclaíonn tube de réir réamhshocraithe ag am tosaithe
+settings.options.uiSettings.options.categories.search|Cuardaigh
+settings.options.uiSettings.options.categories.home|Baile
+settings.options.uiSettings.options.categories.sports|Spórt
+settings.options.uiSettings.options.categories.news|Nuacht
+settings.options.uiSettings.options.categories.music|Ceol
+settings.options.uiSettings.options.categories.podcasts|Podchraoltaí
+settings.options.uiSettings.options.categories.moviesAndTv|Scannáin agus teilifís
+settings.options.uiSettings.options.categories.live|Beo
+settings.options.uiSettings.options.categories.gaming|Cluichí
+settings.options.uiSettings.options.categories.subscriptions|Síntiúis
+settings.options.uiSettings.options.categories.library|Leabharlann
+settings.options.uiSettings.options.categories.more|Tuilleadh
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Torthaí cuardaigh
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Sórtáil síntiúis in ord aibítre
+settings.options.uiSettings.options.disableChannelsOnSidebar|Díchumasaigh cainéil sa bharra taoibh
+settings.options.uiSettings.options.clock.title|Clog
+settings.options.uiSettings.options.clock.subtitle|Taispeáin clog ar an scáileán
+settings.options.uiSettings.options.clock.options.enableClock|Cumasaigh an clog
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Úsáid formáid 12 uair don chlog
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Taispeáin soicindí ar an gclog
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Folaigh an clog agus físeán á sheinm
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Bog an clog chun dó isteach scáileáin OLED a laghdú
+settings.options.uiSettings.options.disableEnlargingThumbnails|Ná méadaigh mionsamhlacha nuair a dhíríonn tú orthu
+settings.options.uiSettings.options.enableShrinkingThumbnails|Laghdaigh mionsamhlacha
+settings.options.updater.title|Nuashonraitheoir tube
+settings.options.updater.menuSubtitle|Seiceáil le haghaidh leaganacha nua de tube
+settings.options.updater.versionSubtitle|An leagan reatha: {{version}}
+settings.options.updater.options.checkForUpdates|Seiceáil le haghaidh nuashonruithe
+settings.options.updater.options.checkForUpdatesOnStartup|Seiceáil le haghaidh nuashonruithe ag am tosaithe
+settings.options.updater.updateAvailable.title|Nuashonrú ar fáil
+settings.options.updater.updateAvailable.subtitle|Tá leagan nua de tube ar fáil: {{latestVersion}}, an ceann reatha: {{currentVersion}}
+settings.options.updater.releaseDate|Dáta eisithe: {{date}}
+settings.options.updater.updateNow.title|Nuashonraigh anois
+settings.options.updater.updateNow.subtitle|Íoslódáil an leagan nua agus suiteáil é.
+settings.options.updater.updateNow.subtitleSize|Íoslódáil an leagan nua ({{size}}) agus suiteáil é.
+settings.options.updater.skipVersion.title|Scipeáil leagan {{version}}
+settings.options.updater.skipVersion.subtitle|Ná fiafraigh arís faoin leagan seo. Fógrófar leagan níos nuaí fós.
+settings.options.updater.howTo.restart|Dún tube agus oscail arís é. Má fhilleann an scáileán seo, tá an teilifís fós ag úsáid cóip shábháilte den seanleagan.
+settings.options.updater.howTo.pin|Chun é a fháil anois, bain an modúl in TizenBrew agus cuir arís é mar whoisjayd/TizenTube@v{{version}}. Rachaidh cóip shábháilte as feidhm léi féin laistigh de 12 uair an chloig.
+settings.options.updater.remindLater.title|Cuir i gcuimhne dom níos déanaí
+settings.options.updater.remindLater.subtitle|Seiceáil le haghaidh nuashonruithe níos déanaí.
+settings.options.updater.upToDate.title|Tá tube cothrom le dáta
+settings.options.updater.upToDate.subtitle|Tá an leagan is déanaí ({{version}}) de tube á úsáid agat.
+settings.options.updater.noCompatibleApk|Níl APK nuashonraithe comhoiriúnach ar fáil don ghléas seo.
+settings.options.updater.checkFailed.title|Theip ar sheiceáil nuashonruithe tube
+settings.options.updater.checkFailed.subtitle|Níorbh fhéidir nuashonruithe a sheiceáil.
+settings.options.updater.downloading.title|Nuashonrú á ullmhú
+settings.options.updater.downloading.subtitle|Bainisteoir íoslódála agus suiteála á oscailt.
+settings.options.updater.startFailed.title|Níorbh fhéidir an nuashonrú a thosú
+settings.options.updater.startFailed.subtitle|Bain triail eile as.
+settings.options.backup.title|Cúltacaigh socruithe
+settings.options.backup.subtitle|Taispeáin cód a athchóiríonn do shocruithe ar aon teilifís
+settings.options.backup.instructions|Scan an cód QR nó scríobh síos an cód thíos. Chun athchóiriú, clóscríobh isteach sa bhosca cuardaigh é agus cuardaigh. Déantar neamhaird de spásanna. Is féidir leat ttrestore agus nasc le comhad téacs ina bhfuil an cód a chlóscríobh freisin.
+settings.options.backup.instructionsNoQr|Tá do shocruithe ró-mhór d'aon chód QR amháin. Scríobh síos an cód thíos. Chun athchóiriú, clóscríobh isteach sa bhosca cuardaigh é agus cuardaigh. Déantar neamhaird de spásanna. Is féidir leat ttrestore agus nasc le comhad téacs ina bhfuil an cód a chlóscríobh freisin.
+settings.ttSettings.title|Socruithe tube
+settings.ttSettings.madeByText|Leagan {{version}}. Forc a chothaítear de TizenTube le Reis Can.
+settings.ttSettings.summary|Oscail socruithe tube
+settings.supportTT.title|Tacaigh le tube
+settings.supportTT.subtitle|Tá tube saor in aisce agus foinse oscailte
+settings.supportTT.content.1|Tá tube saor in aisce, foinse oscailte agus gan fógraí. Is forc a chothaítear de TizenTube le Reis Can (reisxd) é.
+settings.supportTT.content.2|1. Tabhair réalta don tionscadal: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Inis do dhaoine eile faoi tube agus tuairiscigh fadhbanna ar GitHub.
+settings.supportTT.content.4|Más mian leat tacú leis an gcothabháil, is féidir leat í a urrú:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Go raibh maith agat. Tugtar aitheantas d'obair an údair bhunaidh sa scáileán Maidir le tube.
+captionRules.title|Rialacha fotheideal
+captionRules.auto|Cuir fotheidil ar siúl go huathoibríoch
+captionRules.languages|Teangacha fotheideal (in ord tosaíochta)
+captionRules.languagesSubtitle|Roghnaigh teangacha san ord is fearr leat
+captionRules.allowAuto|Úsáid fotheidil a ghintear go huathoibríoch
+captionRules.translate|Aistrigh mura bhfuil aon fhotheideal oiriúnach ann
+captionRules.offWhenNative|Cuir fotheidil as nuair atá an fhuaim i mo theanga
+captionRules.skipMusic|Scipeáil cainéil ar théama ceoil
+captionRules.skipShorts|Scipeáil físeáin atá níos giorra ná 1 nóiméad
+pin.enter|Cuir isteach PIN
+pin.wrong|PIN mícheart
+pin.wait|An iomarca iarrachtaí. Fan {{seconds}} soicind.
+pin.choose|Roghnaigh PIN 4 dhigit
+pin.repeat|Athdhéan an PIN
+pin.mismatch|Níor mheaitseáil na PINanna. Níor athraíodh aon rud.
+pin.saved|PIN socraithe. Iarrtar é gach uair a thosaíonn an aip.
+pin.removed|PIN bainte.
+pin.current|Cuir isteach an PIN reatha
+pin.set.title|Socraigh PIN
+pin.set.subtitle|Iarr PIN 4 dhigit gach uair a thosaíonn an aip
+pin.remove.title|Bain PIN
+pin.remove.subtitle|Stop ag iarraidh PIN
+sidebar.refresh|Athnuaigh
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Leagan {{version}}. Oscail socruithe tube chun aon rud a athrú.
+welcomeMsg.tunedTitle|Oiriúnaithe do do theilifís
+welcomeMsg.tunedSubtitle|Tá réamhamhairc físe as chun an teilifís seo a choinneáil réidh. Is féidir leat iad a chur ar siúl i socruithe tube.
+sponsorblock.segments.sponsor|mír urraithe
+sponsorblock.segments.intro|réamhrá
+sponsorblock.segments.outro|deireadh
+sponsorblock.segments.interaction|meabhrúchán idirghníomhaíochta
+sponsorblock.segments.selfpromo|féinfhógraíocht
+sponsorblock.segments.preview|achoimre nó réamhamharc
+sponsorblock.segments.filler|fánaíocht
+sponsorblock.segments.music_offtopic|cuid nach ceol é
+sponsorblock.segments.poi_highlight|buaicphointe
+sponsorblock.toasts.skipping|Á scipeáil: {{segment}}
+sponsorblock.toasts.notSkipping|Gan {{segment}} a scipeáil (scipeáladh {{count}} uair é)
+sponsorblock.toasts.skip|Scipeáil: {{segment}}
+sponsorblock.toasts.skipToHighlight|Téigh go dtí an buaicphointe
+player.blockChannel|Bac an cainéal
+player.playbackSpeed.title|Luas seinm
+player.playbackSpeed.button|Rialú luais
+player.playbackSpeed.fixStuttering|Deisigh stad-tosú (1.0001x)
+player.miniPlayer|Mionseinnteoir
+player.pictureInPicture|Pictiúr i bPictiúr
+player.previous|Roimhe seo
+player.next|Ar aghaidh
+player.withTizenTube|le tube
+player.share.title|Comhroinn
+player.share.button|Comhroinn
+player.share.qrCodeScanMessage|Scan an cód QR thíos chun an físeán seo a chomhroinnt.
+player.screenOff|Cuir an scáileán as
+player.endsAt|Críochnaíonn ag {{time}}
+player.likes|{{likes}} Is maith liom, {{dislikes}} Ní maith liom
+player.queue.title|Físeáin sa scuaine
+player.queue.clear|Glan an scuaine
+player.subtitles.otherLanguages|Teangacha eile
+videoMenu.notInterested|Níl suim agam
+videoMenu.dontRecommendChannel|Ná molaigh an cainéal
+videoMenu.blockChannel|Bac an cainéal
+videoMenu.playNext|Seinn ina dhiaidh seo
+videoMenu.shareQr|Comhroinn nasc (cód QR)
+videoMenu.hideVideo|Folaigh an físeán seo
+videoMenu.removeFromHistory|Bain den stair
+videoMenu.subscribe|Liostáil leis an gcainéal
+videoMenu.unsubscribe|Díliostáil ón gcainéal
+videoMenu.play|Seinn
+videoMenu.saveToWatchLater|Sábháil in Féach níos déanaí
+videoMenu.removeFromWatchLater|Bain de Féach níos déanaí
+videoMenu.saveToPlaylist|Sábháil i seinnliosta
+videoMenu.addToQueue|Cuir leis an scuaine
+videoMenu.goToChannel|Téigh go dtí an cainéal
+videoMenu.videoOptions|Roghanna físe
+toasts.staleBuild|Tá tube {{latest}} eisithe, ach tá an teilifís seo fós ag rith {{current}}. Is féidir le taisce an mhodúil maireachtáil suas le 12 uair an chloig. Atosaigh TizenBrew nó cuir an modúl leis mar whoisjayd/TizenTube@v{{latest}} chun nuashonrú anois.
+toasts.languageRecached|Nuashonraíodh aistriúcháin {{name}} ({{count}} téacs).
+toasts.languageRecacheFailed|Níorbh fhéidir {{name}} a íoslódáil. Seiceáil do cheangal. Tá an chóip shábháilte fós in úsáid.
+toasts.languageEnglish|Tá an Béarla ionsuite, mar sin níl aon rud le híoslódáil.
+toasts.videoAddedToQueue|Cuireadh an físeán leis an scuaine.
+toasts.videoHidden|Cuireadh an físeán i bhfolach. Imeoidh sé tar éis an leathanach a athnuachan.
+toasts.channelNotRecommended|Ní mholfar an cainéal a thuilleadh.
+toasts.hiddenVideosCleared|Glanadh na físeáin fholaithe. Tiocfaidh siad ar ais tar éis an leathanach a athnuachan.
+toasts.channelBlocked|Bacadh {{name}}. Imeoidh a fhíseáin tar éis an leathanach a athnuachan.
+toasts.removedFromHistory|Baineadh den stair é.
+toasts.removeFromHistoryFailed|Níorbh fhéidir é a bhaint den stair.
+toasts.subscribed|Liostáilte le {{name}}.
+toasts.unsubscribed|Díliostáilte ó {{name}}.
+toasts.subscriptionFailed|Níorbh fhéidir an síntiús a athrú. An bhfuil tú logáilte isteach?
+toasts.speedChanged|Luas seinm {{speed}}x
+toasts.playNextAdded|Seinnfear an físeán seo ina dhiaidh seo.
+toasts.keywordBlocked|Cuirfear físeáin a bhfuil "{{word}}" ina dteideal i bhfolach tar éis an leathanach a athnuachan.
+toasts.keywordUnblocked|Níl "{{word}}" bactha a thuilleadh.
+toasts.videoQueueCleared|Glanadh scuaine na bhfíseán.
+toasts.removedFromWatchLater|Baineadh de Féach níos déanaí é.
+toasts.sleepTimerDone|Tá an t-uainitheoir codlata críochnaithe. Tá an seinm ar sos.
+toasts.feedbackSent|Seoladh an t-aiseolas.
+toasts.sidebarContentsUpdated.title|Nuashonraíodh an barra taoibh
+toasts.sidebarContentsUpdated.subtitle|Nuashonraíodh ábhar an bharra taoibh.
+toasts.settingsRestored.title|Athchóiríodh na socruithe
+toasts.settingsRestored.subtitle|Cuireadh {{count}} socrú i bhfeidhm. Atosaigh chun iad a úsáid gach áit.
+toasts.settingsRestoreFailed.title|Theip ar an athchóiriú
+toasts.settingsRestoreFailed.subtitle|Níorbh fhéidir an cód cúltaca nó an nasc sin a léamh.

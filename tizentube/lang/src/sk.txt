@@ -1,0 +1,352 @@
+common.back|Späť
+settings.groups.quality.title|Kvalita videa
+settings.groups.quality.subtitle|Rozlíšenie, kodeky a snímková frekvencia
+settings.groups.playback.title|Prehrávanie a prehrávač
+settings.groups.playback.subtitle|Rýchlosť, pretáčanie, pokračovanie a obrazovka prehrávača
+settings.groups.captions.title|Titulky
+settings.groups.captions.subtitle|Ktoré titulky sa zobrazia a ako vyzerajú
+settings.groups.feed.title|Domov, kanály a bočný panel
+settings.groups.feed.subtitle|Čo sa zobrazuje, čo je skryté a kde sa aplikácia spúšťa
+settings.groups.appearance.title|Vzhľad
+settings.groups.appearance.subtitle|Farby, hodiny, miniatúry a ochrana obrazovky
+settings.groups.security.title|Súkromie a prístup
+settings.groups.security.subtitle|Zámok PIN, kto pozerá a pripomienky prihlásenia
+settings.groups.device.title|Tento televízor
+settings.groups.device.subtitle|Časovač vypnutia, záloha nastavení a uvítacia správa
+settings.options.about.title|O aplikácii tube
+settings.options.about.subtitle|Verzia {{version}}
+settings.options.about.fork|tube je udržiavaný fork aplikácie TizenTube od Reis Can (reisxd), https://github.com/reisxd/TizenTube. Ďakujeme za pôvodnú prácu.
+settings.options.about.license|Slobodný softvér pod licenciou GNU General Public License v3.0. Pôvodné oznámenia o autorských právach sú zachované, pozri LICENSE a NOTICE.
+settings.options.about.source|Zdrojový kód a problémy: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Podporte údržbu: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Odkazy a sponzorstvo
+settings.options.socialMedia.qrCodeScanMessage|Stránku {{name}} navštívite naskenovaním QR kódu nižšie.
+settings.options.socialMedia.announcements|Oznámenia
+settings.options.socialMedia.group|Skupina
+settings.options.socialMedia.website|Webová stránka
+settings.options.socialMedia.githubSponsors|Sponzorovať na GitHube
+settings.options.socialMedia.issues|Nahlásiť problém
+settings.options.socialMedia.original|Pôvodný TizenTube od Reis Can
+settings.options.language.title|Jazyk
+settings.options.language.subtitle|Jazyk vlastných ponúk a správ tube. YouTube sa riadi vaším účtom YouTube.
+settings.options.language.auto|Automaticky
+settings.options.language.current|Teraz: {{name}}
+settings.options.language.recache.title|Znova uložiť preklady do vyrovnávacej pamäte
+settings.options.language.recache.subtitle|Stiahnuť tento jazyk znova a nahradiť uloženú kópiu.
+settings.options.language.recache.lastUpdated|Uložené {{date}}
+settings.options.language.recache.never|Na tomto zariadení ešte nie je uložené
+settings.options.adBlock|Blokovanie reklám
+settings.options.sponsorblock.title|Nastavenia SponsorBlock
+settings.options.sponsorblock.options.enableSB|Zapnúť SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Ručné preskakovanie segmentov SponsorBlock
+settings.options.sponsorblock.options.segments|Segmenty
+settings.options.sponsorblock.options.categories.sponsor|Preskakovať sponzorované segmenty
+settings.options.sponsorblock.options.categories.intro|Preskakovať segmenty úvodu
+settings.options.sponsorblock.options.categories.outro|Preskakovať segmenty záveru
+settings.options.sponsorblock.options.categories.interaction|Preskakovať segmenty pripomienok interakcie
+settings.options.sponsorblock.options.categories.selfpromo|Preskakovať segmenty vlastnej propagácie
+settings.options.sponsorblock.options.categories.preview|Preskakovať segmenty ukážok/zhrnutí
+settings.options.sponsorblock.options.categories.filler|Preskakovať odbočky/vtipy
+settings.options.sponsorblock.options.categories.music_offtopic|Preskakovať hudobné segmenty mimo témy
+settings.options.sponsorblock.options.categories.highlights|Zapnúť zvýraznenia
+settings.options.sponsorblock.options.showSBToasts|Zobrazovať oznámenia SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Ignorovať krátke segmenty
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Nepreskakovať segmenty kratšie ako táto hodnota
+settings.options.sponsorblock.options.minSegmentLength.off|Vypnuté (preskočiť všetko)
+settings.options.dearrow.title|Nastavenia DeArrow
+settings.options.dearrow.options.enableDA|Zapnúť DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Zapnúť miniatúry DeArrow
+settings.options.misc.title|Rôzne nastavenia
+settings.options.misc.options.endScreenCards|Skryť karty na konci videa
+settings.options.misc.options.youThereRenderer|Zapnúť zobrazenie „Stále pozeráte?“
+settings.options.misc.options.paidPromoOverlay|Zapnúť prekrytie „Obsahuje platenú propagáciu“
+settings.options.misc.options.whosWatching.title|Ponuka Kto pozerá
+settings.options.misc.options.whosWatching.options.enableWW|Zapnúť ponuku Kto pozerá
+settings.options.misc.options.whosWatching.options.permaEnableWW|Natrvalo zapnúť ponuku Kto pozerá
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Zapnúť ponuku Kto pozerá pri ukončení aplikácie
+settings.options.misc.options.fixUI|Opraviť rozhranie
+settings.options.misc.options.hqThumbnails|Zapnúť miniatúry vo vysokej kvalite
+settings.options.misc.options.longPress|Zapnúť akcie dlhého stlačenia
+settings.options.misc.options.shorts|Zapnúť Shorts
+settings.options.misc.options.videoPreviews|Zapnúť ukážky videí
+settings.options.misc.options.showVideoEndTime|Zobraziť čas skončenia videa
+settings.options.misc.options.showDislikes|Zobraziť počet páči sa mi a nepáči sa mi
+settings.options.misc.options.hideYouTubeLogo|Skryť logo YouTube
+settings.options.misc.options.sleepTimer.title|Časovač vypnutia
+settings.options.misc.options.sleepTimer.subtitle|Po určitom čase pozastaví prehrávanie. Funguje na Samsung a Android TV.
+settings.options.misc.options.sleepTimer.off|Vypnuté
+settings.options.misc.options.ttWelcomeMsg|Zobraziť uvítaciu správu
+settings.options.misc.options.guestSignInReminder|Zobraziť pripomienku prihlásenia pre hostí
+settings.options.misc.options.reloadHomeOnStartup|Znova načítať Domov pri spustení
+settings.options.subtitles.title|Nastavenia titulkov
+settings.options.subtitles.options.showLocalSubtitle|Zobraziť miestne titulky
+settings.options.subtitles.options.showHiddenSubtitles|Zobraziť skryté titulky
+settings.options.subtitles.options.persistCaptionStyle|Zapamätať štýl titulkov
+settings.options.videoPlayer.title|Nastavenia prehrávača videa
+settings.options.videoPlayer.subtitle|Prispôsobte funkcie prehrávača videa
+settings.options.videoPlayer.options.patching.title|Upraviť rozhranie prehrávača videa
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Zapnúť úpravu rozhrania prehrávača videa
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Zapnúť tlačidlá Predchádzajúce a Ďalšie
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Zobraziť tlačidlo Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Zobraziť tlačidlo Opýtať sa
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Zobraziť tlačidlo ovládania rýchlosti
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Zobraziť tlačidlo blokovania kanála
+settings.options.videoPlayer.options.patching.options.addMPBtn|Zobraziť tlačidlo Miniprehrávač
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Nahradiť tlačidlo Miniprehrávač tlačidlom PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Preferovaná kvalita videa
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Vyberte preferovanú alebo najbližšiu kvalitu videa použitú pri spustení prehrávania
+settings.options.videoPlayer.options.speedSettings.title|Kroky rýchlosti
+settings.options.videoPlayer.options.speedSettings.subtitle|Nastavte kroky pre úpravu rýchlosti prehrávania videa
+settings.options.videoPlayer.options.preferredVideoCodec.title|Preferovaný video kodek
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Vyberte preferovaný video kodek na prehrávanie
+settings.options.videoPlayer.options.preferredAudioCodec.title|Preferovaný zvukový kodek
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Vyberte preferovaný zvukový kodek. Ak ho video neponúka, automaticky sa použije iný
+settings.options.videoPlayer.options.preferredAudioQuality.title|Kvalita zvuku
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Možnosť Najvyššia prehráva len zvukovú stopu s najlepšou prenosovou rýchlosťou a nikdy neprepne na nižšiu
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automaticky
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Najvyššia
+settings.options.videoPlayer.options.maxVideoResolution.title|Maximálne rozlíšenie
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Obmedzí najvyššie rozlíšenie ponúkané prehrávaču. Ignoruje sa, ak neexistuje nižšie rozlíšenie
+settings.options.videoPlayer.options.maxVideoResolution.auto|Bez obmedzenia
+settings.options.videoPlayer.options.formatPriority.title|Najprv kodek alebo rozlíšenie
+settings.options.videoPlayer.options.formatPriority.subtitle|Vyberte, čo má prednosť, keď preferovaný video kodek chýba pri najvyššom rozlíšení
+settings.options.videoPlayer.options.formatPriority.codec|Najprv kodek
+settings.options.videoPlayer.options.formatPriority.resolution|Najprv rozlíšenie
+settings.options.videoPlayer.options.preferHighFrameRate|Uprednostniť 60 FPS
+settings.options.videoPlayer.options.afr|Automatická snímková frekvencia
+settings.options.videoPlayer.options.afrPauseDuration.title|Dĺžka pauzy pri automatickej snímkovej frekvencii
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Nastavte dĺžku (v sekundách) pozastavenia prehrávania pri úprave snímkovej frekvencie
+settings.options.videoPlayer.options.codecAny|Akýkoľvek
+settings.options.videoPlayer.options.qualityAuto|Automaticky
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Skryť súvisiace videá
+settings.options.time.second|{{count}} sekunda
+settings.options.time.seconds|{{count}} sekúnd
+settings.options.time.minute|{{count}} minúta
+settings.options.time.minutes|{{count}} minút
+settings.options.uiSettings.title|Nastavenia používateľského rozhrania
+settings.options.uiSettings.subtitle|Prispôsobte rozhranie podľa seba
+settings.options.uiSettings.options.blockedChannels.title|Blokované kanály
+settings.options.uiSettings.options.blockedChannels.subtitle|Označené kanály sú skryté. Zrušením označenia kanál odblokujete.
+settings.options.uiSettings.options.blockedChannels.none|Žiadne kanály nie sú blokované. Použite „Blokovať kanál“ v ponuke videa a pridajte ho.
+settings.options.uiSettings.options.blockedKeywords.title|Blokované slová
+settings.options.uiSettings.options.blockedKeywords.subtitle|Videá s označeným slovom v názve sú skryté. Zrušením označenia slovo odstránite.
+settings.options.uiSettings.options.blockedKeywords.none|Žiadne slová nie sú blokované. Zadajte „ttblock slovo!“ do vyhľadávacieho poľa a pridajte ho.
+settings.options.uiSettings.options.hiddenVideos.title|Skryté videá
+settings.options.uiSettings.options.hiddenVideos.subtitle|Videá skryté cez „Nezaujíma ma to“ sú uložené v miestnom zozname.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} skryté video
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} skrytých videí
+settings.options.uiSettings.options.hiddenVideos.clear|Znova zobraziť všetky skryté videá
+settings.options.uiSettings.options.hideWatchedVideos|Skryť pozreté videá
+settings.options.uiSettings.options.longPressExtras|Ďalšie možnosti dlhého stlačenia
+settings.options.uiSettings.options.hideShortsOnHome|Skryť Shorts iba na domovskej stránke
+settings.options.uiSettings.options.resumeLocally|Pokračovať vo videách tam, kde som skončil (na tomto televízore)
+settings.options.uiSettings.options.speedCycleKey|Žlté tlačidlo mení rýchlosť prehrávania
+settings.options.uiSettings.options.seekButtons.title|Tlačidlá pretáčania späť a dopredu
+settings.options.uiSettings.options.seekButtons.subtitle|Ako ďaleko preskočia tlačidlá pretáčania späť a dopredu na diaľkovom ovládači.
+settings.options.uiSettings.options.seekButtons.off|Predvolené
+settings.options.uiSettings.options.pauseWhenHidden|Pozastaviť, keď aplikácia prejde na pozadie
+settings.options.uiSettings.options.hideLiveVideos|Skryť živé vysielania
+settings.options.uiSettings.options.hideShortVideos|Skryť videá kratšie ako 4 minúty
+settings.options.uiSettings.options.sidebarRefresh|Tlačidlo obnovenia v bočnom paneli
+settings.options.uiSettings.options.autoRemoveWatchLater|Odstraňovať dopozerané videá zo zoznamu Pozrieť neskôr
+settings.options.uiSettings.options.trueBlackBackground|Úplne čierne pozadie
+settings.options.uiSettings.options.resetSpeedEachVideo|Obnoviť rýchlosť pre každé video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Zapamätať rýchlosť pre každý kanál
+settings.options.uiSettings.options.progressBarColor.title|Farba ukazovateľa priebehu
+settings.options.uiSettings.options.progressBarColor.subtitle|Vyberte farbu ukazovateľa priebehu videa
+settings.options.uiSettings.options.progressBarColor.colors.default|Predvolená
+settings.options.uiSettings.options.progressBarColor.colors.red|Červená
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oranžová
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Žltá
+settings.options.uiSettings.options.progressBarColor.colors.green|Zelená
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Azúrová
+settings.options.uiSettings.options.progressBarColor.colors.blue|Modrá
+settings.options.uiSettings.options.progressBarColor.colors.purple|Fialová
+settings.options.uiSettings.options.progressBarColor.colors.pink|Ružová
+settings.options.uiSettings.options.progressBarColor.colors.white|Biela
+settings.options.uiSettings.options.screenDimming.title|Stmievanie obrazovky
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Zapnúť stmievanie obrazovky
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Čas do stmievania
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Nastavte čas nečinnosti (v sekundách), po ktorom sa obrazovka stmaví
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Nepriehľadnosť stmievania
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Nastavte úroveň nepriehľadnosti stmievania obrazovky
+settings.options.uiSettings.options.disableSidebarContents.title|Vypnúť obsah bočného panela
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Vyberte obsah bočného panela, ktorý sa má vypnúť
+settings.options.uiSettings.options.sortSidebarContents.title|Zoradiť obsah bočného panela
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Usporiadajte obsah bočného panela podľa seba
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Posunúť hore
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Posunúť túto položku v bočnom paneli vyššie
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Posunúť dole
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Posunúť túto položku v bočnom paneli nižšie
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Pridať kanál do bočného panela
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Odstrániť kanál z bočného panela
+settings.options.uiSettings.options.launchToOnStartup.title|Úvodná stránka pri spustení
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Vyberte predvolenú stránku, ktorú tube otvorí pri spustení
+settings.options.uiSettings.options.categories.search|Hľadať
+settings.options.uiSettings.options.categories.home|Domov
+settings.options.uiSettings.options.categories.sports|Šport
+settings.options.uiSettings.options.categories.news|Správy
+settings.options.uiSettings.options.categories.music|Hudba
+settings.options.uiSettings.options.categories.podcasts|Podcasty
+settings.options.uiSettings.options.categories.moviesAndTv|Filmy a TV
+settings.options.uiSettings.options.categories.live|Naživo
+settings.options.uiSettings.options.categories.gaming|Hry
+settings.options.uiSettings.options.categories.subscriptions|Odbery
+settings.options.uiSettings.options.categories.library|Knižnica
+settings.options.uiSettings.options.categories.more|Viac
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Výsledky vyhľadávania
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Zoradiť odbery abecedne
+settings.options.uiSettings.options.disableChannelsOnSidebar|Vypnúť kanály v bočnom paneli
+settings.options.uiSettings.options.clock.title|Hodiny
+settings.options.uiSettings.options.clock.subtitle|Zobraziť hodiny na obrazovke
+settings.options.uiSettings.options.clock.options.enableClock|Zapnúť hodiny
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Použiť na hodinách 12-hodinový formát
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Zobraziť sekundy na hodinách
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Skryť hodiny počas prehrávania videa
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Posúvať hodiny na zníženie vypálenia OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|Nezväčšovať miniatúry po zvýraznení
+settings.options.uiSettings.options.enableShrinkingThumbnails|Zmenšiť miniatúry
+settings.options.updater.title|Aktualizácia tube
+settings.options.updater.menuSubtitle|Hľadať nové verzie tube
+settings.options.updater.versionSubtitle|Aktuálna verzia: {{version}}
+settings.options.updater.options.checkForUpdates|Skontrolovať aktualizácie
+settings.options.updater.options.checkForUpdatesOnStartup|Kontrolovať aktualizácie pri spustení
+settings.options.updater.updateAvailable.title|Aktualizácia je dostupná
+settings.options.updater.updateAvailable.subtitle|Je dostupná nová verzia tube: {{latestVersion}}, aktuálna: {{currentVersion}}
+settings.options.updater.releaseDate|Dátum vydania: {{date}}
+settings.options.updater.updateNow.title|Aktualizovať teraz
+settings.options.updater.updateNow.subtitle|Stiahnuť novú verziu a nainštalovať ju.
+settings.options.updater.updateNow.subtitleSize|Stiahnuť novú verziu ({{size}}) a nainštalovať ju.
+settings.options.updater.skipVersion.title|Preskočiť verziu {{version}}
+settings.options.updater.skipVersion.subtitle|Už sa nepýtať na túto verziu. Novšia sa stále oznámi.
+settings.options.updater.howTo.restart|Zatvorte tube a znova ho otvorte. Ak sa táto obrazovka vráti, televízor stále používa uloženú kópiu starej verzie.
+settings.options.updater.howTo.pin|Ak ju chcete získať hneď, odstráňte modul v TizenBrew a pridajte ho znova ako whoisjayd/TizenTube@v{{version}}. Uložená kópia vyprší sama do 12 hodín.
+settings.options.updater.remindLater.title|Pripomenúť neskôr
+settings.options.updater.remindLater.subtitle|Skontrolovať aktualizácie neskôr.
+settings.options.updater.upToDate.title|tube je aktuálny
+settings.options.updater.upToDate.subtitle|Používate najnovšiu verziu ({{version}}) tube.
+settings.options.updater.noCompatibleApk|Pre toto zariadenie nie je dostupný kompatibilný aktualizačný APK.
+settings.options.updater.checkFailed.title|Kontrola aktualizácie tube zlyhala
+settings.options.updater.checkFailed.subtitle|Aktualizácie sa nepodarilo skontrolovať.
+settings.options.updater.downloading.title|Príprava aktualizácie
+settings.options.updater.downloading.subtitle|Otvára sa správca sťahovania a inštalácie.
+settings.options.updater.startFailed.title|Aktualizáciu sa nepodarilo spustiť
+settings.options.updater.startFailed.subtitle|Skúste to znova.
+settings.options.backup.title|Zálohovať nastavenia
+settings.options.backup.subtitle|Zobrazí kód, ktorý obnoví vaše nastavenia na ľubovoľnom televízore
+settings.options.backup.instructions|Naskenujte QR kód alebo si zapíšte kód nižšie. Na obnovenie ho zadajte do vyhľadávacieho poľa a vyhľadajte. Medzery sa ignorujú. Môžete tiež zadať ttrestore a odkaz na textový súbor, ktorý ho obsahuje.
+settings.options.backup.instructionsNoQr|Vaše nastavenia sú príliš veľké na jeden QR kód. Zapíšte si kód nižšie. Na obnovenie ho zadajte do vyhľadávacieho poľa a vyhľadajte. Medzery sa ignorujú. Môžete tiež zadať ttrestore a odkaz na textový súbor, ktorý ho obsahuje.
+settings.ttSettings.title|Nastavenia tube
+settings.ttSettings.madeByText|Verzia {{version}}. Udržiavaný fork aplikácie TizenTube od Reis Can.
+settings.ttSettings.summary|Otvoriť nastavenia tube
+settings.supportTT.title|Podporiť tube
+settings.supportTT.subtitle|tube je zadarmo a s otvoreným zdrojovým kódom
+settings.supportTT.content.1|tube je zadarmo, s otvoreným zdrojovým kódom a bez reklám. Je to udržiavaný fork aplikácie TizenTube od Reis Can (reisxd).
+settings.supportTT.content.2|1. Ohodnoťte projekt hviezdičkou: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Zdieľajte tube s ostatnými a hláste problémy na GitHube.
+settings.supportTT.content.4|Ak chcete podporiť údržbu, môžete ju sponzorovať:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Ďakujeme. Práca pôvodného autora je uvedená na obrazovke O aplikácii.
+captionRules.title|Pravidlá titulkov
+captionRules.auto|Zapínať titulky automaticky
+captionRules.languages|Jazyky titulkov (v poradí podľa priority)
+captionRules.languagesSubtitle|Vyberte jazyky v poradí, v akom ich preferujete
+captionRules.allowAuto|Používať automaticky generované titulky
+captionRules.translate|Preložiť, keď nič nevyhovuje
+captionRules.offWhenNative|Vypnúť titulky, keď je zvuk v mojom jazyku
+captionRules.skipMusic|Preskočiť kanály s hudobnou témou
+captionRules.skipShorts|Preskočiť videá kratšie ako 1 minútu
+pin.enter|Zadajte PIN
+pin.wrong|Nesprávny PIN
+pin.wait|Príliš veľa pokusov. Počkajte {{seconds}} sekúnd.
+pin.choose|Vyberte 4-miestny PIN
+pin.repeat|Zopakujte PIN
+pin.mismatch|PIN kódy sa nezhodujú. Nič sa nezmenilo.
+pin.saved|PIN je nastavený. Vyžaduje sa pri každom spustení aplikácie.
+pin.removed|PIN bol odstránený.
+pin.current|Zadajte aktuálny PIN
+pin.set.title|Nastaviť PIN
+pin.set.subtitle|Pýtať 4-miestny PIN pri každom spustení aplikácie
+pin.remove.title|Odstrániť PIN
+pin.remove.subtitle|Prestať pýtať PIN
+sidebar.refresh|Obnoviť
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Verzia {{version}}. Ak chcete niečo zmeniť, otvorte nastavenia tube.
+welcomeMsg.tunedTitle|Prispôsobené vášmu televízoru
+welcomeMsg.tunedSubtitle|Ukážky videí sú vypnuté, aby tento televízor fungoval plynulo. Môžete ich zapnúť v nastaveniach tube.
+sponsorblock.segments.sponsor|sponzorovaný segment
+sponsorblock.segments.intro|úvod
+sponsorblock.segments.outro|záver
+sponsorblock.segments.interaction|pripomienka interakcie
+sponsorblock.segments.selfpromo|vlastná propagácia
+sponsorblock.segments.preview|zhrnutie alebo ukážka
+sponsorblock.segments.filler|odbočky
+sponsorblock.segments.music_offtopic|nehudobná časť
+sponsorblock.segments.poi_highlight|zvýraznenie
+sponsorblock.toasts.skipping|Preskakuje sa: {{segment}}
+sponsorblock.toasts.notSkipping|Nepreskakuje sa: {{segment}} (preskočené {{count}}-krát)
+sponsorblock.toasts.skip|Preskočiť: {{segment}}
+sponsorblock.toasts.skipToHighlight|Preskočiť na zvýraznenie
+player.blockChannel|Blokovať kanál
+player.playbackSpeed.title|Rýchlosť prehrávania
+player.playbackSpeed.button|Ovládanie rýchlosti
+player.playbackSpeed.fixStuttering|Opraviť sekanie (1.0001x)
+player.miniPlayer|Miniprehrávač
+player.pictureInPicture|Obraz v obraze
+player.previous|Predchádzajúce
+player.next|Ďalšie
+player.withTizenTube|s tube
+player.share.title|Zdieľať
+player.share.button|Zdieľať
+player.share.qrCodeScanMessage|Naskenujte QR kód nižšie a zdieľajte toto video.
+player.screenOff|Vypnúť obrazovku
+player.endsAt|Končí o {{time}}
+player.likes|{{likes}} páči sa mi, {{dislikes}} nepáči sa mi
+player.queue.title|Videá vo fronte
+player.queue.clear|Vymazať frontu
+player.subtitles.otherLanguages|Iné jazyky
+videoMenu.notInterested|Nezaujíma ma to
+videoMenu.dontRecommendChannel|Neodporúčať kanál
+videoMenu.blockChannel|Blokovať kanál
+videoMenu.playNext|Prehrať ako ďalšie
+videoMenu.shareQr|Zdieľať odkaz (QR kód)
+videoMenu.hideVideo|Skryť toto video
+videoMenu.removeFromHistory|Odstrániť z histórie
+videoMenu.subscribe|Odoberať kanál
+videoMenu.unsubscribe|Zrušiť odber kanála
+videoMenu.play|Prehrať
+videoMenu.saveToWatchLater|Uložiť do Pozrieť neskôr
+videoMenu.removeFromWatchLater|Odstrániť zo zoznamu Pozrieť neskôr
+videoMenu.saveToPlaylist|Uložiť do playlistu
+videoMenu.addToQueue|Pridať do fronty
+videoMenu.goToChannel|Prejsť na kanál
+videoMenu.videoOptions|Možnosti videa
+toasts.staleBuild|Vyšla verzia tube {{latest}}, ale tento televízor stále používa {{current}}. Vyrovnávacia pamäť modulu môže trvať až 12 hodín. Reštartujte TizenBrew alebo pridajte modul ako whoisjayd/TizenTube@v{{latest}} a aktualizujte hneď.
+toasts.languageRecached|Preklady {{name}} boli aktualizované ({{count}} reťazcov).
+toasts.languageRecacheFailed|Nepodarilo sa stiahnuť {{name}}. Skontrolujte pripojenie. Uložená kópia sa stále používa.
+toasts.languageEnglish|Angličtina je vstavaná, takže nie je čo sťahovať.
+toasts.videoAddedToQueue|Video bolo pridané do fronty.
+toasts.videoHidden|Video je skryté. Zmizne po obnovení stránky.
+toasts.channelNotRecommended|Kanál sa už nebude odporúčať.
+toasts.hiddenVideosCleared|Skryté videá boli vymazané. Zobrazia sa znova po obnovení stránky.
+toasts.channelBlocked|Kanál {{name}} je zablokovaný. Jeho videá zmiznú po obnovení stránky.
+toasts.removedFromHistory|Odstránené z histórie.
+toasts.removeFromHistoryFailed|Nepodarilo sa odstrániť z histórie.
+toasts.subscribed|Odoberáte {{name}}.
+toasts.unsubscribed|Odber {{name}} bol zrušený.
+toasts.subscriptionFailed|Odber sa nepodarilo zmeniť. Ste prihlásený?
+toasts.speedChanged|Rýchlosť prehrávania {{speed}}x
+toasts.playNextAdded|Toto video sa prehrá ako ďalšie.
+toasts.keywordBlocked|Videá so slovom „{{word}}“ v názve sú skryté po obnovení stránky.
+toasts.keywordUnblocked|„{{word}}“ už nie je blokované.
+toasts.videoQueueCleared|Fronta videí bola vymazaná.
+toasts.removedFromWatchLater|Odstránené zo zoznamu Pozrieť neskôr.
+toasts.sleepTimerDone|Časovač vypnutia skončil. Prehrávanie je pozastavené.
+toasts.feedbackSent|Spätná väzba bola odoslaná.
+toasts.sidebarContentsUpdated.title|Obsah bočného panela aktualizovaný
+toasts.sidebarContentsUpdated.subtitle|Obsah bočného panela bol aktualizovaný.
+toasts.settingsRestored.title|Nastavenia obnovené
+toasts.settingsRestored.subtitle|Použité nastavenia: {{count}}. Reštartujte, aby sa použili všade.
+toasts.settingsRestoreFailed.title|Obnovenie zlyhalo
+toasts.settingsRestoreFailed.subtitle|Tento zálohovací kód alebo odkaz sa nepodarilo prečítať.

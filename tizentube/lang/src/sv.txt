@@ -1,0 +1,352 @@
+common.back|Tillbaka
+settings.groups.quality.title|Videokvalitet
+settings.groups.quality.subtitle|Upplösning, kodekar och bildfrekvens
+settings.groups.playback.title|Uppspelning och spelare
+settings.groups.playback.subtitle|Hastighet, spola, återuppta och spelarskärmen
+settings.groups.captions.title|Undertexter
+settings.groups.captions.subtitle|Vilka undertexter som visas och hur de ser ut
+settings.groups.feed.title|Startsida, flöden och sidofält
+settings.groups.feed.subtitle|Vad som visas, vad som är dolt och var appen startar
+settings.groups.appearance.title|Utseende
+settings.groups.appearance.subtitle|Färger, klocka, miniatyrer och skärmskydd
+settings.groups.security.title|Integritet och åtkomst
+settings.groups.security.subtitle|PIN-lås, vem som tittar och inloggningspåminnelser
+settings.groups.device.title|Den här TV:n
+settings.groups.device.subtitle|Sovtimer, säkerhetskopia av inställningar och välkomstmeddelandet
+settings.options.about.title|Om tube
+settings.options.about.subtitle|Version {{version}}
+settings.options.about.fork|tube är en underhållen fork av TizenTube av Reis Can (reisxd), https://github.com/reisxd/TizenTube. Tack för det ursprungliga arbetet.
+settings.options.about.license|Fri programvara under GNU General Public License v3.0. De ursprungliga upphovsrättsnotiserna finns kvar, se LICENSE och NOTICE.
+settings.options.about.source|Källkod och ärenden: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Sponsra underhållet: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Länkar och sponsring
+settings.options.socialMedia.qrCodeScanMessage|Du kan besöka sidan för {{name}} genom att skanna QR-koden nedan.
+settings.options.socialMedia.announcements|Meddelanden
+settings.options.socialMedia.group|Grupp
+settings.options.socialMedia.website|Webbplats
+settings.options.socialMedia.githubSponsors|Sponsra på GitHub
+settings.options.socialMedia.issues|Rapportera ett problem
+settings.options.socialMedia.original|Ursprungliga TizenTube av Reis Can
+settings.options.language.title|Språk
+settings.options.language.subtitle|Språk för tubes egna menyer och meddelanden. YouTube följer ditt YouTube-konto.
+settings.options.language.auto|Automatiskt
+settings.options.language.current|Nu: {{name}}
+settings.options.language.recache.title|Uppdatera översättningar i cachen
+settings.options.language.recache.subtitle|Ladda ner det här språket igen och ersätt den sparade kopian.
+settings.options.language.recache.lastUpdated|Sparad {{date}}
+settings.options.language.recache.never|Inte sparad på den här enheten ännu
+settings.options.adBlock|Annonsblockering
+settings.options.sponsorblock.title|Inställningar för SponsorBlock
+settings.options.sponsorblock.options.enableSB|Aktivera SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Hoppa över SponsorBlock-segment manuellt
+settings.options.sponsorblock.options.segments|Segment
+settings.options.sponsorblock.options.categories.sponsor|Hoppa över sponsrade segment
+settings.options.sponsorblock.options.categories.intro|Hoppa över introsegment
+settings.options.sponsorblock.options.categories.outro|Hoppa över avslutningssegment
+settings.options.sponsorblock.options.categories.interaction|Hoppa över segment med interaktionspåminnelser
+settings.options.sponsorblock.options.categories.selfpromo|Hoppa över egenreklamsegment
+settings.options.sponsorblock.options.categories.preview|Hoppa över förhandsvisnings-/sammanfattningssegment
+settings.options.sponsorblock.options.categories.filler|Hoppa över sidospår/skämt
+settings.options.sponsorblock.options.categories.music_offtopic|Hoppa över musiksegment utanför ämnet
+settings.options.sponsorblock.options.categories.highlights|Aktivera höjdpunkter
+settings.options.sponsorblock.options.showSBToasts|Visa SponsorBlock-notiser
+settings.options.sponsorblock.options.minSegmentLength.title|Ignorera korta segment
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Hoppa inte över segment som är kortare än så här
+settings.options.sponsorblock.options.minSegmentLength.off|Av (hoppa över alla)
+settings.options.dearrow.title|Inställningar för DeArrow
+settings.options.dearrow.options.enableDA|Aktivera DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Aktivera DeArrow-miniatyrer
+settings.options.misc.title|Övriga inställningar
+settings.options.misc.options.endScreenCards|Dölj kort i slutskärmen
+settings.options.misc.options.youThereRenderer|Aktivera ”Tittar du fortfarande?”-dialogen
+settings.options.misc.options.paidPromoOverlay|Aktivera överlägget ”Innehåller betald marknadsföring”
+settings.options.misc.options.whosWatching.title|Meny för ”Vem tittar?”
+settings.options.misc.options.whosWatching.options.enableWW|Aktivera menyn ”Vem tittar?”
+settings.options.misc.options.whosWatching.options.permaEnableWW|Aktivera menyn ”Vem tittar?” permanent
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Aktivera menyn ”Vem tittar?” när appen avslutas
+settings.options.misc.options.fixUI|Åtgärda gränssnittet
+settings.options.misc.options.hqThumbnails|Aktivera miniatyrer i hög kvalitet
+settings.options.misc.options.longPress|Aktivera åtgärder vid långt tryck
+settings.options.misc.options.shorts|Aktivera Shorts
+settings.options.misc.options.videoPreviews|Aktivera videoförhandsvisningar
+settings.options.misc.options.showVideoEndTime|Visa när videon slutar
+settings.options.misc.options.showDislikes|Visa antal gilla- och ogillamarkeringar
+settings.options.misc.options.hideYouTubeLogo|Dölj YouTube-logotypen
+settings.options.misc.options.sleepTimer.title|Sovtimer
+settings.options.misc.options.sleepTimer.subtitle|Pausa uppspelningen efter en stund. Fungerar på Samsung och Android TV.
+settings.options.misc.options.sleepTimer.off|Av
+settings.options.misc.options.ttWelcomeMsg|Visa välkomstmeddelande
+settings.options.misc.options.guestSignInReminder|Visa påminnelse om inloggning för gäster
+settings.options.misc.options.reloadHomeOnStartup|Läs in startsidan på nytt vid start
+settings.options.subtitles.title|Undertextinställningar
+settings.options.subtitles.options.showLocalSubtitle|Visa lokal undertext
+settings.options.subtitles.options.showHiddenSubtitles|Visa dolda undertexter
+settings.options.subtitles.options.persistCaptionStyle|Kom ihåg undertextstil
+settings.options.videoPlayer.title|Inställningar för videospelaren
+settings.options.videoPlayer.subtitle|Anpassa videospelarens funktioner
+settings.options.videoPlayer.options.patching.title|Anpassa videospelarens gränssnitt
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Aktivera anpassning av videospelarens gränssnitt
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Aktivera knapparna Föregående och Nästa
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Visa knappen Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Visa knappen Fråga
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Visa knappen för hastighetskontroller
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Visa knappen Blockera kanal
+settings.options.videoPlayer.options.patching.options.addMPBtn|Visa knappen för minispelare
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Byt minispelarknappen mot PiP-knappen
+settings.options.videoPlayer.options.preferredVideoQuality.title|Önskad videokvalitet
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Välj önskad eller näst bästa videokvalitet som används när uppspelningen startar
+settings.options.videoPlayer.options.speedSettings.title|Steg för hastighetsinställning
+settings.options.videoPlayer.options.speedSettings.subtitle|Ange stegen för justering av uppspelningshastighet
+settings.options.videoPlayer.options.preferredVideoCodec.title|Önskad videokodek
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Välj önskad videokodek för uppspelning
+settings.options.videoPlayer.options.preferredAudioCodec.title|Önskad ljudkodek
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Välj önskad ljudkodek. Byter automatiskt om en video inte erbjuder den
+settings.options.videoPlayer.options.preferredAudioQuality.title|Ljudkvalitet
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Högsta spelar bara ljudspåret med bäst bitrate och växlar aldrig ner
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Auto
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Högsta
+settings.options.videoPlayer.options.maxVideoResolution.title|Maximal upplösning
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Begränsa den högsta upplösningen som erbjuds spelaren. Ignoreras om ingen lägre upplösning finns
+settings.options.videoPlayer.options.maxVideoResolution.auto|Ingen gräns
+settings.options.videoPlayer.options.formatPriority.title|Kodek eller upplösning först
+settings.options.videoPlayer.options.formatPriority.subtitle|Välj vad som gäller när den önskade videokodeken saknas vid högsta upplösning
+settings.options.videoPlayer.options.formatPriority.codec|Kodek först
+settings.options.videoPlayer.options.formatPriority.resolution|Upplösning först
+settings.options.videoPlayer.options.preferHighFrameRate|Föredra 60 FPS
+settings.options.videoPlayer.options.afr|Automatisk bildfrekvens
+settings.options.videoPlayer.options.afrPauseDuration.title|Pauslängd för automatisk bildfrekvens
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Ange hur länge (i sekunder) videon pausas när bildfrekvensen justeras
+settings.options.videoPlayer.options.codecAny|Valfri
+settings.options.videoPlayer.options.qualityAuto|Auto
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Dölj relaterade videor
+settings.options.time.second|{{count}} sekund
+settings.options.time.seconds|{{count}} sekunder
+settings.options.time.minute|{{count}} minut
+settings.options.time.minutes|{{count}} minuter
+settings.options.uiSettings.title|Inställningar för användargränssnitt
+settings.options.uiSettings.subtitle|Anpassa gränssnittet efter dina önskemål
+settings.options.uiSettings.options.blockedChannels.title|Blockerade kanaler
+settings.options.uiSettings.options.blockedChannels.subtitle|Markerade kanaler är dolda. Avmarkera en kanal för att avblockera den.
+settings.options.uiSettings.options.blockedChannels.none|Inga kanaler är blockerade. Använd ”Blockera kanal” i en videos meny för att lägga till en.
+settings.options.uiSettings.options.blockedKeywords.title|Blockerade ord
+settings.options.uiSettings.options.blockedKeywords.subtitle|Videor med ett markerat ord i titeln är dolda. Avmarkera ett ord för att ta bort det.
+settings.options.uiSettings.options.blockedKeywords.none|Inga ord är blockerade. Skriv ”ttblock ord!” i sökfältet för att lägga till ett.
+settings.options.uiSettings.options.hiddenVideos.title|Dolda videor
+settings.options.uiSettings.options.hiddenVideos.subtitle|Videor som dolts med ”Inte intresserad” sparas i en lokal lista.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video dold
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} videor dolda
+settings.options.uiSettings.options.hiddenVideos.clear|Visa alla dolda videor igen
+settings.options.uiSettings.options.hideWatchedVideos|Dölj sedda videor
+settings.options.uiSettings.options.longPressExtras|Fler alternativ vid långt tryck
+settings.options.uiSettings.options.hideShortsOnHome|Dölj Shorts endast på startsidan
+settings.options.uiSettings.options.resumeLocally|Fortsätt videor där jag slutade (på den här TV:n)
+settings.options.uiSettings.options.speedCycleKey|Gul knapp växlar uppspelningshastighet
+settings.options.uiSettings.options.seekButtons.title|Knappar för spola bakåt och framåt
+settings.options.uiSettings.options.seekButtons.subtitle|Hur långt fjärrkontrollens knappar för spola bakåt och framåt hoppar.
+settings.options.uiSettings.options.seekButtons.off|Standard
+settings.options.uiSettings.options.pauseWhenHidden|Pausa när appen går till bakgrunden
+settings.options.uiSettings.options.hideLiveVideos|Dölj livesändningar
+settings.options.uiSettings.options.hideShortVideos|Dölj videor under 4 minuter
+settings.options.uiSettings.options.sidebarRefresh|Uppdateringsknapp i sidofältet
+settings.options.uiSettings.options.autoRemoveWatchLater|Ta bort färdigtittade videor från Titta senare
+settings.options.uiSettings.options.trueBlackBackground|Äkta svart bakgrund
+settings.options.uiSettings.options.resetSpeedEachVideo|Återställ hastigheten för varje video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Kom ihåg hastighet per kanal
+settings.options.uiSettings.options.progressBarColor.title|Färg på förloppsindikatorn
+settings.options.uiSettings.options.progressBarColor.subtitle|Välj färg på videons förloppsindikator
+settings.options.uiSettings.options.progressBarColor.colors.default|Standard
+settings.options.uiSettings.options.progressBarColor.colors.red|Röd
+settings.options.uiSettings.options.progressBarColor.colors.orange|Orange
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Gul
+settings.options.uiSettings.options.progressBarColor.colors.green|Grön
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Turkos
+settings.options.uiSettings.options.progressBarColor.colors.blue|Blå
+settings.options.uiSettings.options.progressBarColor.colors.purple|Lila
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rosa
+settings.options.uiSettings.options.progressBarColor.colors.white|Vit
+settings.options.uiSettings.options.screenDimming.title|Skärmdimning
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Aktivera skärmdimning
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Tidsgräns för dimning
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Ange inaktivitetstiden (i sekunder) innan skärmen dimmas
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Dimningens opacitet
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Ange opacitetsnivå för skärmdimning
+settings.options.uiSettings.options.disableSidebarContents.title|Inaktivera sidofältets innehåll
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Välj vilket innehåll i sidofältet som ska inaktiveras
+settings.options.uiSettings.options.sortSidebarContents.title|Sortera sidofältets innehåll
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Ordna om sidofältets innehåll som du vill
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Flytta upp
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Flytta det här objektet upp i sidofältet
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Flytta ned
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Flytta det här objektet ned i sidofältet
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Lägg till kanal i sidofältet
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Ta bort kanal från sidofältet
+settings.options.uiSettings.options.launchToOnStartup.title|Startsida vid start
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Välj vilken sida tube öppnar vid start
+settings.options.uiSettings.options.categories.search|Sök
+settings.options.uiSettings.options.categories.home|Startsida
+settings.options.uiSettings.options.categories.sports|Sport
+settings.options.uiSettings.options.categories.news|Nyheter
+settings.options.uiSettings.options.categories.music|Musik
+settings.options.uiSettings.options.categories.podcasts|Poddar
+settings.options.uiSettings.options.categories.moviesAndTv|Film och TV
+settings.options.uiSettings.options.categories.live|Live
+settings.options.uiSettings.options.categories.gaming|Spel
+settings.options.uiSettings.options.categories.subscriptions|Prenumerationer
+settings.options.uiSettings.options.categories.library|Bibliotek
+settings.options.uiSettings.options.categories.more|Mer
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Sökresultat
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Sortera prenumerationer alfabetiskt
+settings.options.uiSettings.options.disableChannelsOnSidebar|Inaktivera kanaler i sidofältet
+settings.options.uiSettings.options.clock.title|Klocka
+settings.options.uiSettings.options.clock.subtitle|Visa en klocka på skärmen
+settings.options.uiSettings.options.clock.options.enableClock|Aktivera klockan
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Använd 12-timmarsformat för klockan
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Visa sekunder på klockan
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Dölj klockan medan video spelas
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Förskjut klockan för att minska OLED-inbränning
+settings.options.uiSettings.options.disableEnlargingThumbnails|Förstora inte miniatyrer vid fokus
+settings.options.uiSettings.options.enableShrinkingThumbnails|Förminska miniatyrer
+settings.options.updater.title|Uppdatering av tube
+settings.options.updater.menuSubtitle|Sök efter nya versioner av tube
+settings.options.updater.versionSubtitle|Aktuell version: {{version}}
+settings.options.updater.options.checkForUpdates|Sök efter uppdateringar
+settings.options.updater.options.checkForUpdatesOnStartup|Sök efter uppdateringar vid start
+settings.options.updater.updateAvailable.title|Uppdatering tillgänglig
+settings.options.updater.updateAvailable.subtitle|En ny version av tube finns: {{latestVersion}}, nuvarande: {{currentVersion}}
+settings.options.updater.releaseDate|Utgivningsdatum: {{date}}
+settings.options.updater.updateNow.title|Uppdatera nu
+settings.options.updater.updateNow.subtitle|Ladda ner den nya versionen och installera den.
+settings.options.updater.updateNow.subtitleSize|Ladda ner den nya versionen ({{size}}) och installera den.
+settings.options.updater.skipVersion.title|Hoppa över version {{version}}
+settings.options.updater.skipVersion.subtitle|Fråga inte igen om den här versionen. En nyare version meddelas ändå.
+settings.options.updater.howTo.restart|Stäng tube och öppna det igen. Om den här skärmen kommer tillbaka använder TV:n fortfarande en sparad kopia av den gamla versionen.
+settings.options.updater.howTo.pin|För att få den nu, ta bort modulen i TizenBrew och lägg till den igen som whoisjayd/TizenTube@v{{version}}. En sparad kopia upphör att gälla av sig själv inom 12 timmar.
+settings.options.updater.remindLater.title|Påminn mig senare
+settings.options.updater.remindLater.subtitle|Sök efter uppdateringar senare.
+settings.options.updater.upToDate.title|tube är uppdaterat
+settings.options.updater.upToDate.subtitle|Du använder den senaste versionen ({{version}}) av tube.
+settings.options.updater.noCompatibleApk|Ingen kompatibel uppdaterings-APK finns för den här enheten.
+settings.options.updater.checkFailed.title|Uppdateringskontrollen för tube misslyckades
+settings.options.updater.checkFailed.subtitle|Det gick inte att söka efter uppdateringar.
+settings.options.updater.downloading.title|Förbereder uppdatering
+settings.options.updater.downloading.subtitle|Öppnar nedladdnings- och installationshanteraren.
+settings.options.updater.startFailed.title|Det gick inte att starta uppdateringen
+settings.options.updater.startFailed.subtitle|Försök igen.
+settings.options.backup.title|Säkerhetskopiera inställningar
+settings.options.backup.subtitle|Visa en kod som återställer dina inställningar på vilken TV som helst
+settings.options.backup.instructions|Skanna QR-koden eller skriv ner koden nedan. För att återställa, skriv den i sökfältet och sök. Mellanslag ignoreras. Du kan också skriva ttrestore och en länk till en textfil som innehåller den.
+settings.options.backup.instructionsNoQr|Dina inställningar är för stora för en QR-kod. Skriv ner koden nedan. För att återställa, skriv den i sökfältet och sök. Mellanslag ignoreras. Du kan också skriva ttrestore och en länk till en textfil som innehåller den.
+settings.ttSettings.title|tube-inställningar
+settings.ttSettings.madeByText|Version {{version}}. En underhållen fork av TizenTube av Reis Can.
+settings.ttSettings.summary|Öppna tube-inställningar
+settings.supportTT.title|Stöd tube
+settings.supportTT.subtitle|tube är gratis och öppen källkod
+settings.supportTT.content.1|tube är gratis, har öppen källkod och inga annonser. Det är en underhållen fork av TizenTube av Reis Can (reisxd).
+settings.supportTT.content.2|1. Ge projektet en stjärna: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Dela tube med andra och rapportera problem på GitHub.
+settings.supportTT.content.4|Om du vill stödja underhållet kan du sponsra det:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Tack. Den ursprungliga skaparens arbete nämns på skärmen Om.
+captionRules.title|Undertextregler
+captionRules.auto|Slå på undertexter automatiskt
+captionRules.languages|Undertextspråk (i prioritetsordning)
+captionRules.languagesSubtitle|Välj språk i den ordning du föredrar dem
+captionRules.allowAuto|Använd automatiskt genererade undertexter
+captionRules.translate|Översätt när inget matchar
+captionRules.offWhenNative|Stäng av undertexter när ljudet är på mitt språk
+captionRules.skipMusic|Hoppa över kanaler med ämnet musik
+captionRules.skipShorts|Hoppa över videor under 1 minut
+pin.enter|Ange PIN
+pin.wrong|Fel PIN
+pin.wait|För många försök. Vänta {{seconds}} sekunder.
+pin.choose|Välj en fyrsiffrig PIN
+pin.repeat|Upprepa PIN
+pin.mismatch|PIN-koderna stämde inte överens. Inget ändrades.
+pin.saved|PIN har ställts in. Den efterfrågas varje gång appen startar.
+pin.removed|PIN har tagits bort.
+pin.current|Ange nuvarande PIN
+pin.set.title|Ställ in PIN
+pin.set.subtitle|Fråga efter en fyrsiffrig PIN varje gång appen startar
+pin.remove.title|Ta bort PIN
+pin.remove.subtitle|Sluta fråga efter PIN
+sidebar.refresh|Uppdatera
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Version {{version}}. Öppna tube-inställningar för att ändra något.
+welcomeMsg.tunedTitle|Anpassad för din TV
+welcomeMsg.tunedSubtitle|Videoförhandsvisningar är av för att hålla den här TV:n smidig. Du kan slå på dem i tube-inställningar.
+sponsorblock.segments.sponsor|sponsrat segment
+sponsorblock.segments.intro|intro
+sponsorblock.segments.outro|avslutning
+sponsorblock.segments.interaction|interaktionspåminnelse
+sponsorblock.segments.selfpromo|egenreklam
+sponsorblock.segments.preview|sammanfattning eller förhandsvisning
+sponsorblock.segments.filler|sidospår
+sponsorblock.segments.music_offtopic|del utan musik
+sponsorblock.segments.poi_highlight|höjdpunkt
+sponsorblock.toasts.skipping|Hoppar över {{segment}}
+sponsorblock.toasts.notSkipping|Hoppar inte över {{segment}} (har hoppats över {{count}} gånger)
+sponsorblock.toasts.skip|Hoppa över {{segment}}
+sponsorblock.toasts.skipToHighlight|Hoppa till höjdpunkt
+player.blockChannel|Blockera kanal
+player.playbackSpeed.title|Uppspelningshastighet
+player.playbackSpeed.button|Hastighetskontroller
+player.playbackSpeed.fixStuttering|Åtgärda hackande (1,0001x)
+player.miniPlayer|Minispelare
+player.pictureInPicture|Bild i bild
+player.previous|Föregående
+player.next|Nästa
+player.withTizenTube|med tube
+player.share.title|Dela
+player.share.button|Dela
+player.share.qrCodeScanMessage|Skanna QR-koden nedan för att dela den här videon.
+player.screenOff|Stäng av skärmen
+player.endsAt|Slutar {{time}}
+player.likes|{{likes}} gillar, {{dislikes}} ogillar
+player.queue.title|Köade videor
+player.queue.clear|Töm kön
+player.subtitles.otherLanguages|Andra språk
+videoMenu.notInterested|Inte intresserad
+videoMenu.dontRecommendChannel|Rekommendera inte kanalen
+videoMenu.blockChannel|Blockera kanal
+videoMenu.playNext|Spela nästa
+videoMenu.shareQr|Dela länk (QR-kod)
+videoMenu.hideVideo|Dölj den här videon
+videoMenu.removeFromHistory|Ta bort från historiken
+videoMenu.subscribe|Prenumerera på kanalen
+videoMenu.unsubscribe|Avsluta prenumeration på kanalen
+videoMenu.play|Spela upp
+videoMenu.saveToWatchLater|Spara i Titta senare
+videoMenu.removeFromWatchLater|Ta bort från Titta senare
+videoMenu.saveToPlaylist|Spara i spellista
+videoMenu.addToQueue|Lägg till i kön
+videoMenu.goToChannel|Gå till kanalen
+videoMenu.videoOptions|Videoalternativ
+toasts.staleBuild|tube {{latest}} har kommit, men den här TV:n kör fortfarande {{current}}. Modulcachen kan ta upp till 12 timmar. Starta om TizenBrew eller lägg till modulen som whoisjayd/TizenTube@v{{latest}} för att uppdatera nu.
+toasts.languageRecached|Översättningar för {{name}} uppdaterade ({{count}} strängar).
+toasts.languageRecacheFailed|Det gick inte att ladda ner {{name}}. Kontrollera anslutningen. Den sparade kopian används fortfarande.
+toasts.languageEnglish|Engelska är inbyggt, så det finns inget att ladda ner.
+toasts.videoAddedToQueue|Videon har lagts till i kön.
+toasts.videoHidden|Videon är dold. Den försvinner när sidan har uppdaterats.
+toasts.channelNotRecommended|Kanalen rekommenderas inte längre.
+toasts.hiddenVideosCleared|Dolda videor har rensats. De dyker upp igen när sidan har uppdaterats.
+toasts.channelBlocked|{{name}} har blockerats. Kanalens videor försvinner när sidan har uppdaterats.
+toasts.removedFromHistory|Borttagen från historiken.
+toasts.removeFromHistoryFailed|Det gick inte att ta bort den från historiken.
+toasts.subscribed|Prenumererar på {{name}}.
+toasts.unsubscribed|Prenumerationen på {{name}} har avslutats.
+toasts.subscriptionFailed|Det gick inte att ändra prenumerationen. Är du inloggad?
+toasts.speedChanged|Uppspelningshastighet {{speed}}x
+toasts.playNextAdded|Den här videon spelas härnäst.
+toasts.keywordBlocked|Videor med ”{{word}}” i titeln döljs när sidan har uppdaterats.
+toasts.keywordUnblocked|”{{word}}” är inte längre blockerat.
+toasts.videoQueueCleared|Videokön har tömts.
+toasts.removedFromWatchLater|Borttagen från Titta senare.
+toasts.sleepTimerDone|Sovtimern är klar. Uppspelningen är pausad.
+toasts.feedbackSent|Feedback skickad.
+toasts.sidebarContentsUpdated.title|Sidofältets innehåll uppdaterat
+toasts.sidebarContentsUpdated.subtitle|Sidofältets innehåll har uppdaterats.
+toasts.settingsRestored.title|Inställningar återställda
+toasts.settingsRestored.subtitle|{{count}} inställningar tillämpade. Starta om för att använda dem överallt.
+toasts.settingsRestoreFailed.title|Återställningen misslyckades
+toasts.settingsRestoreFailed.subtitle|Säkerhetskopieringskoden eller länken kunde inte läsas.

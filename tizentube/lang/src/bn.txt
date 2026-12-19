@@ -1,0 +1,352 @@
+common.back|ফিরে যান
+settings.groups.quality.title|ভিডিওর মান
+settings.groups.quality.subtitle|রেজোলিউশন, কোডেক ও ফ্রেম রেট
+settings.groups.playback.title|প্লেব্যাক ও প্লেয়ার
+settings.groups.playback.subtitle|গতি, এগোনো-পিছোনো, পুনরায় শুরু ও প্লেয়ার স্ক্রিন
+settings.groups.captions.title|ক্যাপশন
+settings.groups.captions.subtitle|কোন ক্যাপশন দেখানো হবে এবং সেগুলো কেমন দেখাবে
+settings.groups.feed.title|হোম, ফিড ও সাইডবার
+settings.groups.feed.subtitle|কী দেখা যাবে, কী লুকানো থাকবে এবং অ্যাপ কোথা থেকে শুরু হবে
+settings.groups.appearance.title|চেহারা
+settings.groups.appearance.subtitle|রং, ঘড়ি, থাম্বনেইল ও স্ক্রিনের যত্ন
+settings.groups.security.title|গোপনীয়তা ও অ্যাক্সেস
+settings.groups.security.subtitle|পিন লক, কে দেখছে এবং সাইন-ইন রিমাইন্ডার
+settings.groups.device.title|এই টিভি
+settings.groups.device.subtitle|স্লিপ টাইমার, সেটিংসের ব্যাকআপ ও স্বাগত বার্তা
+settings.options.about.title|tube সম্পর্কে
+settings.options.about.subtitle|সংস্করণ {{version}}
+settings.options.about.fork|tube হলো Reis Can (reisxd)-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক, https://github.com/reisxd/TizenTube। মূল কাজের জন্য ধন্যবাদ।
+settings.options.about.license|GNU General Public License v3.0-এর অধীনে মুক্ত সফটওয়্যার। মূল কপিরাইট নোটিস অক্ষুণ্ণ রাখা হয়েছে, LICENSE ও NOTICE দেখুন।
+settings.options.about.source|সোর্স কোড ও সমস্যা: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|রক্ষণাবেক্ষণে স্পনসর করুন: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|লিংক ও স্পনসর
+settings.options.socialMedia.qrCodeScanMessage|নিচের QR কোড স্ক্যান করে আপনি {{name}} পেজে যেতে পারেন।
+settings.options.socialMedia.announcements|ঘোষণা
+settings.options.socialMedia.group|গ্রুপ
+settings.options.socialMedia.website|ওয়েবসাইট
+settings.options.socialMedia.githubSponsors|GitHub-এ স্পনসর করুন
+settings.options.socialMedia.issues|সমস্যা জানান
+settings.options.socialMedia.original|Reis Can-এর মূল TizenTube
+settings.options.language.title|ভাষা
+settings.options.language.subtitle|tube-এর নিজস্ব মেনু ও বার্তার ভাষা। YouTube আপনার YouTube অ্যাকাউন্ট অনুসরণ করে।
+settings.options.language.auto|স্বয়ংক্রিয়
+settings.options.language.current|এখন: {{name}}
+settings.options.language.recache.title|অনুবাদ আবার ক্যাশ করুন
+settings.options.language.recache.subtitle|এই ভাষা আবার ডাউনলোড করে সংরক্ষিত কপি প্রতিস্থাপন করুন।
+settings.options.language.recache.lastUpdated|সংরক্ষিত {{date}}
+settings.options.language.recache.never|এই ডিভাইসে এখনও সংরক্ষিত নেই
+settings.options.adBlock|বিজ্ঞাপন ব্লক
+settings.options.sponsorblock.title|SponsorBlock সেটিংস
+settings.options.sponsorblock.options.enableSB|SponsorBlock চালু করুন
+settings.options.sponsorblock.options.manualSkip|SponsorBlock সেগমেন্ট ম্যানুয়ালি স্কিপ করুন
+settings.options.sponsorblock.options.segments|সেগমেন্ট
+settings.options.sponsorblock.options.categories.sponsor|স্পনসর সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.intro|ইন্ট্রো সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.outro|আউট্রো সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.interaction|ইন্টারঅ্যাকশন রিমাইন্ডার সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.selfpromo|নিজের প্রচার সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.preview|প্রিভিউ/রিক্যাপ সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.filler|অপ্রাসঙ্গিক/রসিকতার সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.music_offtopic|বিষয়বহির্ভূত গানের সেগমেন্ট স্কিপ করুন
+settings.options.sponsorblock.options.categories.highlights|হাইলাইট চালু করুন
+settings.options.sponsorblock.options.showSBToasts|SponsorBlock বিজ্ঞপ্তি দেখান
+settings.options.sponsorblock.options.minSegmentLength.title|ছোট সেগমেন্ট উপেক্ষা করুন
+settings.options.sponsorblock.options.minSegmentLength.subtitle|এর চেয়ে ছোট সেগমেন্ট স্কিপ করবেন না
+settings.options.sponsorblock.options.minSegmentLength.off|বন্ধ (সব স্কিপ করুন)
+settings.options.dearrow.title|DeArrow সেটিংস
+settings.options.dearrow.options.enableDA|DeArrow চালু করুন
+settings.options.dearrow.options.enableDAThumbnails|DeArrow থাম্বনেইল চালু করুন
+settings.options.misc.title|বিবিধ সেটিংস
+settings.options.misc.options.endScreenCards|এন্ড স্ক্রিন কার্ড লুকান
+settings.options.misc.options.youThereRenderer|'আপনি কি এখনও দেখছেন?' বার্তা চালু করুন
+settings.options.misc.options.paidPromoOverlay|'পেইড প্রমোশন অন্তর্ভুক্ত' ওভারলে চালু করুন
+settings.options.misc.options.whosWatching.title|কে দেখছে মেনু
+settings.options.misc.options.whosWatching.options.enableWW|কে দেখছে মেনু চালু করুন
+settings.options.misc.options.whosWatching.options.permaEnableWW|কে দেখছে মেনু স্থায়ীভাবে চালু করুন
+settings.options.misc.options.whosWatching.options.enableWWOnExit|অ্যাপ থেকে বের হওয়ার সময় কে দেখছে মেনু চালু করুন
+settings.options.misc.options.fixUI|UI ঠিক করুন
+settings.options.misc.options.hqThumbnails|উচ্চ মানের থাম্বনেইল চালু করুন
+settings.options.misc.options.longPress|দীর্ঘ চাপের অ্যাকশন চালু করুন
+settings.options.misc.options.shorts|Shorts চালু করুন
+settings.options.misc.options.videoPreviews|ভিডিও প্রিভিউ চালু করুন
+settings.options.misc.options.showVideoEndTime|ভিডিও কখন শেষ হবে তা দেখান
+settings.options.misc.options.showDislikes|লাইক ও ডিসলাইকের সংখ্যা দেখান
+settings.options.misc.options.hideYouTubeLogo|YouTube লোগো লুকান
+settings.options.misc.options.sleepTimer.title|স্লিপ টাইমার
+settings.options.misc.options.sleepTimer.subtitle|কিছুক্ষণ পর প্লেব্যাক থামিয়ে দিন। Samsung ও Android TV-তে কাজ করে।
+settings.options.misc.options.sleepTimer.off|বন্ধ
+settings.options.misc.options.ttWelcomeMsg|স্বাগত বার্তা দেখান
+settings.options.misc.options.guestSignInReminder|অতিথি সাইন-ইন রিমাইন্ডার দেখান
+settings.options.misc.options.reloadHomeOnStartup|চালুর সময় হোম রিলোড করুন
+settings.options.subtitles.title|সাবটাইটেল সেটিংস
+settings.options.subtitles.options.showLocalSubtitle|স্থানীয় সাবটাইটেল দেখান
+settings.options.subtitles.options.showHiddenSubtitles|লুকানো সাবটাইটেল দেখান
+settings.options.subtitles.options.persistCaptionStyle|ক্যাপশনের স্টাইল মনে রাখুন
+settings.options.videoPlayer.title|ভিডিও প্লেয়ার সেটিংস
+settings.options.videoPlayer.subtitle|ভিডিও প্লেয়ারের ফিচার নিজের মতো সাজান
+settings.options.videoPlayer.options.patching.title|ভিডিও প্লেয়ার UI প্যাচ করুন
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|ভিডিও প্লেয়ার UI প্যাচিং চালু করুন
+settings.options.videoPlayer.options.patching.options.previousNextBtns|আগের ও পরের বোতাম চালু করুন
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Super Thanks বোতাম দেখান
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|জিজ্ঞাসা বোতাম দেখান
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|গতি নিয়ন্ত্রণ বোতাম দেখান
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|চ্যানেল ব্লক বোতাম দেখান
+settings.options.videoPlayer.options.patching.options.addMPBtn|মিনি প্লেয়ার বোতাম দেখান
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|মিনি প্লেয়ার বোতামের বদলে PiP বোতাম ব্যবহার করুন
+settings.options.videoPlayer.options.preferredVideoQuality.title|পছন্দের ভিডিও মান
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|প্লেব্যাক শুরুর সময় প্রয়োগ হবে এমন পছন্দের বা তার কাছাকাছি সেরা ভিডিও মান বেছে নিন
+settings.options.videoPlayer.options.speedSettings.title|গতি সেটিংসের ধাপ
+settings.options.videoPlayer.options.speedSettings.subtitle|ভিডিও প্লেব্যাকের গতি বদলানোর ধাপ ঠিক করুন
+settings.options.videoPlayer.options.preferredVideoCodec.title|পছন্দের ভিডিও কোডেক
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|প্লেব্যাকের জন্য পছন্দের ভিডিও কোডেক বেছে নিন
+settings.options.videoPlayer.options.preferredAudioCodec.title|পছন্দের অডিও কোডেক
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|পছন্দের অডিও কোডেক বেছে নিন। কোনো ভিডিওতে না থাকলে নিজে থেকেই অন্যটিতে চলে যায়
+settings.options.videoPlayer.options.preferredAudioQuality.title|অডিওর মান
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|সর্বোচ্চ বেছে নিলে শুধু সেরা বিটরেটের অডিও ট্র্যাক চলে এবং কখনও নিচে নামে না
+settings.options.videoPlayer.options.preferredAudioQuality.auto|স্বয়ংক্রিয়
+settings.options.videoPlayer.options.preferredAudioQuality.highest|সর্বোচ্চ
+settings.options.videoPlayer.options.maxVideoResolution.title|সর্বোচ্চ রেজোলিউশন
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|প্লেয়ারকে দেওয়া সর্বোচ্চ রেজোলিউশন সীমিত করুন। কম রেজোলিউশন না থাকলে এটি উপেক্ষা করা হয়
+settings.options.videoPlayer.options.maxVideoResolution.auto|কোনো সীমা নেই
+settings.options.videoPlayer.options.formatPriority.title|আগে কোডেক নাকি রেজোলিউশন
+settings.options.videoPlayer.options.formatPriority.subtitle|সর্বোচ্চ রেজোলিউশনে পছন্দের ভিডিও কোডেক না থাকলে কোনটি অগ্রাধিকার পাবে তা বেছে নিন
+settings.options.videoPlayer.options.formatPriority.codec|আগে কোডেক
+settings.options.videoPlayer.options.formatPriority.resolution|আগে রেজোলিউশন
+settings.options.videoPlayer.options.preferHighFrameRate|৬০ FPS-কে অগ্রাধিকার দিন
+settings.options.videoPlayer.options.afr|স্বয়ংক্রিয় ফ্রেম রেট
+settings.options.videoPlayer.options.afrPauseDuration.title|স্বয়ংক্রিয় ফ্রেম রেটের বিরতির সময়
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|ফ্রেম রেট বদলানোর সময় ভিডিও প্লেব্যাক কত সেকেন্ড থামবে তা ঠিক করুন
+settings.options.videoPlayer.options.codecAny|যেকোনো
+settings.options.videoPlayer.options.qualityAuto|স্বয়ংক্রিয়
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|সম্পর্কিত ভিডিও লুকান
+settings.options.time.second|{{count}} সেকেন্ড
+settings.options.time.seconds|{{count}} সেকেন্ড
+settings.options.time.minute|{{count}} মিনিট
+settings.options.time.minutes|{{count}} মিনিট
+settings.options.uiSettings.title|ইউজার ইন্টারফেস সেটিংস
+settings.options.uiSettings.subtitle|UI নিজের পছন্দমতো সাজান
+settings.options.uiSettings.options.blockedChannels.title|ব্লক করা চ্যানেল
+settings.options.uiSettings.options.blockedChannels.subtitle|টিক দেওয়া চ্যানেল লুকানো থাকে। আনব্লক করতে চ্যানেলের টিক তুলে দিন।
+settings.options.uiSettings.options.blockedChannels.none|কোনো চ্যানেল ব্লক করা নেই। যোগ করতে ভিডিওর মেনুতে "চ্যানেল ব্লক করুন" ব্যবহার করুন।
+settings.options.uiSettings.options.blockedKeywords.title|ব্লক করা শব্দ
+settings.options.uiSettings.options.blockedKeywords.subtitle|শিরোনামে টিক দেওয়া শব্দ থাকা ভিডিও লুকানো থাকে। সরাতে শব্দের টিক তুলে দিন।
+settings.options.uiSettings.options.blockedKeywords.none|কোনো শব্দ ব্লক করা নেই। যোগ করতে সার্চ বক্সে "ttblock শব্দ!" লিখুন।
+settings.options.uiSettings.options.hiddenVideos.title|লুকানো ভিডিও
+settings.options.uiSettings.options.hiddenVideos.subtitle|"আগ্রহী নই" দিয়ে লুকানো ভিডিও একটি স্থানীয় তালিকায় রাখা হয়।
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}}টি ভিডিও লুকানো
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}}টি ভিডিও লুকানো
+settings.options.uiSettings.options.hiddenVideos.clear|লুকানো সব ভিডিও আবার দেখান
+settings.options.uiSettings.options.hideWatchedVideos|দেখা ভিডিও লুকান
+settings.options.uiSettings.options.longPressExtras|আরও দীর্ঘ চাপের বিকল্প
+settings.options.uiSettings.options.hideShortsOnHome|শুধু হোম পেজে Shorts লুকান
+settings.options.uiSettings.options.resumeLocally|ভিডিও যেখানে ছেড়েছিলাম সেখান থেকে চালান (এই টিভিতে)
+settings.options.uiSettings.options.speedCycleKey|হলুদ বোতাম প্লেব্যাকের গতি বদলায়
+settings.options.uiSettings.options.seekButtons.title|রিওয়াইন্ড ও ফাস্ট-ফরওয়ার্ড বোতাম
+settings.options.uiSettings.options.seekButtons.subtitle|রিমোটের রিওয়াইন্ড ও ফাস্ট-ফরওয়ার্ড বোতাম কতটা এগোবে বা পিছোবে।
+settings.options.uiSettings.options.seekButtons.off|ডিফল্ট
+settings.options.uiSettings.options.pauseWhenHidden|অ্যাপ ব্যাকগ্রাউন্ডে গেলে থামান
+settings.options.uiSettings.options.hideLiveVideos|লাইভ স্ট্রিম লুকান
+settings.options.uiSettings.options.hideShortVideos|৪ মিনিটের কম ভিডিও লুকান
+settings.options.uiSettings.options.sidebarRefresh|সাইডবারে রিফ্রেশ বোতাম
+settings.options.uiSettings.options.autoRemoveWatchLater|দেখা শেষ ভিডিও পরে দেখুন থেকে সরান
+settings.options.uiSettings.options.trueBlackBackground|নিখুঁত কালো ব্যাকগ্রাউন্ড
+settings.options.uiSettings.options.resetSpeedEachVideo|প্রতিটি ভিডিওতে গতি রিসেট করুন
+settings.options.uiSettings.options.rememberSpeedPerChannel|প্রতিটি চ্যানেলের জন্য গতি মনে রাখুন
+settings.options.uiSettings.options.progressBarColor.title|প্রগ্রেস বারের রং
+settings.options.uiSettings.options.progressBarColor.subtitle|ভিডিও প্রগ্রেস বারের রং বেছে নিন
+settings.options.uiSettings.options.progressBarColor.colors.default|ডিফল্ট
+settings.options.uiSettings.options.progressBarColor.colors.red|লাল
+settings.options.uiSettings.options.progressBarColor.colors.orange|কমলা
+settings.options.uiSettings.options.progressBarColor.colors.yellow|হলুদ
+settings.options.uiSettings.options.progressBarColor.colors.green|সবুজ
+settings.options.uiSettings.options.progressBarColor.colors.cyan|সায়ান
+settings.options.uiSettings.options.progressBarColor.colors.blue|নীল
+settings.options.uiSettings.options.progressBarColor.colors.purple|বেগুনি
+settings.options.uiSettings.options.progressBarColor.colors.pink|গোলাপি
+settings.options.uiSettings.options.progressBarColor.colors.white|সাদা
+settings.options.uiSettings.options.screenDimming.title|স্ক্রিন ডিমিং
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|স্ক্রিন ডিমিং চালু করুন
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|ডিমিং টাইমআউট
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|স্ক্রিন ম্লান হওয়ার আগে নিষ্ক্রিয়তার সময় (সেকেন্ডে) ঠিক করুন
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|ডিমিং অস্বচ্ছতা
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|স্ক্রিন ডিমিংয়ের অস্বচ্ছতার মাত্রা ঠিক করুন
+settings.options.uiSettings.options.disableSidebarContents.title|সাইডবারের বিষয়বস্তু বন্ধ করুন
+settings.options.uiSettings.options.disableSidebarContents.subtitle|বন্ধ করার জন্য সাইডবারের বিষয়বস্তু বেছে নিন
+settings.options.uiSettings.options.sortSidebarContents.title|সাইডবারের বিষয়বস্তু সাজান
+settings.options.uiSettings.options.sortSidebarContents.subtitle|সাইডবারের বিষয়বস্তু নিজের পছন্দমতো পুনর্বিন্যাস করুন
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|উপরে সরান
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|সাইডবারে এই আইটেমটি উপরে সরান
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|নিচে সরান
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|সাইডবারে এই আইটেমটি নিচে সরান
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|সাইডবারে চ্যানেল যোগ করুন
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|সাইডবার থেকে চ্যানেল সরান
+settings.options.uiSettings.options.launchToOnStartup.title|চালুর সময় যে পেজ খুলবে
+settings.options.uiSettings.options.launchToOnStartup.subtitle|চালুর সময় tube ডিফল্টভাবে কোন পেজ খুলবে তা বেছে নিন
+settings.options.uiSettings.options.categories.search|সার্চ
+settings.options.uiSettings.options.categories.home|হোম
+settings.options.uiSettings.options.categories.sports|খেলাধুলা
+settings.options.uiSettings.options.categories.news|সংবাদ
+settings.options.uiSettings.options.categories.music|সংগীত
+settings.options.uiSettings.options.categories.podcasts|পডকাস্ট
+settings.options.uiSettings.options.categories.moviesAndTv|সিনেমা ও টিভি
+settings.options.uiSettings.options.categories.live|লাইভ
+settings.options.uiSettings.options.categories.gaming|গেমিং
+settings.options.uiSettings.options.categories.subscriptions|সাবস্ক্রিপশন
+settings.options.uiSettings.options.categories.library|লাইব্রেরি
+settings.options.uiSettings.options.categories.more|আরও
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|সার্চের ফলাফল
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|সাবস্ক্রিপশন বর্ণানুক্রমে সাজান
+settings.options.uiSettings.options.disableChannelsOnSidebar|সাইডবারে চ্যানেল বন্ধ করুন
+settings.options.uiSettings.options.clock.title|ঘড়ি
+settings.options.uiSettings.options.clock.subtitle|স্ক্রিনে একটি ঘড়ি দেখান
+settings.options.uiSettings.options.clock.options.enableClock|ঘড়ি চালু করুন
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|ঘড়িতে ১২ ঘণ্টার ফরম্যাট ব্যবহার করুন
+settings.options.uiSettings.options.clock.options.clockShowSeconds|ঘড়িতে সেকেন্ড দেখান
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|ভিডিও চলার সময় ঘড়ি লুকান
+settings.options.uiSettings.options.clock.options.clockBurnInShift|OLED বার্ন-ইন কমাতে ঘড়ি সরিয়ে দিন
+settings.options.uiSettings.options.disableEnlargingThumbnails|ফোকাসের সময় থাম্বনেইল বড় করবেন না
+settings.options.uiSettings.options.enableShrinkingThumbnails|থাম্বনেইল ছোট করুন
+settings.options.updater.title|tube আপডেটার
+settings.options.updater.menuSubtitle|tube-এর নতুন সংস্করণ আছে কিনা দেখুন
+settings.options.updater.versionSubtitle|বর্তমান সংস্করণ: {{version}}
+settings.options.updater.options.checkForUpdates|আপডেট খুঁজুন
+settings.options.updater.options.checkForUpdatesOnStartup|চালুর সময় আপডেট খুঁজুন
+settings.options.updater.updateAvailable.title|আপডেট পাওয়া যাচ্ছে
+settings.options.updater.updateAvailable.subtitle|tube-এর একটি নতুন সংস্করণ পাওয়া যাচ্ছে: {{latestVersion}}, বর্তমান: {{currentVersion}}
+settings.options.updater.releaseDate|প্রকাশের তারিখ: {{date}}
+settings.options.updater.updateNow.title|এখনই আপডেট করুন
+settings.options.updater.updateNow.subtitle|নতুন সংস্করণ ডাউনলোড করে ইনস্টল করুন।
+settings.options.updater.updateNow.subtitleSize|নতুন সংস্করণ ({{size}}) ডাউনলোড করে ইনস্টল করুন।
+settings.options.updater.skipVersion.title|সংস্করণ {{version}} বাদ দিন
+settings.options.updater.skipVersion.subtitle|এই সংস্করণ নিয়ে আর জিজ্ঞাসা করবেন না। নতুন সংস্করণ এলে তবুও জানানো হবে।
+settings.options.updater.howTo.restart|tube বন্ধ করে আবার খুলুন। এই স্ক্রিন ফিরে এলে টিভি এখনও পুরোনো সংস্করণের সংরক্ষিত কপি ব্যবহার করছে।
+settings.options.updater.howTo.pin|এখনই পেতে TizenBrew-তে মডিউলটি সরিয়ে whoisjayd/TizenTube@v{{version}} হিসেবে আবার যোগ করুন। সংরক্ষিত কপি ১২ ঘণ্টার মধ্যে নিজে থেকেই মেয়াদোত্তীর্ণ হয়।
+settings.options.updater.remindLater.title|পরে মনে করিয়ে দিন
+settings.options.updater.remindLater.subtitle|পরে আপডেট খুঁজুন।
+settings.options.updater.upToDate.title|tube আপ টু ডেট আছে
+settings.options.updater.upToDate.subtitle|আপনি tube-এর সর্বশেষ সংস্করণ ({{version}}) ব্যবহার করছেন।
+settings.options.updater.noCompatibleApk|এই ডিভাইসের জন্য কোনো উপযুক্ত আপডেট APK নেই।
+settings.options.updater.checkFailed.title|tube আপডেট যাচাই ব্যর্থ হয়েছে
+settings.options.updater.checkFailed.subtitle|আপডেট যাচাই করা যায়নি।
+settings.options.updater.downloading.title|আপডেট প্রস্তুত করা হচ্ছে
+settings.options.updater.downloading.subtitle|ডাউনলোড ও ইনস্টলেশন ম্যানেজার খোলা হচ্ছে।
+settings.options.updater.startFailed.title|আপডেট শুরু করা যায়নি
+settings.options.updater.startFailed.subtitle|অনুগ্রহ করে আবার চেষ্টা করুন।
+settings.options.backup.title|সেটিংসের ব্যাকআপ
+settings.options.backup.subtitle|এমন একটি কোড দেখান যা যেকোনো টিভিতে আপনার সেটিংস ফিরিয়ে আনে
+settings.options.backup.instructions|QR কোড স্ক্যান করুন, অথবা নিচের কোডটি লিখে রাখুন। ফিরিয়ে আনতে এটি সার্চ বক্সে লিখে সার্চ করুন। ফাঁকা জায়গা উপেক্ষা করা হয়। আপনি ttrestore এবং কোডটি আছে এমন একটি টেক্সট ফাইলের লিংকও লিখতে পারেন।
+settings.options.backup.instructionsNoQr|আপনার সেটিংস একটি QR কোডের জন্য অনেক বড়। নিচের কোডটি লিখে রাখুন। ফিরিয়ে আনতে এটি সার্চ বক্সে লিখে সার্চ করুন। ফাঁকা জায়গা উপেক্ষা করা হয়। আপনি ttrestore এবং কোডটি আছে এমন একটি টেক্সট ফাইলের লিংকও লিখতে পারেন।
+settings.ttSettings.title|tube সেটিংস
+settings.ttSettings.madeByText|সংস্করণ {{version}}। Reis Can-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক।
+settings.ttSettings.summary|tube সেটিংস খুলুন
+settings.supportTT.title|tube-কে সমর্থন করুন
+settings.supportTT.subtitle|tube বিনামূল্যে ও ওপেন সোর্স
+settings.supportTT.content.1|tube বিনামূল্যে, ওপেন সোর্স এবং বিজ্ঞাপনমুক্ত। এটি Reis Can (reisxd)-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক।
+settings.supportTT.content.2|১. প্রজেক্টে স্টার দিন: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|২. tube অন্যদের সাথে শেয়ার করুন এবং GitHub-এ সমস্যা জানান।
+settings.supportTT.content.4|রক্ষণাবেক্ষণে সহায়তা করতে চাইলে আপনি স্পনসর করতে পারেন:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|ধন্যবাদ। মূল লেখকের কাজের স্বীকৃতি "tube সম্পর্কে" স্ক্রিনে দেওয়া আছে।
+captionRules.title|ক্যাপশনের নিয়ম
+captionRules.auto|ক্যাপশন নিজে থেকে চালু করুন
+captionRules.languages|ক্যাপশনের ভাষা (অগ্রাধিকার অনুযায়ী)
+captionRules.languagesSubtitle|আপনার পছন্দের ক্রমে ভাষা বেছে নিন
+captionRules.allowAuto|স্বয়ংক্রিয়ভাবে তৈরি ক্যাপশন ব্যবহার করুন
+captionRules.translate|কিছু না মিললে অনুবাদ করুন
+captionRules.offWhenNative|অডিও আমার ভাষায় হলে ক্যাপশন বন্ধ করুন
+captionRules.skipMusic|সংগীত বিষয়ক চ্যানেল বাদ দিন
+captionRules.skipShorts|১ মিনিটের কম ভিডিও বাদ দিন
+pin.enter|পিন লিখুন
+pin.wrong|ভুল পিন
+pin.wait|অনেকবার চেষ্টা করা হয়েছে। {{seconds}} সেকেন্ড অপেক্ষা করুন।
+pin.choose|৪ অঙ্কের একটি পিন বেছে নিন
+pin.repeat|পিনটি আবার লিখুন
+pin.mismatch|পিন মেলেনি। কিছুই বদলায়নি।
+pin.saved|পিন সেট হয়েছে। অ্যাপ প্রতিবার চালুর সময় এটি চাইবে।
+pin.removed|পিন সরানো হয়েছে।
+pin.current|বর্তমান পিন লিখুন
+pin.set.title|পিন সেট করুন
+pin.set.subtitle|অ্যাপ প্রতিবার চালুর সময় ৪ অঙ্কের পিন চান
+pin.remove.title|পিন সরান
+pin.remove.subtitle|পিন চাওয়া বন্ধ করুন
+sidebar.refresh|রিফ্রেশ
+welcomeMsg.title|tube
+welcomeMsg.subtitle|সংস্করণ {{version}}। কিছু বদলাতে tube সেটিংস খুলুন।
+welcomeMsg.tunedTitle|আপনার টিভির জন্য অপটিমাইজ করা
+welcomeMsg.tunedSubtitle|টিভি মসৃণ রাখতে ভিডিও প্রিভিউ বন্ধ আছে। আপনি tube সেটিংসে এটি চালু করতে পারেন।
+sponsorblock.segments.sponsor|স্পনসর করা সেগমেন্ট
+sponsorblock.segments.intro|ইন্ট্রো
+sponsorblock.segments.outro|আউট্রো
+sponsorblock.segments.interaction|ইন্টারঅ্যাকশন রিমাইন্ডার
+sponsorblock.segments.selfpromo|নিজের প্রচার
+sponsorblock.segments.preview|রিক্যাপ বা প্রিভিউ
+sponsorblock.segments.filler|অপ্রাসঙ্গিক অংশ
+sponsorblock.segments.music_offtopic|গান নয় এমন অংশ
+sponsorblock.segments.poi_highlight|হাইলাইট
+sponsorblock.toasts.skipping|{{segment}} স্কিপ করা হচ্ছে
+sponsorblock.toasts.notSkipping|{{segment}} স্কিপ করা হচ্ছে না ({{count}} বার স্কিপ করা হয়েছিল)
+sponsorblock.toasts.skip|{{segment}} স্কিপ করুন
+sponsorblock.toasts.skipToHighlight|হাইলাইটে যান
+player.blockChannel|চ্যানেল ব্লক করুন
+player.playbackSpeed.title|প্লেব্যাকের গতি
+player.playbackSpeed.button|গতি নিয়ন্ত্রণ
+player.playbackSpeed.fixStuttering|আটকে আটকে চলা ঠিক করুন (1.0001x)
+player.miniPlayer|মিনি প্লেয়ার
+player.pictureInPicture|পিকচার ইন পিকচার
+player.previous|আগের
+player.next|পরের
+player.withTizenTube|tube দিয়ে
+player.share.title|শেয়ার
+player.share.button|শেয়ার
+player.share.qrCodeScanMessage|এই ভিডিও শেয়ার করতে নিচের QR কোড স্ক্যান করুন।
+player.screenOff|স্ক্রিন বন্ধ করুন
+player.endsAt|শেষ হবে {{time}}
+player.likes|{{likes}} লাইক, {{dislikes}} ডিসলাইক
+player.queue.title|সারিতে থাকা ভিডিও
+player.queue.clear|সারি পরিষ্কার করুন
+player.subtitles.otherLanguages|অন্যান্য ভাষা
+videoMenu.notInterested|আগ্রহী নই
+videoMenu.dontRecommendChannel|চ্যানেল সুপারিশ করবেন না
+videoMenu.blockChannel|চ্যানেল ব্লক করুন
+videoMenu.playNext|এরপর চালান
+videoMenu.shareQr|লিংক শেয়ার করুন (QR কোড)
+videoMenu.hideVideo|এই ভিডিও লুকান
+videoMenu.removeFromHistory|ইতিহাস থেকে সরান
+videoMenu.subscribe|চ্যানেল সাবস্ক্রাইব করুন
+videoMenu.unsubscribe|চ্যানেল আনসাবস্ক্রাইব করুন
+videoMenu.play|চালান
+videoMenu.saveToWatchLater|"পরে দেখুন"-এ সংরক্ষণ করুন
+videoMenu.removeFromWatchLater|পরে দেখুন থেকে সরান
+videoMenu.saveToPlaylist|প্লেলিস্টে সংরক্ষণ করুন
+videoMenu.addToQueue|সারিতে যোগ করুন
+videoMenu.goToChannel|চ্যানেলে যান
+videoMenu.videoOptions|ভিডিওর বিকল্প
+toasts.staleBuild|tube {{latest}} প্রকাশিত হয়েছে, কিন্তু এই টিভি এখনও {{current}} চালাচ্ছে। মডিউল ক্যাশ হতে ১২ ঘণ্টা পর্যন্ত লাগতে পারে। TizenBrew আবার চালু করুন, অথবা এখনই আপডেট করতে মডিউলটি whoisjayd/TizenTube@v{{latest}} হিসেবে যোগ করুন।
+toasts.languageRecached|{{name}} অনুবাদ আপডেট হয়েছে ({{count}}টি স্ট্রিং)।
+toasts.languageRecacheFailed|{{name}} ডাউনলোড করা যায়নি। আপনার সংযোগ পরীক্ষা করুন। সংরক্ষিত কপিটিই এখনও ব্যবহার হচ্ছে।
+toasts.languageEnglish|ইংরেজি আগে থেকেই অন্তর্নির্মিত, তাই ডাউনলোড করার কিছু নেই।
+toasts.videoAddedToQueue|ভিডিও সারিতে যোগ হয়েছে।
+toasts.videoHidden|ভিডিও লুকানো হয়েছে। পেজ রিফ্রেশ হলে এটি মিলিয়ে যাবে।
+toasts.channelNotRecommended|চ্যানেলটি আর সুপারিশ করা হবে না।
+toasts.hiddenVideosCleared|লুকানো ভিডিও মুছে ফেলা হয়েছে। পেজ রিফ্রেশ হলে সেগুলো আবার দেখা যাবে।
+toasts.channelBlocked|{{name}} ব্লক করা হয়েছে। পেজ রিফ্রেশ হলে এর ভিডিও মিলিয়ে যাবে।
+toasts.removedFromHistory|ইতিহাস থেকে সরানো হয়েছে।
+toasts.removeFromHistoryFailed|ইতিহাস থেকে সরানো যায়নি।
+toasts.subscribed|{{name}} সাবস্ক্রাইব করা হয়েছে।
+toasts.unsubscribed|{{name}} আনসাবস্ক্রাইব করা হয়েছে।
+toasts.subscriptionFailed|সাবস্ক্রিপশন বদলানো যায়নি। আপনি কি সাইন ইন করেছেন?
+toasts.speedChanged|প্লেব্যাকের গতি {{speed}}x
+toasts.playNextAdded|এই ভিডিওটি পরে চলবে।
+toasts.keywordBlocked|শিরোনামে "{{word}}" থাকা ভিডিও পেজ রিফ্রেশ হলে লুকানো হবে।
+toasts.keywordUnblocked|"{{word}}" আর ব্লক করা নেই।
+toasts.videoQueueCleared|ভিডিও সারি পরিষ্কার করা হয়েছে।
+toasts.removedFromWatchLater|পরে দেখুন থেকে সরানো হয়েছে।
+toasts.sleepTimerDone|স্লিপ টাইমার শেষ হয়েছে। প্লেব্যাক থামানো হয়েছে।
+toasts.feedbackSent|প্রতিক্রিয়া পাঠানো হয়েছে।
+toasts.sidebarContentsUpdated.title|সাইডবারের বিষয়বস্তু আপডেট হয়েছে
+toasts.sidebarContentsUpdated.subtitle|সাইডবারের বিষয়বস্তু আপডেট করা হয়েছে।
+toasts.settingsRestored.title|সেটিংস ফিরিয়ে আনা হয়েছে
+toasts.settingsRestored.subtitle|{{count}}টি সেটিংস প্রয়োগ হয়েছে। সবখানে ব্যবহার করতে রিস্টার্ট করুন।
+toasts.settingsRestoreFailed.title|ফিরিয়ে আনা ব্যর্থ হয়েছে
+toasts.settingsRestoreFailed.subtitle|সেই ব্যাকআপ কোড বা লিংক পড়া যায়নি।

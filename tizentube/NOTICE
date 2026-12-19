@@ -1,0 +1,20 @@
+tube
+Copyright (C) 2025-2026 whoisjayd and tube contributors
+
+tube is a maintained fork of TizenTube.
+TizenTube, Copyright (C) Reis Can (reisxd) and TizenTube contributors,
+https://github.com/reisxd/TizenTube
+
+TizenTube in turn builds on YouTube WebOS (webOS-Homebrew / "YouTube WebOs
+contributors"). All of their copyright notices stay with the code they cover.
+
+tube is free software under the GNU General Public License, version 3 (see
+LICENSE). You may copy, change and redistribute it under the same license.
+Source: https://github.com/whoisjayd/TizenTube
+
+Maintenance of this fork is supported through GitHub Sponsors:
+https://github.com/sponsors/whoisjayd
+Sponsoring does not buy a different license or any warranty.
+
+"YouTube" is a trademark of Google LLC. tube is not affiliated with or
+endorsed by Google, Samsung, or the authors of the projects it builds on.

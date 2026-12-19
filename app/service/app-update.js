@@ -32,7 +32,7 @@ var NEVER = /^(?:js\/config\.local\.js|config\.xml)$/;
 var SPECS = {
     arn0: {format: FORMAT, folder: 'arn0', name: 'Arn0 Launcher', notOne: 'Not an Arn0 update', allowed: ALLOWED, never: NEVER},
     tizentube: {format: 'tizentube-update', folder: 'tizentube', name: 'TizenTube', notOne: 'Not a TizenTube update',
-        allowed: /^(?:index\.html|icon\.png|icon_16b9\.png|service\/dist\/(?:index|userScript)\.js)$/, never: /^config\.xml$/}
+        allowed: /^(?:index\.html|icon\.png|icon_16b9\.png|service\/dist\/(?:index|userScript)\.js|service\/dist\/lang\/[a-z]{2,8}\.json)$/, never: /^config\.xml$/}
 };
 function specOf(spec) { var s = typeof spec === 'object' && spec ? spec : SPECS[spec || 'arn0']; if (!s) throw fail('Unknown app update: ' + spec); return s; }
 var MAX_FILES = 400;
@@ -147,7 +147,16 @@ AppUpdater.prototype.status = function () {
     });
 };
 
-// The published index: {version, file, sha256, size}. `newer` when it is not the bundle applied last.
+// Compares two x.y.z versions: -1, 0 or 1 (null when either is not one).
+function compareVersions(a, b) {
+    var x = /^(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/.exec(a || ''), y = /^(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/.exec(b || '');
+    if (!x || !y) return null;
+    for (var i = 1; i <= 3; i++) if (+x[i] !== +y[i]) return +x[i] < +y[i] ? -1 : 1;
+    return 0;
+}
+
+// The published index: {version, file, sha256, size}. `newer` when it is not the bundle applied last; when no bundle was applied
+// yet, only when it is a later version than the installed package (the same version installed from the release is not offered).
 AppUpdater.prototype.check = function () {
     var self = this;
     if (!this.source) return Promise.reject(fail('No update address is set'));
@@ -156,8 +165,16 @@ AppUpdater.prototype.check = function () {
         var ix;
         try { ix = JSON.parse(text); } catch (e) { throw fail('The update list is not valid'); }
         if (!ix || !VERSION_RE.test(ix.version) || !SHA256_RE.test(ix.sha256) || !fileRe.test(ix.file) || !(ix.size > 0 && ix.size <= MAX_BYTES * 2)) throw fail('The update list is not valid');
+        self._lastIndex = ix;
         var applied = readJson(self._file('applied.json'));
-        self.lastCheck = {version: ix.version, file: ix.file, sha256: ix.sha256, size: ix.size, newer: !applied || applied.sha256 !== ix.sha256, at: Date.now()};
+        if (applied) return applied.sha256 !== ix.sha256;
+        return self.status().then(function (st) {
+            var order = compareVersions(ix.version, st && st.packageVersion);
+            return order === null || order > 0;
+        });
+    }).then(function (newer) {
+        var ix = self._lastIndex;
+        self.lastCheck = {version: ix.version, file: ix.file, sha256: ix.sha256, size: ix.size, newer: !!newer, at: Date.now()};
         return self.lastCheck;
     });
 };

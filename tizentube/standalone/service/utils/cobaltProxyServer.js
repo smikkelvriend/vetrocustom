@@ -6,8 +6,9 @@ const ogHttps = require('https');
 const https = require('./https.js');
 const net = require('net');
 const tls = require('tls');
-const forge = require('node-forge');
+const forge = require('./forge');
 const url = require('url');
+const userScriptSource = require('./userScriptSource.js');
 
 const proxyPort = 8101;
 
@@ -155,7 +156,7 @@ function startServer() {
                                 ''
                             );
 
-                            body = body.replace('</body>', `<script src="https://cdn.jsdelivr.net/npm/@foxreis/tizentube/dist/userScript.js?ver=${Date.now()}"></script></body>`);
+                            body = body.replace('</body>', `<script src="${userScriptSource}"></script></body>`);
 
                             headers['content-length'] = Buffer.byteLength(body, 'utf8');
                             headers['connection'] = 'close';
@@ -219,7 +220,7 @@ function startServer() {
         const hostname = reqUrl[0];
         const port = reqUrl[1] || 443;
 
-        if (hostname !== 'youtube.com' && !hostname.endsWith('.youtube.com')) {
+        if (hostname !== 'youtube.com' && hostname !== 'www.youtube.com') {
             return tunnel(
                 hostname,
                 Number(port),
@@ -236,7 +237,7 @@ function startServer() {
         );
     });
 
-    proxyServer.listen(proxyPort, '0.0.0.0');
+    return proxyServer.listen(proxyPort, '0.0.0.0');
 }
 
 module.exports = startServer;

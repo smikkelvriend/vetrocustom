@@ -1,0 +1,352 @@
+common.back|Atrás
+settings.groups.quality.title|Calidad de vídeo
+settings.groups.quality.subtitle|Resolución, códecs y velocidad de fotogramas
+settings.groups.playback.title|Reproducción y reproductor
+settings.groups.playback.subtitle|Velocidad, avance, reanudar y pantalla del reproductor
+settings.groups.captions.title|Subtítulos
+settings.groups.captions.subtitle|Qué subtítulos mostrar y su aspecto
+settings.groups.feed.title|Inicio, feeds y barra lateral
+settings.groups.feed.subtitle|Qué se muestra, qué se oculta y dónde arranca la aplicación
+settings.groups.appearance.title|Apariencia
+settings.groups.appearance.subtitle|Colores, reloj, miniaturas y cuidado de la pantalla
+settings.groups.security.title|Privacidad y acceso
+settings.groups.security.subtitle|Bloqueo con PIN, quién está viendo y recordatorios de inicio de sesión
+settings.groups.device.title|Este televisor
+settings.groups.device.subtitle|Temporizador de apagado, copia de ajustes y mensaje de bienvenida
+settings.options.about.title|Acerca de tube
+settings.options.about.subtitle|Versión {{version}}
+settings.options.about.fork|tube es un fork mantenido de TizenTube de Reis Can (reisxd), https://github.com/reisxd/TizenTube. Gracias por el trabajo original.
+settings.options.about.license|Software libre bajo la Licencia Pública General de GNU v3.0. Se conservan los avisos de derechos de autor originales, consulta LICENSE y NOTICE.
+settings.options.about.source|Código fuente e incidencias: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Apoya el mantenimiento: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Enlaces y patrocinio
+settings.options.socialMedia.qrCodeScanMessage|Puedes visitar la página de {{name}} escaneando el código QR de abajo.
+settings.options.socialMedia.announcements|Anuncios
+settings.options.socialMedia.group|Grupo
+settings.options.socialMedia.website|Sitio web
+settings.options.socialMedia.githubSponsors|Patrocinar en GitHub
+settings.options.socialMedia.issues|Informar de un problema
+settings.options.socialMedia.original|TizenTube original de Reis Can
+settings.options.language.title|Idioma
+settings.options.language.subtitle|Idioma de los menús y mensajes de tube. YouTube sigue tu cuenta de YouTube.
+settings.options.language.auto|Automático
+settings.options.language.current|Ahora: {{name}}
+settings.options.language.recache.title|Actualizar traducciones
+settings.options.language.recache.subtitle|Descargar este idioma de nuevo y reemplazar la copia guardada.
+settings.options.language.recache.lastUpdated|Guardado el {{date}}
+settings.options.language.recache.never|Aún no guardado en este dispositivo
+settings.options.adBlock|Bloqueo de anuncios
+settings.options.sponsorblock.title|Ajustes de SponsorBlock
+settings.options.sponsorblock.options.enableSB|Activar SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Saltar segmentos de SponsorBlock manualmente
+settings.options.sponsorblock.options.segments|Segmentos
+settings.options.sponsorblock.options.categories.sponsor|Saltar segmentos patrocinados
+settings.options.sponsorblock.options.categories.intro|Saltar introducciones
+settings.options.sponsorblock.options.categories.outro|Saltar finales
+settings.options.sponsorblock.options.categories.interaction|Saltar recordatorios de interacción
+settings.options.sponsorblock.options.categories.selfpromo|Saltar autopromoción
+settings.options.sponsorblock.options.categories.preview|Saltar avances y resúmenes
+settings.options.sponsorblock.options.categories.filler|Saltar divagaciones y bromas
+settings.options.sponsorblock.options.categories.music_offtopic|Saltar música ajena al tema
+settings.options.sponsorblock.options.categories.highlights|Activar momentos destacados
+settings.options.sponsorblock.options.showSBToasts|Mostrar avisos de SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Ignorar segmentos cortos
+settings.options.sponsorblock.options.minSegmentLength.subtitle|No saltar segmentos más cortos que esto
+settings.options.sponsorblock.options.minSegmentLength.off|Desactivado (saltar todo)
+settings.options.dearrow.title|Ajustes de DeArrow
+settings.options.dearrow.options.enableDA|Activar DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Activar miniaturas de DeArrow
+settings.options.misc.title|Ajustes varios
+settings.options.misc.options.endScreenCards|Ocultar tarjetas de pantalla final
+settings.options.misc.options.youThereRenderer|Activar el aviso «¿Sigues viendo?»
+settings.options.misc.options.paidPromoOverlay|Activar el aviso «Incluye promoción de pago»
+settings.options.misc.options.whosWatching.title|Menú «¿Quién está viendo?»
+settings.options.misc.options.whosWatching.options.enableWW|Activar el menú «¿Quién está viendo?»
+settings.options.misc.options.whosWatching.options.permaEnableWW|Activar siempre el menú «¿Quién está viendo?»
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Activar el menú «¿Quién está viendo?» al salir de la aplicación
+settings.options.misc.options.fixUI|Corregir la interfaz
+settings.options.misc.options.hqThumbnails|Activar miniaturas de alta calidad
+settings.options.misc.options.longPress|Activar acciones de pulsación larga
+settings.options.misc.options.shorts|Activar Shorts
+settings.options.misc.options.videoPreviews|Activar vistas previas de vídeo
+settings.options.misc.options.showVideoEndTime|Mostrar a qué hora termina el vídeo
+settings.options.misc.options.showDislikes|Mostrar el número de «Me gusta» y «No me gusta»
+settings.options.misc.options.hideYouTubeLogo|Ocultar el logotipo de YouTube
+settings.options.misc.options.sleepTimer.title|Temporizador de apagado
+settings.options.misc.options.sleepTimer.subtitle|Pausa la reproducción pasado un tiempo. Funciona en Samsung y Android TV.
+settings.options.misc.options.sleepTimer.off|Desactivado
+settings.options.misc.options.ttWelcomeMsg|Mostrar mensaje de bienvenida
+settings.options.misc.options.guestSignInReminder|Mostrar recordatorio de inicio de sesión para invitados
+settings.options.misc.options.reloadHomeOnStartup|Recargar el inicio al arrancar
+settings.options.subtitles.title|Ajustes de subtítulos
+settings.options.subtitles.options.showLocalSubtitle|Mostrar subtítulos locales
+settings.options.subtitles.options.showHiddenSubtitles|Mostrar subtítulos ocultos
+settings.options.subtitles.options.persistCaptionStyle|Recordar el estilo de los subtítulos
+settings.options.videoPlayer.title|Ajustes del reproductor de vídeo
+settings.options.videoPlayer.subtitle|Personaliza las funciones del reproductor de vídeo
+settings.options.videoPlayer.options.patching.title|Modificar la interfaz del reproductor
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Activar la modificación de la interfaz del reproductor
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Activar los botones Anterior y Siguiente
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Mostrar el botón Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Mostrar el botón Preguntar
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Mostrar el botón de control de velocidad
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Mostrar el botón Bloquear canal
+settings.options.videoPlayer.options.patching.options.addMPBtn|Mostrar el botón de minireproductor
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Cambiar el botón de minireproductor por el de imagen en imagen
+settings.options.videoPlayer.options.preferredVideoQuality.title|Calidad de vídeo preferida
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Elige la calidad de vídeo preferida, o la siguiente mejor, que se aplica al empezar la reproducción
+settings.options.videoPlayer.options.speedSettings.title|Incrementos de velocidad
+settings.options.videoPlayer.options.speedSettings.subtitle|Define los incrementos al ajustar la velocidad de reproducción
+settings.options.videoPlayer.options.preferredVideoCodec.title|Códec de vídeo preferido
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Elige el códec de vídeo preferido para la reproducción
+settings.options.videoPlayer.options.preferredAudioCodec.title|Códec de audio preferido
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Elige el códec de audio preferido. Si un vídeo no lo ofrece, se usa otro automáticamente
+settings.options.videoPlayer.options.preferredAudioQuality.title|Calidad de audio
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|«Máxima» reproduce siempre la pista de audio con mejor tasa de bits y nunca baja
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automático
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Máxima
+settings.options.videoPlayer.options.maxVideoResolution.title|Resolución máxima
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Limita la resolución más alta que se ofrece al reproductor. Se ignora si no existe una resolución menor
+settings.options.videoPlayer.options.maxVideoResolution.auto|Sin límite
+settings.options.videoPlayer.options.formatPriority.title|Primero códec o resolución
+settings.options.videoPlayer.options.formatPriority.subtitle|Elige qué prevalece cuando falta el códec de vídeo preferido en la resolución más alta
+settings.options.videoPlayer.options.formatPriority.codec|Primero el códec
+settings.options.videoPlayer.options.formatPriority.resolution|Primero la resolución
+settings.options.videoPlayer.options.preferHighFrameRate|Preferir 60 fotogramas por segundo
+settings.options.videoPlayer.options.afr|Velocidad de fotogramas automática
+settings.options.videoPlayer.options.afrPauseDuration.title|Duración de la pausa de velocidad de fotogramas automática
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Define la duración (en segundos) de la pausa de la reproducción al ajustar la velocidad de fotogramas
+settings.options.videoPlayer.options.codecAny|Cualquiera
+settings.options.videoPlayer.options.qualityAuto|Automático
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Ocultar vídeos relacionados
+settings.options.time.second|{{count}} segundo
+settings.options.time.seconds|{{count}} segundos
+settings.options.time.minute|{{count}} minuto
+settings.options.time.minutes|{{count}} minutos
+settings.options.uiSettings.title|Ajustes de la interfaz
+settings.options.uiSettings.subtitle|Personaliza la interfaz a tu gusto
+settings.options.uiSettings.options.blockedChannels.title|Canales bloqueados
+settings.options.uiSettings.options.blockedChannels.subtitle|Los canales marcados están ocultos. Desmarca un canal para desbloquearlo.
+settings.options.uiSettings.options.blockedChannels.none|No hay canales bloqueados. Usa «Bloquear canal» en el menú de un vídeo para añadir uno.
+settings.options.uiSettings.options.blockedKeywords.title|Palabras bloqueadas
+settings.options.uiSettings.options.blockedKeywords.subtitle|Los vídeos con una palabra marcada en el título están ocultos. Desmarca una palabra para quitarla.
+settings.options.uiSettings.options.blockedKeywords.none|No hay palabras bloqueadas. Escribe «ttblock palabra!» en el cuadro de búsqueda para añadir una.
+settings.options.uiSettings.options.hiddenVideos.title|Vídeos ocultos
+settings.options.uiSettings.options.hiddenVideos.subtitle|Los vídeos ocultados con «No me interesa» se guardan en una lista local.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} vídeo oculto
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} vídeos ocultos
+settings.options.uiSettings.options.hiddenVideos.clear|Volver a mostrar todos los vídeos ocultos
+settings.options.uiSettings.options.hideWatchedVideos|Ocultar vídeos vistos
+settings.options.uiSettings.options.longPressExtras|Más opciones de pulsación larga
+settings.options.uiSettings.options.hideShortsOnHome|Ocultar Shorts solo en la página de inicio
+settings.options.uiSettings.options.resumeLocally|Reanudar los vídeos donde los dejé (en este televisor)
+settings.options.uiSettings.options.speedCycleKey|El botón amarillo cambia la velocidad de reproducción
+settings.options.uiSettings.options.seekButtons.title|Botones de retroceso y avance rápido
+settings.options.uiSettings.options.seekButtons.subtitle|Cuánto saltan los botones de retroceso y avance rápido del mando.
+settings.options.uiSettings.options.seekButtons.off|Predeterminado
+settings.options.uiSettings.options.pauseWhenHidden|Pausar cuando la aplicación pasa a segundo plano
+settings.options.uiSettings.options.hideLiveVideos|Ocultar directos
+settings.options.uiSettings.options.hideShortVideos|Ocultar vídeos de menos de 4 minutos
+settings.options.uiSettings.options.sidebarRefresh|Botón de actualizar en la barra lateral
+settings.options.uiSettings.options.autoRemoveWatchLater|Quitar los vídeos terminados de Ver más tarde
+settings.options.uiSettings.options.trueBlackBackground|Fondo negro puro
+settings.options.uiSettings.options.resetSpeedEachVideo|Restablecer la velocidad en cada vídeo
+settings.options.uiSettings.options.rememberSpeedPerChannel|Recordar la velocidad por canal
+settings.options.uiSettings.options.progressBarColor.title|Color de la barra de progreso
+settings.options.uiSettings.options.progressBarColor.subtitle|Elige el color de la barra de progreso del vídeo
+settings.options.uiSettings.options.progressBarColor.colors.default|Predeterminado
+settings.options.uiSettings.options.progressBarColor.colors.red|Rojo
+settings.options.uiSettings.options.progressBarColor.colors.orange|Naranja
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Amarillo
+settings.options.uiSettings.options.progressBarColor.colors.green|Verde
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Cian
+settings.options.uiSettings.options.progressBarColor.colors.blue|Azul
+settings.options.uiSettings.options.progressBarColor.colors.purple|Morado
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rosa
+settings.options.uiSettings.options.progressBarColor.colors.white|Blanco
+settings.options.uiSettings.options.screenDimming.title|Atenuación de pantalla
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Activar la atenuación de pantalla
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Tiempo hasta atenuar
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Define el tiempo de inactividad (en segundos) antes de atenuar la pantalla
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Opacidad de la atenuación
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Define el nivel de opacidad de la atenuación de pantalla
+settings.options.uiSettings.options.disableSidebarContents.title|Desactivar contenidos de la barra lateral
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Selecciona los contenidos de la barra lateral que se desactivarán
+settings.options.uiSettings.options.sortSidebarContents.title|Ordenar contenidos de la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Reordena los contenidos de la barra lateral a tu gusto
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Subir
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Subir este elemento en la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Bajar
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Bajar este elemento en la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Añadir canal a la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Quitar canal de la barra lateral
+settings.options.uiSettings.options.launchToOnStartup.title|Página de inicio
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Elige la página que tube abre por defecto al arrancar
+settings.options.uiSettings.options.categories.search|Buscar
+settings.options.uiSettings.options.categories.home|Inicio
+settings.options.uiSettings.options.categories.sports|Deportes
+settings.options.uiSettings.options.categories.news|Noticias
+settings.options.uiSettings.options.categories.music|Música
+settings.options.uiSettings.options.categories.podcasts|Pódcast
+settings.options.uiSettings.options.categories.moviesAndTv|Películas y TV
+settings.options.uiSettings.options.categories.live|En directo
+settings.options.uiSettings.options.categories.gaming|Videojuegos
+settings.options.uiSettings.options.categories.subscriptions|Suscripciones
+settings.options.uiSettings.options.categories.library|Biblioteca
+settings.options.uiSettings.options.categories.more|Más
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Resultados de búsqueda
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Ordenar suscripciones alfabéticamente
+settings.options.uiSettings.options.disableChannelsOnSidebar|Desactivar canales en la barra lateral
+settings.options.uiSettings.options.clock.title|Reloj
+settings.options.uiSettings.options.clock.subtitle|Mostrar un reloj en la pantalla
+settings.options.uiSettings.options.clock.options.enableClock|Activar el reloj
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Usar formato de 12 horas en el reloj
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Mostrar segundos en el reloj
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Ocultar el reloj durante la reproducción de vídeo
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Mover el reloj para reducir el quemado OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|No ampliar las miniaturas al enfocarlas
+settings.options.uiSettings.options.enableShrinkingThumbnails|Reducir miniaturas
+settings.options.updater.title|Actualizador de tube
+settings.options.updater.menuSubtitle|Buscar nuevas versiones de tube
+settings.options.updater.versionSubtitle|Versión actual: {{version}}
+settings.options.updater.options.checkForUpdates|Buscar actualizaciones
+settings.options.updater.options.checkForUpdatesOnStartup|Buscar actualizaciones al iniciar
+settings.options.updater.updateAvailable.title|Actualización disponible
+settings.options.updater.updateAvailable.subtitle|Hay una nueva versión de tube: {{latestVersion}}, actual: {{currentVersion}}
+settings.options.updater.releaseDate|Fecha de publicación: {{date}}
+settings.options.updater.updateNow.title|Actualizar ahora
+settings.options.updater.updateNow.subtitle|Descargar la nueva versión e instalarla.
+settings.options.updater.updateNow.subtitleSize|Descargar la nueva versión ({{size}}) e instalarla.
+settings.options.updater.skipVersion.title|Omitir la versión {{version}}
+settings.options.updater.skipVersion.subtitle|No volver a preguntar por esta versión. Se seguirá avisando de una más reciente.
+settings.options.updater.howTo.restart|Cierra tube y ábrelo de nuevo. Si vuelve esta pantalla, el televisor aún usa una copia guardada de la versión anterior.
+settings.options.updater.howTo.pin|Para obtenerla ahora, quita el módulo en TizenBrew y añádelo de nuevo como whoisjayd/TizenTube@v{{version}}. Una copia guardada caduca sola en un máximo de 12 horas.
+settings.options.updater.remindLater.title|Recordármelo más tarde
+settings.options.updater.remindLater.subtitle|Buscar actualizaciones más tarde.
+settings.options.updater.upToDate.title|tube está actualizado
+settings.options.updater.upToDate.subtitle|Estás usando la última versión ({{version}}) de tube.
+settings.options.updater.noCompatibleApk|No hay ningún APK de actualización compatible con este dispositivo.
+settings.options.updater.checkFailed.title|Error al buscar actualizaciones de tube
+settings.options.updater.checkFailed.subtitle|No se pudo buscar actualizaciones.
+settings.options.updater.downloading.title|Preparando la actualización
+settings.options.updater.downloading.subtitle|Abriendo el gestor de descarga e instalación.
+settings.options.updater.startFailed.title|No se pudo iniciar la actualización
+settings.options.updater.startFailed.subtitle|Inténtalo de nuevo.
+settings.options.backup.title|Copia de seguridad de ajustes
+settings.options.backup.subtitle|Muestra un código que restaura tus ajustes en cualquier televisor
+settings.options.backup.instructions|Escanea el código QR o apunta el código de abajo. Para restaurar, escríbelo en el cuadro de búsqueda y busca. Los espacios se ignoran. También puedes escribir ttrestore y un enlace a un archivo de texto que lo contenga.
+settings.options.backup.instructionsNoQr|Tus ajustes son demasiado grandes para un solo código QR. Apunta el código de abajo. Para restaurar, escríbelo en el cuadro de búsqueda y busca. Los espacios se ignoran. También puedes escribir ttrestore y un enlace a un archivo de texto que lo contenga.
+settings.ttSettings.title|Ajustes de tube
+settings.ttSettings.madeByText|Versión {{version}}. Un fork mantenido de TizenTube de Reis Can.
+settings.ttSettings.summary|Abrir ajustes de tube
+settings.supportTT.title|Apoyar tube
+settings.supportTT.subtitle|tube es gratuito y de código abierto
+settings.supportTT.content.1|tube es gratuito, de código abierto y sin anuncios. Es un fork mantenido de TizenTube de Reis Can (reisxd).
+settings.supportTT.content.2|1. Dale una estrella al proyecto: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Comparte tube con otras personas e informa de problemas en GitHub.
+settings.supportTT.content.4|Si quieres apoyar el mantenimiento, puedes patrocinarlo:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Gracias. El trabajo del autor original se reconoce en la pantalla Acerca de.
+captionRules.title|Reglas de subtítulos
+captionRules.auto|Activar subtítulos automáticamente
+captionRules.languages|Idiomas de subtítulos (por orden de prioridad)
+captionRules.languagesSubtitle|Selecciona los idiomas en el orden en que los prefieres
+captionRules.allowAuto|Usar subtítulos generados automáticamente
+captionRules.translate|Traducir cuando nada coincida
+captionRules.offWhenNative|Desactivar subtítulos cuando el audio está en mi idioma
+captionRules.skipMusic|Omitir canales de tema musical
+captionRules.skipShorts|Omitir vídeos de menos de 1 minuto
+pin.enter|Introduce el PIN
+pin.wrong|PIN incorrecto
+pin.wait|Demasiados intentos. Espera {{seconds}} segundos.
+pin.choose|Elige un PIN de 4 dígitos
+pin.repeat|Repite el PIN
+pin.mismatch|Los PIN no coinciden. No se ha cambiado nada.
+pin.saved|PIN establecido. Se pedirá cada vez que se inicie la aplicación.
+pin.removed|PIN eliminado.
+pin.current|Introduce el PIN actual
+pin.set.title|Establecer PIN
+pin.set.subtitle|Pedir un PIN de 4 dígitos cada vez que se inicie la aplicación
+pin.remove.title|Eliminar PIN
+pin.remove.subtitle|Dejar de pedir el PIN
+sidebar.refresh|Actualizar
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versión {{version}}. Abre los ajustes de tube para cambiar lo que quieras.
+welcomeMsg.tunedTitle|Optimizado para tu televisor
+welcomeMsg.tunedSubtitle|Las vistas previas de vídeo están desactivadas para que este televisor vaya fluido. Puedes activarlas en los ajustes de tube.
+sponsorblock.segments.sponsor|segmento patrocinado
+sponsorblock.segments.intro|introducción
+sponsorblock.segments.outro|final
+sponsorblock.segments.interaction|recordatorio de interacción
+sponsorblock.segments.selfpromo|autopromoción
+sponsorblock.segments.preview|resumen o avance
+sponsorblock.segments.filler|divagación
+sponsorblock.segments.music_offtopic|parte sin música
+sponsorblock.segments.poi_highlight|momento destacado
+sponsorblock.toasts.skipping|Saltando: {{segment}}
+sponsorblock.toasts.notSkipping|No se salta {{segment}} (se ha saltado {{count}} veces)
+sponsorblock.toasts.skip|Saltar: {{segment}}
+sponsorblock.toasts.skipToHighlight|Ir al momento destacado
+player.blockChannel|Bloquear canal
+player.playbackSpeed.title|Velocidad de reproducción
+player.playbackSpeed.button|Control de velocidad
+player.playbackSpeed.fixStuttering|Corregir tirones (1,0001x)
+player.miniPlayer|Minireproductor
+player.pictureInPicture|Imagen en imagen
+player.previous|Anterior
+player.next|Siguiente
+player.withTizenTube|con tube
+player.share.title|Compartir
+player.share.button|Compartir
+player.share.qrCodeScanMessage|Escanea el código QR de abajo para compartir este vídeo.
+player.screenOff|Apagar la pantalla
+player.endsAt|Termina a las {{time}}
+player.likes|{{likes}} «Me gusta», {{dislikes}} «No me gusta»
+player.queue.title|Vídeos en cola
+player.queue.clear|Vaciar la cola
+player.subtitles.otherLanguages|Otros idiomas
+videoMenu.notInterested|No me interesa
+videoMenu.dontRecommendChannel|No recomendar el canal
+videoMenu.blockChannel|Bloquear canal
+videoMenu.playNext|Reproducir a continuación
+videoMenu.shareQr|Compartir enlace (código QR)
+videoMenu.hideVideo|Ocultar este vídeo
+videoMenu.removeFromHistory|Quitar del historial
+videoMenu.subscribe|Suscribirse al canal
+videoMenu.unsubscribe|Cancelar suscripción al canal
+videoMenu.play|Reproducir
+videoMenu.saveToWatchLater|Guardar en Ver más tarde
+videoMenu.removeFromWatchLater|Quitar de Ver más tarde
+videoMenu.saveToPlaylist|Guardar en lista de reproducción
+videoMenu.addToQueue|Añadir a la cola
+videoMenu.goToChannel|Ir al canal
+videoMenu.videoOptions|Opciones del vídeo
+toasts.staleBuild|Ya está disponible tube {{latest}}, pero este televisor sigue con {{current}}. La caché del módulo puede tardar hasta 12 horas. Reinicia TizenBrew o añade el módulo como whoisjayd/TizenTube@v{{latest}} para actualizar ya.
+toasts.languageRecached|Traducciones de {{name}} actualizadas ({{count}} textos).
+toasts.languageRecacheFailed|No se pudo descargar {{name}}. Comprueba tu conexión. Se sigue usando la copia guardada.
+toasts.languageEnglish|El inglés está integrado, así que no hay nada que descargar.
+toasts.videoAddedToQueue|Vídeo añadido a la cola.
+toasts.videoHidden|Vídeo oculto. Desaparecerá cuando se actualice la página.
+toasts.channelNotRecommended|El canal ya no se recomendará.
+toasts.hiddenVideosCleared|Vídeos ocultos restablecidos. Reaparecerán cuando se actualice la página.
+toasts.channelBlocked|{{name}} bloqueado. Sus vídeos desaparecerán cuando se actualice la página.
+toasts.removedFromHistory|Quitado del historial.
+toasts.removeFromHistoryFailed|No se pudo quitar del historial.
+toasts.subscribed|Suscrito a {{name}}.
+toasts.unsubscribed|Suscripción a {{name}} cancelada.
+toasts.subscriptionFailed|No se pudo cambiar la suscripción. ¿Has iniciado sesión?
+toasts.speedChanged|Velocidad de reproducción {{speed}}x
+toasts.playNextAdded|Este vídeo se reproducirá a continuación.
+toasts.keywordBlocked|Los vídeos con «{{word}}» en el título se ocultarán cuando se actualice la página.
+toasts.keywordUnblocked|«{{word}}» ya no está bloqueada.
+toasts.videoQueueCleared|Cola de vídeos vaciada.
+toasts.removedFromWatchLater|Quitado de Ver más tarde.
+toasts.sleepTimerDone|El temporizador de apagado ha terminado. La reproducción está en pausa.
+toasts.feedbackSent|Comentarios enviados.
+toasts.sidebarContentsUpdated.title|Barra lateral actualizada
+toasts.sidebarContentsUpdated.subtitle|Se han actualizado los contenidos de la barra lateral.
+toasts.settingsRestored.title|Ajustes restaurados
+toasts.settingsRestored.subtitle|Se aplicaron {{count}} ajustes. Reinicia para usarlos en todas partes.
+toasts.settingsRestoreFailed.title|Error al restaurar
+toasts.settingsRestoreFailed.subtitle|No se pudo leer ese código o enlace de copia de seguridad.

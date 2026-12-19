@@ -34,7 +34,7 @@ class PreferredQualityHandler {
         const playerElement = document.querySelector(SELECTORS.PLAYER);
 
         if (!playerElement) {
-            this.#attachTimeout = setTimeout(() => this.#pollForPlayer(), 100);
+            this.#attachTimeout = setTimeout(() => this.#pollForPlayer(), 1000);
             return;
         }
 
@@ -63,7 +63,7 @@ class PreferredQualityHandler {
             this.#hasAppliedQuality = false;
         }
 
-        const isShorts = Object.values(this.#player.getVideoStats()).find(a => a && a === 'shortspage');
+        const isShorts = Object.values(this.#player?.getVideoStats?.() || {}).find(a => a && a === 'shortspage');
         if (state?.isPlaying && !this.#hasAppliedQuality && !isShorts) {
             this.#applyQuality();
             this.#hasAppliedQuality = true;

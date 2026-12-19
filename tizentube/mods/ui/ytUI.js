@@ -1,4 +1,4 @@
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import resolveCommand from '../resolveCommand.js';
 
 function showToast(title, subtitle, thumbnails) {
@@ -19,26 +19,9 @@ function showToast(title, subtitle, thumbnails) {
     }
 
     if (thumbnails) {
-        toastCmd.openPopupAction.popup.overlayToastRenderer.image.thumbnails = thumbnails;
+        toastCmd.openPopupAction.popup.overlayToastRenderer.image = { thumbnails };
     }
     resolveCommand(toastCmd);
-}
-
-function OverlayPanelHeaderRenderer(title, subtitle, thumbnails) {
-    return {
-        overlayPanelHeaderRenderer: {
-            title: {
-                simpleText: title
-            },
-            subtitle: {
-                simpleText: subtitle
-            },
-            image: {
-                thumbnails: thumbnails
-            },
-            style: "OVERLAY_PANEL_HEADER_STYLE_VIDEO_THUMBNAIL"
-        }
-    }
 }
 
 function Modal(header, content, id, update) {
@@ -117,7 +100,7 @@ function overlayPanelItemListRenderer(items, selectedIndex) {
             selectedIndex
         }
     }
-};
+}
 
 function buttonItem(title, icon, commands) {
     const button = {
@@ -490,15 +473,12 @@ function GuideEntryRenderer(simpleText, navigationEndpoint, icon, thumbnail) {
 
 export {
     showToast,
-    Modal,
-    OverlayPanelHeaderRenderer,
     showModal,
     buttonItem,
     overlayPanelItemListRenderer,
     overlayMessageRenderer,
     timelyAction,
     scrollPaneRenderer,
-    scrollPaneItemListRenderer,
     longPressData,
     MenuServiceItemRenderer,
     SettingsCategory,

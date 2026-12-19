@@ -1,0 +1,352 @@
+common.back|חזרה
+settings.groups.quality.title|איכות וידאו
+settings.groups.quality.subtitle|רזולוציה, קודקים וקצב פריימים
+settings.groups.playback.title|ניגון והנגן
+settings.groups.playback.subtitle|מהירות, דילוג, המשך צפייה ומסך הנגן
+settings.groups.captions.title|כתוביות
+settings.groups.captions.subtitle|אילו כתוביות להציג ואיך הן נראות
+settings.groups.feed.title|דף הבית, פידים וסרגל צד
+settings.groups.feed.subtitle|מה מוצג, מה מוסתר והיכן האפליקציה נפתחת
+settings.groups.appearance.title|מראה
+settings.groups.appearance.subtitle|צבעים, שעון, תמונות ממוזערות והגנה על המסך
+settings.groups.security.title|פרטיות וגישה
+settings.groups.security.subtitle|נעילת PIN, מי צופה ותזכורות להתחברות
+settings.groups.device.title|הטלוויזיה הזו
+settings.groups.device.subtitle|טיימר שינה, גיבוי הגדרות והודעת פתיחה
+settings.options.about.title|אודות tube
+settings.options.about.subtitle|גרסה {{version}}
+settings.options.about.fork|tube הוא מזלג מתוחזק של TizenTube מאת Reis Can (reisxd), https://github.com/reisxd/TizenTube. תודה על העבודה המקורית.
+settings.options.about.license|תוכנה חופשית ברישיון GNU General Public License v3.0. הודעות זכויות היוצרים המקוריות נשמרו, ראו LICENSE ו-NOTICE.
+settings.options.about.source|קוד המקור ודיווח על בעיות: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|תמכו בתחזוקה: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|קישורים ותמיכה
+settings.options.socialMedia.qrCodeScanMessage|אפשר לבקר בדף של {{name}} על ידי סריקת קוד ה-QR שלמטה.
+settings.options.socialMedia.announcements|הודעות
+settings.options.socialMedia.group|קבוצה
+settings.options.socialMedia.website|אתר
+settings.options.socialMedia.githubSponsors|תמיכה ב-GitHub
+settings.options.socialMedia.issues|דיווח על בעיה
+settings.options.socialMedia.original|TizenTube המקורי מאת Reis Can
+settings.options.language.title|שפה
+settings.options.language.subtitle|השפה של התפריטים וההודעות של tube עצמו. YouTube עוקב אחרי חשבון ה-YouTube שלך.
+settings.options.language.auto|אוטומטי
+settings.options.language.current|כעת: {{name}}
+settings.options.language.recache.title|רענון מטמון התרגומים
+settings.options.language.recache.subtitle|הורדה מחדש של השפה הזו והחלפת העותק השמור.
+settings.options.language.recache.lastUpdated|נשמר ב-{{date}}
+settings.options.language.recache.never|עדיין לא נשמר במכשיר הזה
+settings.options.adBlock|חסימת פרסומות
+settings.options.sponsorblock.title|הגדרות SponsorBlock
+settings.options.sponsorblock.options.enableSB|הפעלת SponsorBlock
+settings.options.sponsorblock.options.manualSkip|דילוג ידני על קטעי SponsorBlock
+settings.options.sponsorblock.options.segments|קטעים
+settings.options.sponsorblock.options.categories.sponsor|דילוג על קטעים ממומנים
+settings.options.sponsorblock.options.categories.intro|דילוג על קטעי פתיחה
+settings.options.sponsorblock.options.categories.outro|דילוג על קטעי סיום
+settings.options.sponsorblock.options.categories.interaction|דילוג על קטעי תזכורת לאינטראקציה
+settings.options.sponsorblock.options.categories.selfpromo|דילוג על קטעי קידום עצמי
+settings.options.sponsorblock.options.categories.preview|דילוג על קטעי תקציר/תצוגה מקדימה
+settings.options.sponsorblock.options.categories.filler|דילוג על קטעי סטיות מהנושא/בדיחות
+settings.options.sponsorblock.options.categories.music_offtopic|דילוג על קטעי מוזיקה לא קשורים לנושא
+settings.options.sponsorblock.options.categories.highlights|הפעלת קטעים מובלטים
+settings.options.sponsorblock.options.showSBToasts|הצגת התראות של SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|התעלמות מקטעים קצרים
+settings.options.sponsorblock.options.minSegmentLength.subtitle|לא לדלג על קטעים קצרים מזה
+settings.options.sponsorblock.options.minSegmentLength.off|כבוי (לדלג על הכול)
+settings.options.dearrow.title|הגדרות DeArrow
+settings.options.dearrow.options.enableDA|הפעלת DeArrow
+settings.options.dearrow.options.enableDAThumbnails|הפעלת תמונות ממוזערות של DeArrow
+settings.options.misc.title|הגדרות שונות
+settings.options.misc.options.endScreenCards|הסתרת כרטיסי מסך סיום
+settings.options.misc.options.youThereRenderer|הפעלת ההודעה "עדיין צופים?"
+settings.options.misc.options.paidPromoOverlay|הפעלת שכבת "כולל קידום בתשלום"
+settings.options.misc.options.whosWatching.title|תפריט מי צופה
+settings.options.misc.options.whosWatching.options.enableWW|הפעלת תפריט מי צופה
+settings.options.misc.options.whosWatching.options.permaEnableWW|הפעלה קבועה של תפריט מי צופה
+settings.options.misc.options.whosWatching.options.enableWWOnExit|הפעלת תפריט מי צופה ביציאה מהאפליקציה
+settings.options.misc.options.fixUI|תיקון ממשק
+settings.options.misc.options.hqThumbnails|הפעלת תמונות ממוזערות באיכות גבוהה
+settings.options.misc.options.longPress|הפעלת פעולות בלחיצה ארוכה
+settings.options.misc.options.shorts|הפעלת Shorts
+settings.options.misc.options.videoPreviews|הפעלת תצוגות מקדימות של סרטונים
+settings.options.misc.options.showVideoEndTime|הצגת השעה שבה הסרטון מסתיים
+settings.options.misc.options.showDislikes|הצגת מספר הלייקים והדיסלייקים
+settings.options.misc.options.hideYouTubeLogo|הסתרת הלוגו של YouTube
+settings.options.misc.options.sleepTimer.title|טיימר שינה
+settings.options.misc.options.sleepTimer.subtitle|השהיית הניגון לאחר זמן מה. פועל ב-Samsung וב-Android TV.
+settings.options.misc.options.sleepTimer.off|כבוי
+settings.options.misc.options.ttWelcomeMsg|הצגת הודעת פתיחה
+settings.options.misc.options.guestSignInReminder|הצגת תזכורת התחברות לאורחים
+settings.options.misc.options.reloadHomeOnStartup|טעינה מחדש של דף הבית בהפעלה
+settings.options.subtitles.title|הגדרות כתוביות
+settings.options.subtitles.options.showLocalSubtitle|הצגת כתובית מקומית
+settings.options.subtitles.options.showHiddenSubtitles|הצגת כתוביות מוסתרות
+settings.options.subtitles.options.persistCaptionStyle|זכירת סגנון הכתוביות
+settings.options.videoPlayer.title|הגדרות נגן הווידאו
+settings.options.videoPlayer.subtitle|התאמה אישית של תכונות נגן הווידאו
+settings.options.videoPlayer.options.patching.title|התאמת ממשק נגן הווידאו
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|הפעלת התאמת ממשק נגן הווידאו
+settings.options.videoPlayer.options.patching.options.previousNextBtns|הפעלת כפתורי הקודם והבא
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|הצגת כפתור Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|הצגת כפתור "שאל"
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|הצגת כפתור בקרת מהירות
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|הצגת כפתור חסימת ערוץ
+settings.options.videoPlayer.options.patching.options.addMPBtn|הצגת כפתור נגן מיני
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|החלפת כפתור נגן מיני בכפתור תמונה בתמונה
+settings.options.videoPlayer.options.preferredVideoQuality.title|איכות הווידאו המועדפת
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|בחרו את איכות הווידאו המועדפת או את הטובה הבאה שתוחל בתחילת הניגון
+settings.options.videoPlayer.options.speedSettings.title|קפיצות מהירות
+settings.options.videoPlayer.options.speedSettings.subtitle|הגדרת קפיצות המהירות בעת שינוי מהירות הניגון
+settings.options.videoPlayer.options.preferredVideoCodec.title|קודק וידאו מועדף
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|בחרו את קודק הווידאו המועדף לניגון
+settings.options.videoPlayer.options.preferredAudioCodec.title|קודק שמע מועדף
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|בחרו את קודק השמע המועדף. עובר אוטומטית לחלופה אם הסרטון אינו מציע אותו
+settings.options.videoPlayer.options.preferredAudioQuality.title|איכות שמע
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|"הגבוהה ביותר" מנגן רק את רצועת השמע עם קצב הסיביות הטוב ביותר ולעולם לא יורד
+settings.options.videoPlayer.options.preferredAudioQuality.auto|אוטומטית
+settings.options.videoPlayer.options.preferredAudioQuality.highest|הגבוהה ביותר
+settings.options.videoPlayer.options.maxVideoResolution.title|רזולוציה מקסימלית
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|הגבלת הרזולוציה הגבוהה ביותר שמוצעת לנגן. ללא השפעה אם אין רזולוציה נמוכה יותר
+settings.options.videoPlayer.options.maxVideoResolution.auto|ללא הגבלה
+settings.options.videoPlayer.options.formatPriority.title|קודק או רזולוציה קודם
+settings.options.videoPlayer.options.formatPriority.subtitle|בחרו מה גובר כשקודק הווידאו המועדף חסר ברזולוציה הגבוהה ביותר
+settings.options.videoPlayer.options.formatPriority.codec|קודק קודם
+settings.options.videoPlayer.options.formatPriority.resolution|רזולוציה קודם
+settings.options.videoPlayer.options.preferHighFrameRate|העדפת 60 FPS
+settings.options.videoPlayer.options.afr|קצב פריימים אוטומטי
+settings.options.videoPlayer.options.afrPauseDuration.title|משך ההשהיה של קצב פריימים אוטומטי
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|הגדרת משך ההשהיה (בשניות) של ניגון הסרטון בעת שינוי קצב הפריימים
+settings.options.videoPlayer.options.codecAny|כלשהו
+settings.options.videoPlayer.options.qualityAuto|אוטומטית
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|הסתרת סרטונים קשורים
+settings.options.time.second|{{count}} שנייה
+settings.options.time.seconds|{{count}} שניות
+settings.options.time.minute|{{count}} דקה
+settings.options.time.minutes|{{count}} דקות
+settings.options.uiSettings.title|הגדרות ממשק משתמש
+settings.options.uiSettings.subtitle|התאימו את הממשק לטעמכם
+settings.options.uiSettings.options.blockedChannels.title|ערוצים חסומים
+settings.options.uiSettings.options.blockedChannels.subtitle|ערוצים מסומנים מוסתרים. בטלו את הסימון של ערוץ כדי לבטל את חסימתו.
+settings.options.uiSettings.options.blockedChannels.none|אין ערוצים חסומים. השתמשו ב"חסימת ערוץ" בתפריט של סרטון כדי להוסיף.
+settings.options.uiSettings.options.blockedKeywords.title|מילים חסומות
+settings.options.uiSettings.options.blockedKeywords.subtitle|סרטונים שיש בכותרתם מילה מסומנת מוסתרים. בטלו את הסימון של מילה כדי להסיר אותה.
+settings.options.uiSettings.options.blockedKeywords.none|אין מילים חסומות. הקלידו "ttblock מילה!" בתיבת החיפוש כדי להוסיף.
+settings.options.uiSettings.options.hiddenVideos.title|סרטונים מוסתרים
+settings.options.uiSettings.options.hiddenVideos.subtitle|סרטונים שהוסתרו באמצעות "לא מעניין" נשמרים ברשימה מקומית.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} סרטון מוסתר
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} סרטונים מוסתרים
+settings.options.uiSettings.options.hiddenVideos.clear|הצגת כל הסרטונים המוסתרים שוב
+settings.options.uiSettings.options.hideWatchedVideos|הסתרת סרטונים שנצפו
+settings.options.uiSettings.options.longPressExtras|עוד אפשרויות ללחיצה ארוכה
+settings.options.uiSettings.options.hideShortsOnHome|הסתרת Shorts בדף הבית בלבד
+settings.options.uiSettings.options.resumeLocally|המשך סרטונים מהמקום שבו הפסקתי (בטלוויזיה הזו)
+settings.options.uiSettings.options.speedCycleKey|הכפתור הצהוב מחליף את מהירות הניגון
+settings.options.uiSettings.options.seekButtons.title|כפתורי הרצה אחורה וקדימה
+settings.options.uiSettings.options.seekButtons.subtitle|כמה רחוק מדלגים כפתורי ההרצה אחורה וקדימה בשלט.
+settings.options.uiSettings.options.seekButtons.off|ברירת מחדל
+settings.options.uiSettings.options.pauseWhenHidden|השהיה כשהאפליקציה עוברת לרקע
+settings.options.uiSettings.options.hideLiveVideos|הסתרת שידורים חיים
+settings.options.uiSettings.options.hideShortVideos|הסתרת סרטונים קצרים מ-4 דקות
+settings.options.uiSettings.options.sidebarRefresh|כפתור רענון בסרגל הצד
+settings.options.uiSettings.options.autoRemoveWatchLater|הסרת סרטונים שנצפו עד הסוף מ"לצפייה מאוחרת"
+settings.options.uiSettings.options.trueBlackBackground|רקע שחור אמיתי
+settings.options.uiSettings.options.resetSpeedEachVideo|איפוס המהירות לכל סרטון
+settings.options.uiSettings.options.rememberSpeedPerChannel|זכירת מהירות לכל ערוץ
+settings.options.uiSettings.options.progressBarColor.title|צבע סרגל ההתקדמות
+settings.options.uiSettings.options.progressBarColor.subtitle|בחרו את צבע סרגל ההתקדמות של הסרטון
+settings.options.uiSettings.options.progressBarColor.colors.default|ברירת מחדל
+settings.options.uiSettings.options.progressBarColor.colors.red|אדום
+settings.options.uiSettings.options.progressBarColor.colors.orange|כתום
+settings.options.uiSettings.options.progressBarColor.colors.yellow|צהוב
+settings.options.uiSettings.options.progressBarColor.colors.green|ירוק
+settings.options.uiSettings.options.progressBarColor.colors.cyan|תכלת
+settings.options.uiSettings.options.progressBarColor.colors.blue|כחול
+settings.options.uiSettings.options.progressBarColor.colors.purple|סגול
+settings.options.uiSettings.options.progressBarColor.colors.pink|ורוד
+settings.options.uiSettings.options.progressBarColor.colors.white|לבן
+settings.options.uiSettings.options.screenDimming.title|עמעום מסך
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|הפעלת עמעום מסך
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|זמן עד עמעום
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|הגדרת זמן אי-הפעילות (בשניות) לפני שהמסך מתעמעם
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|אטימות העמעום
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|הגדרת רמת האטימות של עמעום המסך
+settings.options.uiSettings.options.disableSidebarContents.title|השבתת תכנים בסרגל הצד
+settings.options.uiSettings.options.disableSidebarContents.subtitle|בחרו אילו תכנים בסרגל הצד להשבית
+settings.options.uiSettings.options.sortSidebarContents.title|סידור תכני סרגל הצד
+settings.options.uiSettings.options.sortSidebarContents.subtitle|סדרו מחדש את תכני סרגל הצד לפי העדפתכם
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|הזזה למעלה
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|הזזת הפריט הזה למעלה בסרגל הצד
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|הזזה למטה
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|הזזת הפריט הזה למטה בסרגל הצד
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|הוספת ערוץ לסרגל הצד
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|הסרת ערוץ מסרגל הצד
+settings.options.uiSettings.options.launchToOnStartup.title|דף פתיחה בהפעלה
+settings.options.uiSettings.options.launchToOnStartup.subtitle|בחרו את דף ברירת המחדל ש-tube נפתח אליו בהפעלה
+settings.options.uiSettings.options.categories.search|חיפוש
+settings.options.uiSettings.options.categories.home|דף הבית
+settings.options.uiSettings.options.categories.sports|ספורט
+settings.options.uiSettings.options.categories.news|חדשות
+settings.options.uiSettings.options.categories.music|מוזיקה
+settings.options.uiSettings.options.categories.podcasts|פודקאסטים
+settings.options.uiSettings.options.categories.moviesAndTv|סרטים וטלוויזיה
+settings.options.uiSettings.options.categories.live|שידורים חיים
+settings.options.uiSettings.options.categories.gaming|גיימינג
+settings.options.uiSettings.options.categories.subscriptions|מנויים
+settings.options.uiSettings.options.categories.library|ספרייה
+settings.options.uiSettings.options.categories.more|עוד
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|תוצאות חיפוש
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|מיון מנויים לפי סדר אלפביתי
+settings.options.uiSettings.options.disableChannelsOnSidebar|השבתת ערוצים בסרגל הצד
+settings.options.uiSettings.options.clock.title|שעון
+settings.options.uiSettings.options.clock.subtitle|הצגת שעון על המסך
+settings.options.uiSettings.options.clock.options.enableClock|הפעלת שעון
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|שימוש בפורמט 12 שעות בשעון
+settings.options.uiSettings.options.clock.options.clockShowSeconds|הצגת שניות בשעון
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|הסתרת השעון בזמן ניגון סרטון
+settings.options.uiSettings.options.clock.options.clockBurnInShift|הזזת השעון להפחתת צריבת מסך OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|לא להגדיל תמונות ממוזערות בעת מיקוד
+settings.options.uiSettings.options.enableShrinkingThumbnails|הקטנת תמונות ממוזערות
+settings.options.updater.title|מעדכן tube
+settings.options.updater.menuSubtitle|בדיקת גרסאות חדשות של tube
+settings.options.updater.versionSubtitle|גרסה נוכחית: {{version}}
+settings.options.updater.options.checkForUpdates|בדיקת עדכונים
+settings.options.updater.options.checkForUpdatesOnStartup|בדיקת עדכונים בהפעלה
+settings.options.updater.updateAvailable.title|עדכון זמין
+settings.options.updater.updateAvailable.subtitle|גרסה חדשה של tube זמינה: {{latestVersion}}, נוכחית: {{currentVersion}}
+settings.options.updater.releaseDate|תאריך פרסום: {{date}}
+settings.options.updater.updateNow.title|עדכון עכשיו
+settings.options.updater.updateNow.subtitle|הורדת הגרסה החדשה והתקנתה.
+settings.options.updater.updateNow.subtitleSize|הורדת הגרסה החדשה ({{size}}) והתקנתה.
+settings.options.updater.skipVersion.title|דילוג על גרסה {{version}}
+settings.options.updater.skipVersion.subtitle|לא לשאול שוב על הגרסה הזו. גרסה חדשה יותר עדיין תוכרז.
+settings.options.updater.howTo.restart|סגרו את tube ופתחו אותו שוב. אם המסך הזה חוזר, הטלוויזיה עדיין משתמשת בעותק שמור של הגרסה הישנה.
+settings.options.updater.howTo.pin|כדי לקבל אותה עכשיו, הסירו את המודול ב-TizenBrew והוסיפו אותו שוב בשם whoisjayd/TizenTube@v{{version}}. עותק שמור פג מעצמו בתוך 12 שעות.
+settings.options.updater.remindLater.title|תזכירו לי מאוחר יותר
+settings.options.updater.remindLater.subtitle|בדיקת עדכונים מאוחר יותר.
+settings.options.updater.upToDate.title|tube מעודכן
+settings.options.updater.upToDate.subtitle|אתם משתמשים בגרסה העדכנית ביותר ({{version}}) של tube.
+settings.options.updater.noCompatibleApk|אין APK עדכון תואם למכשיר הזה.
+settings.options.updater.checkFailed.title|בדיקת העדכונים של tube נכשלה
+settings.options.updater.checkFailed.subtitle|לא ניתן היה לבדוק עדכונים.
+settings.options.updater.downloading.title|מכין את העדכון
+settings.options.updater.downloading.subtitle|פותח את מנהל ההורדה וההתקנה.
+settings.options.updater.startFailed.title|לא ניתן היה להתחיל את העדכון
+settings.options.updater.startFailed.subtitle|נסו שוב.
+settings.options.backup.title|גיבוי הגדרות
+settings.options.backup.subtitle|הצגת קוד שמשחזר את ההגדרות שלכם בכל טלוויזיה
+settings.options.backup.instructions|סרקו את קוד ה-QR או רשמו את הקוד שלמטה. כדי לשחזר, הקלידו אותו בתיבת החיפוש וחפשו. רווחים אינם נחשבים. אפשר גם להקליד ttrestore וקישור לקובץ טקסט שמכיל אותו.
+settings.options.backup.instructionsNoQr|ההגדרות שלכם גדולות מדי לקוד QR אחד. רשמו את הקוד שלמטה. כדי לשחזר, הקלידו אותו בתיבת החיפוש וחפשו. רווחים אינם נחשבים. אפשר גם להקליד ttrestore וקישור לקובץ טקסט שמכיל אותו.
+settings.ttSettings.title|הגדרות tube
+settings.ttSettings.madeByText|גרסה {{version}}. מזלג מתוחזק של TizenTube מאת Reis Can.
+settings.ttSettings.summary|פתיחת הגדרות tube
+settings.supportTT.title|תמיכה ב-tube
+settings.supportTT.subtitle|tube חינמי ובקוד פתוח
+settings.supportTT.content.1|tube חינמי, בקוד פתוח וללא פרסומות. זהו מזלג מתוחזק של TizenTube מאת Reis Can (reisxd).
+settings.supportTT.content.2|1. תנו כוכב לפרויקט: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. שתפו את tube עם אחרים ודווחו על בעיות ב-GitHub.
+settings.supportTT.content.4|אם תרצו לתמוך בתחזוקה, אפשר לתרום:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|תודה. העבודה של היוצר המקורי מוזכרת במסך האודות.
+captionRules.title|כללי כתוביות
+captionRules.auto|הפעלת כתוביות אוטומטית
+captionRules.languages|שפות כתוביות (לפי סדר עדיפות)
+captionRules.languagesSubtitle|בחרו שפות לפי סדר ההעדפה שלכם
+captionRules.allowAuto|שימוש בכתוביות שנוצרו אוטומטית
+captionRules.translate|תרגום כשאין התאמה
+captionRules.offWhenNative|כיבוי כתוביות כשהשמע בשפה שלי
+captionRules.skipMusic|דילוג על ערוצי נושא מוזיקה
+captionRules.skipShorts|דילוג על סרטונים קצרים מדקה
+pin.enter|הזינו PIN
+pin.wrong|PIN שגוי
+pin.wait|יותר מדי ניסיונות. המתינו {{seconds}} שניות.
+pin.choose|בחרו PIN בן 4 ספרות
+pin.repeat|חזרו על ה-PIN
+pin.mismatch|קודי ה-PIN אינם תואמים. דבר לא השתנה.
+pin.saved|ה-PIN הוגדר. יידרש בכל הפעלה של האפליקציה.
+pin.removed|ה-PIN הוסר.
+pin.current|הזינו את ה-PIN הנוכחי
+pin.set.title|הגדרת PIN
+pin.set.subtitle|בקשת PIN בן 4 ספרות בכל הפעלה של האפליקציה
+pin.remove.title|הסרת PIN
+pin.remove.subtitle|הפסקת בקשת PIN
+sidebar.refresh|רענון
+welcomeMsg.title|tube
+welcomeMsg.subtitle|גרסה {{version}}. פתחו את הגדרות tube כדי לשנות כל דבר.
+welcomeMsg.tunedTitle|מותאם לטלוויזיה שלכם
+welcomeMsg.tunedSubtitle|תצוגות מקדימות של סרטונים כבויות כדי שהטלוויזיה תפעל בצורה חלקה. אפשר להפעיל אותן בהגדרות tube.
+sponsorblock.segments.sponsor|קטע ממומן
+sponsorblock.segments.intro|פתיחה
+sponsorblock.segments.outro|סיום
+sponsorblock.segments.interaction|תזכורת לאינטראקציה
+sponsorblock.segments.selfpromo|קידום עצמי
+sponsorblock.segments.preview|תקציר או תצוגה מקדימה
+sponsorblock.segments.filler|סטיות מהנושא
+sponsorblock.segments.music_offtopic|חלק ללא מוזיקה
+sponsorblock.segments.poi_highlight|קטע מובלט
+sponsorblock.toasts.skipping|מדלג על {{segment}}
+sponsorblock.toasts.notSkipping|לא מדלג על {{segment}} (דולג {{count}} פעמים)
+sponsorblock.toasts.skip|דילוג על {{segment}}
+sponsorblock.toasts.skipToHighlight|דילוג לקטע המובלט
+player.blockChannel|חסימת ערוץ
+player.playbackSpeed.title|מהירות ניגון
+player.playbackSpeed.button|בקרת מהירות
+player.playbackSpeed.fixStuttering|תיקון גמגום (1.0001x)
+player.miniPlayer|נגן מיני
+player.pictureInPicture|תמונה בתמונה
+player.previous|הקודם
+player.next|הבא
+player.withTizenTube|עם tube
+player.share.title|שיתוף
+player.share.button|שיתוף
+player.share.qrCodeScanMessage|סרקו את קוד ה-QR שלמטה כדי לשתף את הסרטון הזה.
+player.screenOff|כיבוי המסך
+player.endsAt|מסתיים ב-{{time}}
+player.likes|{{likes}} לייקים, {{dislikes}} דיסלייקים
+player.queue.title|סרטונים בתור
+player.queue.clear|ניקוי התור
+player.subtitles.otherLanguages|שפות אחרות
+videoMenu.notInterested|לא מעניין
+videoMenu.dontRecommendChannel|לא להמליץ על הערוץ
+videoMenu.blockChannel|חסימת ערוץ
+videoMenu.playNext|נגן הבא
+videoMenu.shareQr|שיתוף קישור (קוד QR)
+videoMenu.hideVideo|הסתרת הסרטון הזה
+videoMenu.removeFromHistory|הסרה מההיסטוריה
+videoMenu.subscribe|הרשמה לערוץ
+videoMenu.unsubscribe|ביטול הרשמה לערוץ
+videoMenu.play|ניגון
+videoMenu.saveToWatchLater|שמירה ב"לצפייה מאוחרת"
+videoMenu.removeFromWatchLater|הסרה מ"לצפייה מאוחרת"
+videoMenu.saveToPlaylist|שמירה ברשימת השמעה
+videoMenu.addToQueue|הוספה לתור
+videoMenu.goToChannel|מעבר לערוץ
+videoMenu.videoOptions|אפשרויות סרטון
+toasts.staleBuild|tube {{latest}} יצא, אבל הטלוויזיה הזו עדיין מריצה {{current}}. מטמון המודול עשוי להימשך עד 12 שעות. הפעילו מחדש את TizenBrew או הוסיפו את המודול בשם whoisjayd/TizenTube@v{{latest}} כדי לעדכן עכשיו.
+toasts.languageRecached|תרגומי {{name}} עודכנו ({{count}} מחרוזות).
+toasts.languageRecacheFailed|לא ניתן היה להוריד את {{name}}. בדקו את החיבור. העותק השמור עדיין בשימוש.
+toasts.languageEnglish|אנגלית מובנית, ולכן אין מה להוריד.
+toasts.videoAddedToQueue|הסרטון נוסף לתור.
+toasts.videoHidden|הסרטון הוסתר. הוא ייעלם אחרי רענון הדף.
+toasts.channelNotRecommended|הערוץ לא יומלץ יותר.
+toasts.hiddenVideosCleared|הסרטונים המוסתרים נוקו. הם יופיעו שוב אחרי רענון הדף.
+toasts.channelBlocked|{{name}} נחסם. הסרטונים שלו ייעלמו אחרי רענון הדף.
+toasts.removedFromHistory|הוסר מההיסטוריה.
+toasts.removeFromHistoryFailed|לא ניתן היה להסיר מההיסטוריה.
+toasts.subscribed|נרשמתם ל-{{name}}.
+toasts.unsubscribed|ההרשמה ל-{{name}} בוטלה.
+toasts.subscriptionFailed|לא ניתן היה לשנות את ההרשמה. האם אתם מחוברים?
+toasts.speedChanged|מהירות ניגון {{speed}}x
+toasts.playNextAdded|הסרטון הזה יתנגן הבא.
+toasts.keywordBlocked|סרטונים עם "{{word}}" בכותרת יוסתרו אחרי רענון הדף.
+toasts.keywordUnblocked|"{{word}}" כבר לא חסומה.
+toasts.videoQueueCleared|תור הסרטונים נוקה.
+toasts.removedFromWatchLater|הוסר מ"לצפייה מאוחרת".
+toasts.sleepTimerDone|טיימר השינה הסתיים. הניגון מושהה.
+toasts.feedbackSent|המשוב נשלח.
+toasts.sidebarContentsUpdated.title|תכני סרגל הצד עודכנו
+toasts.sidebarContentsUpdated.subtitle|תכני סרגל הצד עודכנו.
+toasts.settingsRestored.title|ההגדרות שוחזרו
+toasts.settingsRestored.subtitle|{{count}} הגדרות הוחלו. הפעילו מחדש כדי להשתמש בהן בכל מקום.
+toasts.settingsRestoreFailed.title|השחזור נכשל
+toasts.settingsRestoreFailed.subtitle|לא ניתן היה לקרוא את קוד הגיבוי או הקישור הזה.

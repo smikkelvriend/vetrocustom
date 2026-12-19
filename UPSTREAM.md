@@ -13,7 +13,7 @@ git ls-remote https://github.com/NelsonEU/arn0-tv HEAD
 
 New Vetro = a release tag `vX.Y.Z` newer than `upstream.json` → `vetro.tag` (only release tags, never `main` in between).
 New Arn0 = a `HEAD` commit other than `arn0.commit`. Nothing new: stop, change nothing.
-TizenTube (`tizentube/`, `upstream.json` → `tizentube`) carries its own fixes and is not part of this check: it is only merged
+TizenTube (`tizentube/`, whoisjayd's maintained fork; `upstream.json` → `tizentube`) carries its own fixes and is not part of this check: it is only merged
 by hand, when the owner asks for it.
 
 ## 2. Merge

@@ -13,13 +13,15 @@
 //  - Every override falls back to YouTube's original result on any error,
 //    so a change in YouTube's code can never leave the bar empty.
 
-import { extractAssignedFunctions } from "../utils/ASTParser.js";
+import { extractAssignedFunctions } from "../utils/assignments.js";
 import { configRead } from "../config.js";
+import { onLoad } from "../utils/onLoad.js";
 import { ButtonRenderer } from "./ytUI.js";
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 
 const TYPE_PIP = 'TRANSPORT_CONTROLS_BUTTON_TYPE_PIP';
 const TYPE_SPEED = 'TRANSPORT_CONTROLS_BUTTON_TYPE_SPEED';
+const TYPE_BLOCK_CHANNEL = 'TRANSPORT_CONTROLS_BUTTON_TYPE_BLOCK_CHANNEL';
 const TYPE_SETTINGS = 'TRANSPORT_CONTROLS_BUTTON_TYPE_PLAYBACK_SETTINGS';
 const HIDDEN_WHEN_SUPER_THANKS_OFF = ['TRANSPORT_CONTROLS_BUTTON_TYPE_SUPER_THANKS', 'TRANSPORT_CONTROLS_BUTTON_TYPE_SHOPPING'];
 const HIDDEN_WHEN_AI_ASK_OFF = ['TRANSPORT_CONTROLS_BUTTON_TYPE_YOUCHAT_BUTTON'];
@@ -107,6 +109,20 @@ function speedButton() {
     }));
 }
 
+function blockChannelButton() {
+    return cachedButton('block', langKey(), () => ({
+        type: TYPE_BLOCK_CHANNEL,
+        button: {
+            buttonRenderer: ButtonRenderer(
+                false,
+                t('player.blockChannel'),
+                'BLOCK',
+                { customAction: { action: 'BLOCK_PLAYING_CHANNEL' } }
+            )
+        }
+    }));
+}
+
 function previousButton() {
     return cachedButton('previous', langKey(), () => ButtonRenderer(
         false, t('player.previous'), 'SKIP_PREVIOUS', { signalAction: { signal: 'PLAYER_PLAY_PREVIOUS' } }
@@ -182,14 +198,16 @@ function applyPatches() {
 
         if (names.engagementActions) {
             const addSpeed = !!configRead('enableSpeedControlsButton');
+            const addBlock = !!configRead('enablePlayerBlockChannel');
             const hidden = []
                 .concat(configRead('enableSuperThanksButton') ? [] : HIDDEN_WHEN_SUPER_THANKS_OFF)
                 .concat(configRead('enableAIAskButton') ? [] : HIDDEN_WHEN_AI_ASK_OFF);
 
-            if (addSpeed || hidden.length) {
+            if (addSpeed || addBlock || hidden.length) {
                 wrapListMethod(inst, names.engagementActions, list => {
                     let out = hidden.length ? list.filter(item => !item || hidden.indexOf(item.type) === -1) : list;
                     if (addSpeed && !hasType(out, TYPE_SPEED)) out.push(speedButton());
+                    if (addBlock && !hasType(out, TYPE_BLOCK_CHANNEL)) out.push(blockChannelButton());
                     return out;
                 });
             }
@@ -239,8 +257,4 @@ function applyPatches() {
 }
 
 
-if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    applyPatches();
-} else {
-    window.addEventListener('DOMContentLoaded', applyPatches);
-}
+onLoad(applyPatches);

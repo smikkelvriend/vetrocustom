@@ -4,8 +4,8 @@ name: Release
 # custom-*, or by hand with the tag to create.
 # - Vetro: the full package with the root integration, from this commit, unsigned (Apps2Samsung signs it on install).
 # - Arn0 Launcher: from arn0/ in this repository (NelsonEU/arn0-tv b35c292 with Rename, MIT), built with its own npm run build.
-# - TizenTube (TizenTubeOld, for older Tizen TVs): from tizentube/ in this repository (reisxd/TizenTube f99945a with fixes, GPL-3.0),
-#   built with tizentube/build.sh.
+# - TizenTube (TizenTubeOld, for older Tizen TVs): from tizentube/ in this repository (whoisjayd/TizenTube a1d9220, the maintained
+#   fork of reisxd/TizenTube, with fixes; GPL-3.0), built and tested with tizentube/build.sh.
 # - The updates are signed with the repository secret VETRO_UPDATE_KEY (the private half of app/service/update-key.js): Vetro's own
 #   (update-index.json), Arn0's (arn0/update-index.json) and TizenTube's (tizentube/update-index.json), which Vetro applies on the TV. Without the secret, the bundles signed
 #   beforehand in release/update/ are used, and only when they are for these versions.
@@ -31,6 +31,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      # TizenTube (whoisjayd's fork) pins Node 22.23.5 for its build and tests.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.5
       - name: Application tests
         run: node app/tests/run.cjs
       - name: Integration fixtures

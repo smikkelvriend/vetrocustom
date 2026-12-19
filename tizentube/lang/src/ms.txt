@@ -1,0 +1,352 @@
+common.back|Kembali
+settings.groups.quality.title|Kualiti video
+settings.groups.quality.subtitle|Resolusi, kodek dan kadar bingkai
+settings.groups.playback.title|Main balik dan pemain
+settings.groups.playback.subtitle|Kelajuan, lompat, sambung semula dan skrin pemain
+settings.groups.captions.title|Sari kata
+settings.groups.captions.subtitle|Sari kata yang dipaparkan dan rupanya
+settings.groups.feed.title|Laman utama, suapan dan bar sisi
+settings.groups.feed.subtitle|Apa yang dipaparkan, apa yang disembunyikan dan di mana apl bermula
+settings.groups.appearance.title|Penampilan
+settings.groups.appearance.subtitle|Warna, jam, gambar kecil dan penjagaan skrin
+settings.groups.security.title|Privasi dan akses
+settings.groups.security.subtitle|Kunci PIN, siapa yang menonton dan peringatan log masuk
+settings.groups.device.title|TV ini
+settings.groups.device.subtitle|Pemasa tidur, sandaran tetapan dan mesej alu-aluan
+settings.options.about.title|Perihal tube
+settings.options.about.subtitle|Versi {{version}}
+settings.options.about.fork|tube ialah fork TizenTube yang diselenggara oleh Reis Can (reisxd), https://github.com/reisxd/TizenTube. Terima kasih atas hasil kerja asal.
+settings.options.about.license|Perisian bebas di bawah Lesen Awam Am GNU v3.0. Notis hak cipta asal dikekalkan, lihat LICENSE dan NOTICE.
+settings.options.about.source|Kod sumber dan isu: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Taja penyelenggaraan: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Pautan dan tajaan
+settings.options.socialMedia.qrCodeScanMessage|Anda boleh melawat halaman {{name}} dengan mengimbas kod QR di bawah.
+settings.options.socialMedia.announcements|Pengumuman
+settings.options.socialMedia.group|Kumpulan
+settings.options.socialMedia.website|Laman web
+settings.options.socialMedia.githubSponsors|Taja di GitHub
+settings.options.socialMedia.issues|Laporkan masalah
+settings.options.socialMedia.original|TizenTube asal oleh Reis Can
+settings.options.language.title|Bahasa
+settings.options.language.subtitle|Bahasa untuk menu dan mesej tube sendiri. YouTube mengikut akaun YouTube anda.
+settings.options.language.auto|Automatik
+settings.options.language.current|Sekarang: {{name}}
+settings.options.language.recache.title|Muat semula cache terjemahan
+settings.options.language.recache.subtitle|Muat turun bahasa ini sekali lagi dan gantikan salinan yang disimpan.
+settings.options.language.recache.lastUpdated|Disimpan {{date}}
+settings.options.language.recache.never|Belum disimpan pada peranti ini
+settings.options.adBlock|Sekat Iklan
+settings.options.sponsorblock.title|Tetapan SponsorBlock
+settings.options.sponsorblock.options.enableSB|Dayakan SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Langkau Segmen SponsorBlock Secara Manual
+settings.options.sponsorblock.options.segments|Segmen
+settings.options.sponsorblock.options.categories.sponsor|Langkau Segmen Penaja
+settings.options.sponsorblock.options.categories.intro|Langkau Segmen Pengenalan
+settings.options.sponsorblock.options.categories.outro|Langkau Segmen Penutup
+settings.options.sponsorblock.options.categories.interaction|Langkau Segmen Peringatan Interaksi
+settings.options.sponsorblock.options.categories.selfpromo|Langkau Segmen Promosi Kendiri
+settings.options.sponsorblock.options.categories.preview|Langkau Segmen Pratonton/Ringkasan
+settings.options.sponsorblock.options.categories.filler|Langkau Segmen Lencongan/Jenaka
+settings.options.sponsorblock.options.categories.music_offtopic|Langkau Segmen Muzik Di Luar Topik
+settings.options.sponsorblock.options.categories.highlights|Dayakan Sorotan
+settings.options.sponsorblock.options.showSBToasts|Papar Pemberitahuan SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Abaikan Segmen Pendek
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Jangan langkau segmen yang lebih pendek daripada ini
+settings.options.sponsorblock.options.minSegmentLength.off|Mati (langkau semua)
+settings.options.dearrow.title|Tetapan DeArrow
+settings.options.dearrow.options.enableDA|Dayakan DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Dayakan Gambar Kecil DeArrow
+settings.options.misc.title|Tetapan Pelbagai
+settings.options.misc.options.endScreenCards|Sembunyikan Kad Skrin Akhir
+settings.options.misc.options.youThereRenderer|Dayakan Skrin 'Adakah anda masih menonton?'
+settings.options.misc.options.paidPromoOverlay|Dayakan Tindanan 'Termasuk promosi berbayar'
+settings.options.misc.options.whosWatching.title|Menu Siapa Menonton
+settings.options.misc.options.whosWatching.options.enableWW|Dayakan Menu Siapa Menonton
+settings.options.misc.options.whosWatching.options.permaEnableWW|Dayakan Menu Siapa Menonton Secara Kekal
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Dayakan Menu Siapa Menonton Semasa Keluar Apl
+settings.options.misc.options.fixUI|Betulkan UI
+settings.options.misc.options.hqThumbnails|Dayakan Gambar Kecil Berkualiti Tinggi
+settings.options.misc.options.longPress|Dayakan Tindakan Tekan Lama
+settings.options.misc.options.shorts|Dayakan Shorts
+settings.options.misc.options.videoPreviews|Dayakan Pratonton Video
+settings.options.misc.options.showVideoEndTime|Papar Waktu Video Tamat
+settings.options.misc.options.showDislikes|Papar Bilangan Suka dan Tidak Suka
+settings.options.misc.options.hideYouTubeLogo|Sembunyikan Logo YouTube
+settings.options.misc.options.sleepTimer.title|Pemasa Tidur
+settings.options.misc.options.sleepTimer.subtitle|Jeda main balik selepas beberapa lama. Berfungsi pada Samsung dan Android TV.
+settings.options.misc.options.sleepTimer.off|Mati
+settings.options.misc.options.ttWelcomeMsg|Papar Mesej Alu-aluan
+settings.options.misc.options.guestSignInReminder|Papar Peringatan Log Masuk Tetamu
+settings.options.misc.options.reloadHomeOnStartup|Muat Semula Laman Utama Semasa Permulaan
+settings.options.subtitles.title|Tetapan Sari Kata
+settings.options.subtitles.options.showLocalSubtitle|Papar Sari Kata Tempatan
+settings.options.subtitles.options.showHiddenSubtitles|Papar Sari Kata Tersembunyi
+settings.options.subtitles.options.persistCaptionStyle|Ingat Gaya Sari Kata
+settings.options.videoPlayer.title|Tetapan Pemain Video
+settings.options.videoPlayer.subtitle|Sesuaikan ciri pemain video
+settings.options.videoPlayer.options.patching.title|Ubah Suai UI Pemain Video
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Dayakan Pengubahsuaian UI Pemain Video
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Dayakan Butang Sebelumnya dan Seterusnya
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Papar Butang Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Papar Butang Tanya
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Papar Butang Kawalan Kelajuan
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Papar Butang Sekat Saluran
+settings.options.videoPlayer.options.patching.options.addMPBtn|Papar Butang Pemain Mini
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Tukar Butang Pemain Mini dengan Butang Gambar dalam Gambar
+settings.options.videoPlayer.options.preferredVideoQuality.title|Kualiti Video Pilihan
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Pilih kualiti video pilihan atau yang terbaik seterusnya yang digunakan apabila main balik bermula
+settings.options.videoPlayer.options.speedSettings.title|Langkah Pelarasan Kelajuan
+settings.options.videoPlayer.options.speedSettings.subtitle|Tetapkan kenaikan kelajuan untuk pelarasan kelajuan main balik video
+settings.options.videoPlayer.options.preferredVideoCodec.title|Kodek Video Pilihan
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Pilih kodek video pilihan untuk main balik
+settings.options.videoPlayer.options.preferredAudioCodec.title|Kodek Audio Pilihan
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Pilih kodek audio pilihan. Beralih secara automatik jika video tidak menawarkannya
+settings.options.videoPlayer.options.preferredAudioQuality.title|Kualiti Audio
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Tertinggi hanya memainkan trek audio dengan kadar bit terbaik dan tidak pernah beralih ke bawah
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automatik
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Tertinggi
+settings.options.videoPlayer.options.maxVideoResolution.title|Resolusi Maksimum
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Hadkan resolusi tertinggi yang ditawarkan kepada pemain. Diabaikan jika tiada resolusi lebih rendah
+settings.options.videoPlayer.options.maxVideoResolution.auto|Tiada had
+settings.options.videoPlayer.options.formatPriority.title|Kodek atau Resolusi Dahulu
+settings.options.videoPlayer.options.formatPriority.subtitle|Pilih mana yang diutamakan apabila kodek video pilihan tiada pada resolusi tertinggi
+settings.options.videoPlayer.options.formatPriority.codec|Kodek dahulu
+settings.options.videoPlayer.options.formatPriority.resolution|Resolusi dahulu
+settings.options.videoPlayer.options.preferHighFrameRate|Utamakan 60 FPS
+settings.options.videoPlayer.options.afr|Kadar Bingkai Automatik
+settings.options.videoPlayer.options.afrPauseDuration.title|Tempoh Jeda Kadar Bingkai Automatik
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Tetapkan tempoh (dalam saat) untuk menjeda main balik video apabila melaraskan kadar bingkai
+settings.options.videoPlayer.options.codecAny|Mana-mana
+settings.options.videoPlayer.options.qualityAuto|Automatik
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Sembunyikan Video Berkaitan
+settings.options.time.second|{{count}} saat
+settings.options.time.seconds|{{count}} saat
+settings.options.time.minute|{{count}} minit
+settings.options.time.minutes|{{count}} minit
+settings.options.uiSettings.title|Tetapan Antara Muka Pengguna
+settings.options.uiSettings.subtitle|Sesuaikan UI mengikut citarasa anda
+settings.options.uiSettings.options.blockedChannels.title|Saluran Disekat
+settings.options.uiSettings.options.blockedChannels.subtitle|Saluran yang ditandai disembunyikan. Nyahtanda saluran untuk menyahsekatnya.
+settings.options.uiSettings.options.blockedChannels.none|Tiada saluran disekat. Gunakan "Sekat saluran" dalam menu video untuk menambah satu.
+settings.options.uiSettings.options.blockedKeywords.title|Perkataan Disekat
+settings.options.uiSettings.options.blockedKeywords.subtitle|Video dengan perkataan yang ditandai dalam tajuk disembunyikan. Nyahtanda perkataan untuk mengalihkannya.
+settings.options.uiSettings.options.blockedKeywords.none|Tiada perkataan disekat. Taip "ttblock perkataan!" ke dalam kotak carian untuk menambah satu.
+settings.options.uiSettings.options.hiddenVideos.title|Video Tersembunyi
+settings.options.uiSettings.options.hiddenVideos.subtitle|Video yang disembunyikan dengan "Tidak berminat" disimpan dalam senarai setempat.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} video disembunyikan
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} video disembunyikan
+settings.options.uiSettings.options.hiddenVideos.clear|Papar semula semua video tersembunyi
+settings.options.uiSettings.options.hideWatchedVideos|Sembunyikan Video yang Telah Ditonton
+settings.options.uiSettings.options.longPressExtras|Lebih Banyak Pilihan Tekan Lama
+settings.options.uiSettings.options.hideShortsOnHome|Sembunyikan Shorts Pada Laman Utama Sahaja
+settings.options.uiSettings.options.resumeLocally|Sambung Video Dari Tempat Saya Berhenti (Pada TV Ini)
+settings.options.uiSettings.options.speedCycleKey|Butang Kuning Menukar Kelajuan Main Balik
+settings.options.uiSettings.options.seekButtons.title|Butang Undur Dan Mara Laju
+settings.options.uiSettings.options.seekButtons.subtitle|Sejauh mana butang undur dan mara laju pada alat kawalan jauh melangkau.
+settings.options.uiSettings.options.seekButtons.off|Lalai
+settings.options.uiSettings.options.pauseWhenHidden|Jeda Apabila Apl Beralih Ke Latar Belakang
+settings.options.uiSettings.options.hideLiveVideos|Sembunyikan Siaran Langsung
+settings.options.uiSettings.options.hideShortVideos|Sembunyikan Video Kurang Daripada 4 Minit
+settings.options.uiSettings.options.sidebarRefresh|Butang Muat Semula dalam Bar Sisi
+settings.options.uiSettings.options.autoRemoveWatchLater|Alih Keluar Video yang Telah Habis Ditonton daripada Tonton Kemudian
+settings.options.uiSettings.options.trueBlackBackground|Latar Belakang Hitam Sebenar
+settings.options.uiSettings.options.resetSpeedEachVideo|Set Semula Kelajuan Untuk Setiap Video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Ingat Kelajuan Bagi Setiap Saluran
+settings.options.uiSettings.options.progressBarColor.title|Warna Bar Kemajuan
+settings.options.uiSettings.options.progressBarColor.subtitle|Pilih warna bar kemajuan video
+settings.options.uiSettings.options.progressBarColor.colors.default|Lalai
+settings.options.uiSettings.options.progressBarColor.colors.red|Merah
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oren
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Kuning
+settings.options.uiSettings.options.progressBarColor.colors.green|Hijau
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Sian
+settings.options.uiSettings.options.progressBarColor.colors.blue|Biru
+settings.options.uiSettings.options.progressBarColor.colors.purple|Ungu
+settings.options.uiSettings.options.progressBarColor.colors.pink|Merah jambu
+settings.options.uiSettings.options.progressBarColor.colors.white|Putih
+settings.options.uiSettings.options.screenDimming.title|Pemalapan Skrin
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Dayakan Pemalapan Skrin
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Tamat Masa Pemalapan
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Tetapkan tamat masa ketidakaktifan (dalam saat) sebelum skrin dimalapkan
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Kelegapan Pemalapan
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Tetapkan tahap kelegapan untuk pemalapan skrin
+settings.options.uiSettings.options.disableSidebarContents.title|Lumpuhkan Kandungan Bar Sisi
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Pilih kandungan bar sisi untuk dilumpuhkan
+settings.options.uiSettings.options.sortSidebarContents.title|Isih Kandungan Bar Sisi
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Susun semula kandungan bar sisi mengikut pilihan anda
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Alih Ke Atas
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Alihkan item ini ke atas dalam bar sisi
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Alih Ke Bawah
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Alihkan item ini ke bawah dalam bar sisi
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Tambah Saluran ke Bar Sisi
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Alih Keluar Saluran daripada Bar Sisi
+settings.options.uiSettings.options.launchToOnStartup.title|Buka Halaman Ini Semasa Permulaan
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Pilih halaman lalai yang dibuka tube semasa permulaan
+settings.options.uiSettings.options.categories.search|Carian
+settings.options.uiSettings.options.categories.home|Laman Utama
+settings.options.uiSettings.options.categories.sports|Sukan
+settings.options.uiSettings.options.categories.news|Berita
+settings.options.uiSettings.options.categories.music|Muzik
+settings.options.uiSettings.options.categories.podcasts|Podcast
+settings.options.uiSettings.options.categories.moviesAndTv|Filem & TV
+settings.options.uiSettings.options.categories.live|Langsung
+settings.options.uiSettings.options.categories.gaming|Permainan
+settings.options.uiSettings.options.categories.subscriptions|Langganan
+settings.options.uiSettings.options.categories.library|Pustaka
+settings.options.uiSettings.options.categories.more|Lagi
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Hasil Carian
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Isih Langganan Mengikut Abjad
+settings.options.uiSettings.options.disableChannelsOnSidebar|Lumpuhkan Saluran pada Bar Sisi
+settings.options.uiSettings.options.clock.title|Jam
+settings.options.uiSettings.options.clock.subtitle|Papar jam pada skrin
+settings.options.uiSettings.options.clock.options.enableClock|Dayakan Jam
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Guna Format 12 Jam untuk Jam
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Papar Saat pada Jam
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Sembunyikan Jam Semasa Video Dimainkan
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Alihkan Jam untuk Mengurangkan Kesan Bakar OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|Jangan Besarkan Gambar Kecil Apabila Difokus
+settings.options.uiSettings.options.enableShrinkingThumbnails|Kecilkan Gambar Kecil
+settings.options.updater.title|Pengemas kini tube
+settings.options.updater.menuSubtitle|Semak versi baharu tube
+settings.options.updater.versionSubtitle|Versi semasa: {{version}}
+settings.options.updater.options.checkForUpdates|Semak kemas kini
+settings.options.updater.options.checkForUpdatesOnStartup|Semak kemas kini semasa permulaan
+settings.options.updater.updateAvailable.title|Kemas Kini Tersedia
+settings.options.updater.updateAvailable.subtitle|Versi baharu tube tersedia: {{latestVersion}}, semasa: {{currentVersion}}
+settings.options.updater.releaseDate|Tarikh Keluaran: {{date}}
+settings.options.updater.updateNow.title|Kemas Kini Sekarang
+settings.options.updater.updateNow.subtitle|Muat turun versi baharu dan pasangkannya.
+settings.options.updater.updateNow.subtitleSize|Muat turun versi baharu ({{size}}) dan pasangkannya.
+settings.options.updater.skipVersion.title|Langkau Versi {{version}}
+settings.options.updater.skipVersion.subtitle|Jangan tanya lagi tentang versi ini. Versi yang lebih baharu masih akan diumumkan.
+settings.options.updater.howTo.restart|Tutup tube dan buka semula. Jika skrin ini muncul semula, TV masih menggunakan salinan tersimpan versi lama.
+settings.options.updater.howTo.pin|Untuk mendapatkannya sekarang, alih keluar modul dalam TizenBrew dan tambahkannya semula sebagai whoisjayd/TizenTube@v{{version}}. Salinan tersimpan tamat sendiri dalam masa 12 jam.
+settings.options.updater.remindLater.title|Ingatkan Saya Nanti
+settings.options.updater.remindLater.subtitle|Semak kemas kini kemudian.
+settings.options.updater.upToDate.title|tube sudah dikemas kini
+settings.options.updater.upToDate.subtitle|Anda menggunakan versi terkini ({{version}}) tube.
+settings.options.updater.noCompatibleApk|Tiada APK kemas kini yang serasi untuk peranti ini.
+settings.options.updater.checkFailed.title|Semakan kemas kini tube gagal
+settings.options.updater.checkFailed.subtitle|Tidak dapat menyemak kemas kini.
+settings.options.updater.downloading.title|Menyediakan kemas kini
+settings.options.updater.downloading.subtitle|Membuka pengurus muat turun dan pemasangan.
+settings.options.updater.startFailed.title|Tidak dapat memulakan kemas kini
+settings.options.updater.startFailed.subtitle|Sila cuba lagi.
+settings.options.backup.title|Sandarkan Tetapan
+settings.options.backup.subtitle|Papar kod yang memulihkan tetapan anda pada mana-mana TV
+settings.options.backup.instructions|Imbas kod QR, atau tulis kod di bawah. Untuk memulihkan, taip kod itu ke dalam kotak carian dan cari. Ruang diabaikan. Anda juga boleh menaip ttrestore dan pautan ke fail teks yang mengandunginya.
+settings.options.backup.instructionsNoQr|Tetapan anda terlalu besar untuk satu kod QR. Tulis kod di bawah. Untuk memulihkan, taip kod itu ke dalam kotak carian dan cari. Ruang diabaikan. Anda juga boleh menaip ttrestore dan pautan ke fail teks yang mengandunginya.
+settings.ttSettings.title|Tetapan tube
+settings.ttSettings.madeByText|Versi {{version}}. Fork TizenTube yang diselenggara oleh Reis Can.
+settings.ttSettings.summary|Buka tetapan tube
+settings.supportTT.title|Sokong tube
+settings.supportTT.subtitle|tube percuma dan sumber terbuka
+settings.supportTT.content.1|tube percuma, sumber terbuka dan tanpa iklan. Ia ialah fork TizenTube yang diselenggara oleh Reis Can (reisxd).
+settings.supportTT.content.2|1. Beri bintang kepada projek: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Kongsi tube dengan orang lain, dan laporkan masalah di GitHub.
+settings.supportTT.content.4|Jika anda ingin menyokong penyelenggaraan, anda boleh menajanya:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Terima kasih. Hasil kerja pengarang asal dikreditkan dalam skrin Perihal.
+captionRules.title|Peraturan Sari Kata
+captionRules.auto|Hidupkan Sari Kata Secara Automatik
+captionRules.languages|Bahasa Sari Kata (mengikut keutamaan)
+captionRules.languagesSubtitle|Pilih bahasa mengikut susunan yang anda suka
+captionRules.allowAuto|Guna Sari Kata Dijana Automatik
+captionRules.translate|Terjemah Jika Tiada Sari Kata yang Sepadan
+captionRules.offWhenNative|Matikan Sari Kata Apabila Audio Dalam Bahasa Saya
+captionRules.skipMusic|Langkau Saluran Topik Muzik
+captionRules.skipShorts|Langkau Video Kurang Daripada 1 Minit
+pin.enter|Masukkan PIN
+pin.wrong|PIN salah
+pin.wait|Terlalu banyak percubaan. Tunggu {{seconds}} saat.
+pin.choose|Pilih PIN 4 digit
+pin.repeat|Ulang PIN
+pin.mismatch|PIN tidak sepadan. Tiada apa yang berubah.
+pin.saved|PIN ditetapkan. PIN akan diminta setiap kali apl dimulakan.
+pin.removed|PIN dialih keluar.
+pin.current|Masukkan PIN semasa
+pin.set.title|Tetapkan PIN
+pin.set.subtitle|Minta PIN 4 digit setiap kali apl dimulakan
+pin.remove.title|Alih Keluar PIN
+pin.remove.subtitle|Berhenti meminta PIN
+sidebar.refresh|Muat semula
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versi {{version}}. Buka tetapan tube untuk menukar apa-apa.
+welcomeMsg.tunedTitle|Dilaraskan untuk TV anda
+welcomeMsg.tunedSubtitle|Pratonton video dimatikan supaya TV ini lancar. Anda boleh menghidupkannya dalam tetapan tube.
+sponsorblock.segments.sponsor|segmen tajaan
+sponsorblock.segments.intro|pengenalan
+sponsorblock.segments.outro|penutup
+sponsorblock.segments.interaction|peringatan interaksi
+sponsorblock.segments.selfpromo|promosi kendiri
+sponsorblock.segments.preview|ringkasan atau pratonton
+sponsorblock.segments.filler|lencongan
+sponsorblock.segments.music_offtopic|bahagian bukan muzik
+sponsorblock.segments.poi_highlight|sorotan
+sponsorblock.toasts.skipping|Melangkau {{segment}}
+sponsorblock.toasts.notSkipping|Tidak melangkau {{segment}} (telah dilangkau {{count}} kali)
+sponsorblock.toasts.skip|Langkau {{segment}}
+sponsorblock.toasts.skipToHighlight|Langkau ke sorotan
+player.blockChannel|Sekat Saluran
+player.playbackSpeed.title|Kelajuan Main Balik
+player.playbackSpeed.button|Kawalan Kelajuan
+player.playbackSpeed.fixStuttering|Atasi video tersekat-sekat (1.0001x)
+player.miniPlayer|Pemain Mini
+player.pictureInPicture|Gambar dalam Gambar
+player.previous|Sebelumnya
+player.next|Seterusnya
+player.withTizenTube|dengan tube
+player.share.title|Kongsi
+player.share.button|Kongsi
+player.share.qrCodeScanMessage|Imbas kod QR di bawah untuk berkongsi video ini.
+player.screenOff|Matikan skrin
+player.endsAt|Tamat {{time}}
+player.likes|{{likes}} suka, {{dislikes}} tidak suka
+player.queue.title|Video dalam Baris Gilir
+player.queue.clear|Kosongkan Baris Gilir
+player.subtitles.otherLanguages|Bahasa Lain
+videoMenu.notInterested|Tidak berminat
+videoMenu.dontRecommendChannel|Jangan syorkan saluran
+videoMenu.blockChannel|Sekat saluran
+videoMenu.playNext|Main seterusnya
+videoMenu.shareQr|Kongsi pautan (kod QR)
+videoMenu.hideVideo|Sembunyikan video ini
+videoMenu.removeFromHistory|Alih keluar daripada sejarah
+videoMenu.subscribe|Langgan saluran
+videoMenu.unsubscribe|Nyahlanggan saluran
+videoMenu.play|Main
+videoMenu.saveToWatchLater|Simpan ke Tonton Kemudian
+videoMenu.removeFromWatchLater|Alih keluar daripada Tonton Kemudian
+videoMenu.saveToPlaylist|Simpan ke Senarai Main
+videoMenu.addToQueue|Tambah ke Baris Gilir
+videoMenu.goToChannel|Pergi Ke Saluran
+videoMenu.videoOptions|Pilihan video
+toasts.staleBuild|tube {{latest}} sudah dikeluarkan, tetapi TV ini masih menjalankan {{current}}. Cache modul boleh mengambil masa sehingga 12 jam. Mulakan semula TizenBrew, atau tambah modul sebagai whoisjayd/TizenTube@v{{latest}} untuk mengemas kini sekarang.
+toasts.languageRecached|Terjemahan {{name}} dikemas kini ({{count}} teks).
+toasts.languageRecacheFailed|Tidak dapat memuat turun {{name}}. Semak sambungan anda. Salinan yang disimpan masih digunakan.
+toasts.languageEnglish|Bahasa Inggeris sudah terbina dalam, jadi tiada apa yang perlu dimuat turun.
+toasts.videoAddedToQueue|Video ditambah ke baris gilir.
+toasts.videoHidden|Video disembunyikan. Ia hilang selepas halaman dimuat semula.
+toasts.channelNotRecommended|Saluran tidak akan disyorkan lagi.
+toasts.hiddenVideosCleared|Video tersembunyi dikosongkan. Ia muncul semula selepas halaman dimuat semula.
+toasts.channelBlocked|{{name}} disekat. Videonya hilang selepas halaman dimuat semula.
+toasts.removedFromHistory|Dialih keluar daripada sejarah.
+toasts.removeFromHistoryFailed|Tidak dapat mengalih keluarnya daripada sejarah.
+toasts.subscribed|Berjaya melanggan {{name}}.
+toasts.unsubscribed|Berhenti melanggan {{name}}.
+toasts.subscriptionFailed|Tidak dapat menukar langganan. Adakah anda sudah log masuk?
+toasts.speedChanged|Kelajuan main balik {{speed}}x
+toasts.playNextAdded|Video ini dimainkan seterusnya.
+toasts.keywordBlocked|Video dengan "{{word}}" dalam tajuk disembunyikan selepas halaman dimuat semula.
+toasts.keywordUnblocked|"{{word}}" tidak lagi disekat.
+toasts.videoQueueCleared|Baris gilir video dikosongkan.
+toasts.removedFromWatchLater|Dialih keluar daripada Tonton Kemudian.
+toasts.sleepTimerDone|Pemasa tidur tamat. Main balik dijeda.
+toasts.feedbackSent|Maklum balas dihantar.
+toasts.sidebarContentsUpdated.title|Kandungan Bar Sisi Dikemas Kini
+toasts.sidebarContentsUpdated.subtitle|Kandungan bar sisi telah dikemas kini.
+toasts.settingsRestored.title|Tetapan Dipulihkan
+toasts.settingsRestored.subtitle|{{count}} tetapan digunakan. Mulakan semula untuk menggunakannya di mana-mana.
+toasts.settingsRestoreFailed.title|Pemulihan Gagal
+toasts.settingsRestoreFailed.subtitle|Kod atau pautan sandaran itu tidak dapat dibaca.

@@ -7,11 +7,15 @@ configChangeEmitter.addEventListener('configChange', (e) => {
 });
 
 let actualClock;
+let clockInterval;
 
 function toggleClock(value) {
     const existingClock = document.getElementById('tizentube-clock');
     if (value && existingClock) return;
     if (!value && existingClock) {
+        // Stop the ticker too, otherwise every off/on toggle leaves another interval running.
+        clearInterval(clockInterval);
+        clockInterval = null;
         existingClock.remove();
         return;
     }
@@ -61,11 +65,24 @@ function toggleClock(value) {
             const minutes = now.getMinutes().toString().padStart(2, '0');
             const seconds = now.getSeconds().toString().padStart(2, '0');
             actualClock.textContent = `${hours}:${minutes}${secondsEnabled ? `:${seconds}` : ''}${is12HourFormat ? (now.getHours() >= 12 ? ' PM' : ' AM') : ''}`;
+            // Nudge the clock a few pixels each minute so a static clock does not burn an OLED.
+            if (configRead('clockBurnInShift')) {
+                const step = Math.floor(now.getTime() / 60000) % 5;
+                actualClock.style.top = `${2 + step * 0.35}%`;
+                actualClock.style.right = `${5 + (step % 3) * 0.5}%`;
+            }
         }
 
         updateClock();
-        setInterval(updateClock, 1000);
+        clearInterval(clockInterval);
+        clockInterval = setInterval(updateClock, 1000);
     }
 }
 
-toggleClock(configRead('enableClock'));
+// Injectors that run at document start execute this before <body> exists, and a throw here would stop every
+// module imported after the clock from starting. toggleClock is idempotent, so a second call is harmless.
+if (document.body) {
+    toggleClock(configRead('enableClock'));
+} else {
+    document.addEventListener('DOMContentLoaded', () => toggleClock(configRead('enableClock')));
+}

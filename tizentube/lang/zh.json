@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "返回"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "视频画质",
+        "subtitle": "分辨率、编解码器和帧率"
+      },
+      "playback": {
+        "title": "播放和播放器",
+        "subtitle": "速度、快进快退、继续播放和播放器界面"
+      },
+      "captions": {
+        "title": "字幕",
+        "subtitle": "显示哪些字幕以及字幕的样式"
+      },
+      "feed": {
+        "title": "首页、信息流和侧边栏",
+        "subtitle": "显示什么、隐藏什么以及应用从哪里启动"
+      },
+      "appearance": {
+        "title": "外观",
+        "subtitle": "颜色、时钟、缩略图和屏幕保护"
+      },
+      "security": {
+        "title": "隐私和访问",
+        "subtitle": "PIN 码锁、谁在观看和登录提醒"
+      },
+      "device": {
+        "title": "这台电视",
+        "subtitle": "睡眠定时器、设置备份和欢迎消息"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "关于 tube",
+        "subtitle": "版本 {{version}}",
+        "fork": "tube 是 Reis Can（reisxd）的 TizenTube 的持续维护分支，https://github.com/reisxd/TizenTube。感谢原作者的付出。",
+        "license": "依据 GNU 通用公共许可证 v3.0 发布的自由软件。原有的版权声明均予保留，请参阅 LICENSE 和 NOTICE。",
+        "source": "源代码和问题反馈：https://github.com/whoisjayd/TizenTube",
+        "sponsor": "赞助项目维护：https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "链接和赞助",
+        "qrCodeScanMessage": "扫描下方二维码即可访问{{name}}页面。",
+        "announcements": "公告",
+        "group": "群组",
+        "website": "网站",
+        "githubSponsors": "在 GitHub 上赞助",
+        "issues": "报告问题",
+        "original": "Reis Can 的原版 TizenTube"
+      },
+      "language": {
+        "title": "语言",
+        "subtitle": "tube 自身菜单和消息使用的语言。YouTube 会跟随你的 YouTube 账号设置。",
+        "auto": "自动",
+        "current": "当前：{{name}}",
+        "recache": {
+          "title": "重新缓存翻译",
+          "subtitle": "重新下载此语言并替换已保存的副本。",
+          "lastUpdated": "保存于 {{date}}",
+          "never": "尚未保存到此设备"
+        }
+      },
+      "adBlock": "广告拦截",
+      "sponsorblock": {
+        "title": "SponsorBlock 设置",
+        "options": {
+          "enableSB": "启用 SponsorBlock",
+          "manualSkip": "手动跳过 SponsorBlock 片段",
+          "segments": "片段",
+          "categories": {
+            "sponsor": "跳过赞助片段",
+            "intro": "跳过片头",
+            "outro": "跳过片尾",
+            "interaction": "跳过互动提醒片段",
+            "selfpromo": "跳过自我推广片段",
+            "preview": "跳过预告和回顾片段",
+            "filler": "跳过闲聊和玩笑片段",
+            "music_offtopic": "跳过与主题无关的音乐片段",
+            "highlights": "启用精彩片段"
+          },
+          "showSBToasts": "显示 SponsorBlock 提示",
+          "minSegmentLength": {
+            "title": "忽略较短片段",
+            "subtitle": "不跳过短于此时长的片段",
+            "off": "关闭（全部跳过）"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow 设置",
+        "options": {
+          "enableDA": "启用 DeArrow",
+          "enableDAThumbnails": "启用 DeArrow 缩略图"
+        }
+      },
+      "misc": {
+        "title": "其他设置",
+        "options": {
+          "endScreenCards": "隐藏片尾卡片",
+          "youThereRenderer": "启用“你还在看吗？”提示",
+          "paidPromoOverlay": "启用“包含付费推广”标注",
+          "whosWatching": {
+            "title": "“谁在观看？”菜单",
+            "options": {
+              "enableWW": "启用“谁在观看？”菜单",
+              "permaEnableWW": "始终启用“谁在观看？”菜单",
+              "enableWWOnExit": "退出应用时启用“谁在观看？”菜单"
+            }
+          },
+          "fixUI": "修复界面",
+          "hqThumbnails": "启用高质量缩略图",
+          "longPress": "启用长按操作",
+          "shorts": "启用 Shorts",
+          "videoPreviews": "启用视频预览",
+          "showVideoEndTime": "显示视频的结束时间",
+          "showDislikes": "显示点赞数和点踩数",
+          "hideYouTubeLogo": "隐藏 YouTube 标志",
+          "sleepTimer": {
+            "title": "睡眠定时器",
+            "subtitle": "一段时间后暂停播放。适用于三星和 Android TV。",
+            "off": "关闭"
+          },
+          "ttWelcomeMsg": "显示欢迎消息",
+          "guestSignInReminder": "显示访客登录提醒",
+          "reloadHomeOnStartup": "启动时重新加载首页"
+        }
+      },
+      "subtitles": {
+        "title": "字幕设置",
+        "options": {
+          "showLocalSubtitle": "显示本地字幕",
+          "showHiddenSubtitles": "显示隐藏字幕",
+          "persistCaptionStyle": "记住字幕样式"
+        }
+      },
+      "videoPlayer": {
+        "title": "视频播放器设置",
+        "subtitle": "自定义视频播放器功能",
+        "options": {
+          "patching": {
+            "title": "修改播放器界面",
+            "options": {
+              "enableVPUIPatching": "启用播放器界面修改",
+              "previousNextBtns": "启用上一个和下一个按钮",
+              "showSuperThxBtn": "显示 Super Thanks 按钮",
+              "showAIAskBtn": "显示“提问”按钮",
+              "showSpeedCtrlBtn": "显示速度控制按钮",
+              "showBlockChannelBtn": "显示“屏蔽频道”按钮",
+              "addMPBtn": "显示迷你播放器按钮",
+              "swapMPWithPIP": "用画中画按钮替换迷你播放器按钮"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "首选视频画质",
+            "subtitle": "选择开始播放时使用的首选画质，或次优画质"
+          },
+          "speedSettings": {
+            "title": "速度调节步长",
+            "subtitle": "设置调整播放速度时的步长"
+          },
+          "preferredVideoCodec": {
+            "title": "首选视频编解码器",
+            "subtitle": "选择播放时使用的首选视频编解码器"
+          },
+          "preferredAudioCodec": {
+            "title": "首选音频编解码器",
+            "subtitle": "选择首选音频编解码器。如果视频不提供，则会自动改用其他编解码器"
+          },
+          "preferredAudioQuality": {
+            "title": "音频质量",
+            "subtitle": "“最高”始终播放码率最高的音轨，且不会降级",
+            "auto": "自动",
+            "highest": "最高"
+          },
+          "maxVideoResolution": {
+            "title": "最大分辨率",
+            "subtitle": "限制提供给播放器的最高分辨率。如果没有更低的分辨率，则忽略此设置",
+            "auto": "不限制"
+          },
+          "formatPriority": {
+            "title": "优先编解码器还是分辨率",
+            "subtitle": "当最高分辨率下没有首选视频编解码器时，选择优先考虑哪一项",
+            "codec": "优先编解码器",
+            "resolution": "优先分辨率"
+          },
+          "preferHighFrameRate": "优先使用每秒 60 帧",
+          "afr": "自动帧率",
+          "afrPauseDuration": {
+            "title": "自动帧率暂停时长",
+            "subtitle": "设置调整帧率时暂停播放的时长（秒）"
+          },
+          "codecAny": "任意",
+          "qualityAuto": "自动",
+          "hideRelatedVideosPlayer": "隐藏相关视频"
+        }
+      },
+      "time": {
+        "second": "{{count}} 秒",
+        "seconds": "{{count}} 秒",
+        "minute": "{{count}} 分钟",
+        "minutes": "{{count}} 分钟"
+      },
+      "uiSettings": {
+        "title": "用户界面设置",
+        "subtitle": "按你的喜好自定义界面",
+        "options": {
+          "blockedChannels": {
+            "title": "已屏蔽的频道",
+            "subtitle": "已勾选的频道会被隐藏。取消勾选即可解除屏蔽。",
+            "none": "没有已屏蔽的频道。在视频菜单中使用“屏蔽频道”即可添加。"
+          },
+          "blockedKeywords": {
+            "title": "已屏蔽的词语",
+            "subtitle": "标题中含有已勾选词语的视频会被隐藏。取消勾选即可移除该词语。",
+            "none": "没有已屏蔽的词语。在搜索框中输入“ttblock 词语!”即可添加。"
+          },
+          "hiddenVideos": {
+            "title": "已隐藏的视频",
+            "subtitle": "通过“不感兴趣”隐藏的视频会保存在本地列表中。",
+            "count_one": "已隐藏 {{count}} 个视频",
+            "count_other": "已隐藏 {{count}} 个视频",
+            "clear": "重新显示所有已隐藏的视频"
+          },
+          "hideWatchedVideos": "隐藏已观看的视频",
+          "longPressExtras": "更多长按选项",
+          "hideShortsOnHome": "仅在首页隐藏 Shorts",
+          "resumeLocally": "在这台电视上从上次停下的位置继续播放",
+          "speedCycleKey": "黄色按钮切换播放速度",
+          "seekButtons": {
+            "title": "快退和快进按钮",
+            "subtitle": "遥控器上快退和快进按钮每次跳转的时长。",
+            "off": "默认"
+          },
+          "pauseWhenHidden": "应用进入后台时暂停",
+          "hideLiveVideos": "隐藏直播",
+          "hideShortVideos": "隐藏 4 分钟以下的视频",
+          "sidebarRefresh": "侧边栏刷新按钮",
+          "autoRemoveWatchLater": "从“稍后观看”中移除已看完的视频",
+          "trueBlackBackground": "纯黑背景",
+          "resetSpeedEachVideo": "每个视频都重置速度",
+          "rememberSpeedPerChannel": "按频道记住速度",
+          "progressBarColor": {
+            "title": "进度条颜色",
+            "subtitle": "选择视频进度条的颜色",
+            "colors": {
+              "default": "默认",
+              "red": "红色",
+              "orange": "橙色",
+              "yellow": "黄色",
+              "green": "绿色",
+              "cyan": "青色",
+              "blue": "蓝色",
+              "purple": "紫色",
+              "pink": "粉色",
+              "white": "白色"
+            }
+          },
+          "screenDimming": {
+            "title": "屏幕调暗",
+            "options": {
+              "enableScreenDimming": "启用屏幕调暗",
+              "dimmingTimeout": {
+                "title": "调暗等待时间",
+                "subtitle": "设置无操作多少秒后调暗屏幕"
+              },
+              "dimmingOpacity": {
+                "title": "调暗程度",
+                "subtitle": "设置屏幕调暗的不透明度"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "停用侧边栏内容",
+            "subtitle": "选择要停用的侧边栏内容"
+          },
+          "sortSidebarContents": {
+            "title": "侧边栏内容排序",
+            "subtitle": "按你的喜好调整侧边栏内容的顺序",
+            "moveUp": {
+              "title": "上移",
+              "subtitle": "在侧边栏中将此项上移"
+            },
+            "moveDown": {
+              "title": "下移",
+              "subtitle": "在侧边栏中将此项下移"
+            },
+            "addToSidebar": "将频道添加到侧边栏",
+            "removeFromSidebar": "从侧边栏移除频道"
+          },
+          "launchToOnStartup": {
+            "title": "启动时进入的页面",
+            "subtitle": "选择启动时 tube 默认打开的页面"
+          },
+          "categories": {
+            "search": "搜索",
+            "home": "首页",
+            "sports": "体育",
+            "news": "新闻",
+            "music": "音乐",
+            "podcasts": "播客",
+            "moviesAndTv": "电影和电视",
+            "live": "直播",
+            "gaming": "游戏",
+            "subscriptions": "订阅",
+            "library": "媒体库",
+            "more": "更多",
+            "shorts": "Shorts",
+            "searchResults": "搜索结果"
+          },
+          "sortSubscriptionsByAlphabet": "按字母顺序排列订阅",
+          "disableChannelsOnSidebar": "停用侧边栏中的频道",
+          "clock": {
+            "title": "时钟",
+            "subtitle": "在屏幕上显示时钟",
+            "options": {
+              "enableClock": "启用时钟",
+              "isClock12HourFormat": "时钟使用 12 小时制",
+              "clockShowSeconds": "时钟显示秒数",
+              "clockHideWhenVideoPlaying": "播放视频时隐藏时钟",
+              "clockBurnInShift": "移动时钟位置以减轻 OLED 烧屏"
+            }
+          },
+          "disableEnlargingThumbnails": "聚焦时不放大缩略图",
+          "enableShrinkingThumbnails": "缩小缩略图"
+        }
+      },
+      "updater": {
+        "title": "tube 更新",
+        "menuSubtitle": "检查 tube 的新版本",
+        "versionSubtitle": "当前版本：{{version}}",
+        "options": {
+          "checkForUpdates": "检查更新",
+          "checkForUpdatesOnStartup": "启动时检查更新"
+        },
+        "updateAvailable": {
+          "title": "有可用更新",
+          "subtitle": "tube 有新版本可用：{{latestVersion}}，当前版本：{{currentVersion}}"
+        },
+        "releaseDate": "发布日期：{{date}}",
+        "updateNow": {
+          "title": "立即更新",
+          "subtitle": "下载并安装新版本。",
+          "subtitleSize": "下载并安装新版本（{{size}}）。"
+        },
+        "skipVersion": {
+          "title": "跳过版本 {{version}}",
+          "subtitle": "不再提示此版本。更新的版本仍会通知你。"
+        },
+        "howTo": {
+          "restart": "关闭 tube 后重新打开。如果再次出现此界面，说明电视仍在使用旧版本的已保存副本。",
+          "pin": "要立即获取，请在 TizenBrew 中移除该模块，然后以 whoisjayd/TizenTube@v{{version}} 重新添加。已保存的副本最多 12 小时后会自行过期。"
+        },
+        "remindLater": {
+          "title": "稍后提醒我",
+          "subtitle": "稍后再检查更新。"
+        },
+        "upToDate": {
+          "title": "tube 已是最新版本",
+          "subtitle": "你使用的已是 tube 的最新版本（{{version}}）。"
+        },
+        "noCompatibleApk": "没有适用于此设备的兼容更新 APK。",
+        "checkFailed": {
+          "title": "检查 tube 更新失败",
+          "subtitle": "无法检查更新。"
+        },
+        "downloading": {
+          "title": "正在准备更新",
+          "subtitle": "正在打开下载和安装管理器。"
+        },
+        "startFailed": {
+          "title": "无法开始更新",
+          "subtitle": "请重试。"
+        }
+      },
+      "backup": {
+        "title": "备份设置",
+        "subtitle": "显示一个代码，可在任何电视上恢复你的设置",
+        "instructions": "扫描二维码，或抄下下方的代码。要恢复设置，请在搜索框中输入该代码并搜索。空格会被忽略。你也可以输入 ttrestore 加上指向包含该代码的文本文件的链接。",
+        "instructionsNoQr": "你的设置太大，一个二维码放不下。请抄下下方的代码。要恢复设置，请在搜索框中输入该代码并搜索。空格会被忽略。你也可以输入 ttrestore 加上指向包含该代码的文本文件的链接。"
+      }
+    },
+    "ttSettings": {
+      "title": "tube 设置",
+      "madeByText": "版本 {{version}}。Reis Can 的 TizenTube 的持续维护分支。",
+      "summary": "打开 tube 设置"
+    },
+    "supportTT": {
+      "title": "支持 tube",
+      "subtitle": "tube 免费且开源",
+      "content": {
+        "1": "tube 免费、开源且没有广告。它是 Reis Can（reisxd）的 TizenTube 的持续维护分支。",
+        "2": "1. 为项目点亮星标：https://github.com/whoisjayd/TizenTube",
+        "3": "2. 向他人推荐 tube，并在 GitHub 上反馈问题。",
+        "4": "如果你想支持项目维护，可以赞助：",
+        "5": "- GitHub Sponsors：https://github.com/sponsors/whoisjayd",
+        "6": "谢谢。原作者的工作已在“关于”界面中注明。"
+      }
+    }
+  },
+  "captionRules": {
+    "title": "字幕规则",
+    "auto": "自动开启字幕",
+    "languages": "字幕语言（按优先级）",
+    "languagesSubtitle": "按你偏好的顺序选择语言",
+    "allowAuto": "使用自动生成的字幕",
+    "translate": "没有匹配的字幕时进行翻译",
+    "offWhenNative": "音频是我的语言时关闭字幕",
+    "skipMusic": "跳过音乐主题频道",
+    "skipShorts": "跳过 1 分钟以下的视频"
+  },
+  "pin": {
+    "enter": "输入 PIN 码",
+    "wrong": "PIN 码错误",
+    "wait": "尝试次数过多。请等待 {{seconds}} 秒。",
+    "choose": "选择 4 位 PIN 码",
+    "repeat": "再次输入 PIN 码",
+    "mismatch": "两次输入的 PIN 码不一致。未做任何更改。",
+    "saved": "已设置 PIN 码。每次启动应用时都会要求输入。",
+    "removed": "已移除 PIN 码。",
+    "current": "输入当前 PIN 码",
+    "set": {
+      "title": "设置 PIN 码",
+      "subtitle": "每次启动应用时都要求输入 4 位 PIN 码"
+    },
+    "remove": {
+      "title": "移除 PIN 码",
+      "subtitle": "不再要求输入 PIN 码"
+    }
+  },
+  "sidebar": {
+    "refresh": "刷新"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "版本 {{version}}。打开 tube 设置即可更改任何选项。",
+    "tunedTitle": "已针对你的电视优化",
+    "tunedSubtitle": "为保持这台电视运行流畅，视频预览已关闭。你可以在 tube 设置中开启。"
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "赞助片段",
+      "intro": "片头",
+      "outro": "片尾",
+      "interaction": "互动提醒",
+      "selfpromo": "自我推广",
+      "preview": "回顾或预告",
+      "filler": "闲聊",
+      "music_offtopic": "非音乐部分",
+      "poi_highlight": "精彩片段"
+    },
+    "toasts": {
+      "skipping": "正在跳过：{{segment}}",
+      "notSkipping": "未跳过{{segment}}（已跳过 {{count}} 次）",
+      "skip": "跳过：{{segment}}",
+      "skipToHighlight": "跳到精彩片段"
+    }
+  },
+  "player": {
+    "blockChannel": "屏蔽频道",
+    "playbackSpeed": {
+      "title": "播放速度",
+      "button": "速度控制",
+      "fixStuttering": "修复卡顿 (1.0001x)"
+    },
+    "miniPlayer": "迷你播放器",
+    "pictureInPicture": "画中画",
+    "previous": "上一个",
+    "next": "下一个",
+    "withTizenTube": "由 tube 提供",
+    "share": {
+      "title": "分享",
+      "button": "分享",
+      "qrCodeScanMessage": "扫描下方二维码分享此视频。"
+    },
+    "screenOff": "关闭屏幕",
+    "endsAt": "将于 {{time}} 结束",
+    "likes": "{{likes}} 个赞，{{dislikes}} 个踩",
+    "queue": {
+      "title": "队列中的视频",
+      "clear": "清空队列"
+    },
+    "subtitles": {
+      "otherLanguages": "其他语言"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "不感兴趣",
+    "dontRecommendChannel": "不推荐该频道",
+    "blockChannel": "屏蔽频道",
+    "playNext": "接下来播放",
+    "shareQr": "分享链接（二维码）",
+    "hideVideo": "隐藏此视频",
+    "removeFromHistory": "从历史记录中移除",
+    "subscribe": "订阅频道",
+    "unsubscribe": "取消订阅频道",
+    "play": "播放",
+    "saveToWatchLater": "保存到“稍后观看”",
+    "removeFromWatchLater": "从“稍后观看”中移除",
+    "saveToPlaylist": "保存到播放列表",
+    "addToQueue": "添加到队列",
+    "goToChannel": "前往频道",
+    "videoOptions": "视频选项"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} 已发布，但这台电视仍在运行 {{current}}。模块缓存最长可保留 12 小时。重启 TizenBrew，或将模块以 whoisjayd/TizenTube@v{{latest}} 重新添加，即可立即更新。",
+    "languageRecached": "{{name}}翻译已更新（{{count}} 条）。",
+    "languageRecacheFailed": "无法下载{{name}}。请检查网络连接。仍在使用已保存的副本。",
+    "languageEnglish": "英语已内置，无需下载。",
+    "videoAddedToQueue": "已将视频添加到队列。",
+    "videoHidden": "视频已隐藏。页面刷新后它会消失。",
+    "channelNotRecommended": "将不再推荐该频道。",
+    "hiddenVideosCleared": "已清除隐藏的视频。页面刷新后它们会重新出现。",
+    "channelBlocked": "已屏蔽{{name}}。页面刷新后该频道的视频会消失。",
+    "removedFromHistory": "已从历史记录中移除。",
+    "removeFromHistoryFailed": "无法从历史记录中移除。",
+    "subscribed": "已订阅{{name}}。",
+    "unsubscribed": "已取消订阅{{name}}。",
+    "subscriptionFailed": "无法更改订阅。你已登录吗？",
+    "speedChanged": "播放速度 {{speed}}x",
+    "playNextAdded": "此视频将接下来播放。",
+    "keywordBlocked": "标题中含有“{{word}}”的视频会在页面刷新后隐藏。",
+    "keywordUnblocked": "“{{word}}”已不再被屏蔽。",
+    "videoQueueCleared": "视频队列已清空。",
+    "removedFromWatchLater": "已从“稍后观看”中移除。",
+    "sleepTimerDone": "睡眠定时器已结束。播放已暂停。",
+    "feedbackSent": "反馈已发送。",
+    "sidebarContentsUpdated": {
+      "title": "侧边栏内容已更新",
+      "subtitle": "侧边栏内容已更新。"
+    },
+    "settingsRestored": {
+      "title": "设置已恢复",
+      "subtitle": "已应用 {{count}} 项设置。重启后在所有位置生效。"
+    },
+    "settingsRestoreFailed": {
+      "title": "恢复失败",
+      "subtitle": "无法读取该备份代码或链接。"
+    }
+  }
+}

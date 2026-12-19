@@ -3,29 +3,55 @@ const fs = require('fs');
 const path = require('path');
 const { XMLParser, XMLBuilder } = require('fast-xml-parser');
 
+// chrome-remote-interface ships the whole DevTools protocol (730 KB of JSON). The injector only calls a few Runtime and
+// Page commands, so the bundle gets a copy with just those domains, command names and event names.
+function trimProtocol() {
+    const file = path.join(__dirname, 'transpiled/node_modules/chrome-remote-interface/lib/protocol.json');
+    const full = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const keep = ['Runtime', 'Page'];
+    const names = (list) => (list || []).map((item) => ({ name: item.name }));
+    const domains = full.domains
+        .filter((d) => keep.indexOf(d.domain) !== -1)
+        .map((d) => ({ domain: d.domain, commands: names(d.commands), events: names(d.events) }));
+    fs.writeFileSync(file, JSON.stringify({ version: full.version, domains }));
+}
+
+// Express carries the full MIME database (150 KB). The service only answers with text, JSON, XML and a few binary types.
+function trimMimeDb() {
+    const file = path.join(__dirname, 'transpiled/node_modules/mime-db/db.json');
+    const full = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const keep = /^(text\/|application\/(json|javascript|xml|octet-stream|x-www-form-urlencoded)$|image\/(png|jpeg|gif|svg\+xml|x-icon)$)/;
+    const db = {};
+    Object.keys(full).forEach((type) => {
+        if (keep.test(type)) db[type] = full[type];
+    });
+    fs.writeFileSync(file, JSON.stringify(db));
+}
+
 async function build() {
+    trimProtocol();
+    trimMimeDb();
     const { code } = await ncc(path.join(__dirname, 'transpiled/index.js'), {
-        minify: false
+        minify: true
     });
 
-    const fixedCode = code.replace(
-        /if\s*\(\/.*?\/i?\.exec\(urlStr\)\)\s*\{\s*urlStr\s*=\s*new\s+URL\(urlStr\)\.toString\(\);\s*\}/g,
-        ''
-    ).replace(
-        /(method:\s*request\.method,)/,
-        "$1 maxHeaderSize: 5*1024*1024,"
-    );
+    const fixedCode = code;
 
     const outDir = path.join(__dirname, 'dist');
     if (!fs.existsSync(outDir)) fs.mkdirSync(outDir);
 
     fs.writeFileSync(path.join(outDir, 'index.js'), fixedCode);
 
-    // Ship the userscript inside the widget (served by the service at
-    // /tizentube/userScript.js) instead of loading it from jsDelivr.
+    // vetrocustom: ship the userscript and the translations inside the widget; the service serves them
+    // (/tizentube/userScript.js, /tizentube/lang/<code>.json) instead of the TV loading them from jsDelivr.
     const userScript = path.join(__dirname, '../../dist/userScript.js');
     if (!fs.existsSync(userScript)) throw new Error('Build mods first: ' + userScript + ' is missing');
     fs.copyFileSync(userScript, path.join(outDir, 'userScript.js'));
+    const langDir = path.join(__dirname, '../../lang'), langOut = path.join(outDir, 'lang');
+    fs.mkdirSync(langOut, { recursive: true });
+    fs.readdirSync(langDir).filter((n) => /^[a-z]{2,8}\.json$/.test(n) && n !== 'manifest.json').forEach((n) => {
+        fs.copyFileSync(path.join(langDir, n), path.join(langOut, n));
+    });
 
     fs.rmSync(path.join(__dirname, 'transpiled'), { recursive: true, force: true });
 }

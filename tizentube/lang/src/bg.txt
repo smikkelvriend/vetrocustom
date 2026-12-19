@@ -1,0 +1,352 @@
+common.back|Назад
+settings.groups.quality.title|Качество на видеото
+settings.groups.quality.subtitle|Резолюция, кодеци и честота на кадрите
+settings.groups.playback.title|Възпроизвеждане и плейър
+settings.groups.playback.subtitle|Скорост, превъртане, продължаване и екран на плейъра
+settings.groups.captions.title|Субтитри
+settings.groups.captions.subtitle|Кои субтитри да се показват и как изглеждат
+settings.groups.feed.title|Начало, емисии и странична лента
+settings.groups.feed.subtitle|Какво се показва, какво е скрито и къде стартира приложението
+settings.groups.appearance.title|Външен вид
+settings.groups.appearance.subtitle|Цветове, часовник, миниатюри и грижа за екрана
+settings.groups.security.title|Поверителност и достъп
+settings.groups.security.subtitle|PIN заключване, кой гледа и напомняния за вход
+settings.groups.device.title|Този телевизор
+settings.groups.device.subtitle|Таймер за заспиване, резервно копие на настройките и приветствено съобщение
+settings.options.about.title|За tube
+settings.options.about.subtitle|Версия {{version}}
+settings.options.about.fork|tube е поддържан форк на TizenTube от Reis Can (reisxd), https://github.com/reisxd/TizenTube. Благодарим за оригиналната работа.
+settings.options.about.license|Свободен софтуер под GNU General Public License v3.0. Оригиналните бележки за авторски права са запазени, вижте LICENSE и NOTICE.
+settings.options.about.source|Изходен код и проблеми: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Подкрепете поддръжката: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Връзки и спонсориране
+settings.options.socialMedia.qrCodeScanMessage|Можете да посетите страницата на {{name}}, като сканирате QR кода по-долу.
+settings.options.socialMedia.announcements|Съобщения
+settings.options.socialMedia.group|Група
+settings.options.socialMedia.website|Уебсайт
+settings.options.socialMedia.githubSponsors|Спонсорирайте в GitHub
+settings.options.socialMedia.issues|Подайте сигнал за проблем
+settings.options.socialMedia.original|Оригиналният TizenTube от Reis Can
+settings.options.language.title|Език
+settings.options.language.subtitle|Език за менютата и съобщенията на самия tube. YouTube следва вашия акаунт в YouTube.
+settings.options.language.auto|Автоматично
+settings.options.language.current|Сега: {{name}}
+settings.options.language.recache.title|Повторно изтегляне на преводите
+settings.options.language.recache.subtitle|Изтеглете този език отново и заменете запазеното копие.
+settings.options.language.recache.lastUpdated|Запазено {{date}}
+settings.options.language.recache.never|Все още не е запазено на това устройство
+settings.options.adBlock|Блокиране на реклами
+settings.options.sponsorblock.title|Настройки на SponsorBlock
+settings.options.sponsorblock.options.enableSB|Включване на SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Ръчно прескачане на сегменти на SponsorBlock
+settings.options.sponsorblock.options.segments|Сегменти
+settings.options.sponsorblock.options.categories.sponsor|Прескачане на спонсорирани сегменти
+settings.options.sponsorblock.options.categories.intro|Прескачане на сегменти с въведение
+settings.options.sponsorblock.options.categories.outro|Прескачане на сегменти със завършек
+settings.options.sponsorblock.options.categories.interaction|Прескачане на сегменти с напомняне за взаимодействие
+settings.options.sponsorblock.options.categories.selfpromo|Прескачане на сегменти със самореклама
+settings.options.sponsorblock.options.categories.preview|Прескачане на сегменти с преглед/резюме
+settings.options.sponsorblock.options.categories.filler|Прескачане на сегменти с отклонения/шеги
+settings.options.sponsorblock.options.categories.music_offtopic|Прескачане на сегменти с музика извън темата
+settings.options.sponsorblock.options.categories.highlights|Включване на акцентите
+settings.options.sponsorblock.options.showSBToasts|Показване на известията на SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Игнориране на кратки сегменти
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Не прескачайте сегменти, по-кратки от това
+settings.options.sponsorblock.options.minSegmentLength.off|Изключено (прескачай всички)
+settings.options.dearrow.title|Настройки на DeArrow
+settings.options.dearrow.options.enableDA|Включване на DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Включване на миниатюрите на DeArrow
+settings.options.misc.title|Разни настройки
+settings.options.misc.options.endScreenCards|Скриване на картите в края на видеото
+settings.options.misc.options.youThereRenderer|Включване на съобщението „Все още ли гледате?“
+settings.options.misc.options.paidPromoOverlay|Включване на надписа „Включва платена промоция“
+settings.options.misc.options.whosWatching.title|Меню „Кой гледа“
+settings.options.misc.options.whosWatching.options.enableWW|Включване на менюто „Кой гледа“
+settings.options.misc.options.whosWatching.options.permaEnableWW|Постоянно включване на менюто „Кой гледа“
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Включване на менюто „Кой гледа“ при излизане от приложението
+settings.options.misc.options.fixUI|Поправяне на интерфейса
+settings.options.misc.options.hqThumbnails|Включване на миниатюри с високо качество
+settings.options.misc.options.longPress|Включване на действията при продължително натискане
+settings.options.misc.options.shorts|Включване на Shorts
+settings.options.misc.options.videoPreviews|Включване на визуализациите на видеа
+settings.options.misc.options.showVideoEndTime|Показване кога свършва видеото
+settings.options.misc.options.showDislikes|Показване на броя харесвания и нехаресвания
+settings.options.misc.options.hideYouTubeLogo|Скриване на логото на YouTube
+settings.options.misc.options.sleepTimer.title|Таймер за заспиване
+settings.options.misc.options.sleepTimer.subtitle|Спиране на възпроизвеждането след известно време. Работи на Samsung и Android TV.
+settings.options.misc.options.sleepTimer.off|Изключено
+settings.options.misc.options.ttWelcomeMsg|Показване на приветствено съобщение
+settings.options.misc.options.guestSignInReminder|Показване на напомняне за вход за гости
+settings.options.misc.options.reloadHomeOnStartup|Презареждане на началото при стартиране
+settings.options.subtitles.title|Настройки на субтитрите
+settings.options.subtitles.options.showLocalSubtitle|Показване на локални субтитри
+settings.options.subtitles.options.showHiddenSubtitles|Показване на скритите субтитри
+settings.options.subtitles.options.persistCaptionStyle|Запомняне на стила на субтитрите
+settings.options.videoPlayer.title|Настройки на видеоплейъра
+settings.options.videoPlayer.subtitle|Персонализирайте функциите на видеоплейъра
+settings.options.videoPlayer.options.patching.title|Корекция на интерфейса на видеоплейъра
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Включване на корекцията на интерфейса на видеоплейъра
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Включване на бутоните „Предишно“ и „Следващо“
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Показване на бутона Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Показване на бутона „Попитай“
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Показване на бутона за управление на скоростта
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Показване на бутона за блокиране на канал
+settings.options.videoPlayer.options.patching.options.addMPBtn|Показване на бутона за мини плейър
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Замяна на бутона за мини плейър с бутона PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Предпочитано качество на видеото
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Изберете предпочитаното или най-близкото по-добро качество на видеото, което се прилага при начало на възпроизвеждането
+settings.options.videoPlayer.options.speedSettings.title|Стъпка на настройка на скоростта
+settings.options.videoPlayer.options.speedSettings.subtitle|Задайте стъпката за промяна на скоростта на възпроизвеждане на видеото
+settings.options.videoPlayer.options.preferredVideoCodec.title|Предпочитан видеокодек
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Изберете предпочитания видеокодек за възпроизвеждане
+settings.options.videoPlayer.options.preferredAudioCodec.title|Предпочитан аудиокодек
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Изберете предпочитания аудиокодек. Автоматично преминава към друг, ако видеото не го предлага
+settings.options.videoPlayer.options.preferredAudioQuality.title|Качество на звука
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|„Най-високо“ възпроизвежда само аудиопотока с най-добър битрейт и никога не превключва надолу
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Автоматично
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Най-високо
+settings.options.videoPlayer.options.maxVideoResolution.title|Максимална резолюция
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Ограничете най-високата резолюция, предлагана на плейъра. Игнорира се, ако няма по-ниска резолюция
+settings.options.videoPlayer.options.maxVideoResolution.auto|Без ограничение
+settings.options.videoPlayer.options.formatPriority.title|Първо кодек или резолюция
+settings.options.videoPlayer.options.formatPriority.subtitle|Изберете кое има предимство, когато предпочитаният видеокодек липсва при най-високата резолюция
+settings.options.videoPlayer.options.formatPriority.codec|Първо кодекът
+settings.options.videoPlayer.options.formatPriority.resolution|Първо резолюцията
+settings.options.videoPlayer.options.preferHighFrameRate|Предпочитане на 60 FPS
+settings.options.videoPlayer.options.afr|Автоматична честота на кадрите
+settings.options.videoPlayer.options.afrPauseDuration.title|Продължителност на паузата при автоматична честота на кадрите
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Задайте продължителността (в секунди) на паузата при промяна на честотата на кадрите
+settings.options.videoPlayer.options.codecAny|Всякаква
+settings.options.videoPlayer.options.qualityAuto|Автоматично
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Скриване на подобните видеа
+settings.options.time.second|{{count}} секунда
+settings.options.time.seconds|{{count}} секунди
+settings.options.time.minute|{{count}} минута
+settings.options.time.minutes|{{count}} минути
+settings.options.uiSettings.title|Настройки на потребителския интерфейс
+settings.options.uiSettings.subtitle|Нагласете интерфейса по ваш вкус
+settings.options.uiSettings.options.blockedChannels.title|Блокирани канали
+settings.options.uiSettings.options.blockedChannels.subtitle|Отметнатите канали са скрити. Махнете отметката, за да отблокирате канал.
+settings.options.uiSettings.options.blockedChannels.none|Няма блокирани канали. Използвайте „Блокиране на канал“ в менюто на видеото, за да добавите.
+settings.options.uiSettings.options.blockedKeywords.title|Блокирани думи
+settings.options.uiSettings.options.blockedKeywords.subtitle|Видеата с отметната дума в заглавието са скрити. Махнете отметката, за да премахнете дума.
+settings.options.uiSettings.options.blockedKeywords.none|Няма блокирани думи. Въведете „ttblock дума!“ в полето за търсене, за да добавите.
+settings.options.uiSettings.options.hiddenVideos.title|Скрити видеа
+settings.options.uiSettings.options.hiddenVideos.subtitle|Видеата, скрити с „Не ме интересува“, се пазят в локален списък.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} скрито видео
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} скрити видеа
+settings.options.uiSettings.options.hiddenVideos.clear|Показване отново на всички скрити видеа
+settings.options.uiSettings.options.hideWatchedVideos|Скриване на изгледаните видеа
+settings.options.uiSettings.options.longPressExtras|Още опции при продължително натискане
+settings.options.uiSettings.options.hideShortsOnHome|Скриване на Shorts само на началната страница
+settings.options.uiSettings.options.resumeLocally|Продължаване на видеата откъдето съм спрял (на този телевизор)
+settings.options.uiSettings.options.speedCycleKey|Жълтият бутон сменя скоростта на възпроизвеждане
+settings.options.uiSettings.options.seekButtons.title|Бутони за превъртане назад и напред
+settings.options.uiSettings.options.seekButtons.subtitle|Колко скачат бутоните за превъртане назад и напред на дистанционното.
+settings.options.uiSettings.options.seekButtons.off|По подразбиране
+settings.options.uiSettings.options.pauseWhenHidden|Пауза, когато приложението отиде на заден план
+settings.options.uiSettings.options.hideLiveVideos|Скриване на предаванията на живо
+settings.options.uiSettings.options.hideShortVideos|Скриване на видеа под 4 минути
+settings.options.uiSettings.options.sidebarRefresh|Бутон за опресняване в страничната лента
+settings.options.uiSettings.options.autoRemoveWatchLater|Премахване на завършените видеа от „Гледай по-късно“
+settings.options.uiSettings.options.trueBlackBackground|Истински черен фон
+settings.options.uiSettings.options.resetSpeedEachVideo|Нулиране на скоростта за всяко видео
+settings.options.uiSettings.options.rememberSpeedPerChannel|Запомняне на скоростта за всеки канал
+settings.options.uiSettings.options.progressBarColor.title|Цвят на лентата за напредък
+settings.options.uiSettings.options.progressBarColor.subtitle|Изберете цвета на лентата за напредък на видеото
+settings.options.uiSettings.options.progressBarColor.colors.default|По подразбиране
+settings.options.uiSettings.options.progressBarColor.colors.red|Червен
+settings.options.uiSettings.options.progressBarColor.colors.orange|Оранжев
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Жълт
+settings.options.uiSettings.options.progressBarColor.colors.green|Зелен
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Циан
+settings.options.uiSettings.options.progressBarColor.colors.blue|Син
+settings.options.uiSettings.options.progressBarColor.colors.purple|Лилав
+settings.options.uiSettings.options.progressBarColor.colors.pink|Розов
+settings.options.uiSettings.options.progressBarColor.colors.white|Бял
+settings.options.uiSettings.options.screenDimming.title|Затъмняване на екрана
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Включване на затъмняването на екрана
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Време до затъмняване
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Задайте времето на бездействие (в секунди), след което екранът се затъмнява
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Непрозрачност на затъмняването
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Задайте нивото на непрозрачност при затъмняване на екрана
+settings.options.uiSettings.options.disableSidebarContents.title|Изключване на съдържание на страничната лента
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Изберете съдържание на страничната лента за изключване
+settings.options.uiSettings.options.sortSidebarContents.title|Подреждане на съдържанието на страничната лента
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Пренаредете съдържанието на страничната лента по ваше желание
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Нагоре
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Преместване на този елемент нагоре в страничната лента
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Надолу
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Преместване на този елемент надолу в страничната лента
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Добавяне на канал в страничната лента
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Премахване на канал от страничната лента
+settings.options.uiSettings.options.launchToOnStartup.title|Отваряне на страница при стартиране
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Изберете страницата по подразбиране, която tube отваря при стартиране
+settings.options.uiSettings.options.categories.search|Търсене
+settings.options.uiSettings.options.categories.home|Начало
+settings.options.uiSettings.options.categories.sports|Спорт
+settings.options.uiSettings.options.categories.news|Новини
+settings.options.uiSettings.options.categories.music|Музика
+settings.options.uiSettings.options.categories.podcasts|Подкасти
+settings.options.uiSettings.options.categories.moviesAndTv|Филми и ТВ
+settings.options.uiSettings.options.categories.live|На живо
+settings.options.uiSettings.options.categories.gaming|Игри
+settings.options.uiSettings.options.categories.subscriptions|Абонаменти
+settings.options.uiSettings.options.categories.library|Библиотека
+settings.options.uiSettings.options.categories.more|Още
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Резултати от търсенето
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Подреждане на абонаментите по азбучен ред
+settings.options.uiSettings.options.disableChannelsOnSidebar|Изключване на каналите в страничната лента
+settings.options.uiSettings.options.clock.title|Часовник
+settings.options.uiSettings.options.clock.subtitle|Показване на часовник на екрана
+settings.options.uiSettings.options.clock.options.enableClock|Включване на часовника
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|12-часов формат на часовника
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Показване на секундите на часовника
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Скриване на часовника по време на видео
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Изместване на часовника за намаляване на прегарянето на OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|Без уголемяване на миниатюрите при фокус
+settings.options.uiSettings.options.enableShrinkingThumbnails|Смаляване на миниатюрите
+settings.options.updater.title|Актуализатор на tube
+settings.options.updater.menuSubtitle|Проверка за нови версии на tube
+settings.options.updater.versionSubtitle|Текуща версия: {{version}}
+settings.options.updater.options.checkForUpdates|Проверка за актуализации
+settings.options.updater.options.checkForUpdatesOnStartup|Проверка за актуализации при стартиране
+settings.options.updater.updateAvailable.title|Има налична актуализация
+settings.options.updater.updateAvailable.subtitle|Налична е нова версия на tube: {{latestVersion}}, текуща: {{currentVersion}}
+settings.options.updater.releaseDate|Дата на издаване: {{date}}
+settings.options.updater.updateNow.title|Актуализиране сега
+settings.options.updater.updateNow.subtitle|Изтеглете новата версия и я инсталирайте.
+settings.options.updater.updateNow.subtitleSize|Изтеглете новата версия ({{size}}) и я инсталирайте.
+settings.options.updater.skipVersion.title|Пропускане на версия {{version}}
+settings.options.updater.skipVersion.subtitle|Не питай отново за тази версия. По-нова версия пак ще бъде обявена.
+settings.options.updater.howTo.restart|Затворете tube и го отворете отново. Ако този екран се върне, телевизорът все още използва запазено копие на старата версия.
+settings.options.updater.howTo.pin|За да я получите веднага, премахнете модула в TizenBrew и го добавете отново като whoisjayd/TizenTube@v{{version}}. Запазеното копие изтича само в рамките на 12 часа.
+settings.options.updater.remindLater.title|Напомни ми по-късно
+settings.options.updater.remindLater.subtitle|Проверка за актуализации по-късно.
+settings.options.updater.upToDate.title|tube е актуален
+settings.options.updater.upToDate.subtitle|Използвате най-новата версия ({{version}}) на tube.
+settings.options.updater.noCompatibleApk|Няма налична съвместима APK актуализация за това устройство.
+settings.options.updater.checkFailed.title|Проверката за актуализации на tube е неуспешна
+settings.options.updater.checkFailed.subtitle|Не може да се провери за актуализации.
+settings.options.updater.downloading.title|Подготовка на актуализацията
+settings.options.updater.downloading.subtitle|Отваря се мениджърът за изтегляне и инсталиране.
+settings.options.updater.startFailed.title|Актуализацията не можа да стартира
+settings.options.updater.startFailed.subtitle|Моля, опитайте отново.
+settings.options.backup.title|Резервно копие на настройките
+settings.options.backup.subtitle|Показване на код, който възстановява настройките ви на всеки телевизор
+settings.options.backup.instructions|Сканирайте QR кода или запишете кода по-долу. За възстановяване го въведете в полето за търсене и потърсете. Интервалите се игнорират. Можете също да въведете ttrestore и връзка към текстов файл, който го съдържа.
+settings.options.backup.instructionsNoQr|Настройките ви са твърде големи за един QR код. Запишете кода по-долу. За възстановяване го въведете в полето за търсене и потърсете. Интервалите се игнорират. Можете също да въведете ttrestore и връзка към текстов файл, който го съдържа.
+settings.ttSettings.title|Настройки на tube
+settings.ttSettings.madeByText|Версия {{version}}. Поддържан форк на TizenTube от Reis Can.
+settings.ttSettings.summary|Отваряне на настройките на tube
+settings.supportTT.title|Подкрепете tube
+settings.supportTT.subtitle|tube е безплатен и с отворен код
+settings.supportTT.content.1|tube е безплатен, с отворен код и без реклами. Това е поддържан форк на TizenTube от Reis Can (reisxd).
+settings.supportTT.content.2|1. Дайте звезда на проекта: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Споделете tube с други и подавайте сигнали за проблеми в GitHub.
+settings.supportTT.content.4|Ако искате да подкрепите поддръжката, можете да я спонсорирате:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Благодарим ви. Работата на оригиналния автор е отбелязана в екрана „За tube“.
+captionRules.title|Правила за субтитрите
+captionRules.auto|Автоматично включване на субтитрите
+captionRules.languages|Езици на субтитрите (по приоритет)
+captionRules.languagesSubtitle|Изберете езици в реда, в който ги предпочитате
+captionRules.allowAuto|Използване на автоматично генерирани субтитри
+captionRules.translate|Превод, когато няма съвпадение
+captionRules.offWhenNative|Изключване на субтитрите, когато звукът е на моя език
+captionRules.skipMusic|Пропускане на канали с музикална тема
+captionRules.skipShorts|Пропускане на видеа под 1 минута
+pin.enter|Въведете PIN
+pin.wrong|Грешен PIN
+pin.wait|Твърде много опити. Изчакайте {{seconds}} секунди.
+pin.choose|Изберете 4-цифрен PIN
+pin.repeat|Повторете PIN
+pin.mismatch|PIN кодовете не съвпадат. Нищо не е променено.
+pin.saved|PIN е зададен. Иска се при всяко стартиране на приложението.
+pin.removed|PIN е премахнат.
+pin.current|Въведете текущия PIN
+pin.set.title|Задаване на PIN
+pin.set.subtitle|Искане на 4-цифрен PIN при всяко стартиране на приложението
+pin.remove.title|Премахване на PIN
+pin.remove.subtitle|Спиране на искането на PIN
+sidebar.refresh|Опресняване
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Версия {{version}}. Отворете настройките на tube, за да промените нещо.
+welcomeMsg.tunedTitle|Настроен за вашия телевизор
+welcomeMsg.tunedSubtitle|Визуализациите на видеа са изключени, за да работи този телевизор плавно. Можете да ги включите в настройките на tube.
+sponsorblock.segments.sponsor|спонсориран сегмент
+sponsorblock.segments.intro|въведение
+sponsorblock.segments.outro|завършек
+sponsorblock.segments.interaction|напомняне за взаимодействие
+sponsorblock.segments.selfpromo|самореклама
+sponsorblock.segments.preview|резюме или преглед
+sponsorblock.segments.filler|отклонения
+sponsorblock.segments.music_offtopic|част без музика
+sponsorblock.segments.poi_highlight|акцент
+sponsorblock.toasts.skipping|Прескачане на {{segment}}
+sponsorblock.toasts.notSkipping|Не се прескача {{segment}} (прескочено {{count}} пъти)
+sponsorblock.toasts.skip|Прескочи {{segment}}
+sponsorblock.toasts.skipToHighlight|Към акцента
+player.blockChannel|Блокиране на канал
+player.playbackSpeed.title|Скорост на възпроизвеждане
+player.playbackSpeed.button|Управление на скоростта
+player.playbackSpeed.fixStuttering|Поправяне на засичането (1.0001x)
+player.miniPlayer|Мини плейър
+player.pictureInPicture|Картина в картината
+player.previous|Предишно
+player.next|Следващо
+player.withTizenTube|с tube
+player.share.title|Споделяне
+player.share.button|Споделяне
+player.share.qrCodeScanMessage|Сканирайте QR кода по-долу, за да споделите това видео.
+player.screenOff|Изключване на екрана
+player.endsAt|Свършва в {{time}}
+player.likes|{{likes}} харесвания, {{dislikes}} нехаресвания
+player.queue.title|Видеа на опашката
+player.queue.clear|Изчистване на опашката
+player.subtitles.otherLanguages|Други езици
+videoMenu.notInterested|Не ме интересува
+videoMenu.dontRecommendChannel|Не препоръчвай канала
+videoMenu.blockChannel|Блокиране на канал
+videoMenu.playNext|Пусни следващо
+videoMenu.shareQr|Споделяне на връзка (QR код)
+videoMenu.hideVideo|Скриване на това видео
+videoMenu.removeFromHistory|Премахване от историята
+videoMenu.subscribe|Абониране за канала
+videoMenu.unsubscribe|Отписване от канала
+videoMenu.play|Пусни
+videoMenu.saveToWatchLater|Запазване в „Гледай по-късно“
+videoMenu.removeFromWatchLater|Премахване от „Гледай по-късно“
+videoMenu.saveToPlaylist|Запазване в плейлист
+videoMenu.addToQueue|Добавяне към опашката
+videoMenu.goToChannel|Към канала
+videoMenu.videoOptions|Опции на видеото
+toasts.staleBuild|tube {{latest}} е излязъл, но този телевизор още работи с {{current}}. Кешът на модула може да отнеме до 12 часа. Рестартирайте TizenBrew или добавете модула като whoisjayd/TizenTube@v{{latest}}, за да актуализирате веднага.
+toasts.languageRecached|Преводите на {{name}} са обновени ({{count}} реда).
+toasts.languageRecacheFailed|{{name}} не можа да се изтегли. Проверете връзката си. Запазеното копие все още се използва.
+toasts.languageEnglish|Английският е вграден, така че няма какво да се изтегля.
+toasts.videoAddedToQueue|Видеото е добавено към опашката.
+toasts.videoHidden|Видеото е скрито. Изчезва след опресняване на страницата.
+toasts.channelNotRecommended|Каналът вече няма да се препоръчва.
+toasts.hiddenVideosCleared|Скритите видеа са изчистени. Появяват се отново след опресняване на страницата.
+toasts.channelBlocked|{{name}} е блокиран. Видеата му изчезват след опресняване на страницата.
+toasts.removedFromHistory|Премахнато от историята.
+toasts.removeFromHistoryFailed|Не можа да се премахне от историята.
+toasts.subscribed|Абонирахте се за {{name}}.
+toasts.unsubscribed|Отписахте се от {{name}}.
+toasts.subscriptionFailed|Абонаментът не можа да бъде променен. Влезли ли сте в акаунта си?
+toasts.speedChanged|Скорост на възпроизвеждане {{speed}}x
+toasts.playNextAdded|Това видео ще се пусне следващо.
+toasts.keywordBlocked|Видеата с „{{word}}“ в заглавието се скриват след опресняване на страницата.
+toasts.keywordUnblocked|„{{word}}“ вече не е блокирана.
+toasts.videoQueueCleared|Опашката с видеа е изчистена.
+toasts.removedFromWatchLater|Премахнато от „Гледай по-късно“.
+toasts.sleepTimerDone|Таймерът за заспиване приключи. Възпроизвеждането е на пауза.
+toasts.feedbackSent|Обратната връзка е изпратена.
+toasts.sidebarContentsUpdated.title|Съдържанието на страничната лента е обновено
+toasts.sidebarContentsUpdated.subtitle|Съдържанието на страничната лента беше обновено.
+toasts.settingsRestored.title|Настройките са възстановени
+toasts.settingsRestored.subtitle|Приложени са {{count}} настройки. Рестартирайте, за да се използват навсякъде.
+toasts.settingsRestoreFailed.title|Възстановяването е неуспешно
+toasts.settingsRestoreFailed.subtitle|Този код за резервно копие или връзка не можа да бъде прочетен.

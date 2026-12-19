@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Nazaj"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Kakovost videa",
+        "subtitle": "Ločljivost, kodeki in hitrost sličic"
+      },
+      "playback": {
+        "title": "Predvajanje in predvajalnik",
+        "subtitle": "Hitrost, previjanje, nadaljevanje in zaslon predvajalnika"
+      },
+      "captions": {
+        "title": "Podnapisi",
+        "subtitle": "Kateri podnapisi se prikažejo in kako izgledajo"
+      },
+      "feed": {
+        "title": "Domov, viri in stranska vrstica",
+        "subtitle": "Kaj se prikaže, kaj je skrito in kje se aplikacija zažene"
+      },
+      "appearance": {
+        "title": "Videz",
+        "subtitle": "Barve, ura, sličice in zaščita zaslona"
+      },
+      "security": {
+        "title": "Zasebnost in dostop",
+        "subtitle": "Zaklep s PIN-om, kdo gleda in opomniki za prijavo"
+      },
+      "device": {
+        "title": "Ta televizor",
+        "subtitle": "Časovnik za izklop, varnostna kopija nastavitev in pozdravno sporočilo"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "O aplikaciji tube",
+        "subtitle": "Različica {{version}}",
+        "fork": "tube je vzdrževana različica (fork) aplikacije TizenTube avtorja Reis Can (reisxd), https://github.com/reisxd/TizenTube. Hvala za izvirno delo.",
+        "license": "Prosta programska oprema pod licenco GNU General Public License v3.0. Izvirna obvestila o avtorskih pravicah so ohranjena, glejte LICENSE in NOTICE.",
+        "source": "Izvorna koda in težave: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Podprite vzdrževanje: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Povezave in sponzorstvo",
+        "qrCodeScanMessage": "Stran {{name}} lahko obiščete tako, da skenirate spodnjo kodo QR.",
+        "announcements": "Obvestila",
+        "group": "Skupina",
+        "website": "Spletno mesto",
+        "githubSponsors": "Sponzoriraj na GitHubu",
+        "issues": "Prijavi težavo",
+        "original": "Izvirni TizenTube avtorja Reis Can"
+      },
+      "language": {
+        "title": "Jezik",
+        "subtitle": "Jezik menijev in sporočil aplikacije tube. YouTube sledi vašemu računu YouTube.",
+        "auto": "Samodejno",
+        "current": "Zdaj: {{name}}",
+        "recache": {
+          "title": "Ponovno shrani prevode v predpomnilnik",
+          "subtitle": "Ponovno prenesi ta jezik in zamenjaj shranjeno kopijo.",
+          "lastUpdated": "Shranjeno {{date}}",
+          "never": "Na tej napravi še ni shranjeno"
+        }
+      },
+      "adBlock": "Blokiranje oglasov",
+      "sponsorblock": {
+        "title": "Nastavitve SponsorBlock",
+        "options": {
+          "enableSB": "Omogoči SponsorBlock",
+          "manualSkip": "Ročno preskakovanje odsekov SponsorBlock",
+          "segments": "Odseki",
+          "categories": {
+            "sponsor": "Preskoči sponzorirane odseke",
+            "intro": "Preskoči odseke uvoda",
+            "outro": "Preskoči odseke zaključka",
+            "interaction": "Preskoči odseke opomnikov za interakcijo",
+            "selfpromo": "Preskoči odseke samopromocije",
+            "preview": "Preskoči odseke predogleda/povzetka",
+            "filler": "Preskoči odseke digresij/šal",
+            "music_offtopic": "Preskoči glasbene odseke, ki niso povezani s temo",
+            "highlights": "Omogoči poudarke"
+          },
+          "showSBToasts": "Prikaži obvestila SponsorBlock",
+          "minSegmentLength": {
+            "title": "Prezri kratke odseke",
+            "subtitle": "Ne preskakuj odsekov, krajših od te vrednosti",
+            "off": "Izklopljeno (preskoči vse)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Nastavitve DeArrow",
+        "options": {
+          "enableDA": "Omogoči DeArrow",
+          "enableDAThumbnails": "Omogoči sličice DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Razne nastavitve",
+        "options": {
+          "endScreenCards": "Skrij kartice ob koncu videa",
+          "youThereRenderer": "Omogoči prikaz »Še gledate?«",
+          "paidPromoOverlay": "Omogoči prekrivanje »Vključuje plačano promocijo«",
+          "whosWatching": {
+            "title": "Meni Kdo gleda",
+            "options": {
+              "enableWW": "Omogoči meni Kdo gleda",
+              "permaEnableWW": "Trajno omogoči meni Kdo gleda",
+              "enableWWOnExit": "Omogoči meni Kdo gleda ob izhodu iz aplikacije"
+            }
+          },
+          "fixUI": "Popravi vmesnik",
+          "hqThumbnails": "Omogoči sličice visoke kakovosti",
+          "longPress": "Omogoči dejanja z dolgim pritiskom",
+          "shorts": "Omogoči Shorts",
+          "videoPreviews": "Omogoči predoglede videov",
+          "showVideoEndTime": "Prikaži, ob kateri uri se video konča",
+          "showDislikes": "Prikaži število všečkov in nevšečkov",
+          "hideYouTubeLogo": "Skrij logotip YouTube",
+          "sleepTimer": {
+            "title": "Časovnik za izklop",
+            "subtitle": "Po določenem času začasno ustavi predvajanje. Deluje na Samsung in Android TV.",
+            "off": "Izklopljeno"
+          },
+          "ttWelcomeMsg": "Prikaži pozdravno sporočilo",
+          "guestSignInReminder": "Prikaži opomnik za prijavo gosta",
+          "reloadHomeOnStartup": "Ob zagonu znova naloži Domov"
+        }
+      },
+      "subtitles": {
+        "title": "Nastavitve podnapisov",
+        "options": {
+          "showLocalSubtitle": "Prikaži lokalni podnapis",
+          "showHiddenSubtitles": "Prikaži skrite podnapise",
+          "persistCaptionStyle": "Zapomni si slog podnapisov"
+        }
+      },
+      "videoPlayer": {
+        "title": "Nastavitve video predvajalnika",
+        "subtitle": "Prilagodite funkcije video predvajalnika",
+        "options": {
+          "patching": {
+            "title": "Prilagodi vmesnik video predvajalnika",
+            "options": {
+              "enableVPUIPatching": "Omogoči prilagajanje vmesnika video predvajalnika",
+              "previousNextBtns": "Omogoči gumba Prejšnji in Naslednji",
+              "showSuperThxBtn": "Prikaži gumb Super Thanks",
+              "showAIAskBtn": "Prikaži gumb Vprašaj",
+              "showSpeedCtrlBtn": "Prikaži gumb za nadzor hitrosti",
+              "showBlockChannelBtn": "Prikaži gumb za blokiranje kanala",
+              "addMPBtn": "Prikaži gumb Mini predvajalnik",
+              "swapMPWithPIP": "Zamenjaj gumb Mini predvajalnik z gumbom PiP"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Prednostna kakovost videa",
+            "subtitle": "Izberite prednostno ali naslednjo najboljšo kakovost videa ob začetku predvajanja"
+          },
+          "speedSettings": {
+            "title": "Koraki hitrosti",
+            "subtitle": "Nastavite korake za prilagajanje hitrosti predvajanja videa"
+          },
+          "preferredVideoCodec": {
+            "title": "Prednostni video kodek",
+            "subtitle": "Izberite prednostni video kodek za predvajanje"
+          },
+          "preferredAudioCodec": {
+            "title": "Prednostni zvočni kodek",
+            "subtitle": "Izberite prednostni zvočni kodek. Samodejno se uporabi drug kodek, če ga video ne ponuja"
+          },
+          "preferredAudioQuality": {
+            "title": "Kakovost zvoka",
+            "subtitle": "Najvišja predvaja samo zvočni posnetek z najboljšo bitno hitrostjo in nikoli ne preklopi na nižjo",
+            "auto": "Samodejno",
+            "highest": "Najvišja"
+          },
+          "maxVideoResolution": {
+            "title": "Največja ločljivost",
+            "subtitle": "Omeji najvišjo ločljivost, ponujeno predvajalniku. Prezre se, če nižja ločljivost ne obstaja",
+            "auto": "Brez omejitve"
+          },
+          "formatPriority": {
+            "title": "Najprej kodek ali ločljivost",
+            "subtitle": "Izberite, kaj ima prednost, če prednostnega video kodeka pri najvišji ločljivosti ni",
+            "codec": "Najprej kodek",
+            "resolution": "Najprej ločljivost"
+          },
+          "preferHighFrameRate": "Dajaj prednost 60 FPS",
+          "afr": "Samodejna hitrost sličic",
+          "afrPauseDuration": {
+            "title": "Trajanje premora pri samodejni hitrosti sličic",
+            "subtitle": "Nastavite trajanje (v sekundah) premora predvajanja ob prilagajanju hitrosti sličic"
+          },
+          "codecAny": "Katerikoli",
+          "qualityAuto": "Samodejno",
+          "hideRelatedVideosPlayer": "Skrij sorodne videe"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekunda",
+        "seconds": "{{count}} sekund",
+        "minute": "{{count}} minuta",
+        "minutes": "{{count}} minut"
+      },
+      "uiSettings": {
+        "title": "Nastavitve uporabniškega vmesnika",
+        "subtitle": "Prilagodite vmesnik po svojem okusu",
+        "options": {
+          "blockedChannels": {
+            "title": "Blokirani kanali",
+            "subtitle": "Označeni kanali so skriti. Odznačite kanal, da ga odblokirate.",
+            "none": "Noben kanal ni blokiran. Uporabite »Blokiraj kanal« v meniju videa, da ga dodate."
+          },
+          "blockedKeywords": {
+            "title": "Blokirane besede",
+            "subtitle": "Videi z označeno besedo v naslovu so skriti. Odznačite besedo, da jo odstranite.",
+            "none": "Nobena beseda ni blokirana. V iskalno polje vnesite »ttblock beseda!«, da jo dodate."
+          },
+          "hiddenVideos": {
+            "title": "Skriti videi",
+            "subtitle": "Videi, skriti z »Ni me zanima«, so shranjeni na lokalnem seznamu.",
+            "count_one": "{{count}} skrit video",
+            "count_other": "{{count}} skritih videov",
+            "clear": "Ponovno prikaži vse skrite videe"
+          },
+          "hideWatchedVideos": "Skrij ogledane videe",
+          "longPressExtras": "Več možnosti z dolgim pritiskom",
+          "hideShortsOnHome": "Skrij Shorts samo na domači strani",
+          "resumeLocally": "Nadaljuj videe tam, kjer sem končal (na tem televizorju)",
+          "speedCycleKey": "Rumeni gumb preklaplja hitrost predvajanja",
+          "seekButtons": {
+            "title": "Gumba za previjanje nazaj in naprej",
+            "subtitle": "Kako daleč preskočita gumba za previjanje nazaj in naprej na daljinskem upravljalniku.",
+            "off": "Privzeto"
+          },
+          "pauseWhenHidden": "Začasno ustavi, ko aplikacija preide v ozadje",
+          "hideLiveVideos": "Skrij oddaje v živo",
+          "hideShortVideos": "Skrij videe, krajše od 4 minut",
+          "sidebarRefresh": "Gumb za osvežitev v stranski vrstici",
+          "autoRemoveWatchLater": "Odstrani dokončane videe iz Ogled pozneje",
+          "trueBlackBackground": "Povsem črno ozadje",
+          "resetSpeedEachVideo": "Ponastavi hitrost za vsak video",
+          "rememberSpeedPerChannel": "Zapomni si hitrost za vsak kanal",
+          "progressBarColor": {
+            "title": "Barva vrstice napredka",
+            "subtitle": "Izberite barvo vrstice napredka videa",
+            "colors": {
+              "default": "Privzeta",
+              "red": "Rdeča",
+              "orange": "Oranžna",
+              "yellow": "Rumena",
+              "green": "Zelena",
+              "cyan": "Cian",
+              "blue": "Modra",
+              "purple": "Vijolična",
+              "pink": "Roza",
+              "white": "Bela"
+            }
+          },
+          "screenDimming": {
+            "title": "Zatemnitev zaslona",
+            "options": {
+              "enableScreenDimming": "Omogoči zatemnitev zaslona",
+              "dimmingTimeout": {
+                "title": "Čas do zatemnitve",
+                "subtitle": "Nastavite čas nedejavnosti (v sekundah), preden se zaslon zatemni"
+              },
+              "dimmingOpacity": {
+                "title": "Neprosojnost zatemnitve",
+                "subtitle": "Nastavite raven neprosojnosti zatemnitve zaslona"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Onemogoči vsebino stranske vrstice",
+            "subtitle": "Izberite vsebino stranske vrstice, ki jo želite onemogočiti"
+          },
+          "sortSidebarContents": {
+            "title": "Razvrsti vsebino stranske vrstice",
+            "subtitle": "Prerazporedite vsebino stranske vrstice po svojih željah",
+            "moveUp": {
+              "title": "Premakni navzgor",
+              "subtitle": "Premakni ta element v stranski vrstici navzgor"
+            },
+            "moveDown": {
+              "title": "Premakni navzdol",
+              "subtitle": "Premakni ta element v stranski vrstici navzdol"
+            },
+            "addToSidebar": "Dodaj kanal v stransko vrstico",
+            "removeFromSidebar": "Odstrani kanal iz stranske vrstice"
+          },
+          "launchToOnStartup": {
+            "title": "Začetna stran ob zagonu",
+            "subtitle": "Izberite privzeto stran, ki jo tube odpre ob zagonu"
+          },
+          "categories": {
+            "search": "Iskanje",
+            "home": "Domov",
+            "sports": "Šport",
+            "news": "Novice",
+            "music": "Glasba",
+            "podcasts": "Podkasti",
+            "moviesAndTv": "Filmi in TV",
+            "live": "V živo",
+            "gaming": "Igre",
+            "subscriptions": "Naročnine",
+            "library": "Knjižnica",
+            "more": "Več",
+            "shorts": "Shorts",
+            "searchResults": "Rezultati iskanja"
+          },
+          "sortSubscriptionsByAlphabet": "Razvrsti naročnine po abecedi",
+          "disableChannelsOnSidebar": "Onemogoči kanale v stranski vrstici",
+          "clock": {
+            "title": "Ura",
+            "subtitle": "Prikaži uro na zaslonu",
+            "options": {
+              "enableClock": "Omogoči uro",
+              "isClock12HourFormat": "Uporabi 12-urni zapis za uro",
+              "clockShowSeconds": "Prikaži sekunde na uri",
+              "clockHideWhenVideoPlaying": "Skrij uro med predvajanjem videa",
+              "clockBurnInShift": "Premikaj uro za zmanjšanje vžiga zaslona OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "Ne povečuj sličic ob izbiri",
+          "enableShrinkingThumbnails": "Pomanjšaj sličice"
+        }
+      },
+      "updater": {
+        "title": "Posodobitve tube",
+        "menuSubtitle": "Preveri nove različice tube",
+        "versionSubtitle": "Trenutna različica: {{version}}",
+        "options": {
+          "checkForUpdates": "Preveri posodobitve",
+          "checkForUpdatesOnStartup": "Preveri posodobitve ob zagonu"
+        },
+        "updateAvailable": {
+          "title": "Posodobitev je na voljo",
+          "subtitle": "Na voljo je nova različica tube: {{latestVersion}}, trenutna: {{currentVersion}}"
+        },
+        "releaseDate": "Datum izida: {{date}}",
+        "updateNow": {
+          "title": "Posodobi zdaj",
+          "subtitle": "Prenesi novo različico in jo namesti.",
+          "subtitleSize": "Prenesi novo različico ({{size}}) in jo namesti."
+        },
+        "skipVersion": {
+          "title": "Preskoči različico {{version}}",
+          "subtitle": "Ne sprašuj več o tej različici. Novejša bo še vedno objavljena."
+        },
+        "howTo": {
+          "restart": "Zaprite tube in ga znova odprite. Če se ta zaslon vrne, televizor še vedno uporablja shranjeno kopijo stare različice.",
+          "pin": "Če jo želite dobiti zdaj, odstranite modul v TizenBrew in ga znova dodajte kot whoisjayd/TizenTube@v{{version}}. Shranjena kopija sama poteče v 12 urah."
+        },
+        "remindLater": {
+          "title": "Opomni me pozneje",
+          "subtitle": "Preveri posodobitve pozneje."
+        },
+        "upToDate": {
+          "title": "tube je posodobljen",
+          "subtitle": "Uporabljate najnovejšo različico ({{version}}) aplikacije tube."
+        },
+        "noCompatibleApk": "Za to napravo ni na voljo združljivega APK za posodobitev.",
+        "checkFailed": {
+          "title": "Preverjanje posodobitev tube ni uspelo",
+          "subtitle": "Posodobitev ni bilo mogoče preveriti."
+        },
+        "downloading": {
+          "title": "Priprava posodobitve",
+          "subtitle": "Odpiranje upravitelja prenosa in namestitve."
+        },
+        "startFailed": {
+          "title": "Posodobitve ni bilo mogoče zagnati",
+          "subtitle": "Poskusite znova."
+        }
+      },
+      "backup": {
+        "title": "Varnostno kopiraj nastavitve",
+        "subtitle": "Prikaži kodo, ki obnovi vaše nastavitve na katerem koli televizorju",
+        "instructions": "Skenirajte kodo QR ali si zapišite spodnjo kodo. Za obnovitev jo vnesite v iskalno polje in poiščite. Presledki se prezrejo. Vnesete lahko tudi ttrestore in povezavo do besedilne datoteke, ki jo vsebuje.",
+        "instructionsNoQr": "Vaše nastavitve so prevelike za eno kodo QR. Zapišite si spodnjo kodo. Za obnovitev jo vnesite v iskalno polje in poiščite. Presledki se prezrejo. Vnesete lahko tudi ttrestore in povezavo do besedilne datoteke, ki jo vsebuje."
+      }
+    },
+    "ttSettings": {
+      "title": "Nastavitve tube",
+      "madeByText": "Različica {{version}}. Vzdrževana različica (fork) aplikacije TizenTube avtorja Reis Can.",
+      "summary": "Odpri nastavitve tube"
+    },
+    "supportTT": {
+      "title": "Podprite tube",
+      "subtitle": "tube je brezplačen in odprtokoden",
+      "content": {
+        "1": "tube je brezplačen, odprtokoden in brez oglasov. Je vzdrževana različica (fork) aplikacije TizenTube avtorja Reis Can (reisxd).",
+        "2": "1. Projektu dodelite zvezdico: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Delite tube z drugimi in prijavite težave na GitHubu.",
+        "4": "Če želite podpreti vzdrževanje, ga lahko sponzorirate:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Hvala. Delo izvirnega avtorja je omenjeno na zaslonu O aplikaciji."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Pravila podnapisov",
+    "auto": "Samodejno vklopi podnapise",
+    "languages": "Jeziki podnapisov (po vrstnem redu prednosti)",
+    "languagesSubtitle": "Izberite jezike po vrstnem redu, kot jih imate raje",
+    "allowAuto": "Uporabi samodejno ustvarjene podnapise",
+    "translate": "Prevedi, če nič ne ustreza",
+    "offWhenNative": "Izklopi podnapise, ko je zvok v mojem jeziku",
+    "skipMusic": "Preskoči kanale z glasbeno temo",
+    "skipShorts": "Preskoči videe, krajše od 1 minute"
+  },
+  "pin": {
+    "enter": "Vnesite PIN",
+    "wrong": "Napačen PIN",
+    "wait": "Preveč poskusov. Počakajte {{seconds}} sekund.",
+    "choose": "Izberite 4-mestni PIN",
+    "repeat": "Ponovite PIN",
+    "mismatch": "PIN-a se nista ujemala. Nič se ni spremenilo.",
+    "saved": "PIN je nastavljen. Zahteva se ob vsakem zagonu aplikacije.",
+    "removed": "PIN je odstranjen.",
+    "current": "Vnesite trenutni PIN",
+    "set": {
+      "title": "Nastavi PIN",
+      "subtitle": "Ob vsakem zagonu aplikacije zahtevaj 4-mestni PIN"
+    },
+    "remove": {
+      "title": "Odstrani PIN",
+      "subtitle": "Ne zahtevaj več PIN-a"
+    }
+  },
+  "sidebar": {
+    "refresh": "Osveži"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Različica {{version}}. Za spremembe odprite nastavitve tube.",
+    "tunedTitle": "Prilagojeno vašemu televizorju",
+    "tunedSubtitle": "Predogledi videov so izklopljeni, da televizor deluje tekoče. Vklopite jih lahko v nastavitvah tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "sponzoriran odsek",
+      "intro": "uvod",
+      "outro": "zaključek",
+      "interaction": "opomnik za interakcijo",
+      "selfpromo": "samopromocija",
+      "preview": "povzetek ali predogled",
+      "filler": "digresije",
+      "music_offtopic": "neglasbeni del",
+      "poi_highlight": "poudarek"
+    },
+    "toasts": {
+      "skipping": "Preskakovanje: {{segment}}",
+      "notSkipping": "Brez preskoka: {{segment}} (preskočeno {{count}}-krat)",
+      "skip": "Preskoči: {{segment}}",
+      "skipToHighlight": "Preskoči na poudarek"
+    }
+  },
+  "player": {
+    "blockChannel": "Blokiraj kanal",
+    "playbackSpeed": {
+      "title": "Hitrost predvajanja",
+      "button": "Nadzor hitrosti",
+      "fixStuttering": "Odpravi sekanje (1.0001x)"
+    },
+    "miniPlayer": "Mini predvajalnik",
+    "pictureInPicture": "Slika v sliki",
+    "previous": "Prejšnji",
+    "next": "Naslednji",
+    "withTizenTube": "s tube",
+    "share": {
+      "title": "Deli",
+      "button": "Deli",
+      "qrCodeScanMessage": "Skenirajte spodnjo kodo QR, da delite ta video."
+    },
+    "screenOff": "Izklopi zaslon",
+    "endsAt": "Konča se ob {{time}}",
+    "likes": "{{likes}} všečkov, {{dislikes}} nevšečkov",
+    "queue": {
+      "title": "Videi v čakalni vrsti",
+      "clear": "Izprazni čakalno vrsto"
+    },
+    "subtitles": {
+      "otherLanguages": "Drugi jeziki"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Ni me zanima",
+    "dontRecommendChannel": "Ne priporoči kanala",
+    "blockChannel": "Blokiraj kanal",
+    "playNext": "Predvajaj naslednje",
+    "shareQr": "Deli povezavo (koda QR)",
+    "hideVideo": "Skrij ta video",
+    "removeFromHistory": "Odstrani iz zgodovine",
+    "subscribe": "Naroči se na kanal",
+    "unsubscribe": "Odjavi naročnino na kanal",
+    "play": "Predvajaj",
+    "saveToWatchLater": "Shrani v Ogled pozneje",
+    "removeFromWatchLater": "Odstrani iz Ogled pozneje",
+    "saveToPlaylist": "Shrani na seznam predvajanja",
+    "addToQueue": "Dodaj v čakalno vrsto",
+    "goToChannel": "Pojdi na kanal",
+    "videoOptions": "Možnosti videa"
+  },
+  "toasts": {
+    "staleBuild": "Izšla je različica tube {{latest}}, vendar ta televizor še vedno poganja {{current}}. Predpomnilnik modula lahko traja do 12 ur. Znova zaženite TizenBrew ali dodajte modul kot whoisjayd/TizenTube@v{{latest}}, da posodobite zdaj.",
+    "languageRecached": "Prevodi za {{name}} so posodobljeni ({{count}} nizov).",
+    "languageRecacheFailed": "Prenos {{name}} ni uspel. Preverite povezavo. Shranjena kopija je še vedno v uporabi.",
+    "languageEnglish": "Angleščina je vgrajena, zato ni ničesar za prenesti.",
+    "videoAddedToQueue": "Video je dodan v čakalno vrsto.",
+    "videoHidden": "Video je skrit. Izgine po osvežitvi strani.",
+    "channelNotRecommended": "Kanal ne bo več priporočen.",
+    "hiddenVideosCleared": "Skriti videi so izbrisani. Znova se prikažejo po osvežitvi strani.",
+    "channelBlocked": "Kanal {{name}} je blokiran. Njegovi videi izginejo po osvežitvi strani.",
+    "removedFromHistory": "Odstranjeno iz zgodovine.",
+    "removeFromHistoryFailed": "Odstranitev iz zgodovine ni uspela.",
+    "subscribed": "Naročeni ste na {{name}}.",
+    "unsubscribed": "Naročnina na {{name}} je odjavljena.",
+    "subscriptionFailed": "Naročnine ni bilo mogoče spremeniti. Ste prijavljeni?",
+    "speedChanged": "Hitrost predvajanja {{speed}}x",
+    "playNextAdded": "Ta video se bo predvajal naslednji.",
+    "keywordBlocked": "Videi z besedo »{{word}}« v naslovu so skriti po osvežitvi strani.",
+    "keywordUnblocked": "»{{word}}« ni več blokirana.",
+    "videoQueueCleared": "Čakalna vrsta videov je izpraznjena.",
+    "removedFromWatchLater": "Odstranjeno iz Ogled pozneje.",
+    "sleepTimerDone": "Časovnik za izklop je končan. Predvajanje je začasno ustavljeno.",
+    "feedbackSent": "Povratne informacije so poslane.",
+    "sidebarContentsUpdated": {
+      "title": "Vsebina stranske vrstice posodobljena",
+      "subtitle": "Vsebina stranske vrstice je bila posodobljena."
+    },
+    "settingsRestored": {
+      "title": "Nastavitve obnovljene",
+      "subtitle": "Uporabljenih nastavitev: {{count}}. Za uporabo povsod znova zaženite."
+    },
+    "settingsRestoreFailed": {
+      "title": "Obnovitev ni uspela",
+      "subtitle": "Te kode ali povezave varnostne kopije ni bilo mogoče prebrati."
+    }
+  }
+}

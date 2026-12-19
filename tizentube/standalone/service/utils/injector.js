@@ -2,47 +2,56 @@
 
 const adbhost = require('adbhost');
 const CDP = require('chrome-remote-interface');
-const fetch = require('node-fetch');
+const fetch = require('./httpFetch');
+const userScriptSource = require('./userScriptSource.js');
 
 
 var isConnecting = false;
+var isDebuggerAttached = false;
 const isTizen3 = tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version').startsWith('3.0');
 
-function connectToDebugger(host, port, args) {
-    fetch(`http://${host}:${port}`).then(_ => {
-        CDP({ host, port, local: true }, client => {
+// With the Developer Mode host set to 127.0.0.1, some TVs (e.g. Tizen 5.0) only expose the
+// inspector on loopback, so try 127.0.0.1 first and alternate with the TV's own IP on retry.
+function connectToDebugger(host, port, args, altHost) {
+    const retry = () => setTimeout(() => connectToDebugger(altHost || host, port, args, host), 250);
+
+    fetch(`http://${host}:${port}/json`).then(_ => {
+        const cdp = CDP({ host, port, local: true }, client => {
             isConnecting = false;
+            isDebuggerAttached = true;
+            client.on('disconnect', () => {
+                isDebuggerAttached = false;
+            });
             client.Runtime.enable();
             client.Page.enable();
 
             client.on('Runtime.executionContextCreated', m => {
-                fetch('http://127.0.0.1:8100/tizentube/userScript.js').then(res => res.text()).then(modFile => {
+                fetch(userScriptSource).then(res => res.text()).then(modFile => {
                     client.Runtime.evaluate({ expression: modFile, contextId: m.context.id });
                 }).catch(e => {
-                    client.Runtime.evaluate({ expression: 'alert("Failed to load the TizenTube userscript.")', contextId: m.context.id });
+                    client.Runtime.evaluate({ expression: 'alert("TizenTube could not load its script from its own service.")', contextId: m.context.id });
                 });
             });
 
             client.Page.navigate({ url: `https://youtube.com/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8085%2Fdial%2Fapps%2FYouTube${args ? `&${args}` : ''}` });
 
             client.Page.setBypassCSP({ enabled: true });
-        })
-    }).catch(e => {
-        return setTimeout(() => connectToDebugger(host, port, args), 100);
-    })
+        });
+        // Only retry while connecting; an error after attaching must not start a second session.
+        cdp.on('error', () => { if (!isDebuggerAttached) retry(); });
+    }).catch(retry);
 }
 
-// Right after the TV is switched on, the TV's own API on port 8001 can take a
-// while to come up. Previously this retried forever without any delay, which
-// kept the start screen loading endlessly and hogged the CPU. Now it retries
-// with a delay and gives up after ~15 seconds (falls back to proxy mode).
+// vetrocustom: answers within about 15 s. Right after the TV comes on the TV's API may not answer yet; retrying it for
+// ever left the start page waiting with no way forward. After 30 tries it reports "no daemon" and the proxy is used.
 function canConnectToDaemon(attempt) {
     attempt = attempt || 0;
     return fetch('http://127.0.0.1:8001/api/v2/', { timeout: 2000 }).then(res => res.json())
         .then(json => {
-            return { canConnectToDaemon: (json.device.developerIP === '127.0.0.1' || json.device.developerIP === '1.0.0.127') && json.device.developerMode === '1', ip: json.device.ip, isConnecting }
+            return { canConnectToDaemon: (json.device.developerIP === '127.0.0.1' || json.device.developerIP === '1.0.0.127') && json.device.developerMode === '1', ip: json.device.ip, isConnecting, isDebuggerAttached }
         }).catch(e => {
-            if (attempt >= 30) return { canConnectToDaemon: false, isConnecting: false };
+            // Keep retrying for a while, but not in a tight loop.
+            if (attempt >= 30) return { canConnectToDaemon: false, isConnecting: false, isDebuggerAttached };
             return new Promise(resolve => setTimeout(resolve, 500)).then(() => canConnectToDaemon(attempt + 1));
         });
 }
@@ -60,7 +69,7 @@ function startDebugger(args) {
                 const dataString = data.toString();
                 if (dataString.includes('debug')) {
                     const port = Number(dataString.substr(dataString.indexOf(':') + 1, 6).replace(' ', ''));
-                    connectToDebugger(res.ip, port, args);
+                    connectToDebugger('127.0.0.1', port, args, res.ip);
                     setTimeout(() => client._stream.end(), 1000);
                 }
             });

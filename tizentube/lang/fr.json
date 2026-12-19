@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Retour"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Qualité vidéo",
+        "subtitle": "Résolution, codecs et fréquence d'images"
+      },
+      "playback": {
+        "title": "Lecture et lecteur",
+        "subtitle": "Vitesse, avance rapide, reprise et écran du lecteur"
+      },
+      "captions": {
+        "title": "Sous-titres",
+        "subtitle": "Quels sous-titres afficher et leur apparence"
+      },
+      "feed": {
+        "title": "Accueil, flux et barre latérale",
+        "subtitle": "Ce qui s'affiche, ce qui est masqué et où l'application démarre"
+      },
+      "appearance": {
+        "title": "Apparence",
+        "subtitle": "Couleurs, horloge, miniatures et protection de l'écran"
+      },
+      "security": {
+        "title": "Confidentialité et accès",
+        "subtitle": "Code PIN, qui regarde et rappels de connexion"
+      },
+      "device": {
+        "title": "Ce téléviseur",
+        "subtitle": "Minuteur de veille, sauvegarde des réglages et message de bienvenue"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "À propos de tube",
+        "subtitle": "Version {{version}}",
+        "fork": "tube est un fork maintenu de TizenTube par Reis Can (reisxd), https://github.com/reisxd/TizenTube. Merci pour le travail d'origine.",
+        "license": "Logiciel libre sous licence GNU General Public License v3.0. Les mentions de copyright d'origine sont conservées, voir LICENSE et NOTICE.",
+        "source": "Code source et signalement de problèmes : https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Soutenir la maintenance : https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Liens et parrainage",
+        "qrCodeScanMessage": "Vous pouvez consulter la page {{name}} en scannant le code QR ci-dessous.",
+        "announcements": "Annonces",
+        "group": "Groupe",
+        "website": "Site web",
+        "githubSponsors": "Parrainer sur GitHub",
+        "issues": "Signaler un problème",
+        "original": "TizenTube d'origine par Reis Can"
+      },
+      "language": {
+        "title": "Langue",
+        "subtitle": "Langue des menus et messages de tube. YouTube suit votre compte YouTube.",
+        "auto": "Automatique",
+        "current": "Actuellement : {{name}}",
+        "recache": {
+          "title": "Actualiser les traductions",
+          "subtitle": "Télécharger à nouveau cette langue et remplacer la copie enregistrée.",
+          "lastUpdated": "Enregistrée le {{date}}",
+          "never": "Pas encore enregistrée sur cet appareil"
+        }
+      },
+      "adBlock": "Bloqueur de publicités",
+      "sponsorblock": {
+        "title": "Réglages SponsorBlock",
+        "options": {
+          "enableSB": "Activer SponsorBlock",
+          "manualSkip": "Passage manuel des segments SponsorBlock",
+          "segments": "Segments",
+          "categories": {
+            "sponsor": "Passer les segments sponsorisés",
+            "intro": "Passer les introductions",
+            "outro": "Passer les conclusions",
+            "interaction": "Passer les rappels d'interaction",
+            "selfpromo": "Passer l'autopromotion",
+            "preview": "Passer les aperçus et résumés",
+            "filler": "Passer les digressions et blagues",
+            "music_offtopic": "Passer les passages musicaux hors sujet",
+            "highlights": "Activer les temps forts"
+          },
+          "showSBToasts": "Afficher les notifications SponsorBlock",
+          "minSegmentLength": {
+            "title": "Ignorer les segments courts",
+            "subtitle": "Ne pas passer les segments plus courts que cette durée",
+            "off": "Désactivé (tout passer)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Réglages DeArrow",
+        "options": {
+          "enableDA": "Activer DeArrow",
+          "enableDAThumbnails": "Activer les miniatures DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Réglages divers",
+        "options": {
+          "endScreenCards": "Masquer les cartes de fin de vidéo",
+          "youThereRenderer": "Activer l'écran « Vous regardez toujours ? »",
+          "paidPromoOverlay": "Activer l'avis « Contient une promotion payante »",
+          "whosWatching": {
+            "title": "Menu « Qui regarde ? »",
+            "options": {
+              "enableWW": "Activer le menu « Qui regarde ? »",
+              "permaEnableWW": "Activer en permanence le menu « Qui regarde ? »",
+              "enableWWOnExit": "Activer le menu « Qui regarde ? » en quittant l'application"
+            }
+          },
+          "fixUI": "Corriger l'interface",
+          "hqThumbnails": "Activer les miniatures haute qualité",
+          "longPress": "Activer les actions par appui long",
+          "shorts": "Activer les Shorts",
+          "videoPreviews": "Activer les aperçus vidéo",
+          "showVideoEndTime": "Afficher l'heure de fin de la vidéo",
+          "showDislikes": "Afficher le nombre de « J'aime » et de « Je n'aime pas »",
+          "hideYouTubeLogo": "Masquer le logo YouTube",
+          "sleepTimer": {
+            "title": "Minuteur de veille",
+            "subtitle": "Met la lecture en pause après un certain temps. Fonctionne sur Samsung et Android TV.",
+            "off": "Désactivé"
+          },
+          "ttWelcomeMsg": "Afficher le message de bienvenue",
+          "guestSignInReminder": "Afficher le rappel de connexion pour les invités",
+          "reloadHomeOnStartup": "Recharger l'accueil au démarrage"
+        }
+      },
+      "subtitles": {
+        "title": "Réglages des sous-titres",
+        "options": {
+          "showLocalSubtitle": "Afficher les sous-titres locaux",
+          "showHiddenSubtitles": "Afficher les sous-titres masqués",
+          "persistCaptionStyle": "Mémoriser le style des sous-titres"
+        }
+      },
+      "videoPlayer": {
+        "title": "Réglages du lecteur vidéo",
+        "subtitle": "Personnaliser les fonctions du lecteur vidéo",
+        "options": {
+          "patching": {
+            "title": "Modifier l'interface du lecteur",
+            "options": {
+              "enableVPUIPatching": "Activer la modification de l'interface du lecteur",
+              "previousNextBtns": "Activer les boutons Précédent et Suivant",
+              "showSuperThxBtn": "Afficher le bouton Super Thanks",
+              "showAIAskBtn": "Afficher le bouton Demander",
+              "showSpeedCtrlBtn": "Afficher le bouton de contrôle de la vitesse",
+              "showBlockChannelBtn": "Afficher le bouton Bloquer la chaîne",
+              "addMPBtn": "Afficher le bouton du mini-lecteur",
+              "swapMPWithPIP": "Remplacer le bouton du mini-lecteur par celui de l'image dans l'image"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Qualité vidéo préférée",
+            "subtitle": "Choisissez la qualité vidéo préférée, ou la meilleure suivante, appliquée au début de la lecture"
+          },
+          "speedSettings": {
+            "title": "Pas de réglage de la vitesse",
+            "subtitle": "Définir l'incrément utilisé pour ajuster la vitesse de lecture"
+          },
+          "preferredVideoCodec": {
+            "title": "Codec vidéo préféré",
+            "subtitle": "Choisissez le codec vidéo préféré pour la lecture"
+          },
+          "preferredAudioCodec": {
+            "title": "Codec audio préféré",
+            "subtitle": "Choisissez le codec audio préféré. Un autre est utilisé automatiquement si la vidéo ne le propose pas"
+          },
+          "preferredAudioQuality": {
+            "title": "Qualité audio",
+            "subtitle": "Le mode Maximale lit toujours la piste audio au meilleur débit, sans jamais en changer",
+            "auto": "Automatique",
+            "highest": "Maximale"
+          },
+          "maxVideoResolution": {
+            "title": "Résolution maximale",
+            "subtitle": "Limiter la résolution la plus élevée proposée au lecteur. Ignoré s'il n'existe pas de résolution inférieure",
+            "auto": "Sans limite"
+          },
+          "formatPriority": {
+            "title": "Codec ou résolution en priorité",
+            "subtitle": "Choisissez ce qui l'emporte quand le codec vidéo préféré n'existe pas à la résolution la plus élevée",
+            "codec": "Codec en priorité",
+            "resolution": "Résolution en priorité"
+          },
+          "preferHighFrameRate": "Préférer 60 images par seconde",
+          "afr": "Fréquence d'images automatique",
+          "afrPauseDuration": {
+            "title": "Durée de pause de la fréquence d'images automatique",
+            "subtitle": "Durée (en secondes) de la pause de la lecture lors du changement de fréquence d'images"
+          },
+          "codecAny": "Tous",
+          "qualityAuto": "Automatique",
+          "hideRelatedVideosPlayer": "Masquer les vidéos associées"
+        }
+      },
+      "time": {
+        "second": "{{count}} seconde",
+        "seconds": "{{count}} secondes",
+        "minute": "{{count}} minute",
+        "minutes": "{{count}} minutes"
+      },
+      "uiSettings": {
+        "title": "Réglages de l'interface",
+        "subtitle": "Personnalisez l'interface à votre goût",
+        "options": {
+          "blockedChannels": {
+            "title": "Chaînes bloquées",
+            "subtitle": "Les chaînes cochées sont masquées. Décochez une chaîne pour la débloquer.",
+            "none": "Aucune chaîne bloquée. Utilisez « Bloquer la chaîne » dans le menu d'une vidéo pour en ajouter une."
+          },
+          "blockedKeywords": {
+            "title": "Mots bloqués",
+            "subtitle": "Les vidéos dont le titre contient un mot coché sont masquées. Décochez un mot pour le retirer.",
+            "none": "Aucun mot bloqué. Saisissez « ttblock mot ! » dans la barre de recherche pour en ajouter un."
+          },
+          "hiddenVideos": {
+            "title": "Vidéos masquées",
+            "subtitle": "Les vidéos masquées avec « Pas intéressé » sont conservées dans une liste locale.",
+            "count_one": "{{count}} vidéo masquée",
+            "count_other": "{{count}} vidéos masquées",
+            "clear": "Afficher à nouveau toutes les vidéos masquées"
+          },
+          "hideWatchedVideos": "Masquer les vidéos déjà regardées",
+          "longPressExtras": "Plus d'options d'appui long",
+          "hideShortsOnHome": "Masquer les Shorts sur la page d'accueil uniquement",
+          "resumeLocally": "Reprendre les vidéos là où je me suis arrêté (sur ce téléviseur)",
+          "speedCycleKey": "Le bouton jaune change la vitesse de lecture",
+          "seekButtons": {
+            "title": "Boutons de retour et d'avance rapide",
+            "subtitle": "Durée du saut des boutons de retour et d'avance rapide de la télécommande.",
+            "off": "Par défaut"
+          },
+          "pauseWhenHidden": "Mettre en pause quand l'application passe en arrière-plan",
+          "hideLiveVideos": "Masquer les directs",
+          "hideShortVideos": "Masquer les vidéos de moins de 4 minutes",
+          "sidebarRefresh": "Bouton d'actualisation dans la barre latérale",
+          "autoRemoveWatchLater": "Retirer les vidéos terminées de « À regarder plus tard »",
+          "trueBlackBackground": "Fond noir pur",
+          "resetSpeedEachVideo": "Réinitialiser la vitesse à chaque vidéo",
+          "rememberSpeedPerChannel": "Mémoriser la vitesse par chaîne",
+          "progressBarColor": {
+            "title": "Couleur de la barre de progression",
+            "subtitle": "Choisissez la couleur de la barre de progression de la vidéo",
+            "colors": {
+              "default": "Par défaut",
+              "red": "Rouge",
+              "orange": "Orange",
+              "yellow": "Jaune",
+              "green": "Vert",
+              "cyan": "Cyan",
+              "blue": "Bleu",
+              "purple": "Violet",
+              "pink": "Rose",
+              "white": "Blanc"
+            }
+          },
+          "screenDimming": {
+            "title": "Atténuation de l'écran",
+            "options": {
+              "enableScreenDimming": "Activer l'atténuation de l'écran",
+              "dimmingTimeout": {
+                "title": "Délai d'atténuation",
+                "subtitle": "Définir le délai d'inactivité (en secondes) avant l'atténuation de l'écran"
+              },
+              "dimmingOpacity": {
+                "title": "Opacité de l'atténuation",
+                "subtitle": "Définir le niveau d'opacité de l'atténuation de l'écran"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Désactiver des éléments de la barre latérale",
+            "subtitle": "Sélectionnez les éléments de la barre latérale à désactiver"
+          },
+          "sortSidebarContents": {
+            "title": "Trier les éléments de la barre latérale",
+            "subtitle": "Réorganisez les éléments de la barre latérale selon vos préférences",
+            "moveUp": {
+              "title": "Monter",
+              "subtitle": "Déplacer cet élément vers le haut dans la barre latérale"
+            },
+            "moveDown": {
+              "title": "Descendre",
+              "subtitle": "Déplacer cet élément vers le bas dans la barre latérale"
+            },
+            "addToSidebar": "Ajouter la chaîne à la barre latérale",
+            "removeFromSidebar": "Retirer la chaîne de la barre latérale"
+          },
+          "launchToOnStartup": {
+            "title": "Page de démarrage",
+            "subtitle": "Choisissez la page que tube ouvre par défaut au démarrage"
+          },
+          "categories": {
+            "search": "Recherche",
+            "home": "Accueil",
+            "sports": "Sport",
+            "news": "Actualités",
+            "music": "Musique",
+            "podcasts": "Podcasts",
+            "moviesAndTv": "Films et séries",
+            "live": "En direct",
+            "gaming": "Jeux vidéo",
+            "subscriptions": "Abonnements",
+            "library": "Bibliothèque",
+            "more": "Plus",
+            "shorts": "Shorts",
+            "searchResults": "Résultats de recherche"
+          },
+          "sortSubscriptionsByAlphabet": "Trier les abonnements par ordre alphabétique",
+          "disableChannelsOnSidebar": "Désactiver les chaînes dans la barre latérale",
+          "clock": {
+            "title": "Horloge",
+            "subtitle": "Afficher une horloge à l'écran",
+            "options": {
+              "enableClock": "Activer l'horloge",
+              "isClock12HourFormat": "Utiliser le format 12 heures pour l'horloge",
+              "clockShowSeconds": "Afficher les secondes sur l'horloge",
+              "clockHideWhenVideoPlaying": "Masquer l'horloge pendant la lecture d'une vidéo",
+              "clockBurnInShift": "Déplacer l'horloge pour limiter la rémanence OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "Ne pas agrandir les miniatures au focus",
+          "enableShrinkingThumbnails": "Réduire les miniatures"
+        }
+      },
+      "updater": {
+        "title": "Mise à jour de tube",
+        "menuSubtitle": "Rechercher de nouvelles versions de tube",
+        "versionSubtitle": "Version actuelle : {{version}}",
+        "options": {
+          "checkForUpdates": "Rechercher des mises à jour",
+          "checkForUpdatesOnStartup": "Rechercher des mises à jour au démarrage"
+        },
+        "updateAvailable": {
+          "title": "Mise à jour disponible",
+          "subtitle": "Une nouvelle version de tube est disponible : {{latestVersion}}, version actuelle : {{currentVersion}}"
+        },
+        "releaseDate": "Date de sortie : {{date}}",
+        "updateNow": {
+          "title": "Mettre à jour maintenant",
+          "subtitle": "Télécharger la nouvelle version et l'installer.",
+          "subtitleSize": "Télécharger la nouvelle version ({{size}}) et l'installer."
+        },
+        "skipVersion": {
+          "title": "Ignorer la version {{version}}",
+          "subtitle": "Ne plus demander pour cette version. Une version plus récente sera quand même annoncée."
+        },
+        "howTo": {
+          "restart": "Fermez tube et rouvrez-le. Si cet écran revient, le téléviseur utilise encore une copie enregistrée de l'ancienne version.",
+          "pin": "Pour l'obtenir tout de suite, supprimez le module dans TizenBrew et ajoutez-le à nouveau sous le nom whoisjayd/TizenTube@v{{version}}. Une copie enregistrée expire d'elle-même en 12 heures."
+        },
+        "remindLater": {
+          "title": "Me le rappeler plus tard",
+          "subtitle": "Rechercher des mises à jour plus tard."
+        },
+        "upToDate": {
+          "title": "tube est à jour",
+          "subtitle": "Vous utilisez la dernière version ({{version}}) de tube."
+        },
+        "noCompatibleApk": "Aucun APK de mise à jour compatible n'est disponible pour cet appareil.",
+        "checkFailed": {
+          "title": "Échec de la recherche de mise à jour de tube",
+          "subtitle": "Impossible de rechercher des mises à jour."
+        },
+        "downloading": {
+          "title": "Préparation de la mise à jour",
+          "subtitle": "Ouverture du gestionnaire de téléchargement et d'installation."
+        },
+        "startFailed": {
+          "title": "Impossible de lancer la mise à jour",
+          "subtitle": "Veuillez réessayer."
+        }
+      },
+      "backup": {
+        "title": "Sauvegarder les réglages",
+        "subtitle": "Afficher un code qui restaure vos réglages sur n'importe quel téléviseur",
+        "instructions": "Scannez le code QR ou notez le code ci-dessous. Pour restaurer, saisissez-le dans la barre de recherche et lancez la recherche. Les espaces sont ignorés. Vous pouvez aussi saisir ttrestore suivi d'un lien vers un fichier texte qui le contient.",
+        "instructionsNoQr": "Vos réglages sont trop volumineux pour un seul code QR. Notez le code ci-dessous. Pour restaurer, saisissez-le dans la barre de recherche et lancez la recherche. Les espaces sont ignorés. Vous pouvez aussi saisir ttrestore suivi d'un lien vers un fichier texte qui le contient."
+      }
+    },
+    "ttSettings": {
+      "title": "Réglages de tube",
+      "madeByText": "Version {{version}}. Un fork maintenu de TizenTube par Reis Can.",
+      "summary": "Ouvrir les réglages de tube"
+    },
+    "supportTT": {
+      "title": "Soutenir tube",
+      "subtitle": "tube est gratuit et open source",
+      "content": {
+        "1": "tube est gratuit, open source et sans publicité. C'est un fork maintenu de TizenTube par Reis Can (reisxd).",
+        "2": "1. Mettez une étoile au projet : https://github.com/whoisjayd/TizenTube",
+        "3": "2. Parlez de tube autour de vous et signalez les problèmes sur GitHub.",
+        "4": "Si vous souhaitez soutenir la maintenance, vous pouvez la parrainer :",
+        "5": "- GitHub Sponsors : https://github.com/sponsors/whoisjayd",
+        "6": "Merci. Le travail de l'auteur d'origine est mentionné dans l'écran À propos."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Règles des sous-titres",
+    "auto": "Activer les sous-titres automatiquement",
+    "languages": "Langues des sous-titres (par ordre de priorité)",
+    "languagesSubtitle": "Sélectionnez les langues dans l'ordre où vous les préférez",
+    "allowAuto": "Utiliser les sous-titres générés automatiquement",
+    "translate": "Traduire si rien ne correspond",
+    "offWhenNative": "Désactiver les sous-titres quand l'audio est dans ma langue",
+    "skipMusic": "Ignorer les chaînes de sujet musical",
+    "skipShorts": "Ignorer les vidéos de moins d'une minute"
+  },
+  "pin": {
+    "enter": "Saisir le code PIN",
+    "wrong": "Code PIN incorrect",
+    "wait": "Trop d'essais. Patientez {{seconds}} secondes.",
+    "choose": "Choisissez un code PIN à 4 chiffres",
+    "repeat": "Répétez le code PIN",
+    "mismatch": "Les codes PIN ne correspondent pas. Rien n'a changé.",
+    "saved": "Code PIN défini. Il sera demandé à chaque démarrage de l'application.",
+    "removed": "Code PIN supprimé.",
+    "current": "Saisissez le code PIN actuel",
+    "set": {
+      "title": "Définir un code PIN",
+      "subtitle": "Demander un code PIN à 4 chiffres à chaque démarrage de l'application"
+    },
+    "remove": {
+      "title": "Supprimer le code PIN",
+      "subtitle": "Ne plus demander de code PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "Actualiser"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Version {{version}}. Ouvrez les réglages de tube pour tout modifier.",
+    "tunedTitle": "Optimisé pour votre téléviseur",
+    "tunedSubtitle": "Les aperçus vidéo sont désactivés pour garder ce téléviseur fluide. Vous pouvez les activer dans les réglages de tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "segment sponsorisé",
+      "intro": "introduction",
+      "outro": "conclusion",
+      "interaction": "rappel d'interaction",
+      "selfpromo": "autopromotion",
+      "preview": "résumé ou aperçu",
+      "filler": "digression",
+      "music_offtopic": "passage non musical",
+      "poi_highlight": "temps fort"
+    },
+    "toasts": {
+      "skipping": "Passage : {{segment}}",
+      "notSkipping": "{{segment}} non passé (déjà passé {{count}} fois)",
+      "skip": "Passer : {{segment}}",
+      "skipToHighlight": "Aller au temps fort"
+    }
+  },
+  "player": {
+    "blockChannel": "Bloquer la chaîne",
+    "playbackSpeed": {
+      "title": "Vitesse de lecture",
+      "button": "Contrôle de la vitesse",
+      "fixStuttering": "Corriger les saccades (1,0001x)"
+    },
+    "miniPlayer": "Mini-lecteur",
+    "pictureInPicture": "Image dans l'image",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "withTizenTube": "avec tube",
+    "share": {
+      "title": "Partager",
+      "button": "Partager",
+      "qrCodeScanMessage": "Scannez le code QR ci-dessous pour partager cette vidéo."
+    },
+    "screenOff": "Éteindre l'écran",
+    "endsAt": "Se termine à {{time}}",
+    "likes": "{{likes}} « J'aime », {{dislikes}} « Je n'aime pas »",
+    "queue": {
+      "title": "Vidéos en file d'attente",
+      "clear": "Vider la file d'attente"
+    },
+    "subtitles": {
+      "otherLanguages": "Autres langues"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Pas intéressé",
+    "dontRecommendChannel": "Ne pas recommander la chaîne",
+    "blockChannel": "Bloquer la chaîne",
+    "playNext": "Lire ensuite",
+    "shareQr": "Partager le lien (code QR)",
+    "hideVideo": "Masquer cette vidéo",
+    "removeFromHistory": "Supprimer de l'historique",
+    "subscribe": "S'abonner à la chaîne",
+    "unsubscribe": "Se désabonner de la chaîne",
+    "play": "Lire",
+    "saveToWatchLater": "Enregistrer dans « À regarder plus tard »",
+    "removeFromWatchLater": "Retirer de « À regarder plus tard »",
+    "saveToPlaylist": "Enregistrer dans une playlist",
+    "addToQueue": "Ajouter à la file d'attente",
+    "goToChannel": "Aller à la chaîne",
+    "videoOptions": "Options de la vidéo"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} est disponible, mais ce téléviseur utilise encore la version {{current}}. Le cache du module peut durer jusqu'à 12 heures. Redémarrez TizenBrew ou ajoutez le module sous le nom whoisjayd/TizenTube@v{{latest}} pour mettre à jour tout de suite.",
+    "languageRecached": "Traductions {{name}} mises à jour ({{count}} textes).",
+    "languageRecacheFailed": "Impossible de télécharger {{name}}. Vérifiez votre connexion. La copie enregistrée reste utilisée.",
+    "languageEnglish": "L'anglais est intégré, il n'y a donc rien à télécharger.",
+    "videoAddedToQueue": "Vidéo ajoutée à la file d'attente.",
+    "videoHidden": "Vidéo masquée. Elle disparaîtra après l'actualisation de la page.",
+    "channelNotRecommended": "La chaîne ne sera plus recommandée.",
+    "hiddenVideosCleared": "Vidéos masquées réinitialisées. Elles réapparaîtront après l'actualisation de la page.",
+    "channelBlocked": "{{name}} est bloquée. Ses vidéos disparaîtront après l'actualisation de la page.",
+    "removedFromHistory": "Supprimée de l'historique.",
+    "removeFromHistoryFailed": "Impossible de la supprimer de l'historique.",
+    "subscribed": "Abonné à {{name}}.",
+    "unsubscribed": "Désabonné de {{name}}.",
+    "subscriptionFailed": "Impossible de modifier l'abonnement. Êtes-vous connecté ?",
+    "speedChanged": "Vitesse de lecture {{speed}}x",
+    "playNextAdded": "Cette vidéo sera lue ensuite.",
+    "keywordBlocked": "Les vidéos dont le titre contient « {{word}} » seront masquées après l'actualisation de la page.",
+    "keywordUnblocked": "« {{word}} » n'est plus bloqué.",
+    "videoQueueCleared": "File d'attente vidée.",
+    "removedFromWatchLater": "Retirée de « À regarder plus tard ».",
+    "sleepTimerDone": "Minuteur de veille terminé. La lecture est en pause.",
+    "feedbackSent": "Commentaire envoyé.",
+    "sidebarContentsUpdated": {
+      "title": "Barre latérale mise à jour",
+      "subtitle": "Le contenu de la barre latérale a été mis à jour."
+    },
+    "settingsRestored": {
+      "title": "Réglages restaurés",
+      "subtitle": "{{count}} réglages appliqués. Redémarrez pour qu'ils s'appliquent partout."
+    },
+    "settingsRestoreFailed": {
+      "title": "Échec de la restauration",
+      "subtitle": "Ce code ou ce lien de sauvegarde n'a pas pu être lu."
+    }
+  }
+}

@@ -2,11 +2,29 @@
 
 import resolveCommand from "../resolveCommand.js";
 
-window.isPipPlaying = false;
+// isPipPlaying is an accessor so the (expensive, whole-document) mutation observer below is only
+// attached while PiP is actually active instead of firing on every DOM change for the app's lifetime.
+let pipPlaying = false;
+let pipObserverAttached = false;
+let pipObserver = null;
+Object.defineProperty(window, 'isPipPlaying', {
+    configurable: true,
+    enumerable: true,
+    get() {
+        return pipPlaying;
+    },
+    set(value) {
+        pipPlaying = !!value;
+        syncPipObserver();
+    }
+});
 let PlayerService = null;
 
 function pipLoad() {
-    const mappings = Object.values(window._yttv).find(a => a && a.mappings);
+    const mappings = Object.values(window._yttv || {}).find(a => a && a.mappings);
+    if (!mappings || typeof mappings.get !== 'function' || !mappings.get('PlayerService') || !mappings.get('PlaybackPreviewService')) {
+        return setTimeout(pipLoad, 1000);
+    }
     PlayerService = mappings.get('PlayerService');
     const PlaybackPreviewService = mappings.get('PlaybackPreviewService');
     const PlaybackPreviewServiceStart = PlaybackPreviewService.start;
@@ -94,7 +112,7 @@ function pipToFullscreen() {
     };
     resolveCommand(command);
     window.isPipPlaying = false;
-};
+}
 
 const originalClasses = {
     ytlrSearchVoice: {
@@ -107,8 +125,13 @@ const originalClasses = {
     }
 }
 
+let pipScanTimer = null;
 const observerPipEnter = new MutationObserver(() => {
-    if (!window.isPipPlaying) return;
+    if (!window.isPipPlaying || pipScanTimer) return;
+    // The whole document mutates while PiP is up. Coalesce that into a few checks a second.
+    pipScanTimer = setTimeout(() => {
+        pipScanTimer = null;
+        if (!window.isPipPlaying) return;
     const searchBar = document.querySelector('ytlr-search-bar');
     if (searchBar) {
         const pipButtonExists = document.querySelector('#tt-pip-button');
@@ -188,9 +211,26 @@ const observerPipEnter = new MutationObserver(() => {
             }
         }
     }
+    }, 300);
 });
 
-observerPipEnter.observe(document.body, { childList: true, subtree: true });
+function syncPipObserver() {
+    if (!pipObserver) return;
+    if (pipPlaying && !pipObserverAttached) {
+        if (!document.body) {
+            document.addEventListener('DOMContentLoaded', syncPipObserver);
+            return;
+        }
+        pipObserver.observe(document.body, { childList: true, subtree: true });
+        pipObserverAttached = true;
+    } else if (!pipPlaying && pipObserverAttached) {
+        if (typeof pipObserver.disconnect === 'function') pipObserver.disconnect();
+        pipObserverAttached = false;
+    }
+}
+
+pipObserver = observerPipEnter;
+syncPipObserver();
 
 export {
     enablePip,

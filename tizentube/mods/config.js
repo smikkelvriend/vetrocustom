@@ -1,5 +1,15 @@
+import { recommendedForNewInstall } from './utils/recommendedDefaults.js';
+import { getDeviceBudget } from './utils/deviceBudget.js';
+
+// Captured before any module patches JSON.parse; patched parsers call configRead(), so cloning defaults with the patched one recurses forever.
+const nativeJSONParse = JSON.parse;
 const CONFIG_KEY = 'ytaf-configuration';
-const defaultConfig = {
+export const defaultConfig = {
+  language: 'auto',
+  enableVersionCheck: false, // vetrocustom: updates come through Vetro
+  lastVersionCheck: 0,
+  lastUpdateCheck: 0,
+  skipUpdateVersion: '',
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,
@@ -14,16 +24,31 @@ const defaultConfig = {
   enableSponsorBlockFiller: false,
   enableSponsorBlockHighlight: true,
   videoSpeed: 1,
+  resetSpeedEachVideo: false,
   preferredVideoQuality: 'auto',
   enableDeArrow: true,
   enableDeArrowThumbnails: false,
   focusContainerColor: '#0f0f0f',
   routeColor: '#0f0f0f',
+  progressBarColor: '',
+  trueBlackBackground: false,
+  rememberSpeedPerChannel: false,
+  channelSpeeds: {},
+  sponsorBlockMinSegmentSeconds: 0,
   enableFixedUI: (window.h5vcc) ? false : true,
   enableHqThumbnails: false,
-  enableChapters: true,
   enableLongPress: true,
   enableShorts: true,
+  showSidebarRefresh: false,
+  pinHash: '',
+  autoRemoveWatchLater: false,
+  captionAutoSelect: false,
+  captionLanguages: [],
+  captionAllowAuto: true,
+  captionTranslateFallback: false,
+  captionOffWhenNative: false,
+  captionSkipMusic: false,
+  captionSkipShorts: false,
   dontCheckUpdateUntil: 0,
   enableWhoIsWatchingMenu: false,
   permanentlyEnableWhoIsWatchingMenu: false,
@@ -43,8 +68,16 @@ const defaultConfig = {
   enableSwapMPWithPIP: false,
   enablePreviews: true,
   enableHideWatchedVideos: false,
-  hideWatchedVideosThreshold: 80,
-  hideWatchedVideosPages: [],
+  longPressExtras: false,
+  hideShortsOnHome: false,
+  pauseWhenHidden: false,
+  resumeLocally: false,
+  resumePositions: {},
+  speedCycleKey: false,
+  seekButtonSeconds: 0,
+  enablePlayerBlockChannel: false,
+  hideLiveVideos: false,
+  hideShortVideos: false,
   enableHideEndScreenCards: false,
   enableYouThereRenderer: true,
   lastAnnouncementCheck: 0,
@@ -53,7 +86,14 @@ const defaultConfig = {
   dimmingOpacity: 0.5,
   enablePaidPromotionOverlay: true,
   speedSettingsIncrement: 0.25,
+  // The settings menu and adblock.js use `preferredVideoCodec`; without this default it read as undefined.
+  preferredVideoCodec: 'any',
   videoPreferredCodec: 'any',
+  preferredAudioCodec: 'any',
+  preferredAudioQuality: 'auto',
+  maxVideoResolution: 'auto',
+  formatPriority: 'codec',
+  preferHighFrameRate: false,
   launchToOnStartup: null,
   reloadHomeOnStartup: true,
   disabledSidebarContents: [],
@@ -68,9 +108,18 @@ const defaultConfig = {
   isClock12HourFormat: false,
   clockShowSeconds: false,
   clockHideWhenVideoPlaying: false,
+  clockBurnInShift: true,
+  showVideoEndTime: true,
+  showDislikes: true,
+  hideYouTubeLogo: false,
+  sleepTimerMinutes: 0,
   disableEnlargingThumbnails: false,
   enableShrinkingThumbnails: false,
   hideRelatedVideosPlayer: false,
+  blockedChannels: [],
+  blockedChannelNames: {},
+  blockedKeywords: [],
+  hiddenVideos: [],
 };
 
 let localConfig;
@@ -79,20 +128,47 @@ try {
   localConfig = JSON.parse(window.localStorage[CONFIG_KEY]);
 } catch (err) {
   console.warn('Config read failed:', err);
-  localConfig = defaultConfig;
+}
+
+// Valid JSON such as "null", a number or an array would otherwise break every configRead.
+if (!localConfig || typeof localConfig !== 'object' || Array.isArray(localConfig)) {
+  localConfig = {};
+}
+
+// Keys the first-run preset changed on this TV, so the welcome message can say so.
+export const appliedRecommendations = [];
+
+// Only a brand-new install has no stored settings at all; anyone who has used the app keeps their own.
+if (window.localStorage[CONFIG_KEY] === undefined) {
+  try {
+    const recommended = recommendedForNewInstall(getDeviceBudget());
+    for (const key of Object.keys(recommended)) {
+      localConfig[key] = recommended[key];
+      appliedRecommendations.push(key);
+    }
+    if (appliedRecommendations.length) window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
+  } catch (err) {
+    console.warn('First-run preset skipped:', err);
+  }
+}
+
+// Deep-clones plain JSON data without going through patched JSON.parse hooks.
+export function cloneJSON(value) {
+  return nativeJSONParse(JSON.stringify(value));
 }
 
 export function configRead(key) {
   if (localConfig[key] === undefined) {
     console.warn('Populating key', key, 'with default value', defaultConfig[key]);
-    localConfig[key] = defaultConfig[key];
+    const fallback = defaultConfig[key];
+    localConfig[key] = typeof fallback === 'object' && fallback !== null ? nativeJSONParse(JSON.stringify(fallback)) : fallback;
   }
 
   return localConfig[key];
 }
 
 export function configWrite(key, value) {
-  console.info('Setting key', key, 'to', value);
+  console.info('Setting key', key);
   localConfig[key] = value;
   window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
   configChangeEmitter.dispatchEvent(new CustomEvent('configChange', { detail: { key, value } }));
@@ -114,7 +190,7 @@ export const configChangeEmitter = {
     this.listeners[type].forEach(cb => {
       try {
         cb.call(this, event)
-      } catch (_) {};
+      } catch {}
     });
   }
 };

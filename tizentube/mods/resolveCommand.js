@@ -1,13 +1,30 @@
+import { changePin, removePin } from './features/pinLock.js';
 import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
+import { insertAfterCurrent } from './utils/queueInsert.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
-import checkForUpdates from './features/updater.js';
-import { t } from 'i18next';
-import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
-import qrcode from 'qrcode-npm';
+import checkForUpdates from './features/updates.js';
+import { startUpdate } from './features/updateDownload.js';
+import { t } from './translations/t.js';
+import { recache, resolveLanguage, deviceLocale } from './translations/i18n.js';
+import { nativeName } from './translations/languages.js';
+import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
+import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken, setSubscription } from './utils/innerTubeCalls.js';
+import { exportSettings } from './utils/settingsBackup.js';
+import { qrDataUrl, targetSize } from './utils/qr.js';
+import { formatCode } from './utils/backupLayout.js';
 import showGuideSettings from './ui/sidebarModification.js';
+import { blockChannel, hideVideoLocally, channelFromVideoData } from './utils/blocklist.js';
+
+function showShareQr(videoId) {
+    const link = `https://www.youtube.com/watch?v=${videoId}`;
+    const url = qrDataUrl(link, { level: 'M', size: targetSize(window.innerWidth, window.innerHeight) });
+    const items = [overlayMessageRenderer(t('player.share.qrCodeScanMessage'))];
+    items.push(url ? QrCodeRenderer(url) : overlayMessageRenderer(link));
+    showModal({ title: t('player.share.title') }, overlayPanelItemListRenderer(items), 'tt-share-modal');
+}
 
 export default function resolveCommand(cmd, _) {
     // resolveCommand function is pretty OP, it can do from opening modals, changing client settings and way more.
@@ -20,27 +37,56 @@ export default function resolveCommand(cmd, _) {
     }
 }
 
-export function findFunction(funcName) {
-    for (const key in window._yttv) {
-        if (window._yttv[key] && window._yttv[key][funcName] && typeof window._yttv[key][funcName] === 'function') {
-            return window._yttv[key][funcName];
-        }
-    }
-}
-
 // Patch resolveCommand to be able to change TizenTube settings
 
+// The sidebar's Shorts entry carries a reelWatchEndpoint that the client runs as soon as
+// the entry is focused, so just moving past it opens the Shorts player. The Refresh entry
+// would reload the app the same way. Hold such commands back and run them when OK is pressed. The client resolves the reel command
+// again while opening it, so replayUntil lets those nested calls through.
+let pendingHeldCommand = null;
+let selectListenerAdded = false;
+let replayUntil = 0;
+
+function guardShortsKeys() {
+    if (selectListenerAdded) return;
+    selectListenerAdded = true;
+    window.addEventListener('keydown', (e) => {
+        if (e.keyCode === 13 && pendingHeldCommand) {
+            const pending = pendingHeldCommand;
+            pendingHeldCommand = null;
+            replayUntil = Date.now() + 3000;
+            setTimeout(pending, 150);
+        } else if (e.keyCode !== 13) {
+            pendingHeldCommand = null;
+            replayUntil = 0;
+        }
+    }, true);
+}
+
+// Sidebar entries whose command must wait for OK instead of running on focus.
+function isHeldCommand(cmd) {
+    return cmd?.reelWatchEndpoint?.watchEndpointSource === 'REEL_WATCH_ENDPOINT_SOURCE_SHORTS_PIVOT_BAR'
+        || cmd?.customAction?.action === 'REFRESH_HOME';
+}
+
 export function patchResolveCommand() {
+    guardShortsKeys();
     for (const key in window._yttv) {
         if (window._yttv[key] && window._yttv[key].instance && window._yttv[key].instance.resolveCommand) {
 
             const ogResolve = window._yttv[key].instance.resolveCommand;
             window._yttv[key].instance.resolveCommand = function (cmd, _) {
+                if (isHeldCommand(cmd) && Date.now() > replayUntil) {
+                    pendingHeldCommand = () => ogResolve.call(this, cmd, _);
+                    return true;
+                }
+                if (!cmd) return ogResolve.call(this, cmd, _);
                 if (cmd.setClientSettingEndpoint) {
                     // Command to change client settings. Use TizenTube configuration to change settings.
                     for (const settings of cmd.setClientSettingEndpoint.settingDatas) {
                         if (!settings.clientSettingEnum.item.includes('_')) {
-                            for (const setting of cmd.setClientSettingEndpoint.settingDatas) {
+                            // Handle only the current entry; looping all entries here applied (and toggled) each one repeatedly.
+                            for (const setting of [settings]) {
                                 const valName = Object.keys(setting).find(key => key.includes('Value'));
                                 const value = valName === 'intValue' ? Number(setting[valName]) : setting[valName];
                                 if (valName === 'arrayValue') {
@@ -212,6 +258,9 @@ function customAction(action, parameters) {
 
             document.querySelector('video').currentTime = parameters.time;
             break;
+        case 'REFRESH_HOME':
+            resolveCommand({ signalAction: { signal: 'RELOAD_PAGE' } });
+            break;
         case 'TT_SETTINGS_SHOW':
             modernUI();
             break;
@@ -221,13 +270,16 @@ function customAction(action, parameters) {
         case 'UPDATE_REMIND_LATER':
             configWrite('dontCheckUpdateUntil', parameters);
             break;
+        case 'UPDATE_SKIP_VERSION':
+            configWrite('skipUpdateVersion', String(parameters));
+            break;
         case 'UPDATE_DOWNLOAD':
-            window.h5vcc.tizentube.InstallAppFromURL(parameters);
-            showToast(t('settings.options.updater.downloading.title'), t('settings.options.updater.downloading.subtitle'));
+            startUpdate(parameters);
             break;
         case 'SET_PLAYER_SPEED':
             const speed = Number(parameters);
             document.querySelector('video').playbackRate = speed;
+            rememberSpeedForCurrentChannel(speed);
             break;
         case 'ENTER_MP':
             enablePip();
@@ -242,6 +294,34 @@ function customAction(action, parameters) {
             window.queuedVideos.videos.push(parameters);
             showToast('TizenTube', t('toasts.videoAddedToQueue'));
             break;
+        case 'PLAY_NEXT': {
+            const current = document.querySelector('.html5-video-player')?.getVideoData?.()?.video_id;
+            window.queuedVideos.videos = insertAfterCurrent(window.queuedVideos.videos, current, parameters);
+            showToast('TizenTube', t('toasts.playNextAdded'));
+            break;
+        }
+        case 'REMOVE_FROM_HISTORY':
+            sendFeedbackToken(parameters.token).then(
+                () => showToast('TizenTube', t('toasts.removedFromHistory')),
+                () => showToast('TizenTube', t('toasts.removeFromHistoryFailed'))
+            );
+            break;
+        case 'HIDE_VIDEO':
+            hideVideoLocally(parameters.videoId);
+            showToast('TizenTube', t('toasts.videoHidden'));
+            break;
+        case 'SUBSCRIBE':
+        case 'UNSUBSCRIBE': {
+            const subscribe = action === 'SUBSCRIBE';
+            setSubscription(parameters.id, subscribe).then(
+                () => showToast('TizenTube', t(subscribe ? 'toasts.subscribed' : 'toasts.unsubscribed', { name: parameters.name || parameters.id })),
+                () => showToast('TizenTube', t('toasts.subscriptionFailed'))
+            );
+            break;
+        }
+        case 'SHARE_VIDEO':
+            showShareQr(parameters.videoId);
+            break;
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
             showToast('TizenTube', t('toasts.videoQueueCleared'));
@@ -253,11 +333,49 @@ function customAction(action, parameters) {
             requestNextAndNavigateChannel(parameters);
             break;
         case 'NOT_INTERESTED':
-            markFeedback(parameters, 0, true);
+            hideVideoLocally(parameters.videoId);
+            if (parameters.panel) markFeedback(parameters.panel, 0, true);
+            showToast('TizenTube', t('toasts.videoHidden'));
             break;
         case 'DONT_RECOMMEND_CHANNEL':
-            markFeedback(parameters, 1, false);
+            if (parameters.panel) {
+                markFeedback(parameters.panel, 1, false);
+                showToast('TizenTube', t('toasts.channelNotRecommended'));
+            } else if (parameters.channel) {
+                // No feedback panel on this item, so YouTube can't be told; block locally instead.
+                blockChannel(parameters.channel);
+                showToast('TizenTube', t('toasts.channelBlocked', { name: parameters.channel.name || parameters.channel.id }));
+            }
             break;
+        case 'RECACHE_LANGUAGE': {
+            const code = resolveLanguage(configRead('language'), deviceLocale());
+            if (code === 'en') {
+                showToast('TizenTube', t('toasts.languageEnglish'));
+                break;
+            }
+            const name = nativeName(code);
+            recache(configRead('language')).then((result) => {
+                showToast('TizenTube', result.ok && result.source === 'network'
+                    ? t('toasts.languageRecached', { name, count: result.count })
+                    : t('toasts.languageRecacheFailed', { name }));
+            }, () => showToast('TizenTube', t('toasts.languageRecacheFailed', { name })));
+            break;
+        }
+        case 'CLEAR_HIDDEN_VIDEOS':
+            configWrite('hiddenVideos', []);
+            showToast('TizenTube', t('toasts.hiddenVideosCleared'));
+            break;
+        case 'BLOCK_CHANNEL':
+            blockChannel(parameters);
+            showToast('TizenTube', t('toasts.channelBlocked', { name: parameters.name || parameters.id }));
+            break;
+        case 'BLOCK_PLAYING_CHANNEL': {
+            const channel = channelFromVideoData(document.querySelector('.html5-video-player')?.getVideoData?.());
+            if (!channel) break;
+            blockChannel(channel);
+            showToast('TizenTube', t('toasts.channelBlocked', { name: channel.name || channel.id }));
+            break;
+        }
         case 'FEEDBACK_REASON':
             sendFeedbackToken(parameters.token)
                 .then(() => {
@@ -271,25 +389,25 @@ function customAction(action, parameters) {
                 .catch(err => console.error('TizenTube: failed to send feedback:', err));
             break;
         case 'SHARE':
-            const videoPlayer = document.querySelector('.html5-video-player');
-            const videoData = videoPlayer.getVideoData();
-            const videoId = videoData.video_id;
-            const shareUrl = `https://www.youtube.com/watch?v=${videoId}`;
-
-            const qr = qrcode.qrcode(6, 'H');
-            qr.addData(shareUrl);
-            qr.make();
-
-            const qrDataImgTag = qr.createImgTag(8, 8);
-            const qrDataUrl = qrDataImgTag.match(/src="([^"]+)"/)[1];
-
-            showModal({
-                title: t('player.share.title'),
-            }, overlayPanelItemListRenderer([
-                overlayMessageRenderer(t('player.share.qrCodeScanMessage')),
-                QrCodeRenderer(qrDataUrl)
-            ]), 'tt-share-modal');
+            showShareQr(document.querySelector('.html5-video-player').getVideoData().video_id);
             break;
+        case 'SET_PIN':
+            changePin();
+            break;
+        case 'REMOVE_PIN':
+            removePin();
+            break;
+        case 'SHOW_SETTINGS_BACKUP': {
+            const code = exportSettings();
+            // Order: QR code, one short instruction, then the code in short lines so nothing is wider than the panel.
+            const lines = [];
+            const qrUrl = qrDataUrl(code, { level: 'L', size: targetSize(window.innerWidth, window.innerHeight) });
+            if (qrUrl) lines.push(QrCodeRenderer(qrUrl));
+            lines.push(overlayMessageRenderer(t(qrUrl ? 'settings.options.backup.instructions' : 'settings.options.backup.instructionsNoQr')));
+            for (const line of formatCode(code)) lines.push(overlayMessageRenderer(line));
+            showModal({ title: t('settings.options.backup.title') }, overlayPanelItemListRenderer(lines), 'tt-settings-backup-modal');
+            break;
+        }
         case 'SHOW_GUIDE_BUTTONS':
             showGuideSettings('SHOW_GUIDE_BUTTONS', parameters);
             break;
@@ -345,23 +463,31 @@ async function markFeedback(parameters, tokenIndex, showReasons) {
         const reasons = dismissal?.reasons;
         if (!Array.isArray(reasons) || !reasons.length) return;
 
-        const buttons = reasons.map((reason) => buttonItem(
-            { title: extractText(reason.title) },
-            null,
-            [
-                {
-                    signalAction: {
-                        signal: 'POPUP_BACK'
+        const buttons = reasons
+            .map((reason) => reason?.dismissalReasonTextRenderer ?? reason)
+            .map((reason) => ({
+                title: extractText(reason.text ?? reason.title),
+                token: reason.feedback?.feedbackEndpoint?.feedbackToken ?? reason.token
+            }))
+            .filter((reason) => reason.title && reason.token)
+            .map((reason) => buttonItem(
+                { title: reason.title },
+                null,
+                [
+                    {
+                        signalAction: {
+                            signal: 'POPUP_BACK'
+                        }
+                    },
+                    {
+                        customAction: {
+                            action: 'FEEDBACK_REASON',
+                            parameters: { token: reason.token }
+                        }
                     }
-                },
-                {
-                    customAction: {
-                        action: 'FEEDBACK_REASON',
-                        parameters: { token: reason.token }
-                    }
-                }
-            ]
-        ));
+                ]
+            ));
+        if (!buttons.length) return;
         showModal(extractText(dismissal.dismissalReasonsPrompt), overlayPanelItemListRenderer(buttons), 'tt-feedback-reasons');
     } catch (err) {
         console.error('TizenTube: failed to mark feedback:', err);

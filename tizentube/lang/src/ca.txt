@@ -1,0 +1,352 @@
+common.back|Enrere
+settings.groups.quality.title|Qualitat de vídeo
+settings.groups.quality.subtitle|Resolució, còdecs i taxa de fotogrames
+settings.groups.playback.title|Reproducció i reproductor
+settings.groups.playback.subtitle|Velocitat, cerca, represa i pantalla del reproductor
+settings.groups.captions.title|Subtítols
+settings.groups.captions.subtitle|Quins subtítols es mostren i quin aspecte tenen
+settings.groups.feed.title|Inici, recomanacions i barra lateral
+settings.groups.feed.subtitle|Què es mostra, què s'amaga i on s'inicia l'aplicació
+settings.groups.appearance.title|Aspecte
+settings.groups.appearance.subtitle|Colors, rellotge, miniatures i cura de la pantalla
+settings.groups.security.title|Privadesa i accés
+settings.groups.security.subtitle|Bloqueig amb PIN, qui està mirant i recordatoris d'inici de sessió
+settings.groups.device.title|Aquest televisor
+settings.groups.device.subtitle|Temporitzador de repòs, còpia de seguretat de la configuració i missatge de benvinguda
+settings.options.about.title|Quant a tube
+settings.options.about.subtitle|Versió {{version}}
+settings.options.about.fork|tube és un fork mantingut de TizenTube de Reis Can (reisxd), https://github.com/reisxd/TizenTube. Gràcies per la feina original.
+settings.options.about.license|Programari lliure sota la GNU General Public License v3.0. Es mantenen els avisos de drets d'autor originals, vegeu LICENSE i NOTICE.
+settings.options.about.source|Codi font i incidències: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Patrocineu el manteniment: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Enllaços i patrocini
+settings.options.socialMedia.qrCodeScanMessage|Podeu visitar la pàgina de {{name}} escanejant el codi QR de sota.
+settings.options.socialMedia.announcements|Anuncis
+settings.options.socialMedia.group|Grup
+settings.options.socialMedia.website|Lloc web
+settings.options.socialMedia.githubSponsors|Patrocina a GitHub
+settings.options.socialMedia.issues|Informa d'una incidència
+settings.options.socialMedia.original|TizenTube original de Reis Can
+settings.options.language.title|Idioma
+settings.options.language.subtitle|Idioma dels menús i missatges propis de tube. YouTube segueix el vostre compte de YouTube.
+settings.options.language.auto|Automàtic
+settings.options.language.current|Ara: {{name}}
+settings.options.language.recache.title|Torna a baixar les traduccions
+settings.options.language.recache.subtitle|Baixa aquest idioma de nou i substitueix la còpia desada.
+settings.options.language.recache.lastUpdated|Desat {{date}}
+settings.options.language.recache.never|Encara no desat en aquest dispositiu
+settings.options.adBlock|Bloqueig d'anuncis
+settings.options.sponsorblock.title|Configuració de SponsorBlock
+settings.options.sponsorblock.options.enableSB|Activa SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Salta manualment els segments de SponsorBlock
+settings.options.sponsorblock.options.segments|Segments
+settings.options.sponsorblock.options.categories.sponsor|Salta els segments de patrocini
+settings.options.sponsorblock.options.categories.intro|Salta els segments d'introducció
+settings.options.sponsorblock.options.categories.outro|Salta els segments de cloenda
+settings.options.sponsorblock.options.categories.interaction|Salta els segments de recordatori d'interacció
+settings.options.sponsorblock.options.categories.selfpromo|Salta els segments d'autopromoció
+settings.options.sponsorblock.options.categories.preview|Salta els segments d'avançament/resum
+settings.options.sponsorblock.options.categories.filler|Salta els segments de digressions/bromes
+settings.options.sponsorblock.options.categories.music_offtopic|Salta els segments de música fora de tema
+settings.options.sponsorblock.options.categories.highlights|Activa els moments destacats
+settings.options.sponsorblock.options.showSBToasts|Mostra els avisos de SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Ignora els segments curts
+settings.options.sponsorblock.options.minSegmentLength.subtitle|No saltis els segments més curts que això
+settings.options.sponsorblock.options.minSegmentLength.off|Desactivat (salta tots)
+settings.options.dearrow.title|Configuració de DeArrow
+settings.options.dearrow.options.enableDA|Activa DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Activa les miniatures de DeArrow
+settings.options.misc.title|Configuració diversa
+settings.options.misc.options.endScreenCards|Amaga les targetes de pantalla final
+settings.options.misc.options.youThereRenderer|Activa el missatge «Encara ho esteu mirant?»
+settings.options.misc.options.paidPromoOverlay|Activa la superposició «Inclou promoció de pagament»
+settings.options.misc.options.whosWatching.title|Menú Qui està mirant
+settings.options.misc.options.whosWatching.options.enableWW|Activa el menú Qui està mirant
+settings.options.misc.options.whosWatching.options.permaEnableWW|Activa permanentment el menú Qui està mirant
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Activa el menú Qui està mirant en sortir de l'aplicació
+settings.options.misc.options.fixUI|Corregeix la interfície
+settings.options.misc.options.hqThumbnails|Activa les miniatures d'alta qualitat
+settings.options.misc.options.longPress|Activa les accions de pulsació llarga
+settings.options.misc.options.shorts|Activa Shorts
+settings.options.misc.options.videoPreviews|Activa les previsualitzacions de vídeo
+settings.options.misc.options.showVideoEndTime|Mostra a quina hora acaba el vídeo
+settings.options.misc.options.showDislikes|Mostra el nombre de m'agrada i no m'agrada
+settings.options.misc.options.hideYouTubeLogo|Amaga el logotip de YouTube
+settings.options.misc.options.sleepTimer.title|Temporitzador de repòs
+settings.options.misc.options.sleepTimer.subtitle|Atura la reproducció al cap d'un temps. Funciona a Samsung i Android TV.
+settings.options.misc.options.sleepTimer.off|Desactivat
+settings.options.misc.options.ttWelcomeMsg|Mostra el missatge de benvinguda
+settings.options.misc.options.guestSignInReminder|Mostra el recordatori d'inici de sessió de convidat
+settings.options.misc.options.reloadHomeOnStartup|Recarrega l'inici en arrencar
+settings.options.subtitles.title|Configuració de subtítols
+settings.options.subtitles.options.showLocalSubtitle|Mostra els subtítols locals
+settings.options.subtitles.options.showHiddenSubtitles|Mostra els subtítols amagats
+settings.options.subtitles.options.persistCaptionStyle|Recorda l'estil dels subtítols
+settings.options.videoPlayer.title|Configuració del reproductor de vídeo
+settings.options.videoPlayer.subtitle|Personalitzeu les funcions del reproductor de vídeo
+settings.options.videoPlayer.options.patching.title|Modifica la interfície del reproductor de vídeo
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Activa la modificació de la interfície del reproductor de vídeo
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Activa els botons Anterior i Següent
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Mostra el botó Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Mostra el botó Pregunta
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Mostra el botó de control de velocitat
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Mostra el botó de bloqueig de canal
+settings.options.videoPlayer.options.patching.options.addMPBtn|Mostra el botó del minireproductor
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Canvia el botó del minireproductor pel botó PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Qualitat de vídeo preferida
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Trieu la qualitat de vídeo preferida o la millor següent que s'apliqui en iniciar la reproducció
+settings.options.videoPlayer.options.speedSettings.title|Increments de velocitat
+settings.options.videoPlayer.options.speedSettings.subtitle|Definiu els increments per ajustar la velocitat de reproducció del vídeo
+settings.options.videoPlayer.options.preferredVideoCodec.title|Còdec de vídeo preferit
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Trieu el còdec de vídeo preferit per a la reproducció
+settings.options.videoPlayer.options.preferredAudioCodec.title|Còdec d'àudio preferit
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Trieu el còdec d'àudio preferit. Se'n tria un altre automàticament si el vídeo no l'ofereix
+settings.options.videoPlayer.options.preferredAudioQuality.title|Qualitat d'àudio
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|«Màxima» només reprodueix la pista d'àudio amb la millor taxa de bits i mai no baixa de qualitat
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automàtica
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Màxima
+settings.options.videoPlayer.options.maxVideoResolution.title|Resolució màxima
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Limiteu la resolució més alta que s'ofereix al reproductor. S'ignora si no n'hi ha cap de més baixa
+settings.options.videoPlayer.options.maxVideoResolution.auto|Sense límit
+settings.options.videoPlayer.options.formatPriority.title|Còdec o resolució primer
+settings.options.videoPlayer.options.formatPriority.subtitle|Trieu què guanya quan falta el còdec de vídeo preferit a la resolució més alta
+settings.options.videoPlayer.options.formatPriority.codec|Còdec primer
+settings.options.videoPlayer.options.formatPriority.resolution|Resolució primer
+settings.options.videoPlayer.options.preferHighFrameRate|Prefereix 60 FPS
+settings.options.videoPlayer.options.afr|Taxa de fotogrames automàtica
+settings.options.videoPlayer.options.afrPauseDuration.title|Durada de la pausa de la taxa de fotogrames automàtica
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Definiu la durada (en segons) de la pausa de la reproducció en ajustar la taxa de fotogrames
+settings.options.videoPlayer.options.codecAny|Qualsevol
+settings.options.videoPlayer.options.qualityAuto|Automàtica
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Amaga els vídeos relacionats
+settings.options.time.second|{{count}} segon
+settings.options.time.seconds|{{count}} segons
+settings.options.time.minute|{{count}} minut
+settings.options.time.minutes|{{count}} minuts
+settings.options.uiSettings.title|Configuració de la interfície d'usuari
+settings.options.uiSettings.subtitle|Personalitzeu la interfície al vostre gust
+settings.options.uiSettings.options.blockedChannels.title|Canals bloquejats
+settings.options.uiSettings.options.blockedChannels.subtitle|Els canals marcats s'amaguen. Desmarqueu un canal per desbloquejar-lo.
+settings.options.uiSettings.options.blockedChannels.none|No hi ha cap canal bloquejat. Useu «Bloqueja el canal» al menú d'un vídeo per afegir-ne un.
+settings.options.uiSettings.options.blockedKeywords.title|Paraules bloquejades
+settings.options.uiSettings.options.blockedKeywords.subtitle|Els vídeos amb una paraula marcada al títol s'amaguen. Desmarqueu una paraula per eliminar-la.
+settings.options.uiSettings.options.blockedKeywords.none|No hi ha cap paraula bloquejada. Escriviu «ttblock paraula!» al quadre de cerca per afegir-ne una.
+settings.options.uiSettings.options.hiddenVideos.title|Vídeos amagats
+settings.options.uiSettings.options.hiddenVideos.subtitle|Els vídeos amagats amb «No m'interessa» es guarden en una llista local.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} vídeo amagat
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} vídeos amagats
+settings.options.uiSettings.options.hiddenVideos.clear|Torna a mostrar tots els vídeos amagats
+settings.options.uiSettings.options.hideWatchedVideos|Amaga els vídeos vistos
+settings.options.uiSettings.options.longPressExtras|Més opcions de pulsació llarga
+settings.options.uiSettings.options.hideShortsOnHome|Amaga Shorts només a la pàgina d'inici
+settings.options.uiSettings.options.resumeLocally|Reprèn els vídeos pel punt on els vaig deixar (en aquest televisor)
+settings.options.uiSettings.options.speedCycleKey|El botó groc canvia la velocitat de reproducció
+settings.options.uiSettings.options.seekButtons.title|Botons de rebobinar i avançar
+settings.options.uiSettings.options.seekButtons.subtitle|Quant salten els botons de rebobinar i avançar del comandament.
+settings.options.uiSettings.options.seekButtons.off|Per defecte
+settings.options.uiSettings.options.pauseWhenHidden|Posa en pausa quan l'aplicació passa a segon pla
+settings.options.uiSettings.options.hideLiveVideos|Amaga les emissions en directe
+settings.options.uiSettings.options.hideShortVideos|Amaga els vídeos de menys de 4 minuts
+settings.options.uiSettings.options.sidebarRefresh|Botó de refrescar a la barra lateral
+settings.options.uiSettings.options.autoRemoveWatchLater|Elimina els vídeos acabats de Veure més tard
+settings.options.uiSettings.options.trueBlackBackground|Negre pur
+settings.options.uiSettings.options.resetSpeedEachVideo|Restableix la velocitat a cada vídeo
+settings.options.uiSettings.options.rememberSpeedPerChannel|Recorda la velocitat per canal
+settings.options.uiSettings.options.progressBarColor.title|Color de la barra de progrés
+settings.options.uiSettings.options.progressBarColor.subtitle|Trieu el color de la barra de progrés del vídeo
+settings.options.uiSettings.options.progressBarColor.colors.default|Per defecte
+settings.options.uiSettings.options.progressBarColor.colors.red|Vermell
+settings.options.uiSettings.options.progressBarColor.colors.orange|Taronja
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Groc
+settings.options.uiSettings.options.progressBarColor.colors.green|Verd
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Cian
+settings.options.uiSettings.options.progressBarColor.colors.blue|Blau
+settings.options.uiSettings.options.progressBarColor.colors.purple|Morat
+settings.options.uiSettings.options.progressBarColor.colors.pink|Rosa
+settings.options.uiSettings.options.progressBarColor.colors.white|Blanc
+settings.options.uiSettings.options.screenDimming.title|Atenuació de la pantalla
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Activa l'atenuació de la pantalla
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Temps d'espera de l'atenuació
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Definiu el temps d'inactivitat (en segons) abans que s'atenuï la pantalla
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Opacitat de l'atenuació
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Definiu el nivell d'opacitat de l'atenuació de la pantalla
+settings.options.uiSettings.options.disableSidebarContents.title|Desactiva continguts de la barra lateral
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Seleccioneu els continguts de la barra lateral que es desactiven
+settings.options.uiSettings.options.sortSidebarContents.title|Ordena els continguts de la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Reordeneu els continguts de la barra lateral al vostre gust
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Mou amunt
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Mou aquest element amunt a la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Mou avall
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Mou aquest element avall a la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Afegeix un canal a la barra lateral
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Elimina un canal de la barra lateral
+settings.options.uiSettings.options.launchToOnStartup.title|Pàgina d'inici en arrencar
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Trieu la pàgina per defecte que obre tube en arrencar
+settings.options.uiSettings.options.categories.search|Cerca
+settings.options.uiSettings.options.categories.home|Inici
+settings.options.uiSettings.options.categories.sports|Esports
+settings.options.uiSettings.options.categories.news|Notícies
+settings.options.uiSettings.options.categories.music|Música
+settings.options.uiSettings.options.categories.podcasts|Podcasts
+settings.options.uiSettings.options.categories.moviesAndTv|Pel·lícules i TV
+settings.options.uiSettings.options.categories.live|En directe
+settings.options.uiSettings.options.categories.gaming|Jocs
+settings.options.uiSettings.options.categories.subscriptions|Subscripcions
+settings.options.uiSettings.options.categories.library|Biblioteca
+settings.options.uiSettings.options.categories.more|Més
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Resultats de la cerca
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Ordena les subscripcions alfabèticament
+settings.options.uiSettings.options.disableChannelsOnSidebar|Desactiva els canals a la barra lateral
+settings.options.uiSettings.options.clock.title|Rellotge
+settings.options.uiSettings.options.clock.subtitle|Mostra un rellotge a la pantalla
+settings.options.uiSettings.options.clock.options.enableClock|Activa el rellotge
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Usa el format de 12 hores al rellotge
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Mostra els segons al rellotge
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Amaga el rellotge mentre es reprodueix un vídeo
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Desplaça el rellotge per reduir la cremada de l'OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|No ampliïs les miniatures en prendre el focus
+settings.options.uiSettings.options.enableShrinkingThumbnails|Redueix les miniatures
+settings.options.updater.title|Actualitzador de tube
+settings.options.updater.menuSubtitle|Comproveu si hi ha versions noves de tube
+settings.options.updater.versionSubtitle|Versió actual: {{version}}
+settings.options.updater.options.checkForUpdates|Comprova si hi ha actualitzacions
+settings.options.updater.options.checkForUpdatesOnStartup|Comprova si hi ha actualitzacions en arrencar
+settings.options.updater.updateAvailable.title|Actualització disponible
+settings.options.updater.updateAvailable.subtitle|Hi ha una versió nova de tube disponible: {{latestVersion}}, actual: {{currentVersion}}
+settings.options.updater.releaseDate|Data de publicació: {{date}}
+settings.options.updater.updateNow.title|Actualitza ara
+settings.options.updater.updateNow.subtitle|Baixeu la versió nova i instal·leu-la.
+settings.options.updater.updateNow.subtitleSize|Baixeu la versió nova ({{size}}) i instal·leu-la.
+settings.options.updater.skipVersion.title|Omet la versió {{version}}
+settings.options.updater.skipVersion.subtitle|No tornis a preguntar sobre aquesta versió. S'anunciarà igualment una versió més nova.
+settings.options.updater.howTo.restart|Tanqueu tube i obriu-lo de nou. Si aquesta pantalla torna a aparèixer, el televisor encara usa una còpia desada de la versió antiga.
+settings.options.updater.howTo.pin|Per obtenir-la ara, elimineu el mòdul a TizenBrew i afegiu-lo de nou com a whoisjayd/TizenTube@v{{version}}. Una còpia desada caduca sola en 12 hores.
+settings.options.updater.remindLater.title|Recorda-m'ho més tard
+settings.options.updater.remindLater.subtitle|Comprova si hi ha actualitzacions més tard.
+settings.options.updater.upToDate.title|tube està al dia
+settings.options.updater.upToDate.subtitle|Esteu usant l'última versió ({{version}}) de tube.
+settings.options.updater.noCompatibleApk|No hi ha cap APK d'actualització compatible per a aquest dispositiu.
+settings.options.updater.checkFailed.title|Ha fallat la comprovació d'actualitzacions de tube
+settings.options.updater.checkFailed.subtitle|No s'ha pogut comprovar si hi ha actualitzacions.
+settings.options.updater.downloading.title|Preparant l'actualització
+settings.options.updater.downloading.subtitle|S'està obrint el gestor de baixada i instal·lació.
+settings.options.updater.startFailed.title|No s'ha pogut iniciar l'actualització
+settings.options.updater.startFailed.subtitle|Torneu-ho a provar.
+settings.options.backup.title|Còpia de seguretat de la configuració
+settings.options.backup.subtitle|Mostra un codi que restaura la configuració en qualsevol televisor
+settings.options.backup.instructions|Escanegeu el codi QR o apunteu el codi de sota. Per restaurar, escriviu-lo al quadre de cerca i cerqueu. Els espais s'ignoren. També podeu escriure ttrestore i un enllaç a un fitxer de text que el contingui.
+settings.options.backup.instructionsNoQr|La configuració és massa gran per a un sol codi QR. Apunteu el codi de sota. Per restaurar, escriviu-lo al quadre de cerca i cerqueu. Els espais s'ignoren. També podeu escriure ttrestore i un enllaç a un fitxer de text que el contingui.
+settings.ttSettings.title|Configuració de tube
+settings.ttSettings.madeByText|Versió {{version}}. Un fork mantingut de TizenTube de Reis Can.
+settings.ttSettings.summary|Obre la configuració de tube
+settings.supportTT.title|Dona suport a tube
+settings.supportTT.subtitle|tube és gratuït i de codi obert
+settings.supportTT.content.1|tube és gratuït, de codi obert i sense anuncis. És un fork mantingut de TizenTube de Reis Can (reisxd).
+settings.supportTT.content.2|1. Poseu una estrella al projecte: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Compartiu tube amb altres persones i informeu dels problemes a GitHub.
+settings.supportTT.content.4|Si voleu donar suport al manteniment, podeu patrocinar-lo:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Gràcies. La feina de l'autor original s'esmenta a la pantalla «Quant a tube».
+captionRules.title|Regles de subtítols
+captionRules.auto|Activa els subtítols automàticament
+captionRules.languages|Idiomes dels subtítols (per ordre de prioritat)
+captionRules.languagesSubtitle|Seleccioneu els idiomes en l'ordre que els preferiu
+captionRules.allowAuto|Usa subtítols generats automàticament
+captionRules.translate|Tradueix quan no n'hi ha cap de coincident
+captionRules.offWhenNative|Desactiva els subtítols quan l'àudio és en el meu idioma
+captionRules.skipMusic|Omet els canals de tema musical
+captionRules.skipShorts|Omet els vídeos de menys d'1 minut
+pin.enter|Introduïu el PIN
+pin.wrong|PIN incorrecte
+pin.wait|Massa intents. Espereu {{seconds}} segons.
+pin.choose|Trieu un PIN de 4 dígits
+pin.repeat|Repetiu el PIN
+pin.mismatch|Els PIN no coincideixen. No s'ha canviat res.
+pin.saved|PIN definit. Es demanarà cada vegada que s'iniciï l'aplicació.
+pin.removed|PIN eliminat.
+pin.current|Introduïu el PIN actual
+pin.set.title|Defineix el PIN
+pin.set.subtitle|Demana un PIN de 4 dígits cada vegada que s'iniciï l'aplicació
+pin.remove.title|Elimina el PIN
+pin.remove.subtitle|Deixa de demanar el PIN
+sidebar.refresh|Refresca
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Versió {{version}}. Obriu la configuració de tube per canviar qualsevol cosa.
+welcomeMsg.tunedTitle|Ajustat al vostre televisor
+welcomeMsg.tunedSubtitle|Les previsualitzacions de vídeo estan desactivades perquè el televisor vagi fluid. Podeu activar-les a la configuració de tube.
+sponsorblock.segments.sponsor|segment patrocinat
+sponsorblock.segments.intro|introducció
+sponsorblock.segments.outro|cloenda
+sponsorblock.segments.interaction|recordatori d'interacció
+sponsorblock.segments.selfpromo|autopromoció
+sponsorblock.segments.preview|resum o avançament
+sponsorblock.segments.filler|digressions
+sponsorblock.segments.music_offtopic|part sense música
+sponsorblock.segments.poi_highlight|moment destacat
+sponsorblock.toasts.skipping|S'està saltant {{segment}}
+sponsorblock.toasts.notSkipping|No es salta {{segment}} (s'havia saltat {{count}} vegades)
+sponsorblock.toasts.skip|Salta {{segment}}
+sponsorblock.toasts.skipToHighlight|Salta al moment destacat
+player.blockChannel|Bloqueja el canal
+player.playbackSpeed.title|Velocitat de reproducció
+player.playbackSpeed.button|Control de velocitat
+player.playbackSpeed.fixStuttering|Corregeix les aturades (1.0001x)
+player.miniPlayer|Minireproductor
+player.pictureInPicture|Imatge en imatge
+player.previous|Anterior
+player.next|Següent
+player.withTizenTube|amb tube
+player.share.title|Comparteix
+player.share.button|Comparteix
+player.share.qrCodeScanMessage|Escanegeu el codi QR de sota per compartir aquest vídeo.
+player.screenOff|Apaga la pantalla
+player.endsAt|Acaba a les {{time}}
+player.likes|{{likes}} m'agrada, {{dislikes}} no m'agrada
+player.queue.title|Vídeos a la cua
+player.queue.clear|Buida la cua
+player.subtitles.otherLanguages|Altres idiomes
+videoMenu.notInterested|No m'interessa
+videoMenu.dontRecommendChannel|No recomanis el canal
+videoMenu.blockChannel|Bloqueja el canal
+videoMenu.playNext|Reprodueix a continuació
+videoMenu.shareQr|Comparteix l'enllaç (codi QR)
+videoMenu.hideVideo|Amaga aquest vídeo
+videoMenu.removeFromHistory|Elimina de l'historial
+videoMenu.subscribe|Subscriu-te al canal
+videoMenu.unsubscribe|Cancel·la la subscripció al canal
+videoMenu.play|Reprodueix
+videoMenu.saveToWatchLater|Desa a Veure més tard
+videoMenu.removeFromWatchLater|Elimina de Veure més tard
+videoMenu.saveToPlaylist|Desa a la llista de reproducció
+videoMenu.addToQueue|Afegeix a la cua
+videoMenu.goToChannel|Ves al canal
+videoMenu.videoOptions|Opcions del vídeo
+toasts.staleBuild|tube {{latest}} ja està disponible, però aquest televisor encara executa {{current}}. La memòria cau del mòdul pot trigar fins a 12 hores. Reinicieu TizenBrew o afegiu el mòdul com a whoisjayd/TizenTube@v{{latest}} per actualitzar ara.
+toasts.languageRecached|Traduccions de {{name}} actualitzades ({{count}} cadenes).
+toasts.languageRecacheFailed|No s'ha pogut baixar {{name}}. Comproveu la connexió. Encara s'usa la còpia desada.
+toasts.languageEnglish|L'anglès ja està integrat, així que no hi ha res per baixar.
+toasts.videoAddedToQueue|Vídeo afegit a la cua.
+toasts.videoHidden|Vídeo amagat. Desapareix quan es refresqui la pàgina.
+toasts.channelNotRecommended|El canal ja no es recomanarà.
+toasts.hiddenVideosCleared|Vídeos amagats esborrats. Reapareixen quan es refresqui la pàgina.
+toasts.channelBlocked|{{name}} bloquejat. Els seus vídeos desapareixen quan es refresqui la pàgina.
+toasts.removedFromHistory|Eliminat de l'historial.
+toasts.removeFromHistoryFailed|No s'ha pogut eliminar de l'historial.
+toasts.subscribed|Subscrit a {{name}}.
+toasts.unsubscribed|Subscripció a {{name}} cancel·lada.
+toasts.subscriptionFailed|No s'ha pogut canviar la subscripció. Heu iniciat la sessió?
+toasts.speedChanged|Velocitat de reproducció {{speed}}x
+toasts.playNextAdded|Aquest vídeo es reprodueix a continuació.
+toasts.keywordBlocked|Els vídeos amb «{{word}}» al títol s'amaguen quan es refresqui la pàgina.
+toasts.keywordUnblocked|«{{word}}» ja no està bloquejada.
+toasts.videoQueueCleared|Cua de vídeos buidada.
+toasts.removedFromWatchLater|Eliminat de Veure més tard.
+toasts.sleepTimerDone|El temporitzador de repòs ha acabat. La reproducció està en pausa.
+toasts.feedbackSent|Comentaris enviats.
+toasts.sidebarContentsUpdated.title|Continguts de la barra lateral actualitzats
+toasts.sidebarContentsUpdated.subtitle|S'han actualitzat els continguts de la barra lateral.
+toasts.settingsRestored.title|Configuració restaurada
+toasts.settingsRestored.subtitle|S'han aplicat {{count}} opcions de configuració. Reinicieu per usar-les a tot arreu.
+toasts.settingsRestoreFailed.title|Ha fallat la restauració
+toasts.settingsRestoreFailed.subtitle|No s'ha pogut llegir aquest codi o enllaç de còpia de seguretat.

@@ -1,5 +1,5 @@
 {
   "vetro": {"repo": "andrearicci93/vetro", "tag": "v0.7.6", "commit": "7879bd2aedfd7aad40f1b23aa6247b4fe3725372"},
   "arn0": {"repo": "NelsonEU/arn0-tv", "branch": "HEAD", "commit": "b35c292e5bc63648cb8fef576bf5eacd9ea488d1", "path": "arn0/"},
-  "tizentube": {"repo": "reisxd/TizenTube", "branch": "main", "commit": "f99945a", "path": "tizentube/", "note": "with fixes, see tizentube/CUSTOM.md; not merged automatically"}
+  "tizentube": {"repo": "whoisjayd/TizenTube", "branch": "main", "commit": "a1d9220e72374393ef1c4226183a49b5cabc3d42", "path": "tizentube/", "note": "maintained fork of reisxd/TizenTube, with fixes; see tizentube/CUSTOM.md; not merged automatically"}
 }

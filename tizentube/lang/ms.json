@@ -1,0 +1,545 @@
+{
+  "__enHash": "c4c7df14",
+  "common": {
+    "back": "Kembali"
+  },
+  "settings": {
+    "groups": {
+      "quality": {
+        "title": "Kualiti video",
+        "subtitle": "Resolusi, kodek dan kadar bingkai"
+      },
+      "playback": {
+        "title": "Main balik dan pemain",
+        "subtitle": "Kelajuan, lompat, sambung semula dan skrin pemain"
+      },
+      "captions": {
+        "title": "Sari kata",
+        "subtitle": "Sari kata yang dipaparkan dan rupanya"
+      },
+      "feed": {
+        "title": "Laman utama, suapan dan bar sisi",
+        "subtitle": "Apa yang dipaparkan, apa yang disembunyikan dan di mana apl bermula"
+      },
+      "appearance": {
+        "title": "Penampilan",
+        "subtitle": "Warna, jam, gambar kecil dan penjagaan skrin"
+      },
+      "security": {
+        "title": "Privasi dan akses",
+        "subtitle": "Kunci PIN, siapa yang menonton dan peringatan log masuk"
+      },
+      "device": {
+        "title": "TV ini",
+        "subtitle": "Pemasa tidur, sandaran tetapan dan mesej alu-aluan"
+      }
+    },
+    "options": {
+      "about": {
+        "title": "Perihal tube",
+        "subtitle": "Versi {{version}}",
+        "fork": "tube ialah fork TizenTube yang diselenggara oleh Reis Can (reisxd), https://github.com/reisxd/TizenTube. Terima kasih atas hasil kerja asal.",
+        "license": "Perisian bebas di bawah Lesen Awam Am GNU v3.0. Notis hak cipta asal dikekalkan, lihat LICENSE dan NOTICE.",
+        "source": "Kod sumber dan isu: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Taja penyelenggaraan: https://github.com/sponsors/whoisjayd"
+      },
+      "socialMedia": {
+        "title": "Pautan dan tajaan",
+        "qrCodeScanMessage": "Anda boleh melawat halaman {{name}} dengan mengimbas kod QR di bawah.",
+        "announcements": "Pengumuman",
+        "group": "Kumpulan",
+        "website": "Laman web",
+        "githubSponsors": "Taja di GitHub",
+        "issues": "Laporkan masalah",
+        "original": "TizenTube asal oleh Reis Can"
+      },
+      "language": {
+        "title": "Bahasa",
+        "subtitle": "Bahasa untuk menu dan mesej tube sendiri. YouTube mengikut akaun YouTube anda.",
+        "auto": "Automatik",
+        "current": "Sekarang: {{name}}",
+        "recache": {
+          "title": "Muat semula cache terjemahan",
+          "subtitle": "Muat turun bahasa ini sekali lagi dan gantikan salinan yang disimpan.",
+          "lastUpdated": "Disimpan {{date}}",
+          "never": "Belum disimpan pada peranti ini"
+        }
+      },
+      "adBlock": "Sekat Iklan",
+      "sponsorblock": {
+        "title": "Tetapan SponsorBlock",
+        "options": {
+          "enableSB": "Dayakan SponsorBlock",
+          "manualSkip": "Langkau Segmen SponsorBlock Secara Manual",
+          "segments": "Segmen",
+          "categories": {
+            "sponsor": "Langkau Segmen Penaja",
+            "intro": "Langkau Segmen Pengenalan",
+            "outro": "Langkau Segmen Penutup",
+            "interaction": "Langkau Segmen Peringatan Interaksi",
+            "selfpromo": "Langkau Segmen Promosi Kendiri",
+            "preview": "Langkau Segmen Pratonton/Ringkasan",
+            "filler": "Langkau Segmen Lencongan/Jenaka",
+            "music_offtopic": "Langkau Segmen Muzik Di Luar Topik",
+            "highlights": "Dayakan Sorotan"
+          },
+          "showSBToasts": "Papar Pemberitahuan SponsorBlock",
+          "minSegmentLength": {
+            "title": "Abaikan Segmen Pendek",
+            "subtitle": "Jangan langkau segmen yang lebih pendek daripada ini",
+            "off": "Mati (langkau semua)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Tetapan DeArrow",
+        "options": {
+          "enableDA": "Dayakan DeArrow",
+          "enableDAThumbnails": "Dayakan Gambar Kecil DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Tetapan Pelbagai",
+        "options": {
+          "endScreenCards": "Sembunyikan Kad Skrin Akhir",
+          "youThereRenderer": "Dayakan Skrin 'Adakah anda masih menonton?'",
+          "paidPromoOverlay": "Dayakan Tindanan 'Termasuk promosi berbayar'",
+          "whosWatching": {
+            "title": "Menu Siapa Menonton",
+            "options": {
+              "enableWW": "Dayakan Menu Siapa Menonton",
+              "permaEnableWW": "Dayakan Menu Siapa Menonton Secara Kekal",
+              "enableWWOnExit": "Dayakan Menu Siapa Menonton Semasa Keluar Apl"
+            }
+          },
+          "fixUI": "Betulkan UI",
+          "hqThumbnails": "Dayakan Gambar Kecil Berkualiti Tinggi",
+          "longPress": "Dayakan Tindakan Tekan Lama",
+          "shorts": "Dayakan Shorts",
+          "videoPreviews": "Dayakan Pratonton Video",
+          "showVideoEndTime": "Papar Waktu Video Tamat",
+          "showDislikes": "Papar Bilangan Suka dan Tidak Suka",
+          "hideYouTubeLogo": "Sembunyikan Logo YouTube",
+          "sleepTimer": {
+            "title": "Pemasa Tidur",
+            "subtitle": "Jeda main balik selepas beberapa lama. Berfungsi pada Samsung dan Android TV.",
+            "off": "Mati"
+          },
+          "ttWelcomeMsg": "Papar Mesej Alu-aluan",
+          "guestSignInReminder": "Papar Peringatan Log Masuk Tetamu",
+          "reloadHomeOnStartup": "Muat Semula Laman Utama Semasa Permulaan"
+        }
+      },
+      "subtitles": {
+        "title": "Tetapan Sari Kata",
+        "options": {
+          "showLocalSubtitle": "Papar Sari Kata Tempatan",
+          "showHiddenSubtitles": "Papar Sari Kata Tersembunyi",
+          "persistCaptionStyle": "Ingat Gaya Sari Kata"
+        }
+      },
+      "videoPlayer": {
+        "title": "Tetapan Pemain Video",
+        "subtitle": "Sesuaikan ciri pemain video",
+        "options": {
+          "patching": {
+            "title": "Ubah Suai UI Pemain Video",
+            "options": {
+              "enableVPUIPatching": "Dayakan Pengubahsuaian UI Pemain Video",
+              "previousNextBtns": "Dayakan Butang Sebelumnya dan Seterusnya",
+              "showSuperThxBtn": "Papar Butang Super Thanks",
+              "showAIAskBtn": "Papar Butang Tanya",
+              "showSpeedCtrlBtn": "Papar Butang Kawalan Kelajuan",
+              "showBlockChannelBtn": "Papar Butang Sekat Saluran",
+              "addMPBtn": "Papar Butang Pemain Mini",
+              "swapMPWithPIP": "Tukar Butang Pemain Mini dengan Butang Gambar dalam Gambar"
+            }
+          },
+          "preferredVideoQuality": {
+            "title": "Kualiti Video Pilihan",
+            "subtitle": "Pilih kualiti video pilihan atau yang terbaik seterusnya yang digunakan apabila main balik bermula"
+          },
+          "speedSettings": {
+            "title": "Langkah Pelarasan Kelajuan",
+            "subtitle": "Tetapkan kenaikan kelajuan untuk pelarasan kelajuan main balik video"
+          },
+          "preferredVideoCodec": {
+            "title": "Kodek Video Pilihan",
+            "subtitle": "Pilih kodek video pilihan untuk main balik"
+          },
+          "preferredAudioCodec": {
+            "title": "Kodek Audio Pilihan",
+            "subtitle": "Pilih kodek audio pilihan. Beralih secara automatik jika video tidak menawarkannya"
+          },
+          "preferredAudioQuality": {
+            "title": "Kualiti Audio",
+            "subtitle": "Tertinggi hanya memainkan trek audio dengan kadar bit terbaik dan tidak pernah beralih ke bawah",
+            "auto": "Automatik",
+            "highest": "Tertinggi"
+          },
+          "maxVideoResolution": {
+            "title": "Resolusi Maksimum",
+            "subtitle": "Hadkan resolusi tertinggi yang ditawarkan kepada pemain. Diabaikan jika tiada resolusi lebih rendah",
+            "auto": "Tiada had"
+          },
+          "formatPriority": {
+            "title": "Kodek atau Resolusi Dahulu",
+            "subtitle": "Pilih mana yang diutamakan apabila kodek video pilihan tiada pada resolusi tertinggi",
+            "codec": "Kodek dahulu",
+            "resolution": "Resolusi dahulu"
+          },
+          "preferHighFrameRate": "Utamakan 60 FPS",
+          "afr": "Kadar Bingkai Automatik",
+          "afrPauseDuration": {
+            "title": "Tempoh Jeda Kadar Bingkai Automatik",
+            "subtitle": "Tetapkan tempoh (dalam saat) untuk menjeda main balik video apabila melaraskan kadar bingkai"
+          },
+          "codecAny": "Mana-mana",
+          "qualityAuto": "Automatik",
+          "hideRelatedVideosPlayer": "Sembunyikan Video Berkaitan"
+        }
+      },
+      "time": {
+        "second": "{{count}} saat",
+        "seconds": "{{count}} saat",
+        "minute": "{{count}} minit",
+        "minutes": "{{count}} minit"
+      },
+      "uiSettings": {
+        "title": "Tetapan Antara Muka Pengguna",
+        "subtitle": "Sesuaikan UI mengikut citarasa anda",
+        "options": {
+          "blockedChannels": {
+            "title": "Saluran Disekat",
+            "subtitle": "Saluran yang ditandai disembunyikan. Nyahtanda saluran untuk menyahsekatnya.",
+            "none": "Tiada saluran disekat. Gunakan \"Sekat saluran\" dalam menu video untuk menambah satu."
+          },
+          "blockedKeywords": {
+            "title": "Perkataan Disekat",
+            "subtitle": "Video dengan perkataan yang ditandai dalam tajuk disembunyikan. Nyahtanda perkataan untuk mengalihkannya.",
+            "none": "Tiada perkataan disekat. Taip \"ttblock perkataan!\" ke dalam kotak carian untuk menambah satu."
+          },
+          "hiddenVideos": {
+            "title": "Video Tersembunyi",
+            "subtitle": "Video yang disembunyikan dengan \"Tidak berminat\" disimpan dalam senarai setempat.",
+            "count_one": "{{count}} video disembunyikan",
+            "count_other": "{{count}} video disembunyikan",
+            "clear": "Papar semula semua video tersembunyi"
+          },
+          "hideWatchedVideos": "Sembunyikan Video yang Telah Ditonton",
+          "longPressExtras": "Lebih Banyak Pilihan Tekan Lama",
+          "hideShortsOnHome": "Sembunyikan Shorts Pada Laman Utama Sahaja",
+          "resumeLocally": "Sambung Video Dari Tempat Saya Berhenti (Pada TV Ini)",
+          "speedCycleKey": "Butang Kuning Menukar Kelajuan Main Balik",
+          "seekButtons": {
+            "title": "Butang Undur Dan Mara Laju",
+            "subtitle": "Sejauh mana butang undur dan mara laju pada alat kawalan jauh melangkau.",
+            "off": "Lalai"
+          },
+          "pauseWhenHidden": "Jeda Apabila Apl Beralih Ke Latar Belakang",
+          "hideLiveVideos": "Sembunyikan Siaran Langsung",
+          "hideShortVideos": "Sembunyikan Video Kurang Daripada 4 Minit",
+          "sidebarRefresh": "Butang Muat Semula dalam Bar Sisi",
+          "autoRemoveWatchLater": "Alih Keluar Video yang Telah Habis Ditonton daripada Tonton Kemudian",
+          "trueBlackBackground": "Latar Belakang Hitam Sebenar",
+          "resetSpeedEachVideo": "Set Semula Kelajuan Untuk Setiap Video",
+          "rememberSpeedPerChannel": "Ingat Kelajuan Bagi Setiap Saluran",
+          "progressBarColor": {
+            "title": "Warna Bar Kemajuan",
+            "subtitle": "Pilih warna bar kemajuan video",
+            "colors": {
+              "default": "Lalai",
+              "red": "Merah",
+              "orange": "Oren",
+              "yellow": "Kuning",
+              "green": "Hijau",
+              "cyan": "Sian",
+              "blue": "Biru",
+              "purple": "Ungu",
+              "pink": "Merah jambu",
+              "white": "Putih"
+            }
+          },
+          "screenDimming": {
+            "title": "Pemalapan Skrin",
+            "options": {
+              "enableScreenDimming": "Dayakan Pemalapan Skrin",
+              "dimmingTimeout": {
+                "title": "Tamat Masa Pemalapan",
+                "subtitle": "Tetapkan tamat masa ketidakaktifan (dalam saat) sebelum skrin dimalapkan"
+              },
+              "dimmingOpacity": {
+                "title": "Kelegapan Pemalapan",
+                "subtitle": "Tetapkan tahap kelegapan untuk pemalapan skrin"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Lumpuhkan Kandungan Bar Sisi",
+            "subtitle": "Pilih kandungan bar sisi untuk dilumpuhkan"
+          },
+          "sortSidebarContents": {
+            "title": "Isih Kandungan Bar Sisi",
+            "subtitle": "Susun semula kandungan bar sisi mengikut pilihan anda",
+            "moveUp": {
+              "title": "Alih Ke Atas",
+              "subtitle": "Alihkan item ini ke atas dalam bar sisi"
+            },
+            "moveDown": {
+              "title": "Alih Ke Bawah",
+              "subtitle": "Alihkan item ini ke bawah dalam bar sisi"
+            },
+            "addToSidebar": "Tambah Saluran ke Bar Sisi",
+            "removeFromSidebar": "Alih Keluar Saluran daripada Bar Sisi"
+          },
+          "launchToOnStartup": {
+            "title": "Buka Halaman Ini Semasa Permulaan",
+            "subtitle": "Pilih halaman lalai yang dibuka tube semasa permulaan"
+          },
+          "categories": {
+            "search": "Carian",
+            "home": "Laman Utama",
+            "sports": "Sukan",
+            "news": "Berita",
+            "music": "Muzik",
+            "podcasts": "Podcast",
+            "moviesAndTv": "Filem & TV",
+            "live": "Langsung",
+            "gaming": "Permainan",
+            "subscriptions": "Langganan",
+            "library": "Pustaka",
+            "more": "Lagi",
+            "shorts": "Shorts",
+            "searchResults": "Hasil Carian"
+          },
+          "sortSubscriptionsByAlphabet": "Isih Langganan Mengikut Abjad",
+          "disableChannelsOnSidebar": "Lumpuhkan Saluran pada Bar Sisi",
+          "clock": {
+            "title": "Jam",
+            "subtitle": "Papar jam pada skrin",
+            "options": {
+              "enableClock": "Dayakan Jam",
+              "isClock12HourFormat": "Guna Format 12 Jam untuk Jam",
+              "clockShowSeconds": "Papar Saat pada Jam",
+              "clockHideWhenVideoPlaying": "Sembunyikan Jam Semasa Video Dimainkan",
+              "clockBurnInShift": "Alihkan Jam untuk Mengurangkan Kesan Bakar OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "Jangan Besarkan Gambar Kecil Apabila Difokus",
+          "enableShrinkingThumbnails": "Kecilkan Gambar Kecil"
+        }
+      },
+      "updater": {
+        "title": "Pengemas kini tube",
+        "menuSubtitle": "Semak versi baharu tube",
+        "versionSubtitle": "Versi semasa: {{version}}",
+        "options": {
+          "checkForUpdates": "Semak kemas kini",
+          "checkForUpdatesOnStartup": "Semak kemas kini semasa permulaan"
+        },
+        "updateAvailable": {
+          "title": "Kemas Kini Tersedia",
+          "subtitle": "Versi baharu tube tersedia: {{latestVersion}}, semasa: {{currentVersion}}"
+        },
+        "releaseDate": "Tarikh Keluaran: {{date}}",
+        "updateNow": {
+          "title": "Kemas Kini Sekarang",
+          "subtitle": "Muat turun versi baharu dan pasangkannya.",
+          "subtitleSize": "Muat turun versi baharu ({{size}}) dan pasangkannya."
+        },
+        "skipVersion": {
+          "title": "Langkau Versi {{version}}",
+          "subtitle": "Jangan tanya lagi tentang versi ini. Versi yang lebih baharu masih akan diumumkan."
+        },
+        "howTo": {
+          "restart": "Tutup tube dan buka semula. Jika skrin ini muncul semula, TV masih menggunakan salinan tersimpan versi lama.",
+          "pin": "Untuk mendapatkannya sekarang, alih keluar modul dalam TizenBrew dan tambahkannya semula sebagai whoisjayd/TizenTube@v{{version}}. Salinan tersimpan tamat sendiri dalam masa 12 jam."
+        },
+        "remindLater": {
+          "title": "Ingatkan Saya Nanti",
+          "subtitle": "Semak kemas kini kemudian."
+        },
+        "upToDate": {
+          "title": "tube sudah dikemas kini",
+          "subtitle": "Anda menggunakan versi terkini ({{version}}) tube."
+        },
+        "noCompatibleApk": "Tiada APK kemas kini yang serasi untuk peranti ini.",
+        "checkFailed": {
+          "title": "Semakan kemas kini tube gagal",
+          "subtitle": "Tidak dapat menyemak kemas kini."
+        },
+        "downloading": {
+          "title": "Menyediakan kemas kini",
+          "subtitle": "Membuka pengurus muat turun dan pemasangan."
+        },
+        "startFailed": {
+          "title": "Tidak dapat memulakan kemas kini",
+          "subtitle": "Sila cuba lagi."
+        }
+      },
+      "backup": {
+        "title": "Sandarkan Tetapan",
+        "subtitle": "Papar kod yang memulihkan tetapan anda pada mana-mana TV",
+        "instructions": "Imbas kod QR, atau tulis kod di bawah. Untuk memulihkan, taip kod itu ke dalam kotak carian dan cari. Ruang diabaikan. Anda juga boleh menaip ttrestore dan pautan ke fail teks yang mengandunginya.",
+        "instructionsNoQr": "Tetapan anda terlalu besar untuk satu kod QR. Tulis kod di bawah. Untuk memulihkan, taip kod itu ke dalam kotak carian dan cari. Ruang diabaikan. Anda juga boleh menaip ttrestore dan pautan ke fail teks yang mengandunginya."
+      }
+    },
+    "ttSettings": {
+      "title": "Tetapan tube",
+      "madeByText": "Versi {{version}}. Fork TizenTube yang diselenggara oleh Reis Can.",
+      "summary": "Buka tetapan tube"
+    },
+    "supportTT": {
+      "title": "Sokong tube",
+      "subtitle": "tube percuma dan sumber terbuka",
+      "content": {
+        "1": "tube percuma, sumber terbuka dan tanpa iklan. Ia ialah fork TizenTube yang diselenggara oleh Reis Can (reisxd).",
+        "2": "1. Beri bintang kepada projek: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Kongsi tube dengan orang lain, dan laporkan masalah di GitHub.",
+        "4": "Jika anda ingin menyokong penyelenggaraan, anda boleh menajanya:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Terima kasih. Hasil kerja pengarang asal dikreditkan dalam skrin Perihal."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Peraturan Sari Kata",
+    "auto": "Hidupkan Sari Kata Secara Automatik",
+    "languages": "Bahasa Sari Kata (mengikut keutamaan)",
+    "languagesSubtitle": "Pilih bahasa mengikut susunan yang anda suka",
+    "allowAuto": "Guna Sari Kata Dijana Automatik",
+    "translate": "Terjemah Jika Tiada Sari Kata yang Sepadan",
+    "offWhenNative": "Matikan Sari Kata Apabila Audio Dalam Bahasa Saya",
+    "skipMusic": "Langkau Saluran Topik Muzik",
+    "skipShorts": "Langkau Video Kurang Daripada 1 Minit"
+  },
+  "pin": {
+    "enter": "Masukkan PIN",
+    "wrong": "PIN salah",
+    "wait": "Terlalu banyak percubaan. Tunggu {{seconds}} saat.",
+    "choose": "Pilih PIN 4 digit",
+    "repeat": "Ulang PIN",
+    "mismatch": "PIN tidak sepadan. Tiada apa yang berubah.",
+    "saved": "PIN ditetapkan. PIN akan diminta setiap kali apl dimulakan.",
+    "removed": "PIN dialih keluar.",
+    "current": "Masukkan PIN semasa",
+    "set": {
+      "title": "Tetapkan PIN",
+      "subtitle": "Minta PIN 4 digit setiap kali apl dimulakan"
+    },
+    "remove": {
+      "title": "Alih Keluar PIN",
+      "subtitle": "Berhenti meminta PIN"
+    }
+  },
+  "sidebar": {
+    "refresh": "Muat semula"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versi {{version}}. Buka tetapan tube untuk menukar apa-apa.",
+    "tunedTitle": "Dilaraskan untuk TV anda",
+    "tunedSubtitle": "Pratonton video dimatikan supaya TV ini lancar. Anda boleh menghidupkannya dalam tetapan tube."
+  },
+  "sponsorblock": {
+    "segments": {
+      "sponsor": "segmen tajaan",
+      "intro": "pengenalan",
+      "outro": "penutup",
+      "interaction": "peringatan interaksi",
+      "selfpromo": "promosi kendiri",
+      "preview": "ringkasan atau pratonton",
+      "filler": "lencongan",
+      "music_offtopic": "bahagian bukan muzik",
+      "poi_highlight": "sorotan"
+    },
+    "toasts": {
+      "skipping": "Melangkau {{segment}}",
+      "notSkipping": "Tidak melangkau {{segment}} (telah dilangkau {{count}} kali)",
+      "skip": "Langkau {{segment}}",
+      "skipToHighlight": "Langkau ke sorotan"
+    }
+  },
+  "player": {
+    "blockChannel": "Sekat Saluran",
+    "playbackSpeed": {
+      "title": "Kelajuan Main Balik",
+      "button": "Kawalan Kelajuan",
+      "fixStuttering": "Atasi video tersekat-sekat (1.0001x)"
+    },
+    "miniPlayer": "Pemain Mini",
+    "pictureInPicture": "Gambar dalam Gambar",
+    "previous": "Sebelumnya",
+    "next": "Seterusnya",
+    "withTizenTube": "dengan tube",
+    "share": {
+      "title": "Kongsi",
+      "button": "Kongsi",
+      "qrCodeScanMessage": "Imbas kod QR di bawah untuk berkongsi video ini."
+    },
+    "screenOff": "Matikan skrin",
+    "endsAt": "Tamat {{time}}",
+    "likes": "{{likes}} suka, {{dislikes}} tidak suka",
+    "queue": {
+      "title": "Video dalam Baris Gilir",
+      "clear": "Kosongkan Baris Gilir"
+    },
+    "subtitles": {
+      "otherLanguages": "Bahasa Lain"
+    }
+  },
+  "videoMenu": {
+    "notInterested": "Tidak berminat",
+    "dontRecommendChannel": "Jangan syorkan saluran",
+    "blockChannel": "Sekat saluran",
+    "playNext": "Main seterusnya",
+    "shareQr": "Kongsi pautan (kod QR)",
+    "hideVideo": "Sembunyikan video ini",
+    "removeFromHistory": "Alih keluar daripada sejarah",
+    "subscribe": "Langgan saluran",
+    "unsubscribe": "Nyahlanggan saluran",
+    "play": "Main",
+    "saveToWatchLater": "Simpan ke Tonton Kemudian",
+    "removeFromWatchLater": "Alih keluar daripada Tonton Kemudian",
+    "saveToPlaylist": "Simpan ke Senarai Main",
+    "addToQueue": "Tambah ke Baris Gilir",
+    "goToChannel": "Pergi Ke Saluran",
+    "videoOptions": "Pilihan video"
+  },
+  "toasts": {
+    "staleBuild": "tube {{latest}} sudah dikeluarkan, tetapi TV ini masih menjalankan {{current}}. Cache modul boleh mengambil masa sehingga 12 jam. Mulakan semula TizenBrew, atau tambah modul sebagai whoisjayd/TizenTube@v{{latest}} untuk mengemas kini sekarang.",
+    "languageRecached": "Terjemahan {{name}} dikemas kini ({{count}} teks).",
+    "languageRecacheFailed": "Tidak dapat memuat turun {{name}}. Semak sambungan anda. Salinan yang disimpan masih digunakan.",
+    "languageEnglish": "Bahasa Inggeris sudah terbina dalam, jadi tiada apa yang perlu dimuat turun.",
+    "videoAddedToQueue": "Video ditambah ke baris gilir.",
+    "videoHidden": "Video disembunyikan. Ia hilang selepas halaman dimuat semula.",
+    "channelNotRecommended": "Saluran tidak akan disyorkan lagi.",
+    "hiddenVideosCleared": "Video tersembunyi dikosongkan. Ia muncul semula selepas halaman dimuat semula.",
+    "channelBlocked": "{{name}} disekat. Videonya hilang selepas halaman dimuat semula.",
+    "removedFromHistory": "Dialih keluar daripada sejarah.",
+    "removeFromHistoryFailed": "Tidak dapat mengalih keluarnya daripada sejarah.",
+    "subscribed": "Berjaya melanggan {{name}}.",
+    "unsubscribed": "Berhenti melanggan {{name}}.",
+    "subscriptionFailed": "Tidak dapat menukar langganan. Adakah anda sudah log masuk?",
+    "speedChanged": "Kelajuan main balik {{speed}}x",
+    "playNextAdded": "Video ini dimainkan seterusnya.",
+    "keywordBlocked": "Video dengan \"{{word}}\" dalam tajuk disembunyikan selepas halaman dimuat semula.",
+    "keywordUnblocked": "\"{{word}}\" tidak lagi disekat.",
+    "videoQueueCleared": "Baris gilir video dikosongkan.",
+    "removedFromWatchLater": "Dialih keluar daripada Tonton Kemudian.",
+    "sleepTimerDone": "Pemasa tidur tamat. Main balik dijeda.",
+    "feedbackSent": "Maklum balas dihantar.",
+    "sidebarContentsUpdated": {
+      "title": "Kandungan Bar Sisi Dikemas Kini",
+      "subtitle": "Kandungan bar sisi telah dikemas kini."
+    },
+    "settingsRestored": {
+      "title": "Tetapan Dipulihkan",
+      "subtitle": "{{count}} tetapan digunakan. Mulakan semula untuk menggunakannya di mana-mana."
+    },
+    "settingsRestoreFailed": {
+      "title": "Pemulihan Gagal",
+      "subtitle": "Kod atau pautan sandaran itu tidak dapat dibaca."
+    }
+  }
+}

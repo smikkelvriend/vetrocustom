@@ -5,22 +5,20 @@
 const express = require('express');
 const app = express();
 const PORT = 8100;
-const fetch = require('node-fetch');
+const fetch = require('./utils/httpFetch');
 const cobaltSetup = require('./utils/cobaltSetup.js');
 const startServer = require('./utils/cobaltProxyServer.js');
 const URL = require('url');
 const path = require('path');
 const injector = require('./utils/injector.js');
+const userScriptSource = require('./utils/userScriptSource.js');
 const fs = require('fs');
 
-// The userscript is bundled into the widget instead of loaded from the
-// jsDelivr CDN at runtime: no extra network request at startup, and it
-// works even when the CDN is slow or the network just came up.
+// vetrocustom: the userscript and the translations ship with the widget (build-service.js copies them next to this file).
 let bundledUserScript = null;
 function getBundledUserScript() {
     if (bundledUserScript === null) {
         try {
-            // build-service.js copies dist/userScript.js next to the bundled service.
             bundledUserScript = fs.readFileSync(path.join(__dirname, 'userScript.js'), 'utf8');
         } catch (e) {
             console.error('Bundled userscript missing', e);
@@ -29,29 +27,74 @@ function getBundledUserScript() {
     }
     return bundledUserScript;
 }
+const LANG_FILE_RE = /^[a-z]{2,8}\.json$/;
 
+// vetrocustom: requests without a body are retried while the network is not up yet (right after the TV comes on).
 const NETWORK_ERROR_CODES = ['ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', 'ENETUNREACH', 'EHOSTUNREACH', 'ENETDOWN'];
 function isNetworkError(err) {
-    if (!err) return false;
-    if (err.type === 'request-timeout' || err.type === 'system') return true;
-    return NETWORK_ERROR_CODES.indexOf(err.code) !== -1 || NETWORK_ERROR_CODES.indexOf(err.errno) !== -1;
+    return !!err && NETWORK_ERROR_CODES.indexOf(err.code) !== -1;
 }
-
-// Retries a request that has no body when the network is not ready yet
-// (typical right after the TV is switched on: DNS/Wi-Fi still coming up).
 function fetchWithRetry(url, options, attempts, delayMs) {
-    return fetch(url, options).catch(err => {
+    return fetch(url, options).catch(function (err) {
         if (attempts <= 1 || !isNetworkError(err)) throw err;
-        return new Promise(resolve => setTimeout(resolve, delayMs))
-            .then(() => fetchWithRetry(url, options, attempts - 1, delayMs));
+        return new Promise(function (resolve) { setTimeout(resolve, delayMs); }).then(function () {
+            return fetchWithRetry(url, options, attempts - 1, delayMs);
+        });
     });
 }
+// Shown instead of "Proxy Connection Broken" when YouTube cannot be reached: it tries again by itself.
+function waitingPage(reason) {
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+        'body{background:#0f0f0f;color:#fff;font-family:Roboto,Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}' +
+        'h1{font-size:72px;margin:0}p{font-size:32px;color:#aaa}</style></head><body>' +
+        '<h1>TizenTube</h1><p>Waiting for the network... retrying</p><p style="font-size:20px;color:#666">' + String(reason).replace(/[<>&]/g, '') + '</p>' +
+        '<script>setTimeout(function(){location.reload()},3000)</script></body></html>';
+}
 
-const waitingPage = (reason) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-body{background:#0f0f0f;color:#fff;font-family:Roboto,Arial,sans-serif;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;margin:0}
-h1{font-size:72px;margin:0}p{font-size:32px;color:#aaa}</style></head><body>
-<h1>TizenTube</h1><p>Waiting for the network... retrying</p><p style="font-size:20px;color:#666">${String(reason).replace(/[<>&]/g, '')}</p>
-<script>setTimeout(function(){location.reload()},3000)</script></body></html>`;
+// The token the page last used for its own API calls. YouTube's history reports are sent as image and
+// beacon requests, which cannot carry an Authorization header, so they get this one (see the handler).
+let lastAuthorization = null;
+
+// YouTube's player sends its history reports (/api/stats/playback, /watchtime and /qoe) to
+// //www.youtube.com. From a page served by this proxy that is a plain http request straight to YouTube,
+// without the account, so nothing is recorded. This sends them through the proxy instead.
+const historyReportsScript = String.raw`<script>(function () {
+  function route(u) {
+    try {
+      var s = String(u);
+      if (s.indexOf('/api/stats/') === -1) return u;
+      var a = document.createElement('a');
+      a.href = s;
+      if (a.host !== location.host && /(^|\.)youtube\.com$/.test(a.hostname)) {
+        return location.origin + a.pathname + a.search;
+      }
+    } catch (e) {}
+    return u;
+  }
+  var open = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    arguments[1] = route(url);
+    return open.apply(this, arguments);
+  };
+  if (window.fetch) {
+    var fetchOriginal = window.fetch;
+    window.fetch = function (input, init) {
+      return fetchOriginal.call(this, typeof input === 'string' ? route(input) : input, init);
+    };
+  }
+  if (navigator.sendBeacon) {
+    var beacon = navigator.sendBeacon.bind(navigator);
+    navigator.sendBeacon = function (url, data) { return beacon(route(url), data); };
+  }
+  var src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  if (src && src.set) {
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      configurable: true,
+      get: src.get,
+      set: function (value) { src.set.call(this, route(value)); }
+    });
+  }
+})();</script>`;
 
 app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', '*');
@@ -65,6 +108,8 @@ app.use((req, res, next) => {
 
 app.get('/tizentube/getState', (req, res) => {
     injector.canConnectToDaemon().then(r => {
+        // vetrocustom: lets the start page tell a service started before an update (still running the old files) from this one.
+        r.serviceVersion = 2;
         res.json(r);
     });
 });
@@ -75,22 +120,34 @@ app.get('/tizentube/userScript.js', (req, res) => {
     res.send(getBundledUserScript());
 });
 
-// Lets the start page wait until YouTube is reachable before navigating.
+app.get('/tizentube/lang/:file', (req, res) => {
+    const file = String(req.params.file || '');
+    if (!LANG_FILE_RE.test(file)) return res.status(404).end();
+    fs.readFile(path.join(__dirname, 'lang', file), 'utf8', (err, text) => {
+        if (err) return res.status(404).end();
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.send(text);
+    });
+});
+
+// Lets the start page wait until YouTube is reachable before it opens it.
 app.get('/tizentube/ready', (req, res) => {
-    fetch('https://www.youtube.com/tv', { method: 'HEAD', timeout: 4000, redirect: 'manual' })
-        .then(() => res.json({ online: true }))
+    fetch('https://www.youtube.com/tv', { method: 'HEAD', timeout: 4000, headers: { host: 'www.youtube.com' } })
+        .then(r => { if (r.body && r.body.resume) r.body.resume(); res.json({ online: true }); })
         .catch(e => res.json({ online: false, error: String(e && (e.code || e.message)) }));
 });
 
 app.get('/tizentube/debugger', (req, res) => {
     const args = req.originalUrl.split('?')[1] || '';
+    // Answer right away; the client doesn't wait for the debugger (a hanging request leaks a socket per launch).
+    res.end();
     const interval = setInterval(() => {
         tizen.application.getAppsContext((appsContext) => {
             const packageId = tizen.application.getAppInfo().packageId;
             const app = appsContext.find(app => app.appId === `${packageId}.TizenTubeStandalone`);
             if (!app) {
+                clearInterval(interval);
                 injector.startDebugger(args);
-                clearInterval(interval)
             }
         });
     }, 50);
@@ -134,6 +191,15 @@ app.all('*', (req, res) => {
 
     headers['accept-encoding'] = 'gzip, deflate';
 
+    // History reports cannot carry an Authorization header themselves, so give them the token
+    // the page used for its own API calls.
+    if (req.path.indexOf('/youtubei/') === 0 && headers['authorization']) {
+        lastAuthorization = headers['authorization'];
+    }
+    if (req.path.indexOf('/api/stats/') === 0 && !headers['authorization'] && lastAuthorization) {
+        headers['authorization'] = lastAuthorization;
+    }
+
     const hasBody = ['POST', 'PUT', 'PATCH'].indexOf(req.method) !== -1;
     const fetchOptions = {
         method: req.method,
@@ -142,12 +208,9 @@ app.all('*', (req, res) => {
         redirect: 'manual'
     };
 
-    const isTvPage = req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1;
-    // Requests with a body are streamed and cannot be replayed.
-    const doFetch = hasBody
-        ? fetch(targetUrl, fetchOptions)
-        : fetchWithRetry(targetUrl, Object.assign({ timeout: isTvPage ? 15000 : 30000 }, fetchOptions), isTvPage ? 5 : 3, 1000);
-
+    const isPage = !isCorsBypass && req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1;
+    const doFetch = hasBody ? fetch(targetUrl, fetchOptions)
+        : fetchWithRetry(targetUrl, Object.assign({ timeout: isPage ? 15000 : 30000 }, fetchOptions), isPage ? 5 : 3, 1000);
     doFetch
         .then((response) => {
             if (req.method === 'OPTIONS') {
@@ -200,7 +263,8 @@ app.all('*', (req, res) => {
                 return response.text().then((text) => {
                     if (req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1) {
                         // Insert the userscript for TizenTube
-                        text += `<script src="http://localhost:${PORT}/tizentube/userScript.js"></script>`;
+                        text += `<script src="${userScriptSource}"></script>`;
+                        text += historyReportsScript;
                     }
 
                     const proxyPrefix = `http://localhost:${PORT}/cors-bypass/`;
@@ -222,8 +286,8 @@ app.all('*', (req, res) => {
                     text = text.replace(/"\/\/clients1\.google\.com/g, `"${proxyPrefix}https://clients1.google.com`);
 
                     text = text.replace('Set(["www.youtube.com","accounts.google.com"]);', 'Set(["www.youtube.com", "accounts.google.com", "localhost"]);');
-                    text = text.replace(/:document\.location\.toString\(\)/g, ':document.location.toString().replace("http://localhost:${PORT}", "https://www.youtube.com")');
-                    text = text.replace(/euri:[^,]+,/g, 'euri:document.location.toString().replace("http://localhost:${PORT}", "https://www.youtube.com"),')
+                    text = text.replace(/:document\.location\.toString\(\)/g, `:document.location.toString().replace("http://localhost:${PORT}", "https://www.youtube.com")`);
+                    text = text.replace(/euri:[^,]+,/g, `euri:document.location.toString().replace("http://localhost:${PORT}", "https://www.youtube.com"),`)
                     text = text.replace(/https:\/\/s\.youtube\.com/g, `${proxyPrefix}https://s.youtube.com`);
                     text = text.replace(/redirector.googlevideo.com/g, `${proxyPrefix}https://redirector.googlevideo.com`);
                     text = text.replace(/this.scheme="https"/, 'this.scheme="http"');
@@ -232,8 +296,8 @@ app.all('*', (req, res) => {
                     text = text.replace(/"\/\/yt3\.googleusercontent\.com/g, `"${proxyPrefix}https://yt3.googleusercontent.com`);
 
                     // In order to fix history not working
-                    text = text.replace(/=window\.location\.href;/, '=window.location.href.replace("http://localhost:${PORT}", "https://www.youtube.com");')
-                    text = text.replace(/=document\.location\.href/, '=document.location.href.replace("http://localhost:${PORT}", "https://www.youtube.com")')
+                    text = text.replace(/=window\.location\.href;/, `=window.location.href.replace("http://localhost:${PORT}", "https://www.youtube.com");`)
+                    text = text.replace(/=document\.location\.href/, `=document.location.href.replace("http://localhost:${PORT}", "https://www.youtube.com")`)
 
                     res.send(text);
                 });
@@ -249,10 +313,9 @@ app.all('*', (req, res) => {
             console.error(`Proxy Error for [${targetUrl}]: ${error}`);
             console.error(error.stack)
             if (!res.headersSent) {
-                if (isTvPage) {
-                    // Instead of a dead error page, show a page that retries by itself.
+                if (isPage && isNetworkError(error)) {
                     res.status(503).setHeader('Content-Type', 'text/html; charset=utf-8');
-                    res.send(waitingPage(error && (error.code || error.message)));
+                    res.send(waitingPage(error.code || error.message));
                 } else {
                     res.status(500).send('Proxy Connection Broken');
                 }

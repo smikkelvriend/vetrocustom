@@ -1,0 +1,352 @@
+common.back|Atzera
+settings.groups.quality.title|Bideoaren kalitatea
+settings.groups.quality.subtitle|Bereizmena, kodekak eta irudi-maiztasuna
+settings.groups.playback.title|Erreprodukzioa eta erreproduzigailua
+settings.groups.playback.subtitle|Abiadura, aurrera/atzera egitea, berrekitea eta erreproduzigailuaren pantaila
+settings.groups.captions.title|Azpitituluak
+settings.groups.captions.subtitle|Zein azpititulu erakutsi eta nolakoak diren
+settings.groups.feed.title|Hasiera, jarioak eta alboko barra
+settings.groups.feed.subtitle|Zer agertzen den, zer ezkutatzen den eta aplikazioa non hasten den
+settings.groups.appearance.title|Itxura
+settings.groups.appearance.subtitle|Koloreak, erlojua, miniaturak eta pantailaren zainketa
+settings.groups.security.title|Pribatutasuna eta sarbidea
+settings.groups.security.subtitle|PIN blokeoa, nork ikusten duen eta saioa hasteko oroigarriak
+settings.groups.device.title|Telebista hau
+settings.groups.device.subtitle|Lo-tenporizadorea, ezarpenen babeskopia eta ongi etorri mezua
+settings.options.about.title|tube aplikazioari buruz
+settings.options.about.subtitle|{{version}} bertsioa
+settings.options.about.fork|tube Reis Canek (reisxd) egindako TizenTube-ren fork mantendu bat da, https://github.com/reisxd/TizenTube. Eskerrik asko jatorrizko lanagatik.
+settings.options.about.license|GNU General Public License v3.0 lizentziapeko software librea. Jatorrizko copyright oharrak mantentzen dira, ikus LICENSE eta NOTICE.
+settings.options.about.source|Iturburu-kodea eta arazoak: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Lagundu mantentze-lanei: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Estekak eta babesa
+settings.options.socialMedia.qrCodeScanMessage|{{name}} orrira joan zaitezke beheko QR kodea eskaneatuta.
+settings.options.socialMedia.announcements|Iragarpenak
+settings.options.socialMedia.group|Taldea
+settings.options.socialMedia.website|Webgunea
+settings.options.socialMedia.githubSponsors|Lagundu GitHub-en
+settings.options.socialMedia.issues|Eman arazo baten berri
+settings.options.socialMedia.original|Reis Canen TizenTube originala
+settings.options.language.title|Hizkuntza
+settings.options.language.subtitle|tuberen menu eta mezuen hizkuntza. YouTube zure YouTube kontuaren hizkuntzan dago.
+settings.options.language.auto|Automatikoa
+settings.options.language.current|Orain: {{name}}
+settings.options.language.recache.title|Deskargatu itzulpenak berriro
+settings.options.language.recache.subtitle|Deskargatu hizkuntza hau berriro eta ordeztu gordetako kopia.
+settings.options.language.recache.lastUpdated|Gordeta: {{date}}
+settings.options.language.recache.never|Oraindik ez dago gordeta gailu honetan
+settings.options.adBlock|Iragarkien blokeoa
+settings.options.sponsorblock.title|SponsorBlock ezarpenak
+settings.options.sponsorblock.options.enableSB|Gaitu SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Saltatu SponsorBlock segmentuak eskuz
+settings.options.sponsorblock.options.segments|Segmentuak
+settings.options.sponsorblock.options.categories.sponsor|Saltatu babesle segmentuak
+settings.options.sponsorblock.options.categories.intro|Saltatu sarrera segmentuak
+settings.options.sponsorblock.options.categories.outro|Saltatu amaiera segmentuak
+settings.options.sponsorblock.options.categories.interaction|Saltatu elkarrekintza-oroigarri segmentuak
+settings.options.sponsorblock.options.categories.selfpromo|Saltatu autopromozio segmentuak
+settings.options.sponsorblock.options.categories.preview|Saltatu aurrerapen/laburpen segmentuak
+settings.options.sponsorblock.options.categories.filler|Saltatu urruntze/txiste segmentuak
+settings.options.sponsorblock.options.categories.music_offtopic|Saltatu gaiaz kanpoko musika segmentuak
+settings.options.sponsorblock.options.categories.highlights|Gaitu nabarmenak
+settings.options.sponsorblock.options.showSBToasts|Erakutsi SponsorBlock jakinarazpenak
+settings.options.sponsorblock.options.minSegmentLength.title|Ez ikusi egin segmentu laburrei
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Ez saltatu hau baino laburragoak diren segmentuak
+settings.options.sponsorblock.options.minSegmentLength.off|Desaktibatuta (saltatu guztiak)
+settings.options.dearrow.title|DeArrow ezarpenak
+settings.options.dearrow.options.enableDA|Gaitu DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Gaitu DeArrow miniaturak
+settings.options.misc.title|Hainbat ezarpen
+settings.options.misc.options.endScreenCards|Ezkutatu amaierako pantailako txartelak
+settings.options.misc.options.youThereRenderer|Gaitu 'Oraindik ikusten ari zara?' mezua
+settings.options.misc.options.paidPromoOverlay|Gaitu 'Promozio ordainduak ditu' oharra
+settings.options.misc.options.whosWatching.title|Nor ari da ikusten menua
+settings.options.misc.options.whosWatching.options.enableWW|Gaitu Nor ari da ikusten menua
+settings.options.misc.options.whosWatching.options.permaEnableWW|Gaitu beti Nor ari da ikusten menua
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Gaitu Nor ari da ikusten menua aplikaziotik irtetean
+settings.options.misc.options.fixUI|Konpondu interfazea
+settings.options.misc.options.hqThumbnails|Gaitu kalitate handiko miniaturak
+settings.options.misc.options.longPress|Gaitu sakatuta mantentzeko ekintzak
+settings.options.misc.options.shorts|Gaitu Shorts
+settings.options.misc.options.videoPreviews|Gaitu bideoen aurrebistak
+settings.options.misc.options.showVideoEndTime|Erakutsi bideoa zer ordutan amaitzen den
+settings.options.misc.options.showDislikes|Erakutsi gogoko eta ez-gogoko kopuruak
+settings.options.misc.options.hideYouTubeLogo|Ezkutatu YouTube logotipoa
+settings.options.misc.options.sleepTimer.title|Lo-tenporizadorea
+settings.options.misc.options.sleepTimer.subtitle|Pausatu erreprodukzioa denbora baten buruan. Samsung eta Android TV gailuetan dabil.
+settings.options.misc.options.sleepTimer.off|Desaktibatuta
+settings.options.misc.options.ttWelcomeMsg|Erakutsi ongi etorri mezua
+settings.options.misc.options.guestSignInReminder|Erakutsi gonbidatuaren saio-hasiera oroigarria
+settings.options.misc.options.reloadHomeOnStartup|Birkargatu hasiera abiaraztean
+settings.options.subtitles.title|Azpititulu ezarpenak
+settings.options.subtitles.options.showLocalSubtitle|Erakutsi tokiko azpitituluak
+settings.options.subtitles.options.showHiddenSubtitles|Erakutsi ezkutuko azpitituluak
+settings.options.subtitles.options.persistCaptionStyle|Gogoratu azpitituluen estiloa
+settings.options.videoPlayer.title|Bideo-erreproduzigailuaren ezarpenak
+settings.options.videoPlayer.subtitle|Pertsonalizatu bideo-erreproduzigailuaren eginbideak
+settings.options.videoPlayer.options.patching.title|Moldatu bideo-erreproduzigailuaren interfazea
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Gaitu bideo-erreproduzigailuaren interfazearen moldaketa
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Gaitu Aurrekoa eta Hurrengoa botoiak
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Erakutsi Super Thanks botoia
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Erakutsi Galdetu botoia
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Erakutsi abiadura-kontrolen botoia
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Erakutsi kanala blokeatzeko botoia
+settings.options.videoPlayer.options.patching.options.addMPBtn|Erakutsi erreproduzigailu txikiaren botoia
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Trukatu erreproduzigailu txikiaren botoia PiP botoiarekin
+settings.options.videoPlayer.options.preferredVideoQuality.title|Hobetsitako bideo-kalitatea
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Aukeratu erreprodukzioa hasterakoan aplikatuko den kalitate hobetsia edo hurrengo onena
+settings.options.videoPlayer.options.speedSettings.title|Abiaduraren pausoak
+settings.options.videoPlayer.options.speedSettings.subtitle|Ezarri bideoaren erreprodukzio-abiadura doitzeko pausoak
+settings.options.videoPlayer.options.preferredVideoCodec.title|Hobetsitako bideo-kodeka
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Aukeratu erreprodukziorako bideo-kodek hobetsia
+settings.options.videoPlayer.options.preferredAudioCodec.title|Hobetsitako audio-kodeka
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Aukeratu audio-kodek hobetsia. Automatikoki ordezkatzen da bideoak eskaintzen ez badu
+settings.options.videoPlayer.options.preferredAudioQuality.title|Audioaren kalitatea
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Altuena aukerak bitrate onena duen audio-pista soilik erreproduzitzen du eta ez da inoiz jaisten
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Automatikoa
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Altuena
+settings.options.videoPlayer.options.maxVideoResolution.title|Gehieneko bereizmena
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Mugatu erreproduzigailuari eskaintzen zaion bereizmen altuena. Ez da kontuan hartzen bereizmen txikiagorik ez badago
+settings.options.videoPlayer.options.maxVideoResolution.auto|Mugarik ez
+settings.options.videoPlayer.options.formatPriority.title|Kodeka edo bereizmena lehenik
+settings.options.videoPlayer.options.formatPriority.subtitle|Aukeratu zer nagusitzen den bereizmen altuenean hobetsitako bideo-kodeka falta denean
+settings.options.videoPlayer.options.formatPriority.codec|Kodeka lehenik
+settings.options.videoPlayer.options.formatPriority.resolution|Bereizmena lehenik
+settings.options.videoPlayer.options.preferHighFrameRate|Hobetsi 60 FPS
+settings.options.videoPlayer.options.afr|Irudi-maiztasun automatikoa
+settings.options.videoPlayer.options.afrPauseDuration.title|Irudi-maiztasun automatikoaren pausaldiaren iraupena
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Ezarri irudi-maiztasuna doitzean bideoaren erreprodukzioa pausatzeko iraupena (segundotan)
+settings.options.videoPlayer.options.codecAny|Edozein
+settings.options.videoPlayer.options.qualityAuto|Automatikoa
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Ezkutatu erlazionatutako bideoak
+settings.options.time.second|{{count}} segundo
+settings.options.time.seconds|{{count}} segundo
+settings.options.time.minute|{{count}} minutu
+settings.options.time.minutes|{{count}} minutu
+settings.options.uiSettings.title|Erabiltzaile-interfazearen ezarpenak
+settings.options.uiSettings.subtitle|Egokitu interfazea zure gustura
+settings.options.uiSettings.options.blockedChannels.title|Blokeatutako kanalak
+settings.options.uiSettings.options.blockedChannels.subtitle|Markatutako kanalak ezkutatuta daude. Desmarkatu kanal bat desblokeatzeko.
+settings.options.uiSettings.options.blockedChannels.none|Ez dago kanalik blokeatuta. Erabili "Blokeatu kanala" bideo baten menuan bat gehitzeko.
+settings.options.uiSettings.options.blockedKeywords.title|Blokeatutako hitzak
+settings.options.uiSettings.options.blockedKeywords.subtitle|Izenburuan hitz markatu bat duten bideoak ezkutatuta daude. Desmarkatu hitz bat kentzeko.
+settings.options.uiSettings.options.blockedKeywords.none|Ez dago hitzik blokeatuta. Idatzi "ttblock hitza!" bilaketa-koadroan bat gehitzeko.
+settings.options.uiSettings.options.hiddenVideos.title|Ezkutatutako bideoak
+settings.options.uiSettings.options.hiddenVideos.subtitle|"Ez zait interesatzen" bidez ezkutatutako bideoak tokiko zerrenda batean gordetzen dira.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} bideo ezkutatuta
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} bideo ezkutatuta
+settings.options.uiSettings.options.hiddenVideos.clear|Erakutsi berriro ezkutatutako bideo guztiak
+settings.options.uiSettings.options.hideWatchedVideos|Ezkutatu ikusitako bideoak
+settings.options.uiSettings.options.longPressExtras|Sakatuta mantentzeko aukera gehiago
+settings.options.uiSettings.options.hideShortsOnHome|Ezkutatu Shorts hasiera orrian soilik
+settings.options.uiSettings.options.resumeLocally|Jarraitu bideoak utzi nuen tokitik (TB honetan)
+settings.options.uiSettings.options.speedCycleKey|Botoi horiak erreprodukzio-abiadura aldatzen du
+settings.options.uiSettings.options.seekButtons.title|Atzera eta aurrera egiteko botoiak
+settings.options.uiSettings.options.seekButtons.subtitle|Urruneko aginteko atzera eta aurrera botoiek zenbat saltatzen duten.
+settings.options.uiSettings.options.seekButtons.off|Lehenetsia
+settings.options.uiSettings.options.pauseWhenHidden|Pausatu aplikazioa atzeko planora doanean
+settings.options.uiSettings.options.hideLiveVideos|Ezkutatu zuzeneko emisioak
+settings.options.uiSettings.options.hideShortVideos|Ezkutatu 4 minutu baino laburragoak diren bideoak
+settings.options.uiSettings.options.sidebarRefresh|Freskatzeko botoia alboko barran
+settings.options.uiSettings.options.autoRemoveWatchLater|Kendu amaitutako bideoak Geroago ikusteko zerrendatik
+settings.options.uiSettings.options.trueBlackBackground|Atzeko plano beltz hutsa
+settings.options.uiSettings.options.resetSpeedEachVideo|Berrezarri abiadura bideo bakoitzeko
+settings.options.uiSettings.options.rememberSpeedPerChannel|Gogoratu abiadura kanal bakoitzeko
+settings.options.uiSettings.options.progressBarColor.title|Aurrerapen-barraren kolorea
+settings.options.uiSettings.options.progressBarColor.subtitle|Aukeratu bideoaren aurrerapen-barraren kolorea
+settings.options.uiSettings.options.progressBarColor.colors.default|Lehenetsia
+settings.options.uiSettings.options.progressBarColor.colors.red|Gorria
+settings.options.uiSettings.options.progressBarColor.colors.orange|Laranja
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Horia
+settings.options.uiSettings.options.progressBarColor.colors.green|Berdea
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Ziana
+settings.options.uiSettings.options.progressBarColor.colors.blue|Urdina
+settings.options.uiSettings.options.progressBarColor.colors.purple|Morea
+settings.options.uiSettings.options.progressBarColor.colors.pink|Arrosa
+settings.options.uiSettings.options.progressBarColor.colors.white|Zuria
+settings.options.uiSettings.options.screenDimming.title|Pantailaren ilunpena
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Gaitu pantailaren ilunpena
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Ilunpenaren itxaron-denbora
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Ezarri pantaila ilundu aurretik behar den jarduerarik gabeko denbora (segundotan)
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Ilunpenaren opakotasuna
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Ezarri pantailaren ilunpenaren opakotasun-maila
+settings.options.uiSettings.options.disableSidebarContents.title|Desgaitu alboko barraren edukiak
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Hautatu desgaitu nahi dituzun alboko barraren edukiak
+settings.options.uiSettings.options.sortSidebarContents.title|Ordenatu alboko barraren edukiak
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Berrantolatu alboko barraren edukiak nahi duzun moduan
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Mugitu gora
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Mugitu elementu hau gora alboko barran
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Mugitu behera
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Mugitu elementu hau behera alboko barran
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Gehitu kanala alboko barrara
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Kendu kanala alboko barratik
+settings.options.uiSettings.options.launchToOnStartup.title|Abiaraztean irekitzeko orria
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Aukeratu tube abiaraztean irekitzen duen lehenetsitako orria
+settings.options.uiSettings.options.categories.search|Bilaketa
+settings.options.uiSettings.options.categories.home|Hasiera
+settings.options.uiSettings.options.categories.sports|Kirolak
+settings.options.uiSettings.options.categories.news|Albisteak
+settings.options.uiSettings.options.categories.music|Musika
+settings.options.uiSettings.options.categories.podcasts|Podcastak
+settings.options.uiSettings.options.categories.moviesAndTv|Filmak eta telesailak
+settings.options.uiSettings.options.categories.live|Zuzenekoak
+settings.options.uiSettings.options.categories.gaming|Jolasak
+settings.options.uiSettings.options.categories.subscriptions|Harpidetzak
+settings.options.uiSettings.options.categories.library|Liburutegia
+settings.options.uiSettings.options.categories.more|Gehiago
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Bilaketa-emaitzak
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Ordenatu harpidetzak alfabetikoki
+settings.options.uiSettings.options.disableChannelsOnSidebar|Desgaitu kanalak alboko barran
+settings.options.uiSettings.options.clock.title|Erlojua
+settings.options.uiSettings.options.clock.subtitle|Erakutsi erloju bat pantailan
+settings.options.uiSettings.options.clock.options.enableClock|Gaitu erlojua
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Erabili 12 orduko formatua erlojuan
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Erakutsi segundoak erlojuan
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Ezkutatu erlojua bideoa erreproduzitzen ari denean
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Lekuz aldatu erlojua OLED pantailaren kiskaltzea murrizteko
+settings.options.uiSettings.options.disableEnlargingThumbnails|Ez handitu miniaturak fokua hartzean
+settings.options.uiSettings.options.enableShrinkingThumbnails|Txikitu miniaturak
+settings.options.updater.title|tube eguneratzailea
+settings.options.updater.menuSubtitle|Bilatu tuberen bertsio berriak
+settings.options.updater.versionSubtitle|Uneko bertsioa: {{version}}
+settings.options.updater.options.checkForUpdates|Bilatu eguneraketak
+settings.options.updater.options.checkForUpdatesOnStartup|Bilatu eguneraketak abiaraztean
+settings.options.updater.updateAvailable.title|Eguneraketa eskuragarri
+settings.options.updater.updateAvailable.subtitle|tuberen bertsio berri bat eskuragarri dago: {{latestVersion}}, oraingoa: {{currentVersion}}
+settings.options.updater.releaseDate|Argitaratze-data: {{date}}
+settings.options.updater.updateNow.title|Eguneratu orain
+settings.options.updater.updateNow.subtitle|Deskargatu bertsio berria eta instalatu.
+settings.options.updater.updateNow.subtitleSize|Deskargatu bertsio berria ({{size}}) eta instalatu.
+settings.options.updater.skipVersion.title|Saltatu {{version}} bertsioa
+settings.options.updater.skipVersion.subtitle|Ez galdetu berriro bertsio honi buruz. Berriago bat iragarriko da oraindik.
+settings.options.updater.howTo.restart|Itxi tube eta ireki berriro. Pantaila hau itzultzen bada, telebistak bertsio zaharraren gordetako kopia erabiltzen jarraitzen du.
+settings.options.updater.howTo.pin|Orain lortzeko, kendu modulua TizenBrew-en eta gehitu berriro whoisjayd/TizenTube@v{{version}} gisa. Gordetako kopia 12 orduren barruan iraungitzen da berez.
+settings.options.updater.remindLater.title|Gogorarazi geroago
+settings.options.updater.remindLater.subtitle|Bilatu eguneraketak geroago.
+settings.options.updater.upToDate.title|tube eguneratuta dago
+settings.options.updater.upToDate.subtitle|tuberen azken bertsioa ({{version}}) erabiltzen ari zara.
+settings.options.updater.noCompatibleApk|Ez dago gailu honekin bateragarria den eguneraketa APKrik.
+settings.options.updater.checkFailed.title|tuberen eguneraketen bilaketak huts egin du
+settings.options.updater.checkFailed.subtitle|Ezin izan da eguneraketarik bilatu.
+settings.options.updater.downloading.title|Eguneraketa prestatzen
+settings.options.updater.downloading.subtitle|Deskarga eta instalazio-kudeatzailea irekitzen.
+settings.options.updater.startFailed.title|Ezin izan da eguneraketa hasi
+settings.options.updater.startFailed.subtitle|Saiatu berriro, mesedez.
+settings.options.backup.title|Egin ezarpenen babeskopia
+settings.options.backup.subtitle|Erakutsi zure ezarpenak edozein telebistatan leheneratzen dituen kode bat
+settings.options.backup.instructions|Eskaneatu QR kodea edo idatzi beheko kodea. Leheneratzeko, idatzi bilaketa-koadroan eta bilatu. Zuriuneak ez dira kontuan hartzen. Halaber, ttrestore eta kodea duen testu-fitxategi baten esteka ere idatz ditzakezu.
+settings.options.backup.instructionsNoQr|Zure ezarpenak handiegiak dira QR kode bakar baterako. Idatzi beheko kodea. Leheneratzeko, idatzi bilaketa-koadroan eta bilatu. Zuriuneak ez dira kontuan hartzen. Halaber, ttrestore eta kodea duen testu-fitxategi baten esteka ere idatz ditzakezu.
+settings.ttSettings.title|tube ezarpenak
+settings.ttSettings.madeByText|{{version}} bertsioa. Reis Canen TizenTube-ren fork mantendu bat.
+settings.ttSettings.summary|Ireki tube ezarpenak
+settings.supportTT.title|Lagundu tube
+settings.supportTT.subtitle|tube doakoa eta kode irekikoa da
+settings.supportTT.content.1|tube doakoa da, kode irekikoa eta ez du iragarkirik. Reis Canen (reisxd) TizenTube-ren fork mantendu bat da.
+settings.supportTT.content.2|1. Eman izarra proiektuari: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Partekatu tube besteekin eta eman arazoen berri GitHub-en.
+settings.supportTT.content.4|Mantentze-lanei lagundu nahi badiezu, babesle izan zaitezke:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Eskerrik asko. Jatorrizko egilearen lana tuberi buruzko pantailan aitortzen da.
+captionRules.title|Azpitituluen arauak
+captionRules.auto|Aktibatu azpitituluak automatikoki
+captionRules.languages|Azpitituluen hizkuntzak (lehentasun-hurrenkeran)
+captionRules.languagesSubtitle|Hautatu hizkuntzak nahiago duzun hurrenkeran
+captionRules.allowAuto|Erabili automatikoki sortutako azpitituluak
+captionRules.translate|Itzuli ezerk bat egiten ez duenean
+captionRules.offWhenNative|Desaktibatu azpitituluak audioa nire hizkuntzan dagoenean
+captionRules.skipMusic|Saltatu Musika gaiko kanalak
+captionRules.skipShorts|Saltatu minutu bat baino laburragoak diren bideoak
+pin.enter|Idatzi PINa
+pin.wrong|PIN okerra
+pin.wait|Saiakera gehiegi. Itxaron {{seconds}} segundo.
+pin.choose|Aukeratu 4 digituko PIN bat
+pin.repeat|Errepikatu PINa
+pin.mismatch|PINak ez datoz bat. Ez da ezer aldatu.
+pin.saved|PINa ezarri da. Aplikazioa abiarazten den bakoitzean eskatuko da.
+pin.removed|PINa kendu da.
+pin.current|Idatzi uneko PINa
+pin.set.title|Ezarri PINa
+pin.set.subtitle|Eskatu 4 digituko PIN bat aplikazioa abiarazten den bakoitzean
+pin.remove.title|Kendu PINa
+pin.remove.subtitle|Utzi PINa eskatzeari
+sidebar.refresh|Freskatu
+welcomeMsg.title|tube
+welcomeMsg.subtitle|{{version}} bertsioa. Ireki tube ezarpenak ezer aldatzeko.
+welcomeMsg.tunedTitle|Zure telebistarako egokituta
+welcomeMsg.tunedSubtitle|Bideoen aurrebistak desaktibatuta daude telebista hau arin ibil dadin. tube ezarpenetan aktibatu ditzakezu.
+sponsorblock.segments.sponsor|babesle-segmentua
+sponsorblock.segments.intro|sarrera
+sponsorblock.segments.outro|amaiera
+sponsorblock.segments.interaction|elkarrekintza-oroigarria
+sponsorblock.segments.selfpromo|autopromozioa
+sponsorblock.segments.preview|laburpena edo aurrerapena
+sponsorblock.segments.filler|urruntzeak
+sponsorblock.segments.music_offtopic|musikarik gabeko zatia
+sponsorblock.segments.poi_highlight|nabarmena
+sponsorblock.toasts.skipping|{{segment}} saltatzen
+sponsorblock.toasts.notSkipping|{{segment}} ez da saltatzen ({{count}} aldiz saltatu da)
+sponsorblock.toasts.skip|Saltatu {{segment}}
+sponsorblock.toasts.skipToHighlight|Saltatu nabarmenera
+player.blockChannel|Blokeatu kanala
+player.playbackSpeed.title|Erreprodukzio-abiadura
+player.playbackSpeed.button|Abiadura-kontrolak
+player.playbackSpeed.fixStuttering|Konpondu totelkeria (1.0001x)
+player.miniPlayer|Erreproduzigailu txikia
+player.pictureInPicture|Irudi barruko irudia
+player.previous|Aurrekoa
+player.next|Hurrengoa
+player.withTizenTube|tuberekin
+player.share.title|Partekatu
+player.share.button|Partekatu
+player.share.qrCodeScanMessage|Eskaneatu beheko QR kodea bideo hau partekatzeko.
+player.screenOff|Itzali pantaila
+player.endsAt|Amaiera: {{time}}
+player.likes|{{likes}} gogoko, {{dislikes}} ez-gogoko
+player.queue.title|Ilarako bideoak
+player.queue.clear|Garbitu ilara
+player.subtitles.otherLanguages|Beste hizkuntza batzuk
+videoMenu.notInterested|Ez zait interesatzen
+videoMenu.dontRecommendChannel|Ez gomendatu kanala
+videoMenu.blockChannel|Blokeatu kanala
+videoMenu.playNext|Erreproduzitu hurrengoa
+videoMenu.shareQr|Partekatu esteka (QR kodea)
+videoMenu.hideVideo|Ezkutatu bideo hau
+videoMenu.removeFromHistory|Kendu historiatik
+videoMenu.subscribe|Harpidetu kanalera
+videoMenu.unsubscribe|Kendu harpidetza kanalari
+videoMenu.play|Erreproduzitu
+videoMenu.saveToWatchLater|Gorde Geroago ikusteko zerrendan
+videoMenu.removeFromWatchLater|Kendu Geroago ikusteko zerrendatik
+videoMenu.saveToPlaylist|Gorde erreprodukzio-zerrendan
+videoMenu.addToQueue|Gehitu ilarara
+videoMenu.goToChannel|Joan kanalera
+videoMenu.videoOptions|Bideoaren aukerak
+toasts.staleBuild|tube {{latest}} kaleratu da, baina telebista honek {{current}} erabiltzen jarraitzen du. Moduluaren cachea 12 ordu arte egon daiteke. Berrabiarazi TizenBrew, edo gehitu modulua whoisjayd/TizenTube@v{{latest}} gisa orain eguneratzeko.
+toasts.languageRecached|{{name}} hizkuntzako itzulpenak eguneratu dira ({{count}} testu).
+toasts.languageRecacheFailed|Ezin izan da {{name}} deskargatu. Egiaztatu konexioa. Gordetako kopia erabiltzen jarraitzen da.
+toasts.languageEnglish|Ingelesa integratuta dago, beraz ez dago ezer deskargatzeko.
+toasts.videoAddedToQueue|Bideoa ilarara gehitu da.
+toasts.videoHidden|Bideoa ezkutatu da. Orria freskatzean desagertuko da.
+toasts.channelNotRecommended|Kanala ez da gehiago gomendatuko.
+toasts.hiddenVideosCleared|Ezkutatutako bideoak garbitu dira. Orria freskatzean berriro agertuko dira.
+toasts.channelBlocked|{{name}} blokeatu da. Bere bideoak orria freskatzean desagertuko dira.
+toasts.removedFromHistory|Historiatik kendu da.
+toasts.removeFromHistoryFailed|Ezin izan da historiatik kendu.
+toasts.subscribed|{{name}} kanalean harpidetu zara.
+toasts.unsubscribed|{{name}} kanaleko harpidetza kendu da.
+toasts.subscriptionFailed|Ezin izan da harpidetza aldatu. Saioa hasita duzu?
+toasts.speedChanged|Erreprodukzio-abiadura {{speed}}x
+toasts.playNextAdded|Bideo hau hurrengoan erreproduzituko da.
+toasts.keywordBlocked|Izenburuan "{{word}}" duten bideoak ezkutatuko dira orria freskatzean.
+toasts.keywordUnblocked|"{{word}}" ez dago blokeatuta jada.
+toasts.videoQueueCleared|Bideo-ilara garbitu da.
+toasts.removedFromWatchLater|Geroago ikusteko zerrendatik kendu da.
+toasts.sleepTimerDone|Lo-tenporizadorea amaitu da. Erreprodukzioa pausatuta dago.
+toasts.feedbackSent|Iritzia bidali da.
+toasts.sidebarContentsUpdated.title|Alboko barraren edukiak eguneratu dira
+toasts.sidebarContentsUpdated.subtitle|Alboko barraren edukiak eguneratu dira.
+toasts.settingsRestored.title|Ezarpenak leheneratu dira
+toasts.settingsRestored.subtitle|{{count}} ezarpen aplikatu dira. Berrabiarazi leku guztietan erabiltzeko.
+toasts.settingsRestoreFailed.title|Leheneratzeak huts egin du
+toasts.settingsRestoreFailed.subtitle|Babeskopia-kode edo esteka hori ezin izan da irakurri.

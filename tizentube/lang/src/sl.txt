@@ -1,0 +1,352 @@
+common.back|Nazaj
+settings.groups.quality.title|Kakovost videa
+settings.groups.quality.subtitle|Ločljivost, kodeki in hitrost sličic
+settings.groups.playback.title|Predvajanje in predvajalnik
+settings.groups.playback.subtitle|Hitrost, previjanje, nadaljevanje in zaslon predvajalnika
+settings.groups.captions.title|Podnapisi
+settings.groups.captions.subtitle|Kateri podnapisi se prikažejo in kako izgledajo
+settings.groups.feed.title|Domov, viri in stranska vrstica
+settings.groups.feed.subtitle|Kaj se prikaže, kaj je skrito in kje se aplikacija zažene
+settings.groups.appearance.title|Videz
+settings.groups.appearance.subtitle|Barve, ura, sličice in zaščita zaslona
+settings.groups.security.title|Zasebnost in dostop
+settings.groups.security.subtitle|Zaklep s PIN-om, kdo gleda in opomniki za prijavo
+settings.groups.device.title|Ta televizor
+settings.groups.device.subtitle|Časovnik za izklop, varnostna kopija nastavitev in pozdravno sporočilo
+settings.options.about.title|O aplikaciji tube
+settings.options.about.subtitle|Različica {{version}}
+settings.options.about.fork|tube je vzdrževana različica (fork) aplikacije TizenTube avtorja Reis Can (reisxd), https://github.com/reisxd/TizenTube. Hvala za izvirno delo.
+settings.options.about.license|Prosta programska oprema pod licenco GNU General Public License v3.0. Izvirna obvestila o avtorskih pravicah so ohranjena, glejte LICENSE in NOTICE.
+settings.options.about.source|Izvorna koda in težave: https://github.com/whoisjayd/TizenTube
+settings.options.about.sponsor|Podprite vzdrževanje: https://github.com/sponsors/whoisjayd
+settings.options.socialMedia.title|Povezave in sponzorstvo
+settings.options.socialMedia.qrCodeScanMessage|Stran {{name}} lahko obiščete tako, da skenirate spodnjo kodo QR.
+settings.options.socialMedia.announcements|Obvestila
+settings.options.socialMedia.group|Skupina
+settings.options.socialMedia.website|Spletno mesto
+settings.options.socialMedia.githubSponsors|Sponzoriraj na GitHubu
+settings.options.socialMedia.issues|Prijavi težavo
+settings.options.socialMedia.original|Izvirni TizenTube avtorja Reis Can
+settings.options.language.title|Jezik
+settings.options.language.subtitle|Jezik menijev in sporočil aplikacije tube. YouTube sledi vašemu računu YouTube.
+settings.options.language.auto|Samodejno
+settings.options.language.current|Zdaj: {{name}}
+settings.options.language.recache.title|Ponovno shrani prevode v predpomnilnik
+settings.options.language.recache.subtitle|Ponovno prenesi ta jezik in zamenjaj shranjeno kopijo.
+settings.options.language.recache.lastUpdated|Shranjeno {{date}}
+settings.options.language.recache.never|Na tej napravi še ni shranjeno
+settings.options.adBlock|Blokiranje oglasov
+settings.options.sponsorblock.title|Nastavitve SponsorBlock
+settings.options.sponsorblock.options.enableSB|Omogoči SponsorBlock
+settings.options.sponsorblock.options.manualSkip|Ročno preskakovanje odsekov SponsorBlock
+settings.options.sponsorblock.options.segments|Odseki
+settings.options.sponsorblock.options.categories.sponsor|Preskoči sponzorirane odseke
+settings.options.sponsorblock.options.categories.intro|Preskoči odseke uvoda
+settings.options.sponsorblock.options.categories.outro|Preskoči odseke zaključka
+settings.options.sponsorblock.options.categories.interaction|Preskoči odseke opomnikov za interakcijo
+settings.options.sponsorblock.options.categories.selfpromo|Preskoči odseke samopromocije
+settings.options.sponsorblock.options.categories.preview|Preskoči odseke predogleda/povzetka
+settings.options.sponsorblock.options.categories.filler|Preskoči odseke digresij/šal
+settings.options.sponsorblock.options.categories.music_offtopic|Preskoči glasbene odseke, ki niso povezani s temo
+settings.options.sponsorblock.options.categories.highlights|Omogoči poudarke
+settings.options.sponsorblock.options.showSBToasts|Prikaži obvestila SponsorBlock
+settings.options.sponsorblock.options.minSegmentLength.title|Prezri kratke odseke
+settings.options.sponsorblock.options.minSegmentLength.subtitle|Ne preskakuj odsekov, krajših od te vrednosti
+settings.options.sponsorblock.options.minSegmentLength.off|Izklopljeno (preskoči vse)
+settings.options.dearrow.title|Nastavitve DeArrow
+settings.options.dearrow.options.enableDA|Omogoči DeArrow
+settings.options.dearrow.options.enableDAThumbnails|Omogoči sličice DeArrow
+settings.options.misc.title|Razne nastavitve
+settings.options.misc.options.endScreenCards|Skrij kartice ob koncu videa
+settings.options.misc.options.youThereRenderer|Omogoči prikaz »Še gledate?«
+settings.options.misc.options.paidPromoOverlay|Omogoči prekrivanje »Vključuje plačano promocijo«
+settings.options.misc.options.whosWatching.title|Meni Kdo gleda
+settings.options.misc.options.whosWatching.options.enableWW|Omogoči meni Kdo gleda
+settings.options.misc.options.whosWatching.options.permaEnableWW|Trajno omogoči meni Kdo gleda
+settings.options.misc.options.whosWatching.options.enableWWOnExit|Omogoči meni Kdo gleda ob izhodu iz aplikacije
+settings.options.misc.options.fixUI|Popravi vmesnik
+settings.options.misc.options.hqThumbnails|Omogoči sličice visoke kakovosti
+settings.options.misc.options.longPress|Omogoči dejanja z dolgim pritiskom
+settings.options.misc.options.shorts|Omogoči Shorts
+settings.options.misc.options.videoPreviews|Omogoči predoglede videov
+settings.options.misc.options.showVideoEndTime|Prikaži, ob kateri uri se video konča
+settings.options.misc.options.showDislikes|Prikaži število všečkov in nevšečkov
+settings.options.misc.options.hideYouTubeLogo|Skrij logotip YouTube
+settings.options.misc.options.sleepTimer.title|Časovnik za izklop
+settings.options.misc.options.sleepTimer.subtitle|Po določenem času začasno ustavi predvajanje. Deluje na Samsung in Android TV.
+settings.options.misc.options.sleepTimer.off|Izklopljeno
+settings.options.misc.options.ttWelcomeMsg|Prikaži pozdravno sporočilo
+settings.options.misc.options.guestSignInReminder|Prikaži opomnik za prijavo gosta
+settings.options.misc.options.reloadHomeOnStartup|Ob zagonu znova naloži Domov
+settings.options.subtitles.title|Nastavitve podnapisov
+settings.options.subtitles.options.showLocalSubtitle|Prikaži lokalni podnapis
+settings.options.subtitles.options.showHiddenSubtitles|Prikaži skrite podnapise
+settings.options.subtitles.options.persistCaptionStyle|Zapomni si slog podnapisov
+settings.options.videoPlayer.title|Nastavitve video predvajalnika
+settings.options.videoPlayer.subtitle|Prilagodite funkcije video predvajalnika
+settings.options.videoPlayer.options.patching.title|Prilagodi vmesnik video predvajalnika
+settings.options.videoPlayer.options.patching.options.enableVPUIPatching|Omogoči prilagajanje vmesnika video predvajalnika
+settings.options.videoPlayer.options.patching.options.previousNextBtns|Omogoči gumba Prejšnji in Naslednji
+settings.options.videoPlayer.options.patching.options.showSuperThxBtn|Prikaži gumb Super Thanks
+settings.options.videoPlayer.options.patching.options.showAIAskBtn|Prikaži gumb Vprašaj
+settings.options.videoPlayer.options.patching.options.showSpeedCtrlBtn|Prikaži gumb za nadzor hitrosti
+settings.options.videoPlayer.options.patching.options.showBlockChannelBtn|Prikaži gumb za blokiranje kanala
+settings.options.videoPlayer.options.patching.options.addMPBtn|Prikaži gumb Mini predvajalnik
+settings.options.videoPlayer.options.patching.options.swapMPWithPIP|Zamenjaj gumb Mini predvajalnik z gumbom PiP
+settings.options.videoPlayer.options.preferredVideoQuality.title|Prednostna kakovost videa
+settings.options.videoPlayer.options.preferredVideoQuality.subtitle|Izberite prednostno ali naslednjo najboljšo kakovost videa ob začetku predvajanja
+settings.options.videoPlayer.options.speedSettings.title|Koraki hitrosti
+settings.options.videoPlayer.options.speedSettings.subtitle|Nastavite korake za prilagajanje hitrosti predvajanja videa
+settings.options.videoPlayer.options.preferredVideoCodec.title|Prednostni video kodek
+settings.options.videoPlayer.options.preferredVideoCodec.subtitle|Izberite prednostni video kodek za predvajanje
+settings.options.videoPlayer.options.preferredAudioCodec.title|Prednostni zvočni kodek
+settings.options.videoPlayer.options.preferredAudioCodec.subtitle|Izberite prednostni zvočni kodek. Samodejno se uporabi drug kodek, če ga video ne ponuja
+settings.options.videoPlayer.options.preferredAudioQuality.title|Kakovost zvoka
+settings.options.videoPlayer.options.preferredAudioQuality.subtitle|Najvišja predvaja samo zvočni posnetek z najboljšo bitno hitrostjo in nikoli ne preklopi na nižjo
+settings.options.videoPlayer.options.preferredAudioQuality.auto|Samodejno
+settings.options.videoPlayer.options.preferredAudioQuality.highest|Najvišja
+settings.options.videoPlayer.options.maxVideoResolution.title|Največja ločljivost
+settings.options.videoPlayer.options.maxVideoResolution.subtitle|Omeji najvišjo ločljivost, ponujeno predvajalniku. Prezre se, če nižja ločljivost ne obstaja
+settings.options.videoPlayer.options.maxVideoResolution.auto|Brez omejitve
+settings.options.videoPlayer.options.formatPriority.title|Najprej kodek ali ločljivost
+settings.options.videoPlayer.options.formatPriority.subtitle|Izberite, kaj ima prednost, če prednostnega video kodeka pri najvišji ločljivosti ni
+settings.options.videoPlayer.options.formatPriority.codec|Najprej kodek
+settings.options.videoPlayer.options.formatPriority.resolution|Najprej ločljivost
+settings.options.videoPlayer.options.preferHighFrameRate|Dajaj prednost 60 FPS
+settings.options.videoPlayer.options.afr|Samodejna hitrost sličic
+settings.options.videoPlayer.options.afrPauseDuration.title|Trajanje premora pri samodejni hitrosti sličic
+settings.options.videoPlayer.options.afrPauseDuration.subtitle|Nastavite trajanje (v sekundah) premora predvajanja ob prilagajanju hitrosti sličic
+settings.options.videoPlayer.options.codecAny|Katerikoli
+settings.options.videoPlayer.options.qualityAuto|Samodejno
+settings.options.videoPlayer.options.hideRelatedVideosPlayer|Skrij sorodne videe
+settings.options.time.second|{{count}} sekunda
+settings.options.time.seconds|{{count}} sekund
+settings.options.time.minute|{{count}} minuta
+settings.options.time.minutes|{{count}} minut
+settings.options.uiSettings.title|Nastavitve uporabniškega vmesnika
+settings.options.uiSettings.subtitle|Prilagodite vmesnik po svojem okusu
+settings.options.uiSettings.options.blockedChannels.title|Blokirani kanali
+settings.options.uiSettings.options.blockedChannels.subtitle|Označeni kanali so skriti. Odznačite kanal, da ga odblokirate.
+settings.options.uiSettings.options.blockedChannels.none|Noben kanal ni blokiran. Uporabite »Blokiraj kanal« v meniju videa, da ga dodate.
+settings.options.uiSettings.options.blockedKeywords.title|Blokirane besede
+settings.options.uiSettings.options.blockedKeywords.subtitle|Videi z označeno besedo v naslovu so skriti. Odznačite besedo, da jo odstranite.
+settings.options.uiSettings.options.blockedKeywords.none|Nobena beseda ni blokirana. V iskalno polje vnesite »ttblock beseda!«, da jo dodate.
+settings.options.uiSettings.options.hiddenVideos.title|Skriti videi
+settings.options.uiSettings.options.hiddenVideos.subtitle|Videi, skriti z »Ni me zanima«, so shranjeni na lokalnem seznamu.
+settings.options.uiSettings.options.hiddenVideos.count_one|{{count}} skrit video
+settings.options.uiSettings.options.hiddenVideos.count_other|{{count}} skritih videov
+settings.options.uiSettings.options.hiddenVideos.clear|Ponovno prikaži vse skrite videe
+settings.options.uiSettings.options.hideWatchedVideos|Skrij ogledane videe
+settings.options.uiSettings.options.longPressExtras|Več možnosti z dolgim pritiskom
+settings.options.uiSettings.options.hideShortsOnHome|Skrij Shorts samo na domači strani
+settings.options.uiSettings.options.resumeLocally|Nadaljuj videe tam, kjer sem končal (na tem televizorju)
+settings.options.uiSettings.options.speedCycleKey|Rumeni gumb preklaplja hitrost predvajanja
+settings.options.uiSettings.options.seekButtons.title|Gumba za previjanje nazaj in naprej
+settings.options.uiSettings.options.seekButtons.subtitle|Kako daleč preskočita gumba za previjanje nazaj in naprej na daljinskem upravljalniku.
+settings.options.uiSettings.options.seekButtons.off|Privzeto
+settings.options.uiSettings.options.pauseWhenHidden|Začasno ustavi, ko aplikacija preide v ozadje
+settings.options.uiSettings.options.hideLiveVideos|Skrij oddaje v živo
+settings.options.uiSettings.options.hideShortVideos|Skrij videe, krajše od 4 minut
+settings.options.uiSettings.options.sidebarRefresh|Gumb za osvežitev v stranski vrstici
+settings.options.uiSettings.options.autoRemoveWatchLater|Odstrani dokončane videe iz Ogled pozneje
+settings.options.uiSettings.options.trueBlackBackground|Povsem črno ozadje
+settings.options.uiSettings.options.resetSpeedEachVideo|Ponastavi hitrost za vsak video
+settings.options.uiSettings.options.rememberSpeedPerChannel|Zapomni si hitrost za vsak kanal
+settings.options.uiSettings.options.progressBarColor.title|Barva vrstice napredka
+settings.options.uiSettings.options.progressBarColor.subtitle|Izberite barvo vrstice napredka videa
+settings.options.uiSettings.options.progressBarColor.colors.default|Privzeta
+settings.options.uiSettings.options.progressBarColor.colors.red|Rdeča
+settings.options.uiSettings.options.progressBarColor.colors.orange|Oranžna
+settings.options.uiSettings.options.progressBarColor.colors.yellow|Rumena
+settings.options.uiSettings.options.progressBarColor.colors.green|Zelena
+settings.options.uiSettings.options.progressBarColor.colors.cyan|Cian
+settings.options.uiSettings.options.progressBarColor.colors.blue|Modra
+settings.options.uiSettings.options.progressBarColor.colors.purple|Vijolična
+settings.options.uiSettings.options.progressBarColor.colors.pink|Roza
+settings.options.uiSettings.options.progressBarColor.colors.white|Bela
+settings.options.uiSettings.options.screenDimming.title|Zatemnitev zaslona
+settings.options.uiSettings.options.screenDimming.options.enableScreenDimming|Omogoči zatemnitev zaslona
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.title|Čas do zatemnitve
+settings.options.uiSettings.options.screenDimming.options.dimmingTimeout.subtitle|Nastavite čas nedejavnosti (v sekundah), preden se zaslon zatemni
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.title|Neprosojnost zatemnitve
+settings.options.uiSettings.options.screenDimming.options.dimmingOpacity.subtitle|Nastavite raven neprosojnosti zatemnitve zaslona
+settings.options.uiSettings.options.disableSidebarContents.title|Onemogoči vsebino stranske vrstice
+settings.options.uiSettings.options.disableSidebarContents.subtitle|Izberite vsebino stranske vrstice, ki jo želite onemogočiti
+settings.options.uiSettings.options.sortSidebarContents.title|Razvrsti vsebino stranske vrstice
+settings.options.uiSettings.options.sortSidebarContents.subtitle|Prerazporedite vsebino stranske vrstice po svojih željah
+settings.options.uiSettings.options.sortSidebarContents.moveUp.title|Premakni navzgor
+settings.options.uiSettings.options.sortSidebarContents.moveUp.subtitle|Premakni ta element v stranski vrstici navzgor
+settings.options.uiSettings.options.sortSidebarContents.moveDown.title|Premakni navzdol
+settings.options.uiSettings.options.sortSidebarContents.moveDown.subtitle|Premakni ta element v stranski vrstici navzdol
+settings.options.uiSettings.options.sortSidebarContents.addToSidebar|Dodaj kanal v stransko vrstico
+settings.options.uiSettings.options.sortSidebarContents.removeFromSidebar|Odstrani kanal iz stranske vrstice
+settings.options.uiSettings.options.launchToOnStartup.title|Začetna stran ob zagonu
+settings.options.uiSettings.options.launchToOnStartup.subtitle|Izberite privzeto stran, ki jo tube odpre ob zagonu
+settings.options.uiSettings.options.categories.search|Iskanje
+settings.options.uiSettings.options.categories.home|Domov
+settings.options.uiSettings.options.categories.sports|Šport
+settings.options.uiSettings.options.categories.news|Novice
+settings.options.uiSettings.options.categories.music|Glasba
+settings.options.uiSettings.options.categories.podcasts|Podkasti
+settings.options.uiSettings.options.categories.moviesAndTv|Filmi in TV
+settings.options.uiSettings.options.categories.live|V živo
+settings.options.uiSettings.options.categories.gaming|Igre
+settings.options.uiSettings.options.categories.subscriptions|Naročnine
+settings.options.uiSettings.options.categories.library|Knjižnica
+settings.options.uiSettings.options.categories.more|Več
+settings.options.uiSettings.options.categories.shorts|Shorts
+settings.options.uiSettings.options.categories.searchResults|Rezultati iskanja
+settings.options.uiSettings.options.sortSubscriptionsByAlphabet|Razvrsti naročnine po abecedi
+settings.options.uiSettings.options.disableChannelsOnSidebar|Onemogoči kanale v stranski vrstici
+settings.options.uiSettings.options.clock.title|Ura
+settings.options.uiSettings.options.clock.subtitle|Prikaži uro na zaslonu
+settings.options.uiSettings.options.clock.options.enableClock|Omogoči uro
+settings.options.uiSettings.options.clock.options.isClock12HourFormat|Uporabi 12-urni zapis za uro
+settings.options.uiSettings.options.clock.options.clockShowSeconds|Prikaži sekunde na uri
+settings.options.uiSettings.options.clock.options.clockHideWhenVideoPlaying|Skrij uro med predvajanjem videa
+settings.options.uiSettings.options.clock.options.clockBurnInShift|Premikaj uro za zmanjšanje vžiga zaslona OLED
+settings.options.uiSettings.options.disableEnlargingThumbnails|Ne povečuj sličic ob izbiri
+settings.options.uiSettings.options.enableShrinkingThumbnails|Pomanjšaj sličice
+settings.options.updater.title|Posodobitve tube
+settings.options.updater.menuSubtitle|Preveri nove različice tube
+settings.options.updater.versionSubtitle|Trenutna različica: {{version}}
+settings.options.updater.options.checkForUpdates|Preveri posodobitve
+settings.options.updater.options.checkForUpdatesOnStartup|Preveri posodobitve ob zagonu
+settings.options.updater.updateAvailable.title|Posodobitev je na voljo
+settings.options.updater.updateAvailable.subtitle|Na voljo je nova različica tube: {{latestVersion}}, trenutna: {{currentVersion}}
+settings.options.updater.releaseDate|Datum izida: {{date}}
+settings.options.updater.updateNow.title|Posodobi zdaj
+settings.options.updater.updateNow.subtitle|Prenesi novo različico in jo namesti.
+settings.options.updater.updateNow.subtitleSize|Prenesi novo različico ({{size}}) in jo namesti.
+settings.options.updater.skipVersion.title|Preskoči različico {{version}}
+settings.options.updater.skipVersion.subtitle|Ne sprašuj več o tej različici. Novejša bo še vedno objavljena.
+settings.options.updater.howTo.restart|Zaprite tube in ga znova odprite. Če se ta zaslon vrne, televizor še vedno uporablja shranjeno kopijo stare različice.
+settings.options.updater.howTo.pin|Če jo želite dobiti zdaj, odstranite modul v TizenBrew in ga znova dodajte kot whoisjayd/TizenTube@v{{version}}. Shranjena kopija sama poteče v 12 urah.
+settings.options.updater.remindLater.title|Opomni me pozneje
+settings.options.updater.remindLater.subtitle|Preveri posodobitve pozneje.
+settings.options.updater.upToDate.title|tube je posodobljen
+settings.options.updater.upToDate.subtitle|Uporabljate najnovejšo različico ({{version}}) aplikacije tube.
+settings.options.updater.noCompatibleApk|Za to napravo ni na voljo združljivega APK za posodobitev.
+settings.options.updater.checkFailed.title|Preverjanje posodobitev tube ni uspelo
+settings.options.updater.checkFailed.subtitle|Posodobitev ni bilo mogoče preveriti.
+settings.options.updater.downloading.title|Priprava posodobitve
+settings.options.updater.downloading.subtitle|Odpiranje upravitelja prenosa in namestitve.
+settings.options.updater.startFailed.title|Posodobitve ni bilo mogoče zagnati
+settings.options.updater.startFailed.subtitle|Poskusite znova.
+settings.options.backup.title|Varnostno kopiraj nastavitve
+settings.options.backup.subtitle|Prikaži kodo, ki obnovi vaše nastavitve na katerem koli televizorju
+settings.options.backup.instructions|Skenirajte kodo QR ali si zapišite spodnjo kodo. Za obnovitev jo vnesite v iskalno polje in poiščite. Presledki se prezrejo. Vnesete lahko tudi ttrestore in povezavo do besedilne datoteke, ki jo vsebuje.
+settings.options.backup.instructionsNoQr|Vaše nastavitve so prevelike za eno kodo QR. Zapišite si spodnjo kodo. Za obnovitev jo vnesite v iskalno polje in poiščite. Presledki se prezrejo. Vnesete lahko tudi ttrestore in povezavo do besedilne datoteke, ki jo vsebuje.
+settings.ttSettings.title|Nastavitve tube
+settings.ttSettings.madeByText|Različica {{version}}. Vzdrževana različica (fork) aplikacije TizenTube avtorja Reis Can.
+settings.ttSettings.summary|Odpri nastavitve tube
+settings.supportTT.title|Podprite tube
+settings.supportTT.subtitle|tube je brezplačen in odprtokoden
+settings.supportTT.content.1|tube je brezplačen, odprtokoden in brez oglasov. Je vzdrževana različica (fork) aplikacije TizenTube avtorja Reis Can (reisxd).
+settings.supportTT.content.2|1. Projektu dodelite zvezdico: https://github.com/whoisjayd/TizenTube
+settings.supportTT.content.3|2. Delite tube z drugimi in prijavite težave na GitHubu.
+settings.supportTT.content.4|Če želite podpreti vzdrževanje, ga lahko sponzorirate:
+settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
+settings.supportTT.content.6|Hvala. Delo izvirnega avtorja je omenjeno na zaslonu O aplikaciji.
+captionRules.title|Pravila podnapisov
+captionRules.auto|Samodejno vklopi podnapise
+captionRules.languages|Jeziki podnapisov (po vrstnem redu prednosti)
+captionRules.languagesSubtitle|Izberite jezike po vrstnem redu, kot jih imate raje
+captionRules.allowAuto|Uporabi samodejno ustvarjene podnapise
+captionRules.translate|Prevedi, če nič ne ustreza
+captionRules.offWhenNative|Izklopi podnapise, ko je zvok v mojem jeziku
+captionRules.skipMusic|Preskoči kanale z glasbeno temo
+captionRules.skipShorts|Preskoči videe, krajše od 1 minute
+pin.enter|Vnesite PIN
+pin.wrong|Napačen PIN
+pin.wait|Preveč poskusov. Počakajte {{seconds}} sekund.
+pin.choose|Izberite 4-mestni PIN
+pin.repeat|Ponovite PIN
+pin.mismatch|PIN-a se nista ujemala. Nič se ni spremenilo.
+pin.saved|PIN je nastavljen. Zahteva se ob vsakem zagonu aplikacije.
+pin.removed|PIN je odstranjen.
+pin.current|Vnesite trenutni PIN
+pin.set.title|Nastavi PIN
+pin.set.subtitle|Ob vsakem zagonu aplikacije zahtevaj 4-mestni PIN
+pin.remove.title|Odstrani PIN
+pin.remove.subtitle|Ne zahtevaj več PIN-a
+sidebar.refresh|Osveži
+welcomeMsg.title|tube
+welcomeMsg.subtitle|Različica {{version}}. Za spremembe odprite nastavitve tube.
+welcomeMsg.tunedTitle|Prilagojeno vašemu televizorju
+welcomeMsg.tunedSubtitle|Predogledi videov so izklopljeni, da televizor deluje tekoče. Vklopite jih lahko v nastavitvah tube.
+sponsorblock.segments.sponsor|sponzoriran odsek
+sponsorblock.segments.intro|uvod
+sponsorblock.segments.outro|zaključek
+sponsorblock.segments.interaction|opomnik za interakcijo
+sponsorblock.segments.selfpromo|samopromocija
+sponsorblock.segments.preview|povzetek ali predogled
+sponsorblock.segments.filler|digresije
+sponsorblock.segments.music_offtopic|neglasbeni del
+sponsorblock.segments.poi_highlight|poudarek
+sponsorblock.toasts.skipping|Preskakovanje: {{segment}}
+sponsorblock.toasts.notSkipping|Brez preskoka: {{segment}} (preskočeno {{count}}-krat)
+sponsorblock.toasts.skip|Preskoči: {{segment}}
+sponsorblock.toasts.skipToHighlight|Preskoči na poudarek
+player.blockChannel|Blokiraj kanal
+player.playbackSpeed.title|Hitrost predvajanja
+player.playbackSpeed.button|Nadzor hitrosti
+player.playbackSpeed.fixStuttering|Odpravi sekanje (1.0001x)
+player.miniPlayer|Mini predvajalnik
+player.pictureInPicture|Slika v sliki
+player.previous|Prejšnji
+player.next|Naslednji
+player.withTizenTube|s tube
+player.share.title|Deli
+player.share.button|Deli
+player.share.qrCodeScanMessage|Skenirajte spodnjo kodo QR, da delite ta video.
+player.screenOff|Izklopi zaslon
+player.endsAt|Konča se ob {{time}}
+player.likes|{{likes}} všečkov, {{dislikes}} nevšečkov
+player.queue.title|Videi v čakalni vrsti
+player.queue.clear|Izprazni čakalno vrsto
+player.subtitles.otherLanguages|Drugi jeziki
+videoMenu.notInterested|Ni me zanima
+videoMenu.dontRecommendChannel|Ne priporoči kanala
+videoMenu.blockChannel|Blokiraj kanal
+videoMenu.playNext|Predvajaj naslednje
+videoMenu.shareQr|Deli povezavo (koda QR)
+videoMenu.hideVideo|Skrij ta video
+videoMenu.removeFromHistory|Odstrani iz zgodovine
+videoMenu.subscribe|Naroči se na kanal
+videoMenu.unsubscribe|Odjavi naročnino na kanal
+videoMenu.play|Predvajaj
+videoMenu.saveToWatchLater|Shrani v Ogled pozneje
+videoMenu.removeFromWatchLater|Odstrani iz Ogled pozneje
+videoMenu.saveToPlaylist|Shrani na seznam predvajanja
+videoMenu.addToQueue|Dodaj v čakalno vrsto
+videoMenu.goToChannel|Pojdi na kanal
+videoMenu.videoOptions|Možnosti videa
+toasts.staleBuild|Izšla je različica tube {{latest}}, vendar ta televizor še vedno poganja {{current}}. Predpomnilnik modula lahko traja do 12 ur. Znova zaženite TizenBrew ali dodajte modul kot whoisjayd/TizenTube@v{{latest}}, da posodobite zdaj.
+toasts.languageRecached|Prevodi za {{name}} so posodobljeni ({{count}} nizov).
+toasts.languageRecacheFailed|Prenos {{name}} ni uspel. Preverite povezavo. Shranjena kopija je še vedno v uporabi.
+toasts.languageEnglish|Angleščina je vgrajena, zato ni ničesar za prenesti.
+toasts.videoAddedToQueue|Video je dodan v čakalno vrsto.
+toasts.videoHidden|Video je skrit. Izgine po osvežitvi strani.
+toasts.channelNotRecommended|Kanal ne bo več priporočen.
+toasts.hiddenVideosCleared|Skriti videi so izbrisani. Znova se prikažejo po osvežitvi strani.
+toasts.channelBlocked|Kanal {{name}} je blokiran. Njegovi videi izginejo po osvežitvi strani.
+toasts.removedFromHistory|Odstranjeno iz zgodovine.
+toasts.removeFromHistoryFailed|Odstranitev iz zgodovine ni uspela.
+toasts.subscribed|Naročeni ste na {{name}}.
+toasts.unsubscribed|Naročnina na {{name}} je odjavljena.
+toasts.subscriptionFailed|Naročnine ni bilo mogoče spremeniti. Ste prijavljeni?
+toasts.speedChanged|Hitrost predvajanja {{speed}}x
+toasts.playNextAdded|Ta video se bo predvajal naslednji.
+toasts.keywordBlocked|Videi z besedo »{{word}}« v naslovu so skriti po osvežitvi strani.
+toasts.keywordUnblocked|»{{word}}« ni več blokirana.
+toasts.videoQueueCleared|Čakalna vrsta videov je izpraznjena.
+toasts.removedFromWatchLater|Odstranjeno iz Ogled pozneje.
+toasts.sleepTimerDone|Časovnik za izklop je končan. Predvajanje je začasno ustavljeno.
+toasts.feedbackSent|Povratne informacije so poslane.
+toasts.sidebarContentsUpdated.title|Vsebina stranske vrstice posodobljena
+toasts.sidebarContentsUpdated.subtitle|Vsebina stranske vrstice je bila posodobljena.
+toasts.settingsRestored.title|Nastavitve obnovljene
+toasts.settingsRestored.subtitle|Uporabljenih nastavitev: {{count}}. Za uporabo povsod znova zaženite.
+toasts.settingsRestoreFailed.title|Obnovitev ni uspela
+toasts.settingsRestoreFailed.subtitle|Te kode ali povezave varnostne kopije ni bilo mogoče prebrati.
