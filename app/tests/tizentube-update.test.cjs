@@ -85,3 +85,12 @@ assert.throws(() => new AppUpdater({execute: async () => ({}), publicKey: pub, w
     fs.rmSync(tmp, {recursive: true, force: true});
     console.log('tizentube update: ok');
 })().catch(e => { console.error(e); process.exit(1); });
+
+// Every command the updater sends must be within the root agent's limit (it refuses a longer one with "invalid command timeout").
+{
+    const limit = Number(/MAX_COMMAND_TIMEOUT_MS = (\d+)/.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'rooting', 'service', 'root-agent.js'), 'utf8'))[1]);
+    const src = fs.readFileSync(path.join(__dirname, '..', 'service', 'app-update.js'), 'utf8');
+    const used = [...src.matchAll(/execute\([^;]*?,\s*(\d+)\)/g)].map(m => Number(m[1]));
+    assert.ok(used.length >= 3, 'the updater’s commands are found');
+    used.forEach(ms => assert.ok(ms <= limit, 'command timeout ' + ms + ' ms is over the root agent’s ' + limit + ' ms'));
+}

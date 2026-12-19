@@ -183,7 +183,7 @@ AppUpdater.prototype.apply = function () {
         var previous = readJson(self._file('applied.json'));
         fs.writeFileSync(self._file('applied.json.next'), JSON.stringify({version: parsed.manifest.version, sha256: ix.sha256, at: Date.now()}));
         fs.writeFileSync(self._file('previous.json.next'), JSON.stringify(previous || null));
-        return self.execute(self.applyScript(names, hashes), 180000);
+        return self.execute(self.applyScript(names, hashes), 120000);
     }).then(function (r) {
         if (!r || r.exit_code !== 0 || r.timed_out) throw fail('The files could not be replaced' + (r && r.stderr ? ': ' + String(r.stderr).trim().slice(0, 200) : ''), 'apply-failed');
         self.lastCheck = Object.assign({}, ix, {newer: false});

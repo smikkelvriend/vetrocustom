@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.16 (custom, smikkelvriend/vetrocustom) — 2026-12-19
+
+- **Fix: TizenTube and Arn0 updates failed with "invalid command timeout"** (owner's TV, TizenTube card). The file swap asked the root agent for 180 s, over its 120 s limit, so the agent refused it before anything was done. It now asks 120 s. A test checks every updater command against the agent's limit.
+
 ## 0.7.15 (custom, smikkelvriend/vetrocustom) — 2026-12-19
 
 - **TizenTube from this repository** (owner: "een optie maken om jouw tizentube ook te downloaden"). `tizentube/` holds reisxd/TizenTube `f99945a` (GPL-3.0) with two fixes for the TizenTubeOld package on older Tizen TVs, built by `tizentube/build.sh` and released as `TizenTubeOld-<version>-unsigned.wgt` (2.5.0):
