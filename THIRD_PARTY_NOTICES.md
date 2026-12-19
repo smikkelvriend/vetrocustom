@@ -95,6 +95,15 @@ do not grant permission to relicense those projects. If code or packages are
 incorporated later, distribute them under the applicable upstream license and
 assess the combined work before release.
 
+TizenTube is now incorporated as a separate program: `tizentube/` holds the
+source of reisxd/TizenTube (commit `f99945a`) with this repository's fixes
+(see `tizentube/CUSTOM.md`), under GPL-3.0 (`tizentube/LICENSE`). The release
+ships it as its own package (`TizenTubeOld-<version>-unsigned.wgt`) and as a
+signed file update that Vetro downloads and puts in place on the TV. Vetro's
+code does not include or link TizenTube's; the two are an aggregate, each under
+its own license. Anyone who receives the TizenTube package can get its complete
+source from `tizentube/` of the same release commit.
+
 ## Build dependencies and vendor tooling
 
 The optional signing builder uses jszip, node-forge and reisxd/tizen.js through

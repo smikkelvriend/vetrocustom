@@ -1,0 +1,8 @@
+packets/
+node_modules/
+*.wgt
+dist/
+.sign
+out/
+standalone/service/transpiled/
+config.xml.bak

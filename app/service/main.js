@@ -1655,6 +1655,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/install') return handleInstall(req, res);
         if (url === '/update/apply' || url === '/update/check') return handleUpdate(req, res, url === '/update/apply');
         if (url === '/app-update') return handleAppUpdate(req, res);
+        if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
         if (url === '/probe') return handleProbe(req, res);
         if (url === '/screen/control') return handleScreenControl(req, res);
@@ -1686,6 +1687,7 @@ var server = http.createServer(function (req, res) {
     if (url === '/status') return serveJson(res, Object.assign({}, platform.status(), {app: buildInfo, rootCommands: commandStats(Date.now()), remoteBridge: bridgeTiming}));
     if (url === '/update') return serveJson(res, updater.status());
     if (url === '/app-update') return appUpdater.status().then(function (d) { serveJson(res, d); });
+    if (url === '/tizentube-update') return tizenTubeUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/screen/controls') return screenControls().read(auth.tvApp(req) && auth.hostOk(req)).then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/screen') return screenSummary().then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/exec') return handleExecStatus(res);
@@ -1815,10 +1817,17 @@ var appUpdater = new (require('./app-update.js').AppUpdater)({publicKey: require
     workDir: process.env.VETRO_ARN0_UPDATE_DIR || '/opt/usr/home/owner/share/vetro-arn0-update', appId: 'Arn0Lnchr0.Launcher',
     installDirs: ['/opt/usr/apps/Arn0Lnchr0/res/wgt', '/opt/usr/globalapps/Arn0Lnchr0/res/wgt'],
     source: process.env.VETRO_UPDATE_SOURCE || 'https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/', fetchText: require('./screen-controls.js').fetchText});
-function handleAppUpdate(req, res) {
+// TizenTube (the owner's fixed TizenTubeOld, source in tizentube/ of this repository), the same way from the tizentube/ folder of
+// the updates: its start page, icons and background service are swapped, then the app and its service are closed.
+var tizenTubeUpdater = new (require('./app-update.js').AppUpdater)({publicKey: require('./update-key.js'), execute: agentExecute, spec: 'tizentube',
+    workDir: process.env.VETRO_TIZENTUBE_UPDATE_DIR || '/opt/usr/home/owner/share/vetro-tizentube-update', appId: 'xvvl3S1TT1.TizenTubeStandalone',
+    stopIds: ['xvvl3S1TT1.StandaloneService'], installDirs: ['/opt/usr/apps/xvvl3S1TT1/res/wgt', '/opt/usr/globalapps/xvvl3S1TT1/res/wgt'],
+    source: process.env.VETRO_UPDATE_SOURCE || 'https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/', fetchText: require('./screen-controls.js').fetchText});
+function handleAppUpdate(req, res, which) {
+    var u = which || appUpdater;
     readJsonBody(req, res, function (p) {
-        var task = p.action === 'check' ? appUpdater.check() : p.action === 'apply' ? appUpdater.apply() : p.action === 'rollback' ? appUpdater.rollback() : Promise.reject(new Error('Invalid action'));
-        task.then(function (d) { return appUpdater.status().then(function (st) { serveJson(res, Object.assign({ok: true, result: d}, st)); }); }, function (e) {
+        var task = p.action === 'check' ? u.check() : p.action === 'apply' ? u.apply() : p.action === 'rollback' ? u.rollback() : Promise.reject(new Error('Invalid action'));
+        task.then(function (d) { return u.status().then(function (st) { serveJson(res, Object.assign({ok: true, result: d}, st)); }); }, function (e) {
             serveJson(res, {ok: false, error: e.message, code: e.code || null}, e.code === 'busy' ? 409 : e.statusCode || 400);
         });
     });

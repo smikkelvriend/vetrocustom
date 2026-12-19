@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<head>
+    <style>
+        @keyframes indeterminate-bar {
+            0% {
+                left: 0%;
+                width: 0;
+            }
+
+            50% {
+                left: 0%;
+                width: 100%;
+            }
+
+            100% {
+                left: 100%;
+                width: 0;
+            }
+        }
+
+        .progress-container {
+            position: relative;
+            width: 300px;
+            height: 4px;
+            margin-top: 40px;
+            background-color: rgba(25, 118, 210, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: #1976D2;
+            animation: indeterminate-bar 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+    </style>
+    <script>
+        "use strict";
+        tizen.tvinputdevice.registerKey("ColorF0Red");
+        tizen.tvinputdevice.registerKey("ColorF1Green");
+        tizen.tvinputdevice.registerKey("ColorF2Yellow");
+        tizen.tvinputdevice.registerKey("ColorF3Blue");
+
+        const keys = [
+            "MediaPlayPause",
+            "MediaPlay",
+            "MediaPause",
+            "MediaStop",
+            "MediaFastForward",
+            "MediaRewind",
+            "MediaTrackNext",
+            "MediaTrackPrevious"
+        ];
+
+        for (let i = 0; i < keys.length; i++) {
+            tizen.tvinputdevice.registerKey(keys[i]);
+        }
+
+        const pkgId = tizen.application.getCurrentApplication().appInfo.packageId;
+
+        const serviceId = pkgId + ".StandaloneService";
+
+        // Startup is retried step by step instead of reloading in a tight loop
+        // or giving up with an error. Right after the TV is switched on the
+        // background service and the network both need a few seconds.
+        const startTime = Date.now();
+        const NETWORK_WAIT_MS = 60000;
+
+        function setStatus(text) {
+            const el = document.getElementById('tt-status');
+            if (el) el.textContent = text;
+        }
+
+        function getArgs() {
+            try {
+                const data = tizen.application.getCurrentApplication().getRequestedAppControl().appControl.data;
+                return JSON.parse(data[0].value[0]).args;
+            } catch (e) {
+                return undefined;
+            }
+        }
+
+        const args = getArgs();
+
+        function fetchJson(url, timeoutMs) {
+            return new Promise(function (resolve, reject) {
+                const timer = setTimeout(function () { reject(new Error('timeout')); }, timeoutMs);
+                fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+                    clearTimeout(timer);
+                    resolve(j);
+                }, function (e) {
+                    clearTimeout(timer);
+                    reject(e);
+                });
+            });
+        }
+
+        function openYouTube() {
+            setStatus('');
+            location.href = `http://localhost:8100/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8100%2Fdial%2Fapps%2FYouTube${args ? `&${args}` : ''}`;
+        }
+
+        function waitForNetwork() {
+            fetchJson('http://localhost:8100/tizentube/ready', 8000)
+                .then(function (res) {
+                    if (res.online || Date.now() - startTime > NETWORK_WAIT_MS) return openYouTube();
+                    setStatus('Waiting for the network...');
+                    setTimeout(waitForNetwork, 1000);
+                })
+                .catch(function () {
+                    if (Date.now() - startTime > NETWORK_WAIT_MS) return openYouTube();
+                    setTimeout(waitForNetwork, 1000);
+                });
+        }
+
+        function useInjectorOrProxy() {
+            fetchJson('http://localhost:8100/tizentube/getState', 20000)
+                .then(function (res) {
+                    if (res.canConnectToDaemon && !res.isConnecting) {
+                        fetch(`http://localhost:8100/tizentube/debugger${args ? `?${args}` : ''}`);
+                        tizen.application.getCurrentApplication().exit();
+                    } else if (!res.canConnectToDaemon) {
+                        waitForNetwork();
+                    } else {
+                        // Debugger connection in progress: check again shortly.
+                        setTimeout(useInjectorOrProxy, 1000);
+                    }
+                })
+                .catch(function () {
+                    // Service not listening yet.
+                    setStatus('Starting...');
+                    setTimeout(useInjectorOrProxy, 1000);
+                });
+        }
+
+        let launchAttempts = 0;
+        function launchService() {
+            tizen.application.launchAppControl(
+                new tizen.ApplicationControl("http://tizen.org/appcontrol/operation/service"),
+                serviceId,
+                function () {
+                    useInjectorOrProxy();
+                },
+                function (e) {
+                    launchAttempts++;
+                    if (launchAttempts < 15) {
+                        setStatus('Starting the TizenTube service...');
+                        setTimeout(launchService, 1000);
+                    } else {
+                        setStatus('Could not start the TizenTube service: ' + e.message + '. Restart the app.');
+                    }
+                }
+            );
+        }
+
+        launchService();
+    </script>
+</head>
+
+<body
+    style="background-color: #0f0f0f; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; margin: 0;">
+    <h1
+        style="color: #FFFFFF; font-size: 80px; font-family: Roboto,Noto Sans CJK ZH-HK,Noto Sans Thai,Arial,Helvetica,sans-serif; margin: 0;">
+        TizenTube
+    </h1>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+    <p id="tt-status"
+        style="color: #AAAAAA; font-size: 28px; font-family: Roboto,Arial,Helvetica,sans-serif; margin-top: 30px; min-height: 34px;">
+    </p>
+</body>
+
+</html>

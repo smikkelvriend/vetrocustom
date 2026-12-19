@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.15 (custom, smikkelvriend/vetrocustom) — 2026-12-19
+
+- **TizenTube from this repository** (owner: "een optie maken om jouw tizentube ook te downloaden"). `tizentube/` holds reisxd/TizenTube `f99945a` (GPL-3.0) with two fixes for the TizenTubeOld package on older Tizen TVs, built by `tizentube/build.sh` and released as `TizenTubeOld-<version>-unsigned.wgt` (2.5.0):
+  - *Player bar icons that sometimes all disappeared* (moving right from Play towards Comments): the button lists are patched on a copy with stable, cached buttons, and a failed patch keeps YouTube's own list (`mods/ui/customUI.js`, with `customUI.test.mjs`).
+  - *Endless loading and an error right after the TV comes on*: the start page retries starting the service and waits for the network with a status line; the service retries YouTube and shows a waiting page that tries again instead of *Proxy Connection Broken*; the TizenTube script is in the package instead of fetched from jsDelivr at every start.
+- **TizenTube update card** under System & maintenance, next to the Arn0 card: `app-update.js` now has specs (`arn0`, `tizentube`). The TizenTube one only replaces `index.html`, the icons and `service/dist/{index,userScript}.js` (never `config.xml`), reads `tizentube/` of the `updates` branch, closes both the app and its service after a swap, and has Go back. A first install is not possible from Vetro: the release's `.wgt` goes on once with Apps2Samsung.
+- `rooting/release.cjs tizentube <app folder> <folder>`; the release workflow builds, signs and checks the TizenTube update next to Arn0's.
+- Tests: `app/tests/tizentube-update.test.cjs`, `tizentube/mods/ui/customUI.test.mjs`. Not yet tried on a TV.
+
 ## 0.7.14 (custom, smikkelvriend/vetrocustom) — 2026-12-19
 
 - **Open at power-on also over an HDMI input** (owner: "ook arn0 opstarten als ik van een hdmi source kom"). New switch *Also over an HDMI input* under Open at power-on, on by default: when the TV comes back on an HDMI input, the launcher opens as it does over a channel, both from the custom launcher's own wake watch (`--open-over-input`, `WakeWatch.Decide`) and from the service's attempts (the follow-ups bring the app back over the input too). Off, an HDMI input on screen keeps the TV as it is, as before (a console that switches the TV on through HDMI-CEC). Never over the screensaver; a follow-up still leaves an app chosen meanwhile. In the settings file, the diagnostic report and Restore (back to on).

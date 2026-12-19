@@ -4,8 +4,10 @@ name: Release
 # custom-*, or by hand with the tag to create.
 # - Vetro: the full package with the root integration, from this commit, unsigned (Apps2Samsung signs it on install).
 # - Arn0 Launcher: from arn0/ in this repository (NelsonEU/arn0-tv b35c292 with Rename, MIT), built with its own npm run build.
+# - TizenTube (TizenTubeOld, for older Tizen TVs): from tizentube/ in this repository (reisxd/TizenTube f99945a with fixes, GPL-3.0),
+#   built with tizentube/build.sh.
 # - The updates are signed with the repository secret VETRO_UPDATE_KEY (the private half of app/service/update-key.js): Vetro's own
-#   (update-index.json) and Arn0's (arn0/update-index.json), which Vetro applies on the TV. Without the secret, the bundles signed
+#   (update-index.json), Arn0's (arn0/update-index.json) and TizenTube's (tizentube/update-index.json), which Vetro applies on the TV. Without the secret, the bundles signed
 #   beforehand in release/update/ are used, and only when they are for these versions.
 on:
   push:
@@ -47,20 +49,28 @@ jobs:
           npm test
           npm run build
           cp dist/arn0-launcher.wgt "../out/arn0-launcher-rename-$ARN0_VERSION-unsigned.wgt"
-      - name: Signed updates (Vetro and Arn0)
+      - name: Build TizenTube
+        run: |
+          sh tizentube/build.sh
+          TT_VERSION=$(node -p "require('./app/service/app-update.js').CONFIG_VERSION_RE.exec(require('fs').readFileSync('tizentube/out/app/config.xml', 'utf8'))[1]")
+          echo "TT_VERSION=$TT_VERSION" >> "$GITHUB_ENV"
+          cp "tizentube/out/TizenTubeOld-$TT_VERSION-unsigned.wgt" out/
+      - name: Signed updates (Vetro, Arn0 and TizenTube)
         env:
           UPDATE_KEY: ${{ secrets.VETRO_UPDATE_KEY }}
         run: |
-          mkdir -p update/arn0
+          mkdir -p update/arn0 update/tizentube
           if [ -n "$UPDATE_KEY" ]; then
             umask 077; printf '%s\n' "$UPDATE_KEY" > "$RUNNER_TEMP/update-private.pem"
             VETRO_UPDATE_KEY="$RUNNER_TEMP/update-private.pem" node rooting/release.cjs build update
             VETRO_UPDATE_KEY="$RUNNER_TEMP/update-private.pem" node rooting/release.cjs arn0 arn0/src update/arn0
+            VETRO_UPDATE_KEY="$RUNNER_TEMP/update-private.pem" node rooting/release.cjs tizentube tizentube/out/app update/tizentube
             rm -f "$RUNNER_TEMP/update-private.pem"
-          elif [ "$(node -p "require('./release/update/update-index.json').version")" = "$VERSION" ] && [ "$(node -p "require('./release/update/arn0/update-index.json').version")" = "$ARN0_VERSION" ]; then
+          elif [ "$(node -p "require('./release/update/update-index.json').version")" = "$VERSION" ] && [ "$(node -p "require('./release/update/arn0/update-index.json').version")" = "$ARN0_VERSION" ] && [ "$(node -p "require('./release/update/tizentube/update-index.json').version")" = "$TT_VERSION" ]; then
             echo "No VETRO_UPDATE_KEY secret: publishing the bundles signed beforehand for $VERSION and Arn0 $ARN0_VERSION"
             cp release/update/update-index.json "release/update/vetro-update-$VERSION.json" update/
             cp release/update/arn0/update-index.json "release/update/arn0/arn0-update-$ARN0_VERSION.json" update/arn0/
+            cp release/update/tizentube/update-index.json "release/update/tizentube/tizentube-update-$TT_VERSION.json" update/tizentube/
           else
             echo "::error::Set the repository secret VETRO_UPDATE_KEY (see app/docs/UPDATING.md): there is no signed update for $VERSION"; exit 1
           fi
@@ -77,7 +87,14 @@ jobs:
             const araw = fs.readFileSync('update/arn0/' + ai.file, 'utf8');
             if (u.sha256(Buffer.from(araw)) !== ai.sha256) throw new Error('Arn0 index and bundle differ');
             const am = a.verifyBundle(araw, require('./app/service/update-key.js'), 'Arn0Lnchr0.Launcher');
-            console.log('Arn0 update ' + am.manifest.version + ': signature and ' + Object.keys(am.files).length + ' files verified');"
+            console.log('Arn0 update ' + am.manifest.version + ': signature and ' + Object.keys(am.files).length + ' files verified');
+            const ti = JSON.parse(fs.readFileSync('update/tizentube/update-index.json', 'utf8'));
+            const traw = fs.readFileSync('update/tizentube/' + ti.file, 'utf8');
+            if (u.sha256(Buffer.from(traw)) !== ti.sha256) throw new Error('TizenTube index and bundle differ');
+            const tm = a.verifyBundle(traw, require('./app/service/update-key.js'), 'xvvl3S1TT1.TizenTubeStandalone', 'tizentube');
+            if (tm.manifest.version !== process.env.TT_VERSION) throw new Error('TizenTube bundle is for ' + tm.manifest.version);
+            if (!tm.files['service/dist/index.js'] || !tm.files['service/dist/userScript.js']) throw new Error('TizenTube bundle lacks its service');
+            console.log('TizenTube update ' + tm.manifest.version + ': signature and ' + Object.keys(tm.files).length + ' files verified');"
       - name: Checksums
         working-directory: out
         run: sha256sum *.wgt | tee SHA256SUMS
@@ -87,7 +104,7 @@ jobs:
         run: >
           gh release create "$TAG" out/*.wgt out/SHA256SUMS
           --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
-          --title "Vetro $VERSION custom + Arn0 $ARN0_VERSION ($TAG)" --notes-file release/NOTES.md
+          --title "Vetro $VERSION custom + Arn0 $ARN0_VERSION + TizenTube $TT_VERSION ($TAG)" --notes-file release/NOTES.md
       - name: Publish the self-update on the updates branch
         env:
           GH_TOKEN: ${{ github.token }}
