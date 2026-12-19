@@ -181,6 +181,10 @@ namespace Launcher.Tests
                 T.Eq(WakeWatch.Decide(false, "Arn0Lnchr0.Launcher", 0), WakeWatch.Decision.Open, "the launcher app named (maybe stale): open");
                 T.Eq(WakeWatch.Decide(false, "com.samsung.tv.csfs", 0), WakeWatch.Decision.Open, "Samsung Home: open");
                 T.Eq(WakeWatch.Decide(false, null, 0), WakeWatch.Decision.Wait, "nothing in front yet: wait");
+                T.Eq(WakeWatch.Decide(false, "org.tizen.tv-viewer", 13, true), WakeWatch.Decision.Open, "over an HDMI input: HDMI 1 under the TV app: open");
+                T.Eq(WakeWatch.Decide(false, "org.tizen.tv-viewer", -1, true), WakeWatch.Decision.Open, "over an HDMI input: input unreadable: open");
+                T.Eq(WakeWatch.Decide(true, "org.tizen.tv-viewer", 13, true), WakeWatch.Decision.Skip, "over an HDMI input: still never over the screensaver");
+                T.Eq(WakeWatch.Decide(false, null, 13, true), WakeWatch.Decision.Wait, "over an HDMI input: nothing in front yet: wait");
             });
 
             T.Run("park on standby: once per step from on to standby or sleep, never for Picture Off", () =>

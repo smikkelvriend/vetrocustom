@@ -160,6 +160,8 @@ namespace Launcher
         private static readonly Efl.TaskCb WakeCb = OnWakeLook;
         private static readonly WakeWatch Wake = new WakeWatch();
         private static IntPtr _wakeTimer;
+        // --open-over-input (Vetro's "Also over an HDMI input"): the wake opens the app also over an HDMI input under the TV app.
+        private static bool _openOverInput;
         private static readonly System.Diagnostics.Stopwatch WakeMono = System.Diagnostics.Stopwatch.StartNew();
         private static double BootSeconds()
         {
@@ -191,7 +193,7 @@ namespace Launcher
                     : Efl.vconf_get_int("memory/window_system/screensaver_on_off", out saver) == 0 && saver != 0;
                 if (Efl.vconf_get_int("memory/system/source_type", out source) != 0) source = -1;
                 string front = VconfString("memory/appfw/current_fullscreen_appid");
-                var d = WakeWatch.Decide(screensaver, front, source);
+                var d = WakeWatch.Decide(screensaver, front, source, _openOverInput);
                 if (d == WakeWatch.Decision.Wait) return 1;
                 Wake.Finish();
                 if (d == WakeWatch.Decision.Skip) { Log("wake: not opened (" + (screensaver ? "screensaver" : "input " + source + " under " + front) + ")"); return 1; }
@@ -3204,6 +3206,7 @@ namespace Launcher
                     Log(_homeLaunch != null ? "home key launches " + homeLaunch + "; the dock is not shown" : "home-launch: bad app id ignored");
                 }
                 _claimHome = Flag(args, "--claim-home");
+                _openOverInput = Flag(args, "--open-over-input");
                 if (_homeLaunch != null && Flag(args, "--open-on-wake")) { _wakeTimer = Efl.ecore_timer_add(0.5, WakeCb, IntPtr.Zero); Log("wake: the custom app opens when the TV comes back from standby"); }
                 if (_homeLaunch != null && Flag(args, "--park-on-standby")) { _parkTimer = Efl.ecore_timer_add(0.5, ParkCb, IntPtr.Zero); Log("standby: the custom app is brought to the front when the TV goes to standby"); }
                 Libc.unlink(_claimPath);   // one left by a launcher that was killed

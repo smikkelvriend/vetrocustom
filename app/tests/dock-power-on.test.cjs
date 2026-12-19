@@ -52,7 +52,7 @@ function runScript(answers, opts) {
         cp.execFileSync('mkfifo', [fifo]);
         fd = fs.openSync(fifo, fs.constants.O_RDWR | fs.constants.O_NONBLOCK);   // holds the fifo open, so what the script writes stays readable
     }
-    const script = dockMod.powerOnScript('Arn0Lnchr0.Launcher', !!opts.again).split('/usr/bin/get_root_app').join(rootApp).split('/home/owner/tvlauncher.pid').join(pidFile).split('/home/owner/tvlauncher.fifo').join(fifo);
+    const script = dockMod.powerOnScript('Arn0Lnchr0.Launcher', !!opts.again, !!opts.overInput).split('/usr/bin/get_root_app').join(rootApp).split('/home/owner/tvlauncher.pid').join(pidFile).split('/home/owner/tvlauncher.fifo').join(fifo);
     const out = cp.execFileSync('sh', ['-c', script], {env: {PATH: bin + ':/usr/bin:/bin'}}).toString().trim();
     let sent = '';
     if (fd !== null) { const buf = Buffer.alloc(64); try { sent = buf.slice(0, fs.readSync(fd, buf, 0, 64, null)).toString(); } catch (e) { sent = ''; } fs.closeSync(fd); }
@@ -86,6 +86,13 @@ function runScript(answers, opts) {
     assert.deepEqual(r, {out: 'skip:input', sent: ''}, 'HDMI 1 in front (maybe switched on by HDMI-CEC): not opened');
     const noSource = Object.assign({}, tvInput); delete noSource['memory/system/source_type'];
     assert.equal(runScript(noSource).out, 'skip:input', 'an input that cannot be read counts as not the TV input');
+    // "Also over an HDMI input" (the owner's choice, 2026-12-19, on by default): the TV back on HDMI 1 opens the app as over a channel.
+    r = runScript(Object.assign({}, tvInput, {'memory/system/source_type': '13 (int)'}), {overInput: true});
+    assert.deepEqual(r, {out: 'opened', sent: 'open\n'}, 'over an HDMI input: HDMI 1 in front: opened');
+    assert.equal(runScript(noSource, {overInput: true}).out, 'opened', 'over an HDMI input: an unreadable input does not stop it');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/system/source_type': '13 (int)'}), {overInput: true, again: true}).out, 'opened', 'over an HDMI input: a follow-up brings the app back over the input');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/window_system/screensaver_on_off': 'True (bool)'}), {overInput: true}).out, 'skip:screensaver', 'over an HDMI input: still never over the screensaver');
+    assert.equal(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': 'org.tizen.netflix-app (string)'}), {overInput: true, again: true}).out, 'skip:app', 'over an HDMI input: a follow-up still leaves an app chosen meanwhile');
     assert.equal(runScript(tvInput, {rootApp: false}).out, 'opened', 'no get_root_app (2021 firmware): opened as well now');
     assert.equal(runScript(Object.assign({}, tvInput, {'memory/pm/state': '3 (int)'})).out, 'wait:screen', 'picture still off: asked again later');
     assert.equal(runScript(Object.assign({}, tvInput, {'memory/appfw/current_fullscreen_appid': ' (string)'})).out, 'wait:front', 'nothing in front yet: asked again later');
@@ -330,7 +337,7 @@ function runScript(answers, opts) {
     let refreshed = 0; d.refreshOr = async () => { refreshed++; return d.status(); };
     await assert.rejects(d.setParkAtStandby('yes'), /Invalid value/);
     assert.equal((await d.setParkAtStandby(true)).parkAtStandby, true, 'read back');
-    assert.match(d.startScript(), /--home-launch Arn0Lnchr0\.Launcher --open-on-wake --park-on-standby/, 'passed to the custom launcher');
+    assert.match(d.startScript(), /--home-launch Arn0Lnchr0\.Launcher --open-on-wake --open-over-input --park-on-standby/, 'passed to the custom launcher');
     assert.equal(refreshed, 1, 'the running custom launcher is started again with it');
     await d.setOpenAtPowerOn(false);
     assert.ok(!/--park-on-standby/.test(d.startScript()), 'without Open at power-on it is not passed');
@@ -343,6 +350,26 @@ function runScript(answers, opts) {
     assert.ok(!/--park-on-standby/.test(d.startScript()), 'and never gets it');
     d.resetPowerOn();
     assert.equal(d.readState().parkAtStandby, false, 'Restore turns it off with Open at power-on');
+    // 6e. Also over an HDMI input: on by default, a start argument of the custom launcher (--open-over-input) next to --open-on-wake
+    f = fixture();
+    write(f, {customApp: 'Arn0Lnchr0.Launcher', openAtPowerOn: true});
+    d = f.make({uptime: () => 5000});
+    assert.equal(d.readState().powerOnInput, true, 'on by default');
+    assert.equal(d.status().powerOnInput === undefined ? (await d.status()).powerOnInput : d.status().powerOnInput, true, 'the status says so');
+    assert.match(d.startScript(), /--open-on-wake --open-over-input/, 'passed to the custom launcher');
+    refreshed = 0; d.refreshOr = async () => { refreshed++; return d.status(); };
+    await assert.rejects(d.setPowerOnInput('no'), /Invalid value/);
+    assert.equal((await d.setPowerOnInput(false)).powerOnInput, false, 'read back off');
+    assert.ok(/--open-on-wake/.test(d.startScript()) && !/--open-over-input/.test(d.startScript()), 'off: not passed');
+    assert.equal(refreshed, 1, 'the running custom launcher is started again');
+    assert.equal(f.make().readState().powerOnInput, false, 'off survives a service restart');
+    await d.setOpenAtPowerOn(false);
+    assert.ok(!/--open-over-input/.test(d.startScript()), 'without Open at power-on it is not passed');
+    await d.setPowerOnInput(true);
+    assert.equal(refreshed, 2, 'changing it while Open at power-on is off does not restart the launcher');
+    await d.setPowerOnInput(false); d.resetPowerOn();
+    assert.equal(d.readState().powerOnInput, true, 'Restore puts it back to the default');
+
 
     // 7. after giveUpCustom, disableCustom, disable and Restore the option does nothing and leaves nothing behind
     f = fixture();
@@ -442,9 +469,9 @@ function runScript(answers, opts) {
     const report = require('../service/diagnostic-report.js');
     const backup = require('../service/settings-backup.js');
     const backupSrc = fs.readFileSync(path.join(__dirname, '..', 'service', 'settings-backup.js'), 'utf8');
-    assert.ok(/'openAtPowerOn', 'parkAtStandby'\]/.test(backupSrc), 'settings file carries the switch');
+    assert.ok(/'openAtPowerOn', 'parkAtStandby', 'powerOnInput'\]/.test(backupSrc), 'settings file carries the switch');
     const reportSrc = fs.readFileSync(path.join(__dirname, '..', 'service', 'diagnostic-report.js'), 'utf8');
-    assert.ok(/'customHomeDisabled','openAtPowerOn','parkAtStandby'\]/.test(reportSrc) && /powerOnLast/.test(reportSrc), 'diagnostic flags carry the switch and the last result');
+    assert.ok(/'customHomeDisabled','openAtPowerOn','parkAtStandby','powerOnInput'\]/.test(reportSrc) && /powerOnLast/.test(reportSrc), 'diagnostic flags carry the switch and the last result');
     void report; void backup;
 
     // 12. the dashboard: one switch, on the tab of the mode that is on

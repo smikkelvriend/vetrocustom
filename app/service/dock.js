@@ -345,9 +345,11 @@ Dock.prototype.readState = function () {
             openAtPowerOn: s && s.openAtPowerOn === true,
             // Put the custom launcher's app in front when the TV goes to standby (the launcher's --park-on-standby): experimental.
             parkAtStandby: s && s.parkAtStandby === true,
+            // Open at power-on also over an HDMI input (on unless it is exactly false; the owner's choice, 2026-12-19).
+            powerOnInput: !(s && s.powerOnInput === false),
             powerOnBoot: s && typeof s.powerOnBoot === 'string' && BOOT_ID_RE.test(s.powerOnBoot) ? s.powerOnBoot : null};
     } catch (e) { return {enabled: false, since: null, fixTizenTube: false, noMotion: false, nameLabels: false, sourcesPage: true, controlCenterHint: true, clock: 'off', volumePill: false, volumeEdge: 'left', numberPad: false, taskManager: false, cards: [], closeIdleHome: true, shownCards: null, row: null, tiles: [], looks: {}, allAppsHidden: [], autorunWas: null, customApp: null, customSince: null, customHomeDisabled: false,
-        showHomeSources: true, useSourceImages: true, sourceImagesChosen: false, connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, parkAtStandby: false, powerOnBoot: null}; }
+        showHomeSources: true, useSourceImages: true, sourceImagesChosen: false, connectedSourcesOnly: false, hideTvSource: false, appStore: 'tvstore', openAtPowerOn: false, parkAtStandby: false, powerOnInput: true, powerOnBoot: null}; }
 };
 
 // Source-option migration must never overwrite an unreadable or malformed existing state.
@@ -543,7 +545,7 @@ Dock.prototype.statusNow = function () {
     var base = {installed: this.installed(), enabled: state.enabled, since: state.since, busy: this.busy,
         error: this.lastError, failures: this.failures, homePictureClears: this.homePictureClears || 0, homePictureAgoSeconds: this.homePictureAt ? Math.round((this.now() - this.homePictureAt) / 1000) : null, apps: this.lastCatalog, fixTizenTube: state.fixTizenTube, noMotion: state.noMotion, nameLabels: state.nameLabels, sourcesPage: state.sourcesPage, controlCenterHint: state.controlCenterHint, clock: state.clock, volumePill: state.volumePill, volumeEdge: state.volumeEdge, numberPad: state.numberPad, taskManager: state.taskManager, cards: this.cardsEffective(state), cardChoices: this.cardChoices(), cardShards: this.cardShards(), cardsPaused: this.cardsPaused(state), maxCards: MAX_CARDS, visibleCards: 3, closeIdleHome: state.closeIdleHome, idleHomeClears: this.idleHomeClears || 0, idleHomeReturns: this.idleHomeReturns || 0, idleHomeStopped: !!this.idleHomeStopped, rowCustomised: !!state.row, showHomeSources: state.showHomeSources, useSourceImages: state.useSourceImages, connectedSourcesOnly: state.connectedSourcesOnly, hideTvSource: state.hideTvSource, appStore: state.appStore, autorunSwitchedOff: state.autorunWas === 1,
         mode: state.customApp ? 'custom' : state.enabled ? 'vetro' : 'off', customApp: state.customApp, customSince: state.customSince,
-        openAtPowerOn: state.openAtPowerOn, parkAtStandby: state.parkAtStandby, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
+        openAtPowerOn: state.openAtPowerOn, parkAtStandby: state.parkAtStandby, powerOnInput: state.powerOnInput !== false, powerOnLast: this.powerOnLast ? {kind: this.powerOnLast.kind, result: this.powerOnLast.result, agoSeconds: Math.round((this.now() - this.powerOnLast.at) / 1000)} : null,
         homeHelper: this.homeHelperCache ? this.homeHelperCache.value : null,
         lastWake: this.lastWake ? {how: this.lastWake.how, agoSeconds: Math.round((this.now() - this.lastWake.at) / 1000)} : null,
         powerLog: (this.powerLog || []).map(function (e) { return {agoSeconds: Math.round((this.now() - e.at) / 1000), what: e.what}; }, this),
@@ -1782,8 +1784,9 @@ Dock.prototype.showAtPowerOn = function (state) {
 //   skip:app          a follow-up attempt found an app other than the TV app, Home or the launcher app in front (the user chose it);
 //                     the first attempt opens over any app (TizenTube the TV came back to, for one: the owner's choice, 2026-12-03),
 //                     and over the launcher app itself, whose key may be stale (the owner's TV, 2026-12-05)
-//   skip:input        tv-viewer shows an HDMI or other external input: a console or set-top box may have switched the TV on through
-//                     HDMI-CEC (Anynet+), which Vetro cannot tell from the last input coming back, so it does not open
+//   skip:input        tv-viewer shows an HDMI or other external input and "Also over an HDMI input" is off: a console or set-top box
+//                     may have switched the TV on through HDMI-CEC (Anynet+), which Vetro cannot tell from the last input coming back.
+//                     With it on (the default since 2026-12-19, the owner's choice) the app opens over the input as over the TV source
 //   wait:screen       memory/pm/state is not 1 or 2 (picture on): asked again at the next round, inside the window
 //   wait:front        no app in front yet: asked again
 //   wait:launcher     the launcher's fifo is not there yet: asked again
@@ -1793,13 +1796,13 @@ var POWER_ON_SCREEN_ON = 'case "$(vconftool get memory/pm/state 2>/dev/null | se
 // again: a follow-up attempt (see openAtPowerOn). The first attempt opens over whatever the TV came back in; a follow-up only over the
 // TV app on the TV input, Samsung's Home or the launcher app itself (its key can be stale: the TV shows a channel while the key still
 // names the app that was in front at power-off), never over an app the user picked meanwhile (skip:app).
-function powerOnScript(ownApp, again) {
+function powerOnScript(ownApp, again, overInput) {
     return [
         'case "$(vconftool get memory/window_system/screensaver_on_off 2>/dev/null)" in *"value = True"*|*"value = TRUE"*|*"value = 1 "*) echo skip:screensaver; exit 0;; esac',
         POWER_ON_SCREEN_ON,
         'f=$(vconftool get memory/appfw/current_fullscreen_appid 2>/dev/null | sed -n "s/.*value = \\([^ (]*\\).*/\\1/p")',
         'case "$f" in',
-        '  org.tizen.tv-viewer) t=$(vconftool get memory/system/source_type 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p"); [ "$t" = 0 ] || { echo skip:input; exit 0; } ;;',
+        overInput ? '  org.tizen.tv-viewer) ;;' : '  org.tizen.tv-viewer) t=$(vconftool get memory/system/source_type 2>/dev/null | sed -n "s/.*value = \\(-*[0-9][0-9]*\\).*/\\1/p"); [ "$t" = 0 ] || { echo skip:input; exit 0; } ;;',
         '  com.samsung.tv.csfs|com.samsung.tv.home.*) ;;',
         '  "") echo wait:front; exit 0 ;;',
         (ownApp && APP_ID_RE.test(ownApp) ? '  ' + ownApp + ') ;;\n' : '') + (again ? '  *) echo skip:app; exit 0 ;;' : '  *) ;;'),
@@ -1831,7 +1834,7 @@ Dock.prototype.openAtPowerOn = function (state) {
     // After a wake in custom mode the launcher has opened the app itself (--open-on-wake), so the service only brings it back over the TV
     // app, Home or the app itself, never over an app chosen meanwhile.
     var again = (cycle.tries || 0) > 0 || (kind === 'wake' && opensOnWake(state));
-    return this.execute(wrap(powerOnScript(state.customApp, again)), 6000).then(function (r) {
+    return this.execute(wrap(powerOnScript(state.customApp, again, state.powerOnInput !== false)), 6000).then(function (r) {
         var m = r && !r.exit_code && !r.timed_out ? POWER_ON_RESULT_RE.exec(String(r.stdout || '')) : null;
         var result = m ? m[1] : 'wait:error';
         // Still the same cycle (a mode change or a new wake while the command ran starts again from what is there now).
@@ -1880,6 +1883,17 @@ Dock.prototype.setParkAtStandby = function (on) {
     if (this.readState().parkAtStandby !== on) return Promise.reject(new Error('The setting could not be saved'));
     return this.restartForPark(before, function () { this.patchState({parkAtStandby: before.parkAtStandby}); });
 };
+// Open at power-on also over an HDMI input (default on). The custom launcher reads it as a start argument (--open-over-input), so a
+// running custom launcher with Open at power-on is started again.
+Dock.prototype.setPowerOnInput = function (on) {
+    if (typeof on !== 'boolean') return Promise.reject(new Error('Invalid value'));
+    if (this.busy) return Promise.reject(new Error('Another launcher change is in progress'));
+    var before;
+    try { this.validateSourcePreferenceState(); before = this.readState(); this.patchState({powerOnInput: on}); }
+    catch (e) { return Promise.reject(e); }
+    if (this.readState().powerOnInput !== on) return Promise.reject(new Error('The setting could not be saved'));
+    return this.restartForPark(before, function () { this.patchState({powerOnInput: before.powerOnInput}); });
+};
 // When the launcher's start argument changed and it runs in custom mode, it is started again; otherwise only the status.
 Dock.prototype.restartForPark = function (before, undo) {
     var self = this, after = this.readState();
@@ -1890,14 +1904,14 @@ function parkOn(state) { return !!(state && state.customApp && state.openAtPower
 // The custom launcher's own part of Open at power-on: --open-on-wake (it sees the wake itself and opens the app about a second after it,
 // without waiting for this service and its root agent: WakeWatch in the launcher) and, when chosen, --park-on-standby.
 function opensOnWake(state) { return !!(state && state.customApp && state.openAtPowerOn === true); }
-function powerOnArgs(state) { return (opensOnWake(state) ? ' --open-on-wake' : '') + (parkOn(state) ? ' --park-on-standby' : ''); }
+function powerOnArgs(state) { return (opensOnWake(state) ? ' --open-on-wake' + (state.powerOnInput !== false ? ' --open-over-input' : '') : '') + (parkOn(state) ? ' --park-on-standby' : ''); }
 
 // Restore the TV: back to the default (off), with nothing left waiting. Throws when the file cannot be written.
 Dock.prototype.resetPowerOn = function () {
     this.wakeOpen = null;
     this.bootOpenDone = true;
     var st = this.readState();
-    if (st.openAtPowerOn || st.powerOnBoot || st.parkAtStandby) this.patchState({openAtPowerOn: false, parkAtStandby: false, powerOnBoot: null});
+    if (st.openAtPowerOn || st.powerOnBoot || st.parkAtStandby || st.powerOnInput === false) this.patchState({openAtPowerOn: false, parkAtStandby: false, powerOnInput: true, powerOnBoot: null});
 };
 
 // Read only: which apps the TV's own Home and first-app keys name (HOME_KEYS). {foreign: [{key, appId}], arn0: bool} or null when

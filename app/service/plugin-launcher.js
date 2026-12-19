@@ -127,6 +127,7 @@ function definition(dock, options) {
                 if (p.action === 'closeIdleHome') return dock.setCloseIdleHome(p.on);
                 if (p.action === 'openAtPowerOn') return dock.setOpenAtPowerOn(p.on);
                 if (p.action === 'parkAtStandby') return dock.setParkAtStandby(p.on);
+                if (p.action === 'powerOnInput') return dock.setPowerOnInput(p.on);
                 if (p.action === 'volumePill') return dock.setVolumePill(p.on);
                 if (p.action === 'volumeEdge') return dock.setVolumeEdge(p.edge);
                 if (p.action === 'numberPad') return dock.setNumberPad(p.on);

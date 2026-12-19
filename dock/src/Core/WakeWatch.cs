@@ -50,13 +50,14 @@ namespace Launcher.Core
         public void Finish() { _pendingSince = double.NaN; }
 
         /// <summary>What to do once a wake is due, from what is on screen: never over the screensaver; not on an HDMI input under the TV app
-        /// (a console or set-top box may have switched the TV on through HDMI-CEC); wait while no app is in front yet; otherwise open (also
+        /// (a console or set-top box may have switched the TV on through HDMI-CEC) unless <paramref name="overInput"/> (Vetro's "Also over
+        /// an HDMI input", --open-over-input: the owner's choice); wait while no app is in front yet; otherwise open (also
         /// over the app the TV came back in, and over the launcher app itself, whose key may still name it from before the standby).</summary>
-        public static Decision Decide(bool screensaver, string front, int sourceType)
+        public static Decision Decide(bool screensaver, string front, int sourceType, bool overInput = false)
         {
             if (screensaver) return Decision.Skip;
             if (string.IsNullOrEmpty(front)) return Decision.Wait;
-            if (front == "org.tizen.tv-viewer" && sourceType != 0) return Decision.Skip;
+            if (front == "org.tizen.tv-viewer" && sourceType != 0 && !overInput) return Decision.Skip;
             return Decision.Open;
         }
 

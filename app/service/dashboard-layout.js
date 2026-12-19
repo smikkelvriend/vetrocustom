@@ -79,6 +79,7 @@ function s(group, part, title, find, keywords, extra) {
 var SETTINGS = [
     s('launcher-home', 'launcher', 'What Home opens', 'launcher', 'home key dock vetro launcher samsung home choice', {dock: 'settings'}),
     s('launcher-home', 'launcher', 'Open at power-on', 'open-at-power-on', 'startup boot standby wake turn on arn0 autostart'),
+    s('launcher-home', 'launcher', 'Also over an HDMI input', 'power-on-input', 'hdmi source console input power on arn0 cec'),
     s('launcher-home', 'launcher', 'Arn0 in front when the TV goes off', 'park-at-standby', 'standby channel tv plus first front power off experimental'),
     s('launcher-home', 'launcher', 'Custom launcher', 'custom-launcher', 'own app another app home key arn0 projectivy', {dock: 'settings'}),
     s('launcher-home', 'launcher', 'App row', '#dockRow', 'order tiles samsung row custom tiles names pictures icon library', {dock: 'row'}),

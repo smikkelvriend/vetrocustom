@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.14 (custom, smikkelvriend/vetrocustom) — 2026-12-19
+
+- **Open at power-on also over an HDMI input** (owner: "ook arn0 opstarten als ik van een hdmi source kom"). New switch *Also over an HDMI input* under Open at power-on, on by default: when the TV comes back on an HDMI input, the launcher opens as it does over a channel, both from the custom launcher's own wake watch (`--open-over-input`, `WakeWatch.Decide`) and from the service's attempts (the follow-ups bring the app back over the input too). Off, an HDMI input on screen keeps the TV as it is, as before (a console that switches the TV on through HDMI-CEC). Never over the screensaver; a follow-up still leaves an app chosen meanwhile. In the settings file, the diagnostic report and Restore (back to on).
+- Unit tests (dock-power-on, dock/tests WakeWatch); not yet tried on a TV.
+
 ## 0.7.13 (custom, smikkelvriend/vetrocustom) — 2026-12-16
 
 - **Official Vetro 0.7.6 merged in**: everything in the section marked *(official Vetro)* below, on top of this fork's changes (Open at power-on, Arn0 in front at standby, the grouped dashboard, updates from this repository, Arn0 updates).
