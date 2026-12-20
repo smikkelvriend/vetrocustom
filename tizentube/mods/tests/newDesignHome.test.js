@@ -213,3 +213,21 @@ test('the subscribe button label for "not subscribed" comes from the watch respo
   assert.equal(unsubscribedLabelOf({ contents: { x: { subscribeButtonRenderer: { subscribed: true, buttonText: { simpleText: 'Subscribed' } } } } }), '');
   assert.equal(unsubscribedLabelOf({}), '');
 });
+
+test('tile metadata: channel on its own line, then views · age (spoken age)', async () => {
+  const { twoLineMetadata } = await import('../utils/newDesignHome.js');
+  const t = (simpleText, label) => ({ lineItemRenderer: { text: label ? { simpleText, accessibility: { accessibilityData: { label } } } : { simpleText } } });
+  const icon = { lineItemRenderer: { icon: { iconType: 'PLAY_ARROW_OUTLINED' } } };
+  const item = { tileRenderer: { metadata: { tileMetadataRenderer: { lines: [{ lineRenderer: { items: [
+    t('Foltyn'), t(' \u00a0 '), icon, t('585K', '585 thousand views'), t(' \u00a0 '), t('12h ago', '12 hours ago'),
+  ] } }] } } } };
+  assert.equal(twoLineMetadata(item), true);
+  const lines = item.tileRenderer.metadata.tileMetadataRenderer.lines.map((l) => l.lineRenderer.items.map((p) => p.lineItemRenderer.icon ? '[icon]' : p.lineItemRenderer.text.simpleText).join(''));
+  assert.deepEqual(lines, ['Foltyn', '[icon]585K · 12 hours ago']);
+  // Left alone: already several lines, or no channel first.
+  const two = { tileRenderer: { metadata: { tileMetadataRenderer: { lines: [{ lineRenderer: { items: [t('a')] } }, { lineRenderer: { items: [t('b')] } }] } } } };
+  assert.equal(twoLineMetadata(two), false);
+  const badgeFirst = { tileRenderer: { metadata: { tileMetadataRenderer: { lines: [{ lineRenderer: { items: [icon, t('LIVE'), t(' '), t('Chan')] } }] } } } };
+  assert.equal(twoLineMetadata(badgeFirst), false);
+  assert.equal(twoLineMetadata({ lockupViewModel: {} }), false);
+});

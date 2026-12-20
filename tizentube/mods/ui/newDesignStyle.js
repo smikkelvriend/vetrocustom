@@ -19,12 +19,12 @@ export const TOKENS = {
 // Featured area above the grid (px at 1920x1080). The picture, and YouTube's preview in its place, is the 1920x1080
 // player scaled to artScale, flush top-right and cut off at the bottom of the area; the text sits on its faded left side.
 export const HERO = {
-  gridShift: 360, // the grid moves down by this much: first-row thumbnails then start at 570 px
+  gridShift: 400, // the grid moves down by this much: first-row thumbnails then start at 610 px
   artScale: 0.75,
   artWidth: 1440,
   artHeight: 810,
-  left: 120, // the guide's collapsed rail stays visible
-  height: 560,
+  left: 135, // flush with the guide's collapsed rail (135 px wide), which stays visible
+  height: 600,
 };
 
 export function newDesignCss() {
@@ -38,8 +38,16 @@ export function newDesignCss() {
 html.tt-nd, html.tt-nd body { background: ${c.bg} !important; }
 html.tt-nd #container { background-color: ${c.bg} !important; }
 
-/* ---- tiles: tabular numbers ---- */
+/* ---- tiles: a calm title in white, then the channel, then "views · age" in grey (see twoLineMetadata) ---- */
 html.tt-nd ytlr-tile-renderer { font-variant-numeric: tabular-nums; }
+html.tt-nd ytlr-tile-metadata-renderer > div:first-child { height: auto !important; margin-bottom: 8px; }
+html.tt-nd ytlr-tile-metadata-renderer > div:first-child yt-formatted-string {
+  font-size: 26px !important; line-height: 32px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: ${c.text} !important;
+  white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+html.tt-nd ytlr-tile-metadata-renderer ytlr-line, html.tt-nd ytlr-tile-metadata-renderer ytlr-line * { font-size: 22px !important; line-height: 30px !important; color: ${c.text2} !important; }
+html.tt-nd ytlr-tile-metadata-renderer ytlr-line + ytlr-line, html.tt-nd ytlr-tile-metadata-renderer ytlr-line + ytlr-line * { color: ${c.text3} !important; }
+html.tt-nd ytlr-tile-metadata-renderer ytlr-line yt-icon { width: 22px !important; height: 22px !important; font-size: 22px !important; vertical-align: -4px; }
 
 /* ---- home: featured area above the grid ---- */
 #tt-nd-hero { display: none; }
@@ -128,7 +136,7 @@ html.tt-nd-preview #tt-nd-hero .tt-nd-hero-preview { opacity: 1; }
   border-right: 14px solid ${c.text}; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
 }
 #tt-nd-hero .tt-nd-hero-heading {
-  position: absolute; left: ${168 - HERO.left}px; top: 516px; font-size: 28px; line-height: 36px; font-weight: 600;
+  position: absolute; left: ${168 - HERO.left}px; top: 548px; font-size: 28px; line-height: 36px; font-weight: 600;
   letter-spacing: -0.02em; color: ${c.text};
 }
 /* A side panel (long-press menu, TizenTube settings) covers the right half: the picture, preview and buttons step aside. */
@@ -192,6 +200,22 @@ html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe
   background-color: ${c.accent} !important; border-color: transparent !important; color: ${c.text} !important;
 }
 html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) * { color: ${c.text} !important; }
+
+/* Comments (video left, panel right, as YouTube already lays it out): a flat surface, no cards; the comment
+   you are on is lighter with a white ring, the same focus as everywhere else. */
+html.tt-nd ytlr-engagement-panel-section-list-renderer ytlr-animated-overlay > div:last-child {
+  background-color: ${c.surface} !important; border: 1px solid ${c.hairline} !important; border-radius: 16px !important; box-sizing: border-box !important;
+}
+html.tt-nd ytlr-engagement-panel-title-header-renderer { letter-spacing: -0.02em; }
+html.tt-nd ytlr-engagement-panel-title-header-renderer [idomkey="header-contextualInfo"] { color: ${c.text2} !important; font-variant-numeric: tabular-nums; }
+html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer {
+  background-color: transparent !important; border: 2px solid transparent !important; border-radius: 16px !important; box-sizing: border-box !important;
+}
+html.tt-nd ytlr-comment-thread-renderer.zylon-focus ytlr-comment-renderer {
+  background-color: rgba(255,255,255,.08) !important; border-color: ${c.text} !important;
+}
+html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer * { color: ${c.text} !important; font-variant-numeric: tabular-nums; }
+html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer yt-formatted-string, html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer yt-icon { color: ${c.text2} !important; }
 
 /* YouTube plays the preview by shrinking the full-screen player onto the tile: move it into the featured area,
    and keep the tile's own thumbnail (YouTube fades it out to show the video in its place). */

@@ -84,10 +84,47 @@ export function collectVideos(sections, seen = new Set()) {
       const id = videoIdOf(item);
       if (seen.has(id)) continue;
       seen.add(id);
+      twoLineMetadata(item);
       out.push(item);
     }
   }
   return out;
+}
+
+// Under each tile, as designed: the channel on its own line, then "views · age". YouTube sends one line
+// ("Channel   ▷ 585K   12h ago"); its parts are regrouped, never rewritten, so every language keeps working.
+// The age uses its spoken label ("12 hours ago" over "12h ago"). Anything that does not look like that
+// (several lines, a badge first) is left as YouTube sent it.
+export function twoLineMetadata(item) {
+  const meta = item?.tileRenderer?.metadata?.tileMetadataRenderer;
+  const lines = meta?.lines;
+  if (!Array.isArray(lines) || lines.length !== 1) return false;
+  const parts = lines[0]?.lineRenderer?.items;
+  if (!Array.isArray(parts) || !parts.length) return false;
+  const groups = [[]];
+  for (const part of parts) {
+    const text = part?.lineItemRenderer?.text;
+    const isSeparator = text && !part.lineItemRenderer.icon && !part.lineItemRenderer.badge
+      && SEPARATOR.test(String(textOf(text)).replace(/\u00a0/g, ' ') || ' ');
+    if (isSeparator) { if (groups[groups.length - 1].length) groups.push([]); continue; }
+    groups[groups.length - 1].push(part);
+  }
+  if (!groups[groups.length - 1].length) groups.pop();
+  const first = groups[0];
+  const channel = first && first.length === 1 && first[0].lineItemRenderer?.text && !first[0].lineItemRenderer.icon
+    ? textOf(first[0].lineItemRenderer.text).trim() : '';
+  if (!channel || groups.length < 2) return false;
+  const second = [];
+  groups.slice(1).forEach((group, index) => {
+    if (index) second.push({ lineItemRenderer: { text: { simpleText: ' · ' } } });
+    for (const part of group) {
+      const item = part.lineItemRenderer;
+      const label = group.length === 1 && item?.text?.accessibility?.accessibilityData?.label;
+      second.push(label && index === groups.length - 2 ? { lineItemRenderer: { ...item, text: { simpleText: label, accessibility: item.text.accessibility } } } : part);
+    }
+  });
+  meta.lines = [{ lineRenderer: { items: first } }, { lineRenderer: { items: second } }];
+  return true;
 }
 
 // The spoken label reads better on a TV than the compact text ("10 hours ago" over "10h ago").
