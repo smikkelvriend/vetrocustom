@@ -4,6 +4,8 @@
 // the column, long press, inline previews and "load more" all keep working. These functions only reshape the
 // response; they never build UI of their own. Everything here is pure so the tests can run it without a browser.
 
+import { readTimeBadge } from './contentFilter.js';
+
 // Browse ids of the home page: signed in it is "what to watch", as a guest the bare topics page.
 export const HOME_BROWSE_IDS = ['FEwhat_to_watch', 'FEtopics'];
 
@@ -123,13 +125,18 @@ export function heroInfo(item) {
   const lockup = item.lockupViewModel;
   const rows = lockup?.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows ?? [];
   const rowText = rows.map((row) => (row?.metadataParts ?? []).map((part) => textOf(part?.text)).filter(Boolean).join(' · ')).filter(Boolean);
+  const badges = [];
+  for (const overlay of lockup?.contentImage?.thumbnailViewModel?.overlays ?? []) {
+    for (const badge of overlay?.thumbnailBottomOverlayViewModel?.badges ?? []) badges.push(textOf(badge?.thumbnailBadgeViewModel?.text));
+  }
+  const { live } = readTimeBadge(item);
   return {
     id,
     title: textOf(lockup?.metadata?.lockupMetadataViewModel?.title),
     channel: rowText[0] || '',
     details: rowText.slice(1).join(' · '),
-    live: false,
-    duration: '',
+    live,
+    duration: live ? '' : (badges.find((b) => /^\d{1,2}(:\d{2}){1,2}$/.test(b.trim())) || ''),
   };
 }
 
@@ -158,6 +165,7 @@ export function homeToGrid(r) {
 export function continuationToGrid(r, seen) {
   const more = r?.continuationContents?.sectionListContinuation;
   if (!more) return null;
+  // The grid draws both tileRenderer and lockupViewModel items (checked in the live app).
   const items = collectVideos(more.contents, seen);
   const grid = { items };
   if (Array.isArray(more.continuations) && more.continuations.length) grid.continuations = more.continuations;

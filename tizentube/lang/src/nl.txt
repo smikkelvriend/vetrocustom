@@ -1,4 +1,9 @@
 common.back|Terug
+newDesign.hero.recommended|Aanbevolen voor jou
+newDesign.hero.live|Nu live
+newDesign.hero.play|Afspelen
+newDesign.hero.holdKey|OK ingedrukt
+newDesign.hero.more|Meer opties
 settings.groups.quality.title|Videokwaliteit
 settings.groups.quality.subtitle|Resolutie, codecs en framerate
 settings.groups.playback.title|Afspelen en speler
@@ -72,6 +77,7 @@ settings.options.misc.options.videoPreviews|Videovoorbeelden inschakelen
 settings.options.misc.options.showVideoEndTime|Tonen hoe laat de video eindigt
 settings.options.misc.options.showDislikes|Aantal likes en dislikes tonen
 settings.options.misc.options.hideYouTubeLogo|Het YouTube-logo verbergen
+settings.options.misc.options.newDesign|Nieuw ontwerp (uitzetten = terug naar het originele YouTube-ontwerp)
 settings.options.misc.options.sleepTimer.title|Slaaptimer
 settings.options.misc.options.sleepTimer.subtitle|Pauzeert het afspelen na een tijd. Werkt op Samsung en Android TV.
 settings.options.misc.options.sleepTimer.off|Uit

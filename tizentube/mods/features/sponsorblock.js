@@ -67,6 +67,7 @@ class SponsorBlockHandler {
   scheduleSkipHandler = null;
   durationChangeHandler = null;
   segments = null;
+  allSegments = null;
   skippableCategories = [];
   manualSkippableCategories = [];
   skippedCategories = new Map();
@@ -111,11 +112,9 @@ class SponsorBlockHandler {
       return;
     }
 
-    this.segments = filterShortSegments(result.segments, configRead('sponsorBlockMinSegmentSeconds'));
-    if (!this.segments.length) {
-      console.info(this.videoID, 'All segments shorter than the minimum length.');
-      return;
-    }
+    // Every segment is drawn on the progress bar; only the ones long enough are skipped.
+    this.allSegments = result.segments.filter((s) => Array.isArray(s?.segment) && s.segment.length === 2);
+    this.segments = filterShortSegments(this.allSegments, configRead('sponsorBlockMinSegmentSeconds'));
     this.manualSkippableCategories = configRead('sponsorBlockManualSkips');
     this.skippableCategories = this.getSkippableCategories();
 
@@ -126,6 +125,7 @@ class SponsorBlockHandler {
       if (isOldUI && sliderRect && this.segmentsoverlay) {
         this.segmentsoverlay.style.setProperty('top', `${sliderRect.top}px`, 'important');
       }
+      this.alignOverlay();
       this.scheduleSkip();
     }
     this.durationChangeHandler = () => this.buildOverlay();
@@ -214,7 +214,7 @@ class SponsorBlockHandler {
       this.segmentsoverlay.style.setProperty('height', `${sliderRect.height}px`, 'important');
       this.segmentsoverlay.style.setProperty('bottom', `${sliderRect.bottom - sliderRect.top}px`, 'important');      
     }
-    this.segments.forEach((segment) => {
+    (this.allSegments || this.segments).forEach((segment) => {
       const [start, end] = segment.segment;
       const barType = barTypes[segment.category] || {
         color: 'blue',
@@ -267,8 +267,22 @@ class SponsorBlockHandler {
           childList: true
         });
         this.slider.appendChild(this.segmentsoverlay);
+        this.alignOverlay();
       }
     }, 500);
+  }
+
+  // Follow the real bar, wherever the player (or the new design) puts it; 4rem/72rem is only the starting guess.
+  alignOverlay() {
+    const overlay = this.segmentsoverlay;
+    const parent = overlay && overlay.parentNode;
+    const slider = parent && document.querySelector('div[idomkey="slider"]');
+    if (!slider || slider === overlay) return;
+    const sliderRect = slider.getBoundingClientRect();
+    const parentRect = parent.getBoundingClientRect();
+    if (!(sliderRect.width > 0)) return;
+    overlay.style.setProperty('left', `${Math.round(sliderRect.left - parentRect.left)}px`, 'important');
+    overlay.style.setProperty('width', `${Math.round(sliderRect.width)}px`, 'important');
   }
 
   scheduleSkip() {

@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { hiddenByNewDesign } from '../utils/guideEntry.js';
+import { newDesignCss, TOKENS, HERO } from '../ui/newDesignStyle.js';
+import { MENUS } from '../ui/settingsLayout.js';
+
+const src = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+
+test('the new design is on by default and has a switch back to the original in Appearance', () => {
+  assert.match(src('config.js'), /newDesign: true,/);
+  assert.match(src('ui/settings.js'), /value: 'newDesign'/);
+  const appearance = MENUS.find((m) => m.id === 'appearance');
+  assert.equal(appearance.items[0], 'newDesign');
+});
+
+test('turning the design off removes its stylesheet and classes', () => {
+  const code = src('features/newDesign.js');
+  assert.match(code, /function turnOff\(\)/);
+  assert.match(code, /styleEl\.parentNode\.removeChild\(styleEl\)/);
+  assert.match(code, /setClass\(ROOT, false\)/);
+  // Every rule of the design is scoped, so without the class nothing of it applies.
+  for (const rule of newDesignCss().split('}').map((r) => r.trim()).filter(Boolean)) {
+    const selector = rule.split('{')[0];
+    assert.ok(/html\.tt-nd|#tt-nd-hero/.test(selector), `unscoped rule: ${selector}`);
+  }
+});
+
+test('the hero is built without innerHTML (YouTube only accepts TrustedHTML)', () => {
+  assert.doesNotMatch(src('features/newDesign.js'), /\.innerHTML\s*=/);
+});
+
+test('one accent colour, kept for primary actions', () => {
+  assert.equal(TOKENS.accent, '#FF3B30');
+  const css = newDesignCss();
+  const accents = css.match(/#FF3B30/gi) || [];
+  assert.ok(accents.length <= 2, 'accent used sparingly');
+  assert.doesNotMatch(css, /box-shadow/, 'no drop shadows');
+});
+
+test('the featured area and the moved preview line up', () => {
+  assert.equal(HERO.artWidth, 1920 * HERO.artScale);
+  assert.equal(HERO.artHeight, 1080 * HERO.artScale);
+  assert.ok(HERO.artHeight <= HERO.height, 'preview fits the featured area');
+  // first-row thumbnails start at 210 px without the shift; they must stay below the featured area
+  assert.ok(210 + HERO.gridShift >= HERO.height, 'grid clears the featured area');
+});
+
+test('menu: Shorts and topic pages go, Search, Home, Subscriptions, Library and channels stay', () => {
+  for (const key of ['shorts', 'FEshorts', 'FEtopics_music', 'FEtopics_live', 'FEtopics_gaming', 'FEtopics_sports']) {
+    assert.ok(hiddenByNewDesign(key), key);
+  }
+  for (const key of ['search', 'FEwhat_to_watch', 'FEtopics', 'FEsubscriptions', 'FElibrary', 'UCabc', null]) {
+    assert.ok(!hiddenByNewDesign(key), String(key));
+  }
+  assert.match(src('ui/customGuideAction.js'), /newDesign && hiddenByNewDesign\(key\)/);
+});
+
+test('SponsorBlock: every segment is drawn on the bar, the minimum length only limits skipping', () => {
+  const code = src('features/sponsorblock.js');
+  assert.match(code, /this\.allSegments = result\.segments/);
+  assert.match(code, /this\.segments = filterShortSegments\(this\.allSegments/);
+  assert.match(code, /\(this\.allSegments \|\| this\.segments\)\.forEach/);
+  assert.doesNotMatch(code, /All segments shorter than the minimum length/);
+});
+
+test('the home grid is applied after TizenTube\'s own filters, previews and menus', () => {
+  const code = src('features/adblock.js');
+  const at = code.indexOf('applyNewDesign(r);');
+  assert.ok(at > code.indexOf('gridContinuation?.items'), 'after grid continuation handling');
+  assert.ok(at > code.indexOf('processShelves(r.continuationContents.sectionListContinuation.contents)'));
+});

@@ -88,6 +88,13 @@ test('a home page with too few videos (guest sign-in page, error) is left alone'
   assert.equal(homeToGrid({}), null);
 });
 
+test('lockup items (newer layout, drawn by the same grid) go into the grid too', () => {
+  const r = homeResponse([shelf([video('a'), lockup('b'), lockup('c', 'LOCKUP_CONTENT_TYPE_SHORT'), video('d')])]);
+  const items = homeToGrid(r);
+  assert.equal(items.length, 3);
+  assert.ok(items[1].lockupViewModel);
+});
+
 test('"load more" shelves become a grid continuation without videos already shown', () => {
   const seen = new Set(['a']);
   const r = { continuationContents: { sectionListContinuation: {
@@ -139,6 +146,18 @@ test('hero text from a tile with everything on one line uses the spoken labels',
   assert.equal(info.details, '7.5 million views · 10 hours ago');
   assert.equal(info.live, true);
   assert.equal(info.duration, '');
+});
+
+test('hero text from a lockup item', () => {
+  const item = { lockupViewModel: {
+    contentId: 'k', contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+    contentImage: { thumbnailViewModel: { overlays: [{ thumbnailBottomOverlayViewModel: { badges: [{ thumbnailBadgeViewModel: { text: '28:17' } }] } }] } },
+    metadata: { lockupMetadataViewModel: { title: { content: 'A game' }, metadata: { contentMetadataViewModel: { metadataRows: [
+      { metadataParts: [{ text: { content: 'SMii7Y' } }] },
+      { metadataParts: [{ text: { content: '582K views' } }, { text: { content: '7 hours ago' } }] },
+    ] } } } },
+  } };
+  assert.deepEqual(heroInfo(item), { id: 'k', title: 'A game', channel: 'SMii7Y', details: '582K views · 7 hours ago', live: false, duration: '28:17' });
 });
 
 test('grid cells map to the right video', () => {

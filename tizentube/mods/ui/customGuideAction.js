@@ -1,7 +1,7 @@
 import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
 import { GuideEntryRenderer } from "./ytUI.js";
-import { guideEntryKey } from "../utils/guideEntry.js";
+import { guideEntryKey, hiddenByNewDesign } from "../utils/guideEntry.js";
 import { t } from "../translations/t.js";
 
 const origParse = JSON.parse;
@@ -102,6 +102,7 @@ JSON.parse = function () {
 
     const disabledSidebarContents = configRead('disabledSidebarContents');
     const disableChannelsOnSidebar = configRead('disableChannelsOnSidebar');
+    const newDesign = configRead('newDesign') !== false;
     if (r?.items && Array.isArray(r.items) && r.items[0]?.guideSectionRenderer) {
         for (let i = 0; i < r.items.length; i++) {
             const section = r.items[i]?.guideSectionRenderer;
@@ -113,6 +114,7 @@ JSON.parse = function () {
                 if (!item) continue;
                 const key = guideEntryKey(item);
                 if ((disabledSidebarContents?.length && key && disabledSidebarContents.includes(key))
+                    || (newDesign && hiddenByNewDesign(key))
                     || (disableChannelsOnSidebar && item?.thumbnail)) {
                     section.items.splice(j, 1);
                     j--;
@@ -125,7 +127,7 @@ JSON.parse = function () {
 }
 
 configChangeEmitter.addEventListener('configChange', (e) => {
-    if (e.detail.key === 'disabledSidebarContents' || e.detail.key === 'disableChannelsOnSidebar' || e.detail.key === 'sidebarContentsOrder') {
+    if (e.detail.key === 'disabledSidebarContents' || e.detail.key === 'disableChannelsOnSidebar' || e.detail.key === 'sidebarContentsOrder' || e.detail.key === 'newDesign') {
         const commandExecutor = getCommandExecutor();
         if (commandExecutor) {
             commandExecutor.executeFunction(new commandExecutor.commandFunction('reloadGuideAction'));
