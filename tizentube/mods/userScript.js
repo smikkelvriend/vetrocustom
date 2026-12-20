@@ -31,6 +31,7 @@ import "./ui/customGuideAction.js";
 import "./features/autoFrameRate.js";
 import "./ui/clock.js";
 import "./features/playbackExtras.js";
+import "./features/newDesign.js";
 import "./features/pauseWhenHidden.js";
 import "./features/localResume.js";
 import "./features/remoteKeys.js";

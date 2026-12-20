@@ -432,6 +432,11 @@ export default function modernUI(update, parameters) {
                     value: 'enablePreviews'
                 },
                 {
+                    name: t('settings.options.misc.options.newDesign'),
+                    icon: 'TV',
+                    value: 'newDesign'
+                },
+                {
                     name: t('settings.options.misc.options.hideYouTubeLogo'),
                     icon: 'VISIBILITY_OFF',
                     value: 'hideYouTubeLogo'

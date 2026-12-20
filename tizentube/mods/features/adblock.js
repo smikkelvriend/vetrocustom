@@ -11,6 +11,7 @@ import { PatchSettings } from '../ui/customYTSettings.js';
 import { t } from '../translations/t.js';
 import { setCurrentChannelId } from '../utils/channelSpeed.js';
 import { restoreFromQuery } from '../utils/searchRestore.js';
+import { applyNewDesign } from './newDesign.js';
 
 /**
  * This is a minimal reimplementation of the following uBlock Origin rule:
@@ -289,6 +290,9 @@ function processInnertube(r) {
         }
       }
     }
+
+    // Last, so the grid gets tiles that TizenTube's own filters, previews and menus already handled.
+    applyNewDesign(r);
 
     if (r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.header?.channelHeaderRenderer?.buttons) {
       let browseId = null;

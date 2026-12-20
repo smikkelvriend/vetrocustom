@@ -10,6 +10,7 @@ export const defaultConfig = {
   lastVersionCheck: 0,
   lastUpdateCheck: 0,
   skipUpdateVersion: '',
+  newDesign: true, // the redesigned look (features/newDesign.js); off = YouTube's original TV design
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,

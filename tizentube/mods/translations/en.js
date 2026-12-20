@@ -6,6 +6,15 @@ export default {
     "common": {
         "back": "Back"
     },
+    "newDesign": {
+        "hero": {
+            "recommended": "Recommended for you",
+            "live": "Live now",
+            "play": "Play",
+            "holdKey": "Hold OK",
+            "more": "More options"
+        }
+    },
     "settings": {
         "groups": {
             "quality": { "title": "Video quality", "subtitle": "Resolution, codecs and frame rate" },
@@ -102,6 +111,7 @@ export default {
                     "showVideoEndTime": "Show What Time the Video Ends",
                     "showDislikes": "Show Like and Dislike Counts",
                     "hideYouTubeLogo": "Hide the YouTube Logo",
+                    "newDesign": "New design (turn off to go back to the original YouTube design)",
                     "sleepTimer": {
                         "title": "Sleep Timer",
                         "subtitle": "Pause playback after a while. Works on Samsung and Android TV.",

@@ -75,6 +75,7 @@ export const MENUS = [
         id: 'appearance',
         icon: 'TV',
         items: [
+            'newDesign',
             'enableFixedUI',
             'trueBlackBackground',
             'tt-progress-bar-color',

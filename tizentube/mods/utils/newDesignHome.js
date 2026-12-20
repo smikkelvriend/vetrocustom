@@ -1,0 +1,178 @@
+// The new design's home page: one grid of recommended videos instead of rows of shelves.
+//
+// YouTube's TV app draws a gridRenderer natively (the same grid as Subscriptions), so focus, Up/Down keeping
+// the column, long press, inline previews and "load more" all keep working. These functions only reshape the
+// response; they never build UI of their own. Everything here is pure so the tests can run it without a browser.
+
+// Browse ids of the home page: signed in it is "what to watch", as a guest the bare topics page.
+export const HOME_BROWSE_IDS = ['FEwhat_to_watch', 'FEtopics'];
+
+// YouTube TV lays out normal (widescreen) video tiles in a grid three to a row; the column count is fixed in the
+// app for this tile size, so the design follows it.
+export const GRID_COLUMNS = 3;
+
+// Fewer videos than this and the home page is left as YouTube sent it (a guest "sign in" page, an error page).
+const MIN_GRID_ITEMS = 3;
+
+// Lines carry their own dots between parts ("7.5M views", "•", "10 hours ago").
+const SEPARATOR = /^[\s•·|]+$/;
+
+function textOf(text) {
+  if (!text) return '';
+  if (typeof text === 'string') return text;
+  return String(text.simpleText ?? text.content ?? text.runs?.map((r) => r?.text ?? '').join('') ?? '');
+}
+
+// The browse id the response was made for, from YouTube's own tracking parameters.
+export function browseIdOf(r) {
+  for (const service of r?.responseContext?.serviceTrackingParams ?? []) {
+    for (const param of service?.params ?? []) {
+      if (param?.key === 'browse_id' && param.value) return String(param.value);
+    }
+  }
+  return null;
+}
+
+// The browse id in the app's address ("#/browse?c=FEtopics_gaming"), '' for the bare start address.
+export function browseIdFromHash(hash) {
+  const h = String(hash || '');
+  const match = /[?&]c=([^&]+)/.exec(h);
+  if (match) return decodeURIComponent(match[1]);
+  return h === '' || h === '#' || h === '#/' ? '' : null;
+}
+
+export function isHomeBrowseId(id, extraIds = []) {
+  return !!id && (HOME_BROWSE_IDS.includes(id) || extraIds.includes(id));
+}
+
+export function isShortItem(item) {
+  return item?.tileRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS'
+    || item?.tileRenderer?.style === 'TILE_STYLE_YTLR_SHORTS'
+    || item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT'
+    || !!item?.tileRenderer?.onSelectCommand?.reelWatchEndpoint;
+}
+
+export function videoIdOf(item) {
+  const tile = item?.tileRenderer;
+  if (tile) {
+    if (tile.contentType && tile.contentType !== 'TILE_CONTENT_TYPE_VIDEO') return null;
+    return tile.onSelectCommand?.watchEndpoint?.videoId ?? (tile.contentType ? tile.contentId : null) ?? null;
+  }
+  const lockup = item?.lockupViewModel;
+  if (lockup && lockup.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO') return lockup.contentId ?? null;
+  return null;
+}
+
+// A regular video or live stream the grid can show: not a Short, playlist, channel, mix or promo.
+export function isGridVideo(item) {
+  return !!videoIdOf(item) && !isShortItem(item);
+}
+
+// Every video of the home shelves, in order, without duplicates.
+export function collectVideos(sections, seen = new Set()) {
+  const out = [];
+  for (const section of sections ?? []) {
+    const shelf = section?.shelfRenderer;
+    if (!shelf || shelf.tvhtml5ShelfRendererType === 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS') continue;
+    const items = shelf.content?.horizontalListRenderer?.items ?? shelf.content?.gridRenderer?.items ?? [];
+    for (const item of items) {
+      if (!isGridVideo(item)) continue;
+      const id = videoIdOf(item);
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+// The spoken label reads better on a TV than the compact text ("10 hours ago" over "10h ago").
+function partText(part) {
+  const item = part?.lineItemRenderer;
+  if (!item) return '';
+  const text = item.text ?? item.badge?.metadataBadgeRenderer?.label;
+  const label = item.text?.accessibility?.accessibilityData?.label;
+  const value = String(label || textOf(text)).replace(/\u00a0/g, ' ').trim();
+  return value && !SEPARATOR.test(value) ? value : '';
+}
+
+// What the hero above the grid shows for one tile.
+export function heroInfo(item) {
+  const tile = item?.tileRenderer;
+  const id = videoIdOf(item);
+  if (!id) return null;
+  if (tile) {
+    const meta = tile.metadata?.tileMetadataRenderer;
+    // Lines come in two shapes: one line per fact ("Channel" / "7.5M views", "•", "10 hours ago"), or everything
+    // on one line ("Channel", " ", icon, "7.5M", " ", "10h ago"). Either way: first part is the channel.
+    const lines = (meta?.lines ?? []).map((line) => (line?.lineRenderer?.items ?? []).map(partText).filter(Boolean)).filter((parts) => parts.length);
+    const parts = lines.length === 1 ? lines[0] : lines.map((p) => p.join(' · '));
+    const channel = parts[0] || '';
+    const details = parts.slice(1).join(' · ');
+    const overlays = tile.header?.tileHeaderRenderer?.thumbnailOverlays ?? [];
+    const status = overlays.map((o) => o?.thumbnailOverlayTimeStatusRenderer).find(Boolean);
+    return {
+      id,
+      title: textOf(meta?.title),
+      channel,
+      details,
+      live: status?.style === 'LIVE',
+      duration: status && status.style !== 'LIVE' ? textOf(status.text) : '',
+    };
+  }
+  const lockup = item.lockupViewModel;
+  const rows = lockup?.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows ?? [];
+  const rowText = rows.map((row) => (row?.metadataParts ?? []).map((part) => textOf(part?.text)).filter(Boolean).join(' · ')).filter(Boolean);
+  return {
+    id,
+    title: textOf(lockup?.metadata?.lockupMetadataViewModel?.title),
+    channel: rowText[0] || '',
+    details: rowText.slice(1).join(' · '),
+    live: false,
+    duration: '',
+  };
+}
+
+// Big still for the hero. maxresdefault is missing for some videos, so the hero falls back to hqdefault.
+export function heroImage(id, size = 'maxresdefault') {
+  return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${size}.jpg`;
+}
+
+// Turns a home browse response into the grid. Returns the grid's videos, or null when the page is left alone.
+export function homeToGrid(r) {
+  const surface = r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer;
+  const list = surface?.content?.sectionListRenderer;
+  if (!list?.contents) return null;
+  const items = collectVideos(list.contents);
+  if (items.length < MIN_GRID_ITEMS) return null;
+  const grid = { items };
+  if (Array.isArray(list.continuations) && list.continuations.length) grid.continuations = list.continuations;
+  if (list.trackingParams) grid.trackingParams = list.trackingParams;
+  surface.content = { gridRenderer: grid };
+  // The page title ("Home") would sit between the hero and the grid.
+  delete surface.header;
+  return items;
+}
+
+// "Load more" on the home grid comes back as more shelves; give the grid the videos it expects.
+export function continuationToGrid(r, seen) {
+  const more = r?.continuationContents?.sectionListContinuation;
+  if (!more) return null;
+  const items = collectVideos(more.contents, seen);
+  const grid = { items };
+  if (Array.isArray(more.continuations) && more.continuations.length) grid.continuations = more.continuations;
+  if (more.trackingParams) grid.trackingParams = more.trackingParams;
+  r.continuationContents = { gridContinuation: grid };
+  return items;
+}
+
+// Position of a grid cell from its inline transforms ("translateX(29.5rem)", row "translateY(22.25rem)").
+export function cellIndex(column, row, columns = GRID_COLUMNS) {
+  if (!(column >= 0) || !(row >= 0)) return -1;
+  return row * columns + column;
+}
+
+export function remOf(transform) {
+  const match = /translate[XY]\((-?[\d.]+)rem\)/.exec(String(transform || ''));
+  return match ? Number(match[1]) : null;
+}
