@@ -15,7 +15,7 @@ Tests: `mods/tests/newDesign*.test.js`.
 - A **big featured area** at the top shows the focused video of the first row: the channel (avatar, name, subscribers), the title, views · age · duration, a two-line description, the buttons **Play / Watch later / Go to channel**, the clock top right and a **Preview** bar with a speaker. Up from the first row reaches the buttons; Down or Back leaves them.
 - The featured area plays a **preview with sound**. The fallback, if a TV can't handle that well, is a silent preview, not a still picture.
 - Under each video: the title (white), the channel on its own line, then views · age (grey).
-- Player: YouTube's own player, restyled after the chosen mockup: **Back** and the clock at the top, the channel line above a large title, "elapsed / length" together, hairline buttons and a red **Subscribe** while not subscribed. It keeps the thumbs up/down buttons **without counts** and the row of videos under it. **Every SponsorBlock segment is drawn** on the progress bar.
+- Player: YouTube's own player, restyled after the chosen mockup: **Back** and the clock at the top, the channel line above a large title, "elapsed / length" together, buttons without circles and a red **Subscribe** while not subscribed. It keeps the thumbs up/down buttons **without counts** and the row of videos under it. **Every SponsorBlock segment is drawn** on the progress bar.
 - Comments: YouTube's own panel (video left, comments right), flat, without cards; the comment you are on gets the white ring.
 - Menu (guide): Search, Home, Subscriptions, Library and Settings. Sign in stays. **No Shorts**, and none of the topic pages.
 - **Never show like/dislike counts or a video end time**, not even as an option. Tests guard this.

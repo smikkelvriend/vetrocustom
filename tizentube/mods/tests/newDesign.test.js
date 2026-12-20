@@ -40,7 +40,7 @@ test('one accent colour, kept for primary actions', () => {
   assert.ok(rules.some((r) => /tt-nd-btn-primary/.test(r)), 'Play');
   assert.ok(rules.some((r) => /ytlr-subscribe-button-renderer/.test(r)), 'Subscribe');
   assert.ok(rules.some((r) => /tt-nd-live/.test(r)), 'live dot');
-  assert.doesNotMatch(css, /box-shadow/, 'no drop shadows');
+  assert.doesNotMatch(css.replace(/box-shadow: none !important;/g, ''), /box-shadow/, 'no drop shadows (only removing YouTube\'s own)');
 });
 
 test('the featured area and the moved preview line up', () => {
@@ -90,4 +90,16 @@ test('a side panel (long-press menu, settings) only hides the featured picture; 
 test('switching the design reloads a home page that is on screen, so it changes at once', () => {
   const code = src('features/newDesign.js');
   assert.match(code, /const onHome = hashIsHome\(\);[\s\S]*SOFT_RELOAD_PAGE/);
+});
+
+test('no like or dislike count under the thumbs, with the design on or off', () => {
+  assert.match(src('ui/ui.css'), /ytlr-like-button-renderer yt-formatted-string \{ display: none !important; \}/);
+});
+
+test('player buttons have no circles around the icons, and the comments panel keeps its inside width', () => {
+  const css = newDesignCss();
+  assert.ok(!/transport-controls[^{]*\{[^}]*border: 1px/.test(css), 'no ring on player buttons');
+  assert.match(css, /\[idomkey="transport-controls"\] yt-button-container:not\(\.zylon-focus\) \{\s*background-color: transparent !important; border: 0 !important;/);
+  const panel = /ytlr-animated-overlay > div:last-child \{([^}]*)\}/.exec(css)[1];
+  assert.ok(!/border|box-sizing|padding|width/.test(panel), 'only the colour changes: ' + panel);
 });

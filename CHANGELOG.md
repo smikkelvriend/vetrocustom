@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.21 (custom, smikkelvriend/vetrocustom) — 2026-12-20
+
+- **TizenTube 2.7.2** (owner's photos: "Dit past niet helemaal netjes", "die rondjes om de iconen moeten weg"). Player buttons have no rings, fills or YouTube's inset edge any more; focus stays white. The comments panel only changes colour: the earlier border and `box-sizing` narrowed its inside, so items (the signed-in "add a comment" box) stuck out on the right. The like count YouTube shows under a focused thumb ("12K") is hidden in `ui/ui.css`, so also with the design off. Tests guard all three.
+
 ## 0.7.20 (custom, smikkelvriend/vetrocustom) — 2026-12-20
 
 - **TizenTube 2.7.1: the new design now follows the chosen mockups** (owner: "We gingen toch voor zo een ontwerp?", "Hoofdscherm is volgensmij ook niet volgens ontwerp"). Featured area: channel avatar, name and subscribers, title, views · age · duration, a two-line description, the buttons Play / Watch later / Go to channel (Up from the first row), the clock and a Preview bar with a speaker; details come from `/youtubei/v1/next`. Tiles: white title, channel on its own line, then views · age. Player: Back and clock, channel line above a large title, "elapsed / length", hairline buttons, a red Subscribe while not subscribed. Comments: YouTube's own panel, flat, with the white focus ring. See `tizentube/DESIGN.md`.

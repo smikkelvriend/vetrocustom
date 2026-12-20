@@ -190,11 +190,10 @@ html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="elap
 html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"] { position: static !important; color: ${c.text2} !important; margin-left: 8px; }
 html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"]:before { content: '/ '; }
 
-/* Buttons: hairline rings instead of grey fills; focus stays YouTube's white. */
+/* Buttons: no circles or fills around the icons (owner: "die rondjes om de iconen moeten weg"); focus stays YouTube's white. */
 html.tt-nd.tt-nd-watch [idomkey="transport-controls"] yt-button-container:not(.zylon-focus) {
-  background-color: transparent !important; border: 1px solid rgba(255,255,255,.24) !important; box-sizing: border-box !important;
+  background-color: transparent !important; border: 0 !important; box-shadow: none !important;
 }
-html.tt-nd.tt-nd-watch [idomkey="like-dislike-container"] yt-button-container:not(.zylon-focus) { border-color: transparent !important; }
 /* Subscribe is the one primary action in the player: the accent, while the viewer is not subscribed. */
 html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) {
   background-color: ${c.accent} !important; border-color: transparent !important; color: ${c.text} !important;
@@ -203,9 +202,8 @@ html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe
 
 /* Comments (video left, panel right, as YouTube already lays it out): a flat surface, no cards; the comment
    you are on is lighter with a white ring, the same focus as everywhere else. */
-html.tt-nd ytlr-engagement-panel-section-list-renderer ytlr-animated-overlay > div:last-child {
-  background-color: ${c.surface} !important; border: 1px solid ${c.hairline} !important; border-radius: 16px !important; box-sizing: border-box !important;
-}
+/* Only the colour: a border or box-sizing here narrows the panel's inside and its items stick out on the right. */
+html.tt-nd ytlr-engagement-panel-section-list-renderer ytlr-animated-overlay > div:last-child { background-color: ${c.surface} !important; }
 html.tt-nd ytlr-engagement-panel-title-header-renderer { letter-spacing: -0.02em; }
 html.tt-nd ytlr-engagement-panel-title-header-renderer [idomkey="header-contextualInfo"] { color: ${c.text2} !important; font-variant-numeric: tabular-nums; }
 html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer {

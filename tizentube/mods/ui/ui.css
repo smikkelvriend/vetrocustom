@@ -160,3 +160,5 @@ div[idomkey="shadow"] {
 .ytContribIconHost::before {
     font-family: "YouTube Icons Outlined";
 }
+/* No like or dislike counts anywhere (owner: "Niet eens een optie maken"): YouTube shows the count under a focused thumb. */
+ytlr-like-button-renderer yt-formatted-string { display: none !important; }

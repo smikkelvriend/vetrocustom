@@ -1,4 +1,4 @@
-Vetro 0.7.20 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.7.1 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.21 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.7.2 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -8,8 +8,15 @@ Vetro 0.7.20 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launch
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
-| `TizenTubeOld-2.7.1-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
+| `TizenTubeOld-2.7.2-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.21
+
+- **TizenTube 2.7.2:**
+  - Geen rondjes meer om de knoppen in de speler.
+  - Het reactiepaneel heeft weer zijn volle breedte: niets steekt er rechts meer uit (zoals het vak "Open de app YouTube voor mobiel").
+  - Onder de duim-omhoog staat geen aantal likes meer, ook niet met het nieuwe ontwerp uit.
 
 ## Nieuw in 0.7.20
 
