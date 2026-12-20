@@ -1,4 +1,4 @@
-Vetro 0.7.19 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.7.0 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.20 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.7.1 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -8,8 +8,18 @@ Vetro 0.7.19 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launch
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
-| `TizenTubeOld-2.7.0-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
+| `TizenTubeOld-2.7.1-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.20
+
+- **TizenTube 2.7.1: het nieuwe ontwerp ziet er nu uit zoals het gekozen voorbeeld.**
+  - Beginscherm: bovenaan het kanaal met plaatje en abonnees, de titel, een korte beschrijving en de knoppen *Afspelen*, *Later kijken* en *Naar kanaal*. Druk vanaf de eerste rij omhoog om bij de knoppen te komen. Rechtsboven de klok, en tijdens het voorbeeld een *Voorbeeld*-balk met luidspreker.
+  - Onder elke video de titel, dan het kanaal, dan weergaven · hoe oud.
+  - Speler: *Terug* en de klok bovenin, het kanaal boven een grote titel, de tijd als "17:24 / 1:02:44", rustige knoppen en een rode *Abonneren*.
+  - Reacties: rechts naast de video, zonder kaarten; de reactie waar je staat heeft een witte rand.
+- **Nog steeds 3 video's per rij** en geen kanaalplaatjes onder de video's: YouTube legt het aantal per rij vast en stuurt die plaatjes niet mee.
+- **Volgorde:** werk eerst Vetro bij, dan TizenTube, en herstart daarna de tv.
 
 ## Nieuw in 0.7.19
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.20 (custom, smikkelvriend/vetrocustom) — 2026-12-20
+
+- **TizenTube 2.7.1: the new design now follows the chosen mockups** (owner: "We gingen toch voor zo een ontwerp?", "Hoofdscherm is volgensmij ook niet volgens ontwerp"). Featured area: channel avatar, name and subscribers, title, views · age · duration, a two-line description, the buttons Play / Watch later / Go to channel (Up from the first row), the clock and a Preview bar with a speaker; details come from `/youtubei/v1/next`. Tiles: white title, channel on its own line, then views · age. Player: Back and clock, channel line above a large title, "elapsed / length", hairline buttons, a red Subscribe while not subscribed. Comments: YouTube's own panel, flat, with the white focus ring. See `tizentube/DESIGN.md`.
+- Still 3 videos per row (fixed by YouTube TV for widescreen tiles; `gridColumnOverrideData` does not apply to this grid) and no channel avatars under tiles (not in the data). No ±10 s buttons in the player: Left/Right on the bar seek.
+- The featured area lines up with the guide rail (no step in the background on the left).
+
 ## 0.7.19 (custom, smikkelvriend/vetrocustom) — 2026-12-20
 
 - **TizenTube 2.7.0: new design, on by default** (owner: "standaard moet het nieuwe design aan staan en direct zichtbaar zijn"). Home shows only recommended videos in one grid. There are no topic chips and no Shorts; live streams stay in. Above the first row, a large featured area shows the focused video, and YouTube's own preview plays there with sound. The guide shows Search, Home, Subscriptions, Library and Settings. Dark, restrained styling. It re-skins YouTube's TV app, so every TizenTube feature keeps working. See `tizentube/DESIGN.md`.

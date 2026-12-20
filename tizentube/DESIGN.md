@@ -12,10 +12,11 @@ Tests: `mods/tests/newDesign*.test.js`.
 ## What the owner asked for, and must stay
 
 - The home page shows **recommended videos only**. There are no topic chips and no page title. Shorts are left out. Live streams stay in.
-- A **big featured area** at the top shows the focused video of the first row. It has a kicker, the title, the channel, then views · age · duration.
+- A **big featured area** at the top shows the focused video of the first row: the channel (avatar, name, subscribers), the title, views · age · duration, a two-line description, the buttons **Play / Watch later / Go to channel**, the clock top right and a **Preview** bar with a speaker. Up from the first row reaches the buttons; Down or Back leaves them.
 - The featured area plays a **preview with sound**. The fallback, if a TV can't handle that well, is a silent preview, not a still picture.
-- Under each video: the title, the channel, then views · age.
-- Player: YouTube's own player. It keeps the thumbs up/down buttons **without counts** and the row of videos under it. **Every SponsorBlock segment is drawn** on the progress bar.
+- Under each video: the title (white), the channel on its own line, then views · age (grey).
+- Player: YouTube's own player, restyled after the chosen mockup: **Back** and the clock at the top, the channel line above a large title, "elapsed / length" together, hairline buttons and a red **Subscribe** while not subscribed. It keeps the thumbs up/down buttons **without counts** and the row of videos under it. **Every SponsorBlock segment is drawn** on the progress bar.
+- Comments: YouTube's own panel (video left, comments right), flat, without cards; the comment you are on gets the white ring.
 - Menu (guide): Search, Home, Subscriptions, Library and Settings. Sign in stays. **No Shorts**, and none of the topic pages.
 - **Never show like/dislike counts or a video end time**, not even as an option. Tests guard this.
 
@@ -27,7 +28,7 @@ Tests: `mods/tests/newDesign*.test.js`.
 | Surface | `#141414` |
 | Hairline | `rgba(255,255,255,.08)`, 1px |
 | Text | `#F4F4F5` / `#A1A1AA` / `#71717A` |
-| Accent | `#FF3B30`, used for primary actions only (the live dot) |
+| Accent | `#FF3B30`, primary actions only: exactly three uses, the Play button, Subscribe (player) and the live dot. A test counts them |
 | Font | The app's own sans-serif. Headings at -0.02em, numbers `tabular-nums` |
 
 Further rules:
@@ -48,7 +49,7 @@ Further rules:
 
 "Load more" (`sectionListContinuation`) becomes `gridContinuation`. If a response doesn't look as expected, it is left untouched (`applyNewDesign` catches everything), so the page falls back to YouTube's own design rather than breaking.
 
-**The featured area is an overlay.** It is a fixed layer (`#tt-nd-hero`, z-index 1000, `pointer-events: none`). The grid is shifted down 360px under it while focus is in the first row. When focus moves down, the grid moves back up. Behaviour by where focus is:
+**The featured area is an overlay.** It is a fixed layer (`#tt-nd-hero`, z-index 1000, `pointer-events: none`). The grid is shifted down 400px under it while focus is in the first row. When focus moves down, the grid moves back up. Behaviour by where focus is:
 - In the search bar, the featured area shows the first video.
 - In the guide, it is hidden, the way YouTube shows the guide.
 - In a side panel (long-press menu, TizenTube settings), only the picture is hidden and the text stays.
@@ -56,7 +57,13 @@ Further rules:
 
 The layer is built with `createElement`, because the page enforces Trusted Types, so `innerHTML` throws.
 
-**The preview is YouTube's own inline preview, moved.** YouTube shrinks the full-screen player onto the focused tile (`ytlr-player#player-container`, inline `transform: … scale(0.275)`). For first-row tiles, a CSS `!important` rule moves it into the featured area at `translateX(960px) scale(0.5)`, and the picture fades out. Sound comes from TizenTube's preview setting, `enablePreviews`, which is on with sound and a 3 s delay.
+**The preview is YouTube's own inline preview, moved.** YouTube shrinks the full-screen player onto the focused tile (`ytlr-player#player-container`, inline `transform: … scale(0.275)`). For first-row tiles, a CSS `!important` rule moves it into the featured area at `translateX(480px) scale(0.75)`, clipped at the bottom of the area, and the picture fades out. Sound comes from TizenTube's preview setting, `enablePreviews`, which is on with sound and a 3 s delay.
+
+**Featured area details** come from `/youtubei/v1/next` (`fetchWatchNext`, debounced 450 ms, 40 cached): avatar, subscribers, description, channel endpoint. Tiles carry none of these. Watch later uses `edit_playlist` on `WL` (works signed in; a guest gets a "could not save" toast).
+
+**Tile metadata.** `twoLineMetadata` regroups YouTube's single line ("Channel ▷ 585K 12h ago") into two lines: the channel, then views · age (the age uses its spoken label). Parts are moved, never rewritten, so every language keeps working; anything else is left alone.
+
+**Player.** CSS on YouTube's stable `idomkey` attributes (`Metadata-Section`, `title-text`, `time-label`, `transport-controls`, …); `#tt-nd-player` adds Back and the clock. `watchTick` (250 ms, only on `#/watch`) mirrors whether the controls show, and whether the subscribe button still reads "Subscribe" (`unsubscribedLabelOf` from the watch-next response). No ±10 s buttons: Left/Right on the bar seek, and TizenTube's seek keys stay.
 
 **SponsorBlock.** All segments are drawn (`allSegments`). The minimum-length setting only decides what is skipped. The overlay is aligned to the slider's real position.
 

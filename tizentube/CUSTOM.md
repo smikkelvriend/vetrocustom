@@ -34,7 +34,8 @@ Left out of the copy: `.github/` (except `FUNDING.yml`, which the fork's brand t
    gone. The unused strings stay in the translations so the language files still match.
 5. **New design, on by default** (owner's request). A switch at the top of the settings ("New design") brings back the
    original. Home becomes one grid of recommended videos with a featured area and preview, the guide is shorter, and every
-   SponsorBlock segment is drawn on the progress bar. All decisions and their reasons are in `DESIGN.md`.
+   SponsorBlock segment is drawn on the progress bar. Since 2.7.1 the featured area, tiles, player and comments follow the
+   chosen mockups (`mods/features/newDesign.js`, `mods/ui/newDesignStyle.js`). All decisions and their reasons are in `DESIGN.md`.
 6. **Updates come through Vetro**: the fork's version check (`enableVersionCheck`) is off by default and, when turned on, reads
    this repository (`mods/utils/staleBuild.js`). The app is named TizenTube (`standalone/config.xml`) and keeps TizenTube's icons (`standalone/icon*.png`, from reisxd's 2.1.1 package); its start page credits tube.
 
