@@ -37,8 +37,6 @@ export const MENUS = [
             'enablePreviews',
             'tt-video-player-ui-patching',
             'hideRelatedVideosPlayer',
-            'showVideoEndTime',
-            'showDislikes',
             'enableHideEndScreenCards',
             'enablePaidPromotionOverlay',
             'enableYouThereRenderer',

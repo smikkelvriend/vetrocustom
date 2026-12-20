@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.18 (custom, smikkelvriend/vetrocustom) — 2026-12-20
+
+- **TizenTube 2.6.1: no end time and like/dislike counts in the player** (owner: "In de volgende update moet dit weg. Niet eens een optie maken graag"). The overlay in the top-left corner ("Ends at …", "… likes, … dislikes") and its two settings are removed, not switched off; TizenTube no longer asks returnyoutubedislikeapi.com anything. See `tizentube/CUSTOM.md`. A test checks they stay gone; two tests that used those settings as examples now use another setting.
+
 ## 0.7.17 (custom, smikkelvriend/vetrocustom) — 2026-12-19
 
 - **TizenTube 2.6.0, on whoisjayd's maintained fork** (owner: "update tizentube zodat alle nieuwe YouTube functies er in zitten"). `tizentube/` is now whoisjayd/TizenTube `a1d9220` (tube 2.4.1, GPL-3.0) instead of reisxd/TizenTube: resume where you left off, Shorts on Home, pause in the background, remove from history, block channel (also from the player), subscribe/unsubscribe on long press, speed-cycle key and seek step, PIN lock, caption choices, SponsorBlock and DeArrow, video queuing, a new settings layout and translations into 47 languages. This repository's fixes are carried over (player bar, startup), the userscript and the translations ship with the app, and the fork's version check is off (updates come through Vetro). See `tizentube/CUSTOM.md`. The fork's 240 tests run in the release, with `playerBar.test.mjs`.

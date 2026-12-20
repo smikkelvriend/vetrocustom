@@ -43,15 +43,15 @@ test('typing a backup code applies it once, even if the request is serialized tw
 test('a restore link fetches the code, applies it, and reports failures', async () => {
     const { config, search, restore } = await load();
     try {
-        config.configWrite('showVideoEndTime', true);
+        config.configWrite('hideRelatedVideosPlayer', true);
         const notes = [];
         const wait = () => new Promise((r) => setTimeout(r, 10));
         search.restoreFromQuery('ttrestore https://ok.example/a', {
-            fetchText: async () => '\n' + code({ showVideoEndTime: false }) + '\n',
+            fetchText: async () => '\n' + code({ hideRelatedVideosPlayer: false }) + '\n',
             notify: (ok) => notes.push(ok),
         });
         await wait();
-        assert.equal(config.configRead('showVideoEndTime'), false);
+        assert.equal(config.configRead('hideRelatedVideosPlayer'), false);
         assert.deepEqual(notes, [true]);
 
         search.restoreFromQuery('ttrestore https://down.example/b', { fetchText: async () => { throw new Error('offline'); }, notify: (ok) => notes.push(ok) });

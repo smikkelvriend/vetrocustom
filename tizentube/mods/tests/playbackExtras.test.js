@@ -18,3 +18,17 @@ test('counts and video ids are formatted the same on Tizen and Android TV', () =
     assert.equal(videoIdFromLocation('', '?v=abcdefghijk&t=10'), 'abcdefghijk');
     assert.equal(videoIdFromLocation('#/', ''), '');
 });
+
+test('the end-time and like/dislike overlay is gone, not merely switched off', async () => {
+    const { readFileSync } = await import('node:fs');
+    const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+    const extras = read('../features/playbackExtras.js');
+    for (const gone of ['returnyoutubedislike', 'player.endsAt', 'player.likes', 'tizentube-end-time', 'tizentube-dislikes']) {
+        assert.ok(!extras.includes(gone), `playbackExtras.js still has ${gone}`);
+    }
+    for (const file of ['../ui/settings.js', '../ui/settingsLayout.js', '../config.js']) {
+        const source = read(file);
+        assert.ok(!source.includes('showVideoEndTime'), `${file} still offers showVideoEndTime`);
+        assert.ok(!source.includes('showDislikes'), `${file} still offers showDislikes`);
+    }
+});

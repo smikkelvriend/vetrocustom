@@ -27,7 +27,12 @@ Left out of the copy: `.github/` (except `FUNDING.yml`, which the fork's brand t
    (`/tizentube/userScript.js`, `utils/userScriptSource.js`) and the translations (`/tizentube/lang/<code>.json`, with this
    repository's `tizentube/lang/` on GitHub as the fallback in `mods/translations/i18n.js`). `build-service.js` copies both
    into `standalone/service/dist/`.
-4. **Updates come through Vetro**: the fork's version check (`enableVersionCheck`) is off by default and, when turned on, reads
+4. **No end time or like/dislike counts in the player** (owner: "moet dit weg. Niet eens een optie maken"). The fork's
+   overlay ("Ends at …", "… likes, … dislikes", from returnyoutubedislikeapi.com) is removed from
+   `mods/features/playbackExtras.js`, and its two settings (`showVideoEndTime`, `showDislikes`) from `config.js`,
+   `ui/settings.js` and `ui/settingsLayout.js`; only the sleep timer is left there. `playbackExtras.test.js` checks it stays
+   gone. The unused strings stay in the translations so the language files still match.
+5. **Updates come through Vetro**: the fork's version check (`enableVersionCheck`) is off by default and, when turned on, reads
    this repository (`mods/utils/staleBuild.js`). The app is named TizenTube (`standalone/config.xml`) and keeps TizenTube's icons (`standalone/icon*.png`, from reisxd's 2.1.1 package); its start page credits tube.
 
 ## Build

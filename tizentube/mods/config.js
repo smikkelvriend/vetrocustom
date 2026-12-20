@@ -109,8 +109,6 @@ export const defaultConfig = {
   clockShowSeconds: false,
   clockHideWhenVideoPlaying: false,
   clockBurnInShift: true,
-  showVideoEndTime: true,
-  showDislikes: true,
   hideYouTubeLogo: false,
   sleepTimerMinutes: 0,
   disableEnlargingThumbnails: false,

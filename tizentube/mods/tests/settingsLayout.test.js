@@ -26,7 +26,8 @@ test('every setting in the old catch-all menus has a place in the layout, and no
     assert.equal(new Set(placed).size, placed.length, 'a key is listed in two menus');
     const missing = [...pooledKeys()].filter((key) => !placed.includes(key));
     assert.deepEqual(missing, [], 'settings no menu lists');
-    assert.ok(pooledKeys().size > 60, 'the scan found the settings');
+    // 60 since the end-time and like/dislike settings were removed on purpose.
+    assert.ok(pooledKeys().size >= 60, 'the scan found the settings');
 });
 
 test('every layout key exists in settings.js', () => {

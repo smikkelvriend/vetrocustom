@@ -432,16 +432,6 @@ export default function modernUI(update, parameters) {
                     value: 'enablePreviews'
                 },
                 {
-                    name: t('settings.options.misc.options.showVideoEndTime'),
-                    icon: 'TIMER',
-                    value: 'showVideoEndTime'
-                },
-                {
-                    name: t('settings.options.misc.options.showDislikes'),
-                    icon: 'DISLIKE',
-                    value: 'showDislikes'
-                },
-                {
                     name: t('settings.options.misc.options.hideYouTubeLogo'),
                     icon: 'VISIBILITY_OFF',
                     value: 'hideYouTubeLogo'
