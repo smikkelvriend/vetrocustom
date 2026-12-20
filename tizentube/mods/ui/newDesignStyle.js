@@ -45,6 +45,7 @@ html.tt-nd.tt-nd-home #tt-nd-hero {
   z-index: 1000; pointer-events: none; opacity: 0; transition: opacity .2s linear; overflow: hidden;
 }
 html.tt-nd.tt-nd-home.tt-nd-herovis #tt-nd-hero { opacity: 1; }
+html.tt-nd:not(.tt-nd-home) #tt-nd-hero { display: none; }
 #tt-nd-hero .tt-nd-hero-art {
   position: absolute; top: 0; left: ${artLeft - HERO.left}px; width: ${HERO.artWidth}px; height: ${HERO.artHeight}px;
   background: ${c.surface}; transition: opacity .2s linear;
@@ -52,6 +53,7 @@ html.tt-nd.tt-nd-home.tt-nd-herovis #tt-nd-hero { opacity: 1; }
 #tt-nd-hero .tt-nd-hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* While YouTube's preview plays (under this layer, in the same place) the still steps aside. */
 html.tt-nd-preview #tt-nd-hero .tt-nd-hero-art { opacity: 0; }
+html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-art, html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-shade, html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-hint { opacity: 0; }
 #tt-nd-hero .tt-nd-hero-shade {
   position: absolute; top: 0; left: ${artLeft - HERO.left}px; width: ${HERO.artWidth}px; height: ${HERO.artHeight}px;
   background:

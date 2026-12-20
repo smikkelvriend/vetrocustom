@@ -14,12 +14,14 @@ import {
   heroInfo, heroImage, cellIndex, remOf, videoIdOf, GRID_COLUMNS,
 } from '../utils/newDesignHome.js';
 import { newDesignCss } from '../ui/newDesignStyle.js';
+import resolveCommand from '../resolveCommand.js';
 
 const ROOT = 'tt-nd';
 const HOME = 'tt-nd-home';
 const HERO = 'tt-nd-hero';
 const PREVIEW = 'tt-nd-preview';
 const HERO_VISIBLE = 'tt-nd-herovis';
+const PANEL = 'tt-nd-panel';
 
 const home = {
   id: null, // browse id of the page that became the grid
@@ -222,9 +224,12 @@ function update() {
     setClass(HERO, false);
     setClass(HERO_VISIBLE, false);
     setClass(PREVIEW, false);
+    setClass(PANEL, false);
     return;
   }
   const active = document.activeElement;
+  const inPanel = !!(active && closest(active, 'YTLR-OVERLAY-PANEL-RENDERER'));
+  setClass(PANEL, inPanel && hasClass(HERO_VISIBLE));
   const found = active ? findCell(active) : null;
   if (!found) {
     if (active && closest(active, 'YTLR-SEARCH-BAR')) {
@@ -236,8 +241,11 @@ function update() {
       // The guide opens over the page and pushes it aside: show the plain grid, as YouTube does.
       setClass(HERO, false);
       setClass(HERO_VISIBLE, false);
+    } else if (inPanel) {
+      // The side panel (long-press menu, TizenTube settings) covers the right half: only the picture steps aside,
+      // the featured text on the left stays, so the top of the screen is not left empty.
     } else {
-      // A menu or dialog: the grid stays where it is, the featured text steps aside.
+      // Any other menu or dialog: the grid stays where it is, the featured area steps aside.
       setClass(HERO_VISIBLE, false);
     }
     return;
@@ -290,6 +298,7 @@ function turnOff() {
   setClass(HERO, false);
   setClass(HERO_VISIBLE, false);
   setClass(PREVIEW, false);
+  setClass(PANEL, false);
   if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
   if (playerObserver) playerObserver.disconnect();
   playerObserver = null;
@@ -303,8 +312,13 @@ function start() {
   window.addEventListener('hashchange', scheduleUpdate);
   configChangeEmitter.addEventListener('configChange', (event) => {
     if (!event.detail || event.detail.key !== 'newDesign') return;
+    const onHome = hashIsHome();
     if (enabled()) turnOn();
     else turnOff();
+    // The home page on screen was built for the other design: load it again so it switches at once.
+    if (onHome) {
+      try { resolveCommand({ signalAction: { signal: 'SOFT_RELOAD_PAGE' } }); } catch (e) { console.warn('[nd] reload failed', e); }
+    }
   });
 }
 

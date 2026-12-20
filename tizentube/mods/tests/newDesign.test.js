@@ -2,16 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { hiddenByNewDesign } from '../utils/guideEntry.js';
+import { SETTINGS_ORDER } from '../ui/settingsOrder.js';
 import { newDesignCss, TOKENS, HERO } from '../ui/newDesignStyle.js';
 import { MENUS } from '../ui/settingsLayout.js';
 
 const src = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('the new design is on by default and has a switch back to the original in Appearance', () => {
+test('the new design is on by default and its switch back to the original is the first entry of the settings menu', () => {
   assert.match(src('config.js'), /newDesign: true,/);
-  assert.match(src('ui/settings.js'), /value: 'newDesign'/);
-  const appearance = MENUS.find((m) => m.id === 'appearance');
-  assert.equal(appearance.items[0], 'newDesign');
+  assert.match(src('ui/settings.js'), /id: 'design',\n\s*name: t\('settings\.options\.misc\.options\.newDesign'\),\n\s*icon: 'TV',\n\s*value: 'newDesign'/);
+  assert.equal(SETTINGS_ORDER[0], 'design');
+  assert.ok(!MENUS.some((m) => m.items.includes('newDesign')), 'not also tucked away in a submenu');
 });
 
 test('turning the design off removes its stylesheet and classes', () => {
@@ -69,4 +70,17 @@ test('the home grid is applied after TizenTube\'s own filters, previews and menu
   const at = code.indexOf('applyNewDesign(r);');
   assert.ok(at > code.indexOf('gridContinuation?.items'), 'after grid continuation handling');
   assert.ok(at > code.indexOf('processShelves(r.continuationContents.sectionListContinuation.contents)'));
+});
+
+test('a side panel (long-press menu, settings) only hides the featured picture; the hero is gone off the home page', () => {
+  const css = newDesignCss();
+  assert.match(css, /html\.tt-nd\.tt-nd-panel #tt-nd-hero \.tt-nd-hero-art/);
+  assert.match(css, /html\.tt-nd:not\(\.tt-nd-home\) #tt-nd-hero \{ display: none; \}/);
+  const code = src('features/newDesign.js');
+  assert.match(code, /closest\(active, 'YTLR-OVERLAY-PANEL-RENDERER'\)/);
+});
+
+test('switching the design reloads a home page that is on screen, so it changes at once', () => {
+  const code = src('features/newDesign.js');
+  assert.match(code, /const onHome = hashIsHome\(\);[\s\S]*SOFT_RELOAD_PAGE/);
 });

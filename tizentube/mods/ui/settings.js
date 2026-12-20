@@ -185,6 +185,12 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'design',
+            name: t('settings.options.misc.options.newDesign'),
+            icon: 'TV',
+            value: 'newDesign'
+        },
+        {
             id: 'adblock',
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
@@ -430,11 +436,6 @@ export default function modernUI(update, parameters) {
                 {
                     name: t('settings.options.misc.options.videoPreviews'),
                     value: 'enablePreviews'
-                },
-                {
-                    name: t('settings.options.misc.options.newDesign'),
-                    icon: 'TV',
-                    value: 'newDesign'
                 },
                 {
                     name: t('settings.options.misc.options.hideYouTubeLogo'),
