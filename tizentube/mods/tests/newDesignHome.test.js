@@ -132,7 +132,7 @@ test('hero text from a tile with one line per fact', () => {
     ] } },
     header: { tileHeaderRenderer: { thumbnailOverlays: [{ thumbnailOverlayTimeStatusRenderer: { style: 'DEFAULT', text: { simpleText: '15:00' } } }] } },
   });
-  assert.deepEqual(heroInfo(item), { id: 'a', title: 'Big video', channel: 'Channel', details: '7.5M views · 10 hours ago', live: false, duration: '15:00' });
+  assert.deepEqual(heroInfo(item), { id: 'a', command: { watchEndpoint: { videoId: 'a' } }, title: 'Big video', channel: 'Channel', details: '7.5M views · 10 hours ago', live: false, duration: '15:00' });
 });
 
 test('hero text from a tile with everything on one line uses the spoken labels', () => {
@@ -156,13 +156,14 @@ test('hero text from a tile with everything on one line uses the spoken labels',
 test('hero text from a lockup item', () => {
   const item = { lockupViewModel: {
     contentId: 'k', contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+    rendererContext: { commandContext: { onTap: { innertubeCommand: { watchEndpoint: { videoId: 'k' } } } } },
     contentImage: { thumbnailViewModel: { overlays: [{ thumbnailBottomOverlayViewModel: { badges: [{ thumbnailBadgeViewModel: { text: '28:17' } }] } }] } },
     metadata: { lockupMetadataViewModel: { title: { content: 'A game' }, metadata: { contentMetadataViewModel: { metadataRows: [
       { metadataParts: [{ text: { content: 'SMii7Y' } }] },
       { metadataParts: [{ text: { content: '582K views' } }, { text: { content: '7 hours ago' } }] },
     ] } } } },
   } };
-  assert.deepEqual(heroInfo(item), { id: 'k', title: 'A game', channel: 'SMii7Y', details: '582K views · 7 hours ago', live: false, duration: '28:17' });
+  assert.deepEqual(heroInfo(item), { id: 'k', command: { watchEndpoint: { videoId: 'k' } }, title: 'A game', channel: 'SMii7Y', details: '582K views · 7 hours ago', live: false, duration: '28:17' });
 });
 
 test('grid cells map to the right video', () => {
@@ -174,4 +175,32 @@ test('grid cells map to the right video', () => {
   assert.equal(remOf('position: absolute; transform: translateX(29.5rem); transition: none;'), 29.5);
   assert.equal(remOf('transform: translateY(22.25rem)'), 22.25);
   assert.equal(remOf('width: 22rem'), null);
+});
+
+import { parseWatchNext, shortDescription } from '../utils/newDesignHome.js';
+import { readFileSync as readFixture } from 'node:fs';
+
+test('the hero reads channel, avatar, subscribers, channel link, description and comment count from a real /next response', () => {
+  const r = JSON.parse(readFixture(new URL('./fixtures/watchNext.json', import.meta.url), 'utf8'));
+  const d = parseWatchNext(r);
+  assert.equal(d.channel, 'SMii7Y');
+  assert.match(d.avatar, /^https:\/\/yt3\.ggpht\.com\/.*s88/);
+  assert.equal(d.subscribers, '9.17M subscribers');
+  assert.equal(d.channelId, 'UCzXwjTI6c6mVn6oui_p6oiw');
+  assert.ok(d.channelEndpoint.browseEndpoint);
+  assert.equal(d.comments, '1.8K');
+  assert.ok(d.description.startsWith('Dumpster Gang is a game'), d.description);
+  assert.doesNotMatch(d.description, /https?:|MERCH/);
+  assert.ok(d.description.length <= 171);
+  assert.ok(!('likes' in d), 'never the like count');
+  assert.equal(parseWatchNext({}), null);
+  assert.equal(parseWatchNext(null), null);
+});
+
+test('the short description skips links and promotion lines and is cut on a word', () => {
+  assert.equal(shortDescription('Hello world.\nSecond line.\n\nhttps://x.y'), 'Hello world. Second line.');
+  assert.equal(shortDescription('https://shop.example\nSubscribe @me\nReal text here'), 'Real text here');
+  const long = shortDescription('word '.repeat(80));
+  assert.ok(long.endsWith('…') && long.length <= 171, long);
+  assert.equal(shortDescription(''), '');
 });

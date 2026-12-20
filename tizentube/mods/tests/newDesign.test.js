@@ -42,7 +42,10 @@ test('one accent colour, kept for primary actions', () => {
 test('the featured area and the moved preview line up', () => {
   assert.equal(HERO.artWidth, 1920 * HERO.artScale);
   assert.equal(HERO.artHeight, 1080 * HERO.artScale);
-  assert.ok(HERO.artHeight <= HERO.height, 'preview fits the featured area');
+  // The preview is larger than the area and is cut off exactly at its bottom edge, never over the grid.
+  const clip = Number(/clip-path: inset\(0px 0px (\d+)px 0px\)/.exec(newDesignCss())[1]);
+  const visible = (1080 - clip) * HERO.artScale;
+  assert.ok(visible <= HERO.height && visible > HERO.height - 1, `preview ends at ${visible}px`);
   // first-row thumbnails start at 210 px without the shift; they must stay below the featured area
   assert.ok(210 + HERO.gridShift >= HERO.height, 'grid clears the featured area');
 });

@@ -2,8 +2,11 @@ common.back|Terug
 newDesign.hero.recommended|Aanbevolen voor jou
 newDesign.hero.live|Nu live
 newDesign.hero.play|Afspelen
-newDesign.hero.holdKey|OK ingedrukt
-newDesign.hero.more|Meer opties
+newDesign.hero.later|Later kijken
+newDesign.hero.channel|Naar kanaal
+newDesign.hero.preview|Voorbeeld
+newDesign.hero.savedLater|Opgeslagen in Later kijken
+newDesign.hero.savedLaterFailed|De video kon niet worden opgeslagen (ben je ingelogd?)
 settings.groups.quality.title|Videokwaliteit
 settings.groups.quality.subtitle|Resolutie, codecs en framerate
 settings.groups.playback.title|Afspelen en speler

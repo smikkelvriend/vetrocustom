@@ -1,5 +1,5 @@
 {
-  "__enHash": "12152380",
+  "__enHash": "4fe7d82c",
   "common": {
     "back": "Terug"
   },
@@ -8,8 +8,11 @@
       "recommended": "Aanbevolen voor jou",
       "live": "Nu live",
       "play": "Afspelen",
-      "holdKey": "OK ingedrukt",
-      "more": "Meer opties"
+      "later": "Later kijken",
+      "channel": "Naar kanaal",
+      "preview": "Voorbeeld",
+      "savedLater": "Opgeslagen in Later kijken",
+      "savedLaterFailed": "De video kon niet worden opgeslagen (ben je ingelogd?)"
     }
   },
   "settings": {

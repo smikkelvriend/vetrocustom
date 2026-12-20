@@ -11,8 +11,11 @@ export default {
             "recommended": "Recommended for you",
             "live": "Live now",
             "play": "Play",
-            "holdKey": "Hold OK",
-            "more": "More options"
+            "later": "Watch later",
+            "channel": "Go to channel",
+            "preview": "Preview",
+            "savedLater": "Saved to Watch later",
+            "savedLaterFailed": "Could not save the video (are you signed in?)"
         }
     },
     "settings": {

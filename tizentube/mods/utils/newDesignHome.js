@@ -117,6 +117,7 @@ export function heroInfo(item) {
     const status = overlays.map((o) => o?.thumbnailOverlayTimeStatusRenderer).find(Boolean);
     return {
       id,
+      command: tile.onSelectCommand || null,
       title: textOf(meta?.title),
       channel,
       details,
@@ -134,12 +135,65 @@ export function heroInfo(item) {
   const { live } = readTimeBadge(item);
   return {
     id,
+    command: lockup?.rendererContext?.commandContext?.onTap?.innertubeCommand || null,
     title: textOf(lockup?.metadata?.lockupMetadataViewModel?.title),
     channel: rowText[0] || '',
     details: rowText.slice(1).join(' · '),
     live,
     duration: live ? '' : (badges.find((b) => /^\d{1,2}(:\d{2}){1,2}$/.test(b.trim())) || ''),
   };
+}
+
+// A short, readable description for the hero: the first lines of the video description, without links, hashtags or
+// promotion lines, cut on a word.
+export function shortDescription(text, max = 170) {
+  const lines = String(text || '').split('\n').map((l) => l.trim());
+  const kept = [];
+  for (const line of lines) {
+    if (!line) { if (kept.length) break; continue; }
+    if (/https?:\/\/|www\.|@\w|^#|^[-–—=_*•]{2,}/i.test(line)) { if (kept.length) break; continue; }
+    kept.push(line);
+    if (kept.join(' ').length >= max) break;
+  }
+  let out = kept.join(' ').replace(/\s+/g, ' ').trim();
+  if (out.length > max) {
+    out = out.slice(0, max);
+    const cut = out.lastIndexOf(' ');
+    out = (cut > max * 0.6 ? out.slice(0, cut) : out).replace(/[\s,;:.-]+$/, '') + '…';
+  }
+  return out;
+}
+
+function findKey(obj, key, depth = 0) {
+  if (!obj || typeof obj !== 'object' || depth > 12) return null;
+  if (Object.prototype.hasOwnProperty.call(obj, key)) return obj[key];
+  for (const k in obj) {
+    const found = findKey(obj[k], key, depth + 1);
+    if (found) return found;
+  }
+  return null;
+}
+
+// What the hero and the player need from a /next response: the channel (avatar, name, subscribers, where it leads),
+// a short description and the number of comments. Never the like count.
+export function parseWatchNext(r) {
+  if (!r || typeof r !== 'object') return null;
+  const owner = findKey(r.contents, 'videoOwnerRenderer') || findKey(r.engagementPanels, 'videoOwnerRenderer');
+  const thumbs = owner?.thumbnail?.thumbnails ?? [];
+  const avatar = (thumbs.find((t) => t && t.width >= 88) || thumbs[thumbs.length - 1] || {}).url || '';
+  const body = findKey(r.engagementPanels, 'descriptionBodyText');
+  const comments = findKey(r.engagementPanels, 'commentsEntryPointRenderer');
+  const endpoint = owner?.navigationEndpoint?.browseEndpoint ? owner.navigationEndpoint : null;
+  const out = {
+    channel: textOf(owner?.title),
+    avatar,
+    subscribers: textOf(owner?.subscriberCountText),
+    channelEndpoint: endpoint,
+    channelId: endpoint ? endpoint.browseEndpoint.browseId : '',
+    description: shortDescription(textOf(body)),
+    comments: textOf(comments?.commentCount),
+  };
+  return out.channel || out.description || out.avatar ? out : null;
 }
 
 // Big still for the hero. maxresdefault is missing for some videos, so the hero falls back to hqdefault.

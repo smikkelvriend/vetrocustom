@@ -132,11 +132,37 @@ function removeFromWatchLater(videoId) {
     });
 }
 
+// Put one video in the signed-in user's Watch Later playlist ("WL").
+function addToWatchLater(videoId) {
+    return innerTubePost('/youtubei/v1/browse/edit_playlist', {
+        playlistId: 'WL',
+        actions: [{ action: 'ACTION_ADD_VIDEO', addedVideoId: videoId }]
+    });
+}
+
+// The watch-next data of one video (owner, description, comments entry), as the app itself asks for it.
+function fetchWatchNext(videoId) {
+    const mappings = Object.values(window._yttv).find(a => a && a.mappings);
+    const CurrentIdentityService = mappings.get('CurrentIdentityService');
+    const KabukiInnerTubeClient = mappings.get('KabukiInnerTubeClient');
+    return CurrentIdentityService.get().then((identity) => new Promise((resolve, reject) => {
+        KabukiInnerTubeClient.fetch({
+            identity,
+            isPrefetch: true,
+            path: '/youtubei/v1/next',
+            payload: { videoId, racyCheckOk: true, contentCheckOk: true, autonavState: 'STATE_NONE' },
+            clickTracking: { clickTrackingParams: null }
+        }).subscribe(resolve, reject);
+    }));
+}
+
 function setSubscription(channelId, subscribe) {
     return innerTubePost(`/youtubei/v1/subscription/${subscribe ? 'subscribe' : 'unsubscribe'}`, { channelIds: [channelId] });
 }
 
 export {
+    addToWatchLater,
+    fetchWatchNext,
     setSubscription,
     removeFromWatchLater,
     requestNextAndNavigateChannel,
