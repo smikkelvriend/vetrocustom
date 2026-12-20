@@ -44,6 +44,11 @@ test('the browse id is read from the app address', () => {
   assert.equal(browseIdFromHash(''), '');
   assert.equal(browseIdFromHash('#/'), '');
   assert.equal(browseIdFromHash('#/watch?v=abc'), null);
+  // The start page with parameters YouTube adds on launch is still the start page.
+  assert.equal(browseIdFromHash('#/?launch=menu&additionalDataUrl=x'), '');
+  assert.equal(browseIdFromHash('#?x=1'), '');
+  assert.equal(browseIdFromHash('#/search?q=a'), null);
+  assert.equal(browseIdFromHash('#/browse?c=FElibrary'), 'FElibrary');
 });
 
 test('only regular videos and live streams go into the grid: no Shorts, playlists or channels', () => {

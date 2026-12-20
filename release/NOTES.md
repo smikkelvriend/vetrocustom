@@ -1,4 +1,4 @@
-Vetro 0.7.18 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.6.1 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.19 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.7.0 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -8,8 +8,22 @@ Vetro 0.7.18 (eigen versie, op basis van de officiële Vetro 0.7.6), Arn0 Launch
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
-| `TizenTubeOld-2.6.1-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
+| `TizenTubeOld-2.7.0-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.19
+
+- **TizenTube 2.7.0 met een nieuw ontwerp, meteen aan.**
+  - Het beginscherm toont alleen aanbevolen video's, in één raster van 3 per rij.
+  - Bovenaan staat een grote uitgelichte video. Na 3 seconden speelt het voorbeeld daar met geluid.
+  - Geen onderwerpknoppen en geen Shorts. Livestreams blijven.
+  - Het menu links heeft alleen Zoeken, Home, Abonnementen, Bibliotheek en Instellingen.
+- **Terug naar het origineel:** druk op de groene knop. *Nieuw ontwerp* (in het Engels *New design*) staat bovenaan de TizenTube-instellingen. Uitzetten geeft meteen het originele YouTube-ontwerp terug.
+- **Alle SponsorBlock-stukken zijn zichtbaar op de tijdlijn van de speler.**
+- **Volgorde:**
+  1. Werk eerst Vetro bij (*Software update*).
+  2. Druk daarna op de TizenTube-kaart op *Check for update* en *Update*.
+  3. Herstart dan de tv.
 
 ## Nieuw in 0.7.18
 

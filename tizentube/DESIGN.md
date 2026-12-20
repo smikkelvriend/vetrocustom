@@ -1,0 +1,65 @@
+# The new design
+
+The new design is on by default. **Settings → "New design"** is the first entry of the TizenTube settings menu (green button). Turn it off to get YouTube's original design back. The page on screen switches at once.
+
+Code:
+- `mods/features/newDesign.js`: page behaviour (classes, featured area, preview).
+- `mods/utils/newDesignHome.js`: pure response reshaping, unit-tested.
+- `mods/ui/newDesignStyle.js`: the one stylesheet.
+
+Tests: `mods/tests/newDesign*.test.js`.
+
+## What the owner asked for, and must stay
+
+- The home page shows **recommended videos only**. There are no topic chips and no page title. Shorts are left out. Live streams stay in.
+- A **big featured area** at the top shows the focused video of the first row. It has a kicker, the title, the channel, then views · age · duration.
+- The featured area plays a **preview with sound**. The fallback, if a TV can't handle that well, is a silent preview, not a still picture.
+- Under each video: the title, the channel, then views · age.
+- Player: YouTube's own player. It keeps the thumbs up/down buttons **without counts** and the row of videos under it. **Every SponsorBlock segment is drawn** on the progress bar.
+- Menu (guide): Search, Home, Subscriptions, Library and Settings. Sign in stays. **No Shorts**, and none of the topic pages.
+- **Never show like/dislike counts or a video end time**, not even as an option. Tests guard this.
+
+## Design tokens
+
+| Token | Value |
+|---|---|
+| Background | `#0A0A0A` |
+| Surface | `#141414` |
+| Hairline | `rgba(255,255,255,.08)`, 1px |
+| Text | `#F4F4F5` / `#A1A1AA` / `#71717A` |
+| Accent | `#FF3B30`, used for primary actions only (the live dot) |
+| Font | The app's own sans-serif. Headings at -0.02em, numbers `tabular-nums` |
+
+Further rules:
+- Focus is YouTube's white outline.
+- Spacing is on an 8px grid.
+- No shadows, gradients other than the picture shade, glass effects or animation beyond 0.2s fades.
+
+## Why it is built this way
+
+**It re-skins YouTube's TV app instead of replacing it.** Every TizenTube feature (ad block, SponsorBlock, DeArrow, long-press menu, queue, hidden or blocked channels, PIN, speed keys) keeps working, because the pages are still YouTube's. A from-scratch interface would have to rebuild all of that, and would break whenever YouTube changes its API.
+
+**3 videos per row, not 4.** YouTube TV's grid hard-codes 3 columns for widescreen tiles. In `base.js` the column count is `3` for normal tiles, and 4 only for square, round and Shorts tiles. `gridColumnOverrideData` only affects a grid inside a shelf. Forcing 4 would mean taking over Up/Down/Left/Right navigation ourselves, and that is where bugs come from. The native grid keeps the column when you move up and down, and scrolls row by row.
+
+**Home = one grid.** `homeToGrid` turns the home response (`tvSurfaceContentRenderer.content.sectionListRenderer` shelves) into one `gridRenderer`:
+- It deduplicates by video id.
+- It skips Shorts shelves and Shorts tiles.
+- It keeps `tileRenderer` and `lockupViewModel` videos, both of which the grid draws.
+
+"Load more" (`sectionListContinuation`) becomes `gridContinuation`. If a response doesn't look as expected, it is left untouched (`applyNewDesign` catches everything), so the page falls back to YouTube's own design rather than breaking.
+
+**The featured area is an overlay.** It is a fixed layer (`#tt-nd-hero`, z-index 1000, `pointer-events: none`). The grid is shifted down 360px under it while focus is in the first row. When focus moves down, the grid moves back up. Behaviour by where focus is:
+- In the search bar, the featured area shows the first video.
+- In the guide, it is hidden, the way YouTube shows the guide.
+- In a side panel (long-press menu, TizenTube settings), only the picture is hidden and the text stays.
+- In any other dialog, it is hidden.
+
+The layer is built with `createElement`, because the page enforces Trusted Types, so `innerHTML` throws.
+
+**The preview is YouTube's own inline preview, moved.** YouTube shrinks the full-screen player onto the focused tile (`ytlr-player#player-container`, inline `transform: … scale(0.275)`). For first-row tiles, a CSS `!important` rule moves it into the featured area at `translateX(960px) scale(0.5)`, and the picture fades out. Sound comes from TizenTube's preview setting, `enablePreviews`, which is on with sound and a 3 s delay.
+
+**SponsorBlock.** All segments are drawn (`allSegments`). The minimum-length setting only decides what is skipped. The overlay is aligned to the slider's real position.
+
+## Testing in a browser (guest mode)
+
+A guest has no recommendations: `FEtopics` contains only a search bar. To see the design, treat a topic page as home by setting `localStorage['tt-nd-test-home'] = 'FEtopics_gaming'` (a comma list), then open `#/browse?c=FEtopics_gaming`. Use a TV user agent.

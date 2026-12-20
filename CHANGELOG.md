@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.19 (custom, smikkelvriend/vetrocustom) — 2026-12-20
+
+- **TizenTube 2.7.0: new design, on by default** (owner: "standaard moet het nieuwe design aan staan en direct zichtbaar zijn"). Home shows only recommended videos in one grid. There are no topic chips and no Shorts; live streams stay in. Above the first row, a large featured area shows the focused video, and YouTube's own preview plays there with sound. The guide shows Search, Home, Subscriptions, Library and Settings. Dark, restrained styling. It re-skins YouTube's TV app, so every TizenTube feature keeps working. See `tizentube/DESIGN.md`.
+- **"New design" is the first entry of the TizenTube settings** (owner: "een knop in de instellingen om naar het originele terug te gaan"). Turning it off gives back YouTube's original design at once.
+- **Every SponsorBlock segment is drawn on the progress bar** (owner: "alle sponsorblock stukken zichtbaar in de speler"). The minimum length only decides what is skipped, and the bar overlay is aligned to the real slider.
+- The home grid has 3 videos per row. YouTube TV fixes that for normal videos, and taking over its navigation for 4 would risk bugs. Unexpected YouTube responses are left as YouTube made them.
+
 ## 0.7.18 (custom, smikkelvriend/vetrocustom) — 2026-12-20
 
 - **TizenTube 2.6.1: no end time and like/dislike counts in the player** (owner: "In de volgende update moet dit weg. Niet eens een optie maken graag"). The overlay in the top-left corner ("Ends at …", "… likes, … dislikes") and its two settings are removed, not switched off; TizenTube no longer asks returnyoutubedislikeapi.com anything. See `tizentube/CUSTOM.md`. A test checks they stay gone; two tests that used those settings as examples now use another setting.

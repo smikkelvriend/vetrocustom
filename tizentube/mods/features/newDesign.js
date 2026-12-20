@@ -1,4 +1,4 @@
-// The new design (on by default, "Original design" in the settings turns it off).
+// The new design (on by default; the "New design" switch at the top of the settings turns it off).
 //
 // It re-skins YouTube's own TV app rather than replacing it, so every TizenTube feature keeps working:
 //  - home: the shelves become one grid of recommended videos (utils/newDesignHome.js reshapes the response);
@@ -51,6 +51,15 @@ function hashIsHome() {
 
 // Called from the response pipeline (features/adblock.js) after TizenTube's own filters have run.
 export function applyNewDesign(r) {
+  // Never let the design break a response: if YouTube sends something unexpected, the page stays as YouTube made it.
+  try {
+    reshape(r);
+  } catch (e) {
+    console.warn('[nd] left the response as it was', e);
+  }
+}
+
+function reshape(r) {
   if (!r || typeof r !== 'object' || !enabled()) return;
   if (r.contents && r.contents.tvBrowseRenderer) {
     const id = browseIdOf(r);

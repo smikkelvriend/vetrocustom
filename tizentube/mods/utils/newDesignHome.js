@@ -40,7 +40,9 @@ export function browseIdFromHash(hash) {
   const h = String(hash || '');
   const match = /[?&]c=([^&]+)/.exec(h);
   if (match) return decodeURIComponent(match[1]);
-  return h === '' || h === '#' || h === '#/' ? '' : null;
+  // The start page has no path; YouTube may add parameters to it ("#/?launch=menu").
+  const path = h.replace(/^#/, '').split('?')[0];
+  return path === '' || path === '/' ? '' : null;
 }
 
 export function isHomeBrowseId(id, extraIds = []) {
