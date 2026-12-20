@@ -11,7 +11,7 @@ import { configRead, configChangeEmitter } from '../config.js';
 import { t } from '../translations/t.js';
 import {
   browseIdOf, browseIdFromHash, isHomeBrowseId, homeToGrid, continuationToGrid,
-  heroInfo, heroImage, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext,
+  heroInfo, heroImage, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
 } from '../utils/newDesignHome.js';
 import { newDesignCss } from '../ui/newDesignStyle.js';
 import resolveCommand from '../resolveCommand.js';
@@ -26,6 +26,9 @@ const HERO_VISIBLE = 'tt-nd-herovis';
 const PANEL = 'tt-nd-panel';
 const CLOCK_OFF = 'tt-nd-noclock';
 const ON_BUTTONS = 'tt-nd-onbuttons';
+const WATCH = 'tt-nd-watch';
+const CONTROLS = 'tt-nd-ctl';
+const UNSUBSCRIBED = 'tt-nd-unsub';
 // How long YouTube plays a tile preview (utils/deviceBudget.js asks for 40 s).
 const PREVIEW_MS = 40000;
 
@@ -75,6 +78,11 @@ function reshape(r) {
     home.id = id;
     home.seen = new Set(items.map(videoIdOf));
     home.items = items.map(heroInfo);
+    return;
+  }
+  if (r.contents && r.contents.singleColumnWatchNextResults) {
+    const label = unsubscribedLabelOf(r);
+    if (label) unsubscribedLabel = label;
     return;
   }
   if (r.continuationContents && r.continuationContents.sectionListContinuation && home.id && hashIsHome()) {
@@ -329,6 +337,54 @@ function onHeroKey(event) {
   }
 }
 
+// ---------------------------------------------------------------- player
+
+let unsubscribedLabel = '';
+let playerEl = null;
+let watchTimer = 0;
+
+function buildPlayerOverlay() {
+  if (playerEl || !document.body) return;
+  playerEl = el('div', '');
+  playerEl.id = 'tt-nd-player';
+  const back = el('div', 'tt-nd-back', playerEl);
+  el('span', 'tt-nd-back-arrow', back);
+  el('span', '', back).textContent = t('common.back');
+  el('div', 'tt-nd-clock tt-nd-player-clock', playerEl);
+  document.body.appendChild(playerEl);
+  tickClock();
+}
+
+function opacityOf(node) {
+  let op = 1;
+  for (let n = node; n && n !== document.body && n.nodeType === 1; n = n.parentNode) op *= Number(getComputedStyle(n).opacity);
+  return op;
+}
+
+// YouTube shows and hides the player bar by fading it; the overlay (Back, clock) follows it.
+function watchTick() {
+  const controls = document.querySelector('yt-focus-container[idomkey="controls"]');
+  setClass(CONTROLS, !!controls && opacityOf(controls) > 0.5);
+  const sub = document.querySelector('[idomkey="transport-controls"] ytlr-subscribe-button-renderer');
+  const label = sub ? (sub.textContent || '').trim() : '';
+  setClass(UNSUBSCRIBED, !!label && !!unsubscribedLabel && label === unsubscribedLabel);
+}
+
+function updateWatch() {
+  const onWatch = enabled() && /^#\/watch/.test((window.location && window.location.hash) || '');
+  setClass(WATCH, onWatch);
+  if (onWatch) {
+    buildPlayerOverlay();
+    if (!watchTimer) watchTimer = setInterval(watchTick, 250);
+    watchTick();
+  } else {
+    if (watchTimer) clearInterval(watchTimer);
+    watchTimer = 0;
+    setClass(CONTROLS, false);
+    setClass(UNSUBSCRIBED, false);
+  }
+}
+
 // ---------------------------------------------------------------- clock and preview progress
 
 let clockTimer = 0;
@@ -419,6 +475,7 @@ function scheduleUpdate() {
 
 function update() {
   if (!enabled()) return;
+  updateWatch();
   const onHome = onHomePage();
   setClass(HOME, onHome);
   if (!onHome) {
@@ -517,6 +574,7 @@ function turnOff() {
   setClass(CLOCK_OFF, false);
   setHeroFocus(-1);
   setClass(ON_BUTTONS, false);
+  updateWatch();
   trackPreview(false);
   clearTimeout(clockTimer);
   if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);

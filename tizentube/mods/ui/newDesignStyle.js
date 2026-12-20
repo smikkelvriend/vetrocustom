@@ -145,6 +145,54 @@ html.tt-nd.tt-nd-home.tt-nd-hero ytlr-grid-renderer { transform: translateY(${HE
 html.tt-nd.tt-nd-home.tt-nd-herovis ytlr-logo-entity, html.tt-nd.tt-nd-home.tt-nd-herovis ytlr-logo, html.tt-nd.tt-nd-home.tt-nd-herovis .ytLrLogo,
 html.tt-nd.tt-nd-home.tt-nd-herovis .ytLrMastheadLogo, html.tt-nd.tt-nd-home.tt-nd-herovis #youtube-logo { opacity: 0; }
 
+/* ---- player: YouTube's own controls, rearranged and restyled (every button and key keeps working) ---- */
+#tt-nd-player { display: none; }
+html.tt-nd.tt-nd-watch #tt-nd-player {
+  display: block; position: fixed; left: 0; top: 0; width: 1920px; height: 136px; z-index: 1000; pointer-events: none;
+  color: ${c.text}; opacity: 0; transition: opacity .2s linear;
+  background: linear-gradient(180deg, ${fade(0.55)} 0px, ${fade(0)} 136px);
+}
+html.tt-nd.tt-nd-watch.tt-nd-ctl #tt-nd-player { opacity: 1; }
+#tt-nd-player .tt-nd-back { position: absolute; left: 64px; top: 40px; height: 40px; line-height: 40px; font-size: 26px; font-weight: 500; }
+#tt-nd-player .tt-nd-back > span { display: inline-block; vertical-align: middle; }
+#tt-nd-player .tt-nd-back-arrow { position: relative; width: 24px; height: 24px; margin-right: 16px; }
+#tt-nd-player .tt-nd-back-arrow:before { content: ''; position: absolute; left: 3px; top: 11px; width: 20px; height: 3px; background: ${c.text}; }
+#tt-nd-player .tt-nd-back-arrow:after {
+  content: ''; position: absolute; left: 5px; top: 6px; width: 10px; height: 10px; box-sizing: border-box;
+  border-left: 3px solid ${c.text}; border-bottom: 3px solid ${c.text};
+  -webkit-transform: rotate(45deg); transform: rotate(45deg);
+}
+#tt-nd-player .tt-nd-player-clock { position: absolute; right: 64px; top: 40px; font-size: 26px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Channel line above the title, both moved from the top of the screen to just above the progress bar. */
+html.tt-nd.tt-nd-watch [idomkey="Metadata-Section"] { transform: translateY(424px); }
+html.tt-nd.tt-nd-watch ytlr-watch-metadata { width: 1728px !important; max-width: 1728px !important; }
+html.tt-nd.tt-nd-watch ytlr-watch-metadata ytlr-video-title-tray { display: flex !important; flex-direction: column-reverse !important; }
+html.tt-nd.tt-nd-watch ytlr-watch-metadata [idomkey="title-text"] {
+  width: 1728px !important; max-width: 1728px !important; margin-top: 8px;
+  font-size: 48px !important; line-height: 56px !important; font-weight: 700 !important; letter-spacing: -0.02em;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; color: ${c.text} !important;
+}
+html.tt-nd.tt-nd-watch ytlr-watch-metadata [idomkey="details-container"] { font-size: 24px; color: ${c.text2}; font-variant-numeric: tabular-nums; }
+html.tt-nd.tt-nd-watch ytlr-watch-metadata [idomkey="detail-text-0"] { color: ${c.text}; font-weight: 600; }
+
+/* Time: elapsed and length together on the left ("17:24 / 1:02:44"). */
+html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] { display: flex !important; justify-content: flex-start !important; font-variant-numeric: tabular-nums; }
+html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="elapsedTime"] { position: static !important; color: ${c.text} !important; font-weight: 600; }
+html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"] { position: static !important; color: ${c.text2} !important; margin-left: 8px; }
+html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"]:before { content: '/ '; }
+
+/* Buttons: hairline rings instead of grey fills; focus stays YouTube's white. */
+html.tt-nd.tt-nd-watch [idomkey="transport-controls"] yt-button-container:not(.zylon-focus) {
+  background-color: transparent !important; border: 1px solid rgba(255,255,255,.24) !important; box-sizing: border-box !important;
+}
+html.tt-nd.tt-nd-watch [idomkey="like-dislike-container"] yt-button-container:not(.zylon-focus) { border-color: transparent !important; }
+/* Subscribe is the one primary action in the player: the accent, while the viewer is not subscribed. */
+html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) {
+  background-color: ${c.accent} !important; border-color: transparent !important; color: ${c.text} !important;
+}
+html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) * { color: ${c.text} !important; }
+
 /* YouTube plays the preview by shrinking the full-screen player onto the tile: move it into the featured area,
    and keep the tile's own thumbnail (YouTube fades it out to show the video in its place). */
 html.tt-nd.tt-nd-home.tt-nd-hero.tt-nd-preview ytlr-player#player-container {

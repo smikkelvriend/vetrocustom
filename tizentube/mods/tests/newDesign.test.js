@@ -23,7 +23,7 @@ test('turning the design off removes its stylesheet and classes', () => {
   // Every rule of the design is scoped, so without the class nothing of it applies.
   for (const rule of newDesignCss().split('}').map((r) => r.trim()).filter(Boolean)) {
     const selector = rule.split('{')[0];
-    assert.ok(/html\.tt-nd|#tt-nd-hero/.test(selector), `unscoped rule: ${selector}`);
+    assert.ok(/html\.tt-nd|#tt-nd-(hero|player)\b/.test(selector), `unscoped rule: ${selector}`);
   }
 });
 
@@ -34,8 +34,12 @@ test('the hero is built without innerHTML (YouTube only accepts TrustedHTML)', (
 test('one accent colour, kept for primary actions', () => {
   assert.equal(TOKENS.accent, '#FF3B30');
   const css = newDesignCss();
-  const accents = css.match(/#FF3B30/gi) || [];
-  assert.ok(accents.length <= 2, 'accent used sparingly');
+  // Exactly three uses, as in the chosen designs: the Play button, the Subscribe button and the live dot.
+  const rules = css.split('}').filter((r) => /#FF3B30/i.test(r)).map((r) => r.split('{')[0]);
+  assert.equal(rules.length, 3, rules.join('\n'));
+  assert.ok(rules.some((r) => /tt-nd-btn-primary/.test(r)), 'Play');
+  assert.ok(rules.some((r) => /ytlr-subscribe-button-renderer/.test(r)), 'Subscribe');
+  assert.ok(rules.some((r) => /tt-nd-live/.test(r)), 'live dot');
   assert.doesNotMatch(css, /box-shadow/, 'no drop shadows');
 });
 

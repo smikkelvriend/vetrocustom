@@ -204,3 +204,12 @@ test('the short description skips links and promotion lines and is cut on a word
   assert.ok(long.endsWith('…') && long.length <= 171, long);
   assert.equal(shortDescription(''), '');
 });
+
+import { unsubscribedLabelOf } from '../utils/newDesignHome.js';
+
+test('the subscribe button label for "not subscribed" comes from the watch response', () => {
+  const r = JSON.parse(readFixture(new URL('./fixtures/watchNext.json', import.meta.url), 'utf8'));
+  assert.equal(unsubscribedLabelOf(r), 'Subscribe');
+  assert.equal(unsubscribedLabelOf({ contents: { x: { subscribeButtonRenderer: { subscribed: true, buttonText: { simpleText: 'Subscribed' } } } } }), '');
+  assert.equal(unsubscribedLabelOf({}), '');
+});

@@ -196,6 +196,14 @@ export function parseWatchNext(r) {
   return out.channel || out.description || out.avatar ? out : null;
 }
 
+// The text YouTube puts on the subscribe button while the viewer is not subscribed ("Subscribe", in their language).
+// The player marks that button with the accent only while it shows this text, so it follows a change made while watching.
+export function unsubscribedLabelOf(r) {
+  const button = findKey(r && r.contents, 'subscribeButtonRenderer');
+  if (!button || button.enabled === false) return '';
+  return textOf(button.unsubscribedButtonText) || (!button.subscribed ? textOf(button.buttonText) : '');
+}
+
 // Big still for the hero. maxresdefault is missing for some videos, so the hero falls back to hqdefault.
 export function heroImage(id, size = 'maxresdefault') {
   return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${size}.jpg`;
