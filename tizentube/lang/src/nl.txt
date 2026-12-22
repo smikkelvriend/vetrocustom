@@ -1,4 +1,34 @@
 common.back|Terug
+newDesign.own.next|Hierna
+newDesign.picker.locale|nl-NL
+newDesign.picker.title|Ontwerp kiezen
+newDesign.picker.row|Zes ontwerpen, elk met een voorbeeld
+newDesign.picker.subtitle|Loop door de lijst om elk ontwerp te zien. Druk op OK om het te gebruiken.
+newDesign.picker.home|Beginscherm
+newDesign.picker.player|Speler
+newDesign.picker.sample|Titel van de video
+newDesign.picker.sampleChannel|Kanaal
+newDesign.picker.spotlight.name|Uitgelicht
+newDesign.picker.spotlight.short|Grote foto met voorbeeld
+newDesign.picker.spotlight.long|De video waar je op staat zie je groot bovenaan, met een voorbeeld dat met geluid speelt.
+newDesign.picker.cinema.name|Bioscoop
+newDesign.picker.cinema.short|Foto over de volle breedte
+newDesign.picker.cinema.long|De foto en het voorbeeld vullen bijna het hele scherm. Eén rij video's eronder, op diep zwart.
+newDesign.picker.compact.name|Compact
+newDesign.picker.compact.short|Twee rijen in beeld
+newDesign.picker.compact.long|Een lage balk bovenaan, zodat je meer video's tegelijk ziet.
+newDesign.picker.night.name|Nacht
+newDesign.picker.night.short|Gedimd, voor in het donker
+newDesign.picker.night.long|Zachte tekst op zwart. Alleen de video waar je op staat is helder.
+newDesign.picker.paper.name|Krant
+newDesign.picker.paper.short|Genummerde titels op licht papier
+newDesign.picker.paper.long|Een voorpagina met grote letters: een lijst met titels in plaats van plaatjes, met de video waar je op staat ernaast. Eigen menu, zonder de indeling van YouTube.
+newDesign.picker.zap.name|Zappen
+newDesign.picker.zap.short|Eén video vult het scherm
+newDesign.picker.zap.long|Net als televisie: met omhoog en omlaag ga je naar de volgende video, die vanzelf met geluid begint. Eigen menu, zonder de indeling van YouTube.
+newDesign.picker.original.name|Origineel YouTube
+newDesign.picker.original.short|Zonder ontwerp van TizenTube
+newDesign.picker.original.long|YouTube zoals het is, met rijen per onderwerp en alle menu-onderdelen.
 newDesign.hero.recommended|Aanbevolen voor jou
 newDesign.hero.live|Nu live
 newDesign.hero.play|Afspelen

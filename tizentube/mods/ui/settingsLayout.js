@@ -46,7 +46,7 @@ export const MENUS = [
     },
     {
         id: 'captions',
-        icon: 'CLOSED_CAPTIONING',
+        icon: 'CLOSED_CAPTION',
         items: ['tt-caption-rules', 'enableShowUserLanguage', 'enableShowOtherLanguages', 'enableCaptionStylePersistence'],
     },
     {

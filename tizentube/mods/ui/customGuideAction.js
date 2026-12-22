@@ -97,7 +97,7 @@ JSON.parse = function () {
 
     if (configRead('showSidebarRefresh') && r?.items?.[0]?.guideSectionRenderer && Array.isArray(r.items[0].guideSectionRenderer.items)) {
         // Added after ordering, so it always sits last. It has no browse id, so sorting and hiding ignore it.
-        r.items[0].guideSectionRenderer.items.push(GuideEntryRenderer(t('sidebar.refresh'), { customAction: { action: 'REFRESH_HOME' } }, 'REFRESH'));
+        r.items[0].guideSectionRenderer.items.push(GuideEntryRenderer(t('sidebar.refresh'), { customAction: { action: 'REFRESH_HOME' } }, 'SYNC'));
     }
 
     const disabledSidebarContents = configRead('disabledSidebarContents');

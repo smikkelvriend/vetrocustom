@@ -11,6 +11,7 @@ export const defaultConfig = {
   lastUpdateCheck: 0,
   skipUpdateVersion: '',
   newDesign: true, // the redesigned look (features/newDesign.js); off = YouTube's original TV design
+  designStyle: 'spotlight', // which of the designs in ui/designs.js
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,

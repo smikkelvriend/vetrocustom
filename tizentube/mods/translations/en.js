@@ -7,6 +7,54 @@ export default {
         "back": "Back"
     },
     "newDesign": {
+        "own": {
+            "next": "Next"
+        },
+        "picker": {
+            "title": "Choose a design",
+            "locale": "en-GB",
+            "row": "Six designs, each with a preview",
+            "subtitle": "Move through the list to see each design. Press OK to use it.",
+            "home": "Home",
+            "player": "Player",
+            "sample": "Title of the video",
+            "sampleChannel": "Channel",
+            "spotlight": {
+                "name": "Spotlight",
+                "short": "Large picture with preview",
+                "long": "The video you are on is shown large at the top, with a preview that plays with sound."
+            },
+            "cinema": {
+                "name": "Cinema",
+                "short": "Picture over the full width",
+                "long": "The picture and the preview fill almost the whole screen. One row of videos below, on pure black."
+            },
+            "compact": {
+                "name": "Compact",
+                "short": "Two rows in view",
+                "long": "A low band at the top, so you see more videos at once."
+            },
+            "night": {
+                "name": "Night",
+                "short": "Dim, for in the dark",
+                "long": "Soft text on black. Only the video you are on is at full brightness."
+            },
+            "paper": {
+                "name": "Newspaper",
+                "short": "Numbered titles on light paper",
+                "long": "A front page in large letters: a list of titles instead of pictures, with the video you are on next to it. Its own menu, without YouTube's layout."
+            },
+            "zap": {
+                "name": "Zapping",
+                "short": "One video fills the screen",
+                "long": "Like television: up and down goes to the next video, which starts by itself with sound. Its own menu, without YouTube's layout."
+            },
+            "original": {
+                "name": "Original YouTube",
+                "short": "Without a TizenTube design",
+                "long": "YouTube as it comes, with rows by topic and all menu items."
+            }
+        },
         "hero": {
             "recommended": "Recommended for you",
             "live": "Live now",

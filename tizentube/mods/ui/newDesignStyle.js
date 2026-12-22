@@ -1,42 +1,113 @@
 // Stylesheet of the new design. Every rule is scoped to html.tt-nd, so turning the design off (removing the class
 // and this sheet) restores YouTube's look exactly.
 //
-// Design tokens (tizentube/DESIGN.md):
-//   background #0A0A0A · surface #141414 · hairline rgba(255,255,255,.08)
-//   text #F4F4F5 / #A1A1AA / #71717A · accent #FF3B30 (primary actions only) · focus: white outline
-//   type: the app's sans-serif, headings -0.02em, tabular numbers · spacing on an 8 px grid (1rem = 24 px here)
+// The colours and measurements come from ui/designs.js; the rules here are shared by every design.
 
-export const TOKENS = {
-  bg: '#0A0A0A',
-  surface: '#141414',
-  hairline: 'rgba(255,255,255,.08)',
-  text: '#F4F4F5',
-  text2: '#A1A1AA',
-  text3: '#71717A',
-  accent: '#FF3B30',
-};
+import { DESIGNS, RAIL } from './designs.js';
 
-// Featured area above the grid (px at 1920x1080). The picture, and YouTube's preview in its place, is the 1920x1080
-// player scaled to artScale, flush top-right and cut off at the bottom of the area; the text sits on its faded left side.
-export const HERO = {
-  gridShift: 400, // the grid moves down by this much: first-row thumbnails then start at 610 px
-  artScale: 0.75,
-  artWidth: 1440,
-  artHeight: 810,
-  left: 135, // flush with the guide's collapsed rail (135 px wide), which stays visible
-  height: 600,
-};
+export const TOKENS = DESIGNS[0].tokens;
 
-export function newDesignCss() {
-  const c = TOKENS;
-  const artLeft = 1920 - HERO.artWidth;
-  const inLayer = artLeft - HERO.left;
-  // Part of the scaled player below the featured area, in the player's own (unscaled) pixels.
-  const clipBottom = Math.ceil(1080 - HERO.height / HERO.artScale);
+const rgba = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+
+// Where the scaled player (and the still in its place) sits, and how much of it falls below the featured area.
+export function artBox(hero) {
+  const { x, y, scale } = hero.art;
+  return {
+    x, y, width: 1920 * scale, height: 1080 * scale,
+    // In the player's own (unscaled) pixels.
+    clipBottom: Math.max(0, Math.ceil(1080 - (hero.height - y) / scale)),
+  };
+}
+
+function shadeOf(design) {
+  const { hero } = design;
+  if (!hero.art || !hero.art.fade) return 'none';
+  const bg = design.tokens.bg;
+  const fade = (a) => rgba(bg, a);
+  const x = hero.art.x - RAIL;
+  const bottom = `linear-gradient(0deg, ${bg} 0px, ${fade(0.85)} 56px, ${fade(0)} 240px)`;
+  const top = `linear-gradient(180deg, ${fade(0.5)} 0px, ${fade(0)} 144px)`;
+  if (hero.art.fade === 'bottom') {
+    return `linear-gradient(0deg, ${bg} 0px, ${bg} 48px, ${fade(0.7)} 240px, ${fade(0)} 560px), ${top},
+    linear-gradient(90deg, ${fade(0.85)} 0px, ${fade(0.5)} 640px, ${fade(0)} 1240px)`;
+  }
+  return `${bottom}, ${top},
+    linear-gradient(90deg, ${bg} 0px, ${bg} ${x}px, ${fade(0.8)} ${x + 200}px, ${fade(0.35)} ${x + 560}px, ${fade(0)} ${x + 880}px)`;
+}
+
+// The designs with a layout of their own: YouTube's page and menu stay in place and keep the focus, but are not seen.
+function ownCss(design) {
+  const p = design.tokens;
+  const paper = design.own === 'paper';
+  const watch = 'html.tt-nd.tt-nd-watch';
+  const buttons = `${watch} [idomkey="transport-controls"]`;
+  return `
+/* ---- a layout of its own (ui/ownView.js) ---- */
+html.tt-nd.tt-nd-home, html.tt-nd.tt-nd-home body, html.tt-nd.tt-nd-home #container { background: ${p.bg} !important; background-color: ${p.bg} !important; }
+html.tt-nd.tt-nd-home ytlr-tv-browse-renderer, html.tt-nd.tt-nd-home ytlr-search-bar, html.tt-nd.tt-nd-home ytlr-grid-renderer { opacity: 0 !important; }
+html.tt-nd ytlr-guide-response { opacity: 0 !important; }
+html.tt-nd.tt-nd-rawmenu ytlr-guide-response { opacity: 1 !important; }
+html.tt-nd #tt-nd-own { display: none; position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 90; pointer-events: none; }
+html.tt-nd #tt-nd-menu {
+  position: fixed; left: 0; top: 0; width: 640px; height: 1080px; padding: 64px 0; box-sizing: border-box; z-index: 91; pointer-events: none;
+  background: ${p.bg}; border-right: 1px solid ${p.hairline}; color: ${p.text};
+}
+html.tt-nd #tt-nd-menu .tt-nd-menu-row {
+  height: 80px; line-height: 80px; padding: 0 64px 0 96px; font-size: 40px; font-weight: 700; letter-spacing: -0.02em;
+  ${paper ? "font-family: Georgia, 'Noto Serif', 'Times New Roman', serif;" : ''} white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+html.tt-nd #tt-nd-menu .tt-nd-menu-on { background: ${p.text}; color: ${p.bg}; }
+
+/* The pages YouTube draws itself (search, channels, library) get the same square shapes; :after is the focus ring. */
+html.tt-nd ytlr-text-box, html.tt-nd ytlr-tv-surface-content-renderer yt-button-container, html.tt-nd ytlr-search-suggestions-chip yt-button-container,
+html.tt-nd ytlr-tile-header-renderer, html.tt-nd ytlr-tile-header-renderer:after, html.tt-nd ytlr-tile-header-renderer div,
+html.tt-nd yt-lockup-view-model > thumbnail, html.tt-nd yt-lockup-view-model > thumbnail:after, html.tt-nd yt-lockup-view-model > thumbnail > div, html.tt-nd yt-lockup-view-model > thumbnail image,
+html.tt-nd yt-thumbnail-bottom-overlay-view-model, html.tt-nd yt-keyboard-key { border-radius: 0 !important; }
+${paper ? "html.tt-nd ytlr-shelf-header yt-formatted-string { font-family: Georgia, 'Noto Serif', 'Times New Roman', serif !important; }" : ''}
+
+/* Player: a solid bar across the screen instead of controls on a dimmed picture. */
+${watch} ytlr-watch-default > [idomkey="shadow"] {
+  background-color: transparent !important; background-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 488px, ${p.bg} 488px, ${p.bg} 1080px) !important;
+}
+${watch} ytlr-watch-metadata [idomkey="title-text"], ${watch} ytlr-watch-metadata [idomkey="title-text"] * { color: ${p.text} !important; text-shadow: none !important; ${paper ? "font-family: Georgia, 'Noto Serif', 'Times New Roman', serif !important;" : ''} }
+${watch} ytlr-watch-metadata [idomkey="details-container"] * { color: ${p.text2} !important; text-shadow: none !important; }
+${watch} ytlr-progress-bar > [idomkey="time-label"] [idomkey="elapsedTime"] { color: ${p.text} !important; }
+${watch} ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"] { color: ${p.text2} !important; }
+${watch} ytlr-progress-bar [idomkey="slider"] { background-color: ${paper ? '#CFC8B8' : '#4A4A4A'} !important; }
+${watch} ytlr-progress-bar [idomkey="slider"] > div:nth-child(1) { background-color: ${paper ? '#A8A08E' : '#6E6E6E'} !important; }
+${watch} ytlr-progress-bar [idomkey="slider"] > div:nth-child(2) { background-color: ${p.text} !important; }
+${buttons} > div > div { background-color: transparent !important; }
+${buttons} yt-button-container { border-radius: 0 !important; }
+${buttons} yt-button-container:not(.zylon-focus), ${buttons} yt-button-container:not(.zylon-focus) * { color: ${p.text} !important; }
+${buttons} yt-button-container.zylon-focus { background-color: ${p.text} !important; box-shadow: none !important; }
+${buttons} yt-button-container.zylon-focus * { color: ${p.bg} !important; }
+${watch} [idomkey="pivot"] ytlr-shelf-header * { color: ${p.text} !important; }
+`;
+}
+
+export function newDesignCss(design = DESIGNS[0]) {
+  // YouTube's own pages in the paper design are dark: their texts are made for a dark page.
+  const c = design.pages || design.tokens;
+  const { hero, player } = design;
+  const art = hero.art ? artBox(hero) : null;
+  const text = hero.text;
   const fade = (a) => `rgba(10,10,10,${a})`;
   return `
 html.tt-nd, html.tt-nd body { background: ${c.bg} !important; }
 html.tt-nd #container { background-color: ${c.bg} !important; }
+html.tt-nd ytlr-guide-response > div { background-color: ${c.rail} !important; }
+${design.dimTiles ? `
+/* Only the video you are on is at full brightness. */
+html.tt-nd ytlr-tile-renderer { opacity: ${design.dimTiles}; transition: opacity .2s linear; }
+html.tt-nd ytlr-tile-renderer.zylon-focus { opacity: 1; }
+` : ''}
+
+/* In the menu or on the search page: no small player left over from a preview. */
+html.tt-nd.tt-nd-novideo ytlr-player#player-container { opacity: 0 !important; }
+
+/* Signed out: the grey boxes behind "Sign in to see ..." fade to YouTube's own background colour, which is not ours. */
+html.tt-nd ytlr-generic-promo-renderer > div:not([idomkey]) { opacity: 0 !important; }
+html.tt-nd ytlr-generic-promo-renderer:before { background-image: none !important; }
 
 /* ---- tiles: a calm title in white, then the channel, then "views · age" in grey (see twoLineMetadata) ---- */
 html.tt-nd ytlr-tile-renderer { font-variant-numeric: tabular-nums; }
@@ -52,32 +123,29 @@ html.tt-nd ytlr-tile-metadata-renderer ytlr-line yt-icon { width: 22px !importan
 /* ---- home: featured area above the grid ---- */
 #tt-nd-hero { display: none; }
 html.tt-nd.tt-nd-home #tt-nd-hero {
-  display: block; position: fixed; left: ${HERO.left}px; top: 0; width: ${1920 - HERO.left}px; height: ${HERO.height}px;
-  z-index: 1000; pointer-events: none; opacity: 0; transition: opacity .2s linear; overflow: hidden;
+  display: block; position: fixed; left: ${RAIL}px; top: 0; width: ${1920 - RAIL}px; height: ${hero.height}px;
+  z-index: 90; pointer-events: none; opacity: 0; transition: opacity .2s linear; overflow: hidden;
   color: ${c.text}; font-variant-numeric: tabular-nums;
 }
 html.tt-nd.tt-nd-home.tt-nd-herovis #tt-nd-hero { opacity: 1; }
 html.tt-nd:not(.tt-nd-home) #tt-nd-hero { display: none; }
 #tt-nd-hero .tt-nd-hero-art {
-  position: absolute; top: 0; left: ${inLayer}px; width: ${HERO.artWidth}px; height: ${HERO.artHeight}px;
-  background: ${c.surface}; transition: opacity .2s linear;
+  ${art ? `position: absolute; top: ${art.y}px; left: ${art.x - RAIL}px; width: ${art.width}px; height: ${art.height}px;
+  background: ${c.surface}; transition: opacity .2s linear;` : 'display: none;'}
 }
 #tt-nd-hero .tt-nd-hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* While YouTube's preview plays (under this layer, in the same place) the still steps aside. */
-html.tt-nd-preview #tt-nd-hero .tt-nd-hero-art { opacity: 0; }
+html.tt-nd-playing #tt-nd-hero .tt-nd-hero-art { opacity: 0; }
 #tt-nd-hero .tt-nd-hero-shade {
   position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-  background:
-    linear-gradient(0deg, ${c.bg} 0px, ${fade(0.85)} 56px, ${fade(0)} 240px),
-    linear-gradient(180deg, ${fade(0.5)} 0px, ${fade(0)} 144px),
-    linear-gradient(90deg, ${c.bg} 0px, ${c.bg} ${inLayer}px, ${fade(0.8)} ${inLayer + 200}px, ${fade(0.35)} ${inLayer + 560}px, ${fade(0)} ${inLayer + 880}px);
+  background: ${shadeOf(design)};
 }
 #tt-nd-hero .tt-nd-hero-clock {
-  position: absolute; top: 40px; right: 64px; font-size: 26px; line-height: 32px; font-weight: 500; color: ${c.text};
+  ${hero.clockRight === null ? 'display: none;' : `position: absolute; top: 40px; right: ${hero.clockRight}px;`} font-size: 26px; line-height: 32px; font-weight: 500; color: ${c.text};
 }
 html.tt-nd-noclock .tt-nd-clock { display: none; }
 #tt-nd-hero .tt-nd-hero-text {
-  position: absolute; left: ${168 - HERO.left}px; bottom: ${HERO.height - 500}px; width: 784px;
+  ${text ? `position: absolute; left: ${text.left - RAIL}px; bottom: ${hero.height - text.bottomAt}px; width: ${text.width}px;` : 'display: none;'}
 }
 #tt-nd-hero .tt-nd-hero-owner { height: 40px; line-height: 40px; font-size: 24px; white-space: nowrap; overflow: hidden; }
 #tt-nd-hero .tt-nd-hero-owner > * { display: inline-block; vertical-align: middle; }
@@ -90,8 +158,8 @@ html.tt-nd-noclock .tt-nd-clock { display: none; }
 #tt-nd-hero .tt-nd-hero-channel { font-weight: 600; color: ${c.text}; }
 #tt-nd-hero .tt-nd-hero-subs { margin-left: 8px; color: ${c.text2}; }
 #tt-nd-hero .tt-nd-hero-title {
-  margin-top: 24px; font-size: 64px; line-height: 72px; font-weight: 700; letter-spacing: -0.02em; color: ${c.text};
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: 144px;
+  margin-top: ${text && text.title > 48 ? 24 : 16}px; font-size: ${text ? text.title : 64}px; line-height: ${text ? text.title + 8 : 72}px; font-weight: 700; letter-spacing: -0.02em; color: ${c.text};
+  display: -webkit-box; -webkit-line-clamp: ${text ? text.lines : 2}; -webkit-box-orient: vertical; overflow: hidden; max-height: ${text ? text.lines * (text.title + 8) : 144}px;
 }
 #tt-nd-hero .tt-nd-hero-meta { margin-top: 16px; font-size: 24px; line-height: 32px; color: ${c.text2}; }
 #tt-nd-hero .tt-nd-live { color: ${c.text}; font-weight: 600; margin-right: 16px; }
@@ -101,16 +169,16 @@ html.tt-nd-noclock .tt-nd-clock { display: none; }
 }
 #tt-nd-hero .tt-nd-hero-desc {
   margin-top: 16px; font-size: 24px; line-height: 32px; color: ${c.text};
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: 64px;
+  display: ${text && text.desc ? '-webkit-box' : 'none'}; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-height: 64px;
 }
 #tt-nd-hero .tt-nd-hero-desc:empty { display: none; }
-#tt-nd-hero .tt-nd-hero-actions { margin-top: 32px; height: 64px; white-space: nowrap; }
+#tt-nd-hero .tt-nd-hero-actions { ${hero.buttons ? '' : 'display: none; '}margin-top: ${text && text.desc ? 32 : 24}px; height: 64px; white-space: nowrap; }
 #tt-nd-hero .tt-nd-btn {
   position: relative; display: inline-block; height: 64px; line-height: 62px; padding: 0 32px; margin-right: 16px;
   border-radius: 32px; border: 1px solid rgba(255,255,255,.24); box-sizing: border-box;
   font-size: 26px; font-weight: 600; color: ${c.text}; vertical-align: top;
 }
-#tt-nd-hero .tt-nd-btn-primary { background: ${c.accent}; border-color: transparent; }
+#tt-nd-hero .tt-nd-btn-primary { background: ${c.accent}; border-color: transparent; color: ${c.onAccent}; }
 /* Focus: a white ring with a gap, drawn as a border on a pseudo-element (outlines ignore rounded corners on old TVs). */
 #tt-nd-hero .tt-nd-btn-focus:after {
   content: ''; position: absolute; left: -9px; top: -9px; right: -9px; bottom: -9px;
@@ -119,13 +187,13 @@ html.tt-nd-noclock .tt-nd-clock { display: none; }
 #tt-nd-hero .tt-nd-btn:not(.tt-nd-btn-primary).tt-nd-btn-focus { background: ${c.text}; color: ${c.bg}; border-color: transparent; }
 #tt-nd-hero .tt-nd-play-icon {
   display: inline-block; width: 0; height: 0; margin-right: 16px; vertical-align: -1px;
-  border-left: 16px solid ${c.text}; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+  border-left: 16px solid ${c.onAccent}; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
 }
 #tt-nd-hero .tt-nd-hero-preview {
-  position: absolute; right: 64px; top: 464px; height: 48px; line-height: 48px; font-size: 22px; color: ${c.text};
+  ${hero.previewBar ? `position: absolute; right: ${hero.previewBar.right}px; top: ${hero.previewBar.top}px;` : 'display: none;'} height: 48px; line-height: 48px; font-size: 22px; color: ${c.text};
   opacity: 0; transition: opacity .2s linear; white-space: nowrap;
 }
-html.tt-nd-preview #tt-nd-hero .tt-nd-hero-preview { opacity: 1; }
+html.tt-nd-playing #tt-nd-hero .tt-nd-hero-preview { opacity: 1; }
 #tt-nd-hero .tt-nd-hero-preview > * { display: inline-block; vertical-align: middle; }
 #tt-nd-hero .tt-nd-track { position: relative; width: 160px; height: 4px; margin: 0 24px 0 16px; border-radius: 2px; background: rgba(255,255,255,.24); }
 #tt-nd-hero .tt-nd-track-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 2px; background: ${c.text}; }
@@ -136,7 +204,7 @@ html.tt-nd-preview #tt-nd-hero .tt-nd-hero-preview { opacity: 1; }
   border-right: 14px solid ${c.text}; border-top: 10px solid transparent; border-bottom: 10px solid transparent;
 }
 #tt-nd-hero .tt-nd-hero-heading {
-  position: absolute; left: ${168 - HERO.left}px; top: 548px; font-size: 28px; line-height: 36px; font-weight: 600;
+  position: absolute; left: ${168 - RAIL}px; top: ${hero.headingTop}px; font-size: 28px; line-height: 36px; font-weight: 600;
   letter-spacing: -0.02em; color: ${c.text};
 }
 /* A side panel (long-press menu, TizenTube settings) covers the right half: the picture, preview and buttons step aside. */
@@ -146,19 +214,19 @@ html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-actions, html.tt-nd.tt-nd-panel #
 html.tt-nd.tt-nd-home ytlr-grid-renderer { transition: transform .2s ease-out, opacity .2s linear; }
 html.tt-nd.tt-nd-home.tt-nd-onbuttons ytlr-grid-renderer { opacity: .45; }
 /* The search bar stands in for the featured area's buttons (see features/newDesign.js); search is in the guide. */
-html.tt-nd.tt-nd-home ytlr-search-bar { opacity: 0 !important; }
+${hero.buttons ? 'html.tt-nd.tt-nd-home ytlr-search-bar { opacity: 0 !important; }' : ''}
 
 /* The grid makes room for the featured area while its first row has focus. */
-html.tt-nd.tt-nd-home.tt-nd-hero ytlr-grid-renderer { transform: translateY(${HERO.gridShift}px); }
+html.tt-nd.tt-nd-home.tt-nd-hero ytlr-grid-renderer { transform: translateY(${hero.gridShift}px); }
 html.tt-nd.tt-nd-home.tt-nd-herovis ytlr-logo-entity, html.tt-nd.tt-nd-home.tt-nd-herovis ytlr-logo, html.tt-nd.tt-nd-home.tt-nd-herovis .ytLrLogo,
 html.tt-nd.tt-nd-home.tt-nd-herovis .ytLrMastheadLogo, html.tt-nd.tt-nd-home.tt-nd-herovis #youtube-logo { opacity: 0; }
 
 /* ---- player: YouTube's own controls, rearranged and restyled (every button and key keeps working) ---- */
 #tt-nd-player { display: none; }
 html.tt-nd.tt-nd-watch #tt-nd-player {
-  display: block; position: fixed; left: 0; top: 0; width: 1920px; height: 136px; z-index: 1000; pointer-events: none;
+  display: block; position: fixed; left: 0; top: 0; width: 1920px; height: ${player.place === 'top' ? 320 : 136}px; z-index: 90; pointer-events: none;
   color: ${c.text}; opacity: 0; transition: opacity .2s linear;
-  background: linear-gradient(180deg, ${fade(0.55)} 0px, ${fade(0)} 136px);
+  background: linear-gradient(180deg, ${player.place === 'top' ? `${fade(0.85)} 0px, ${fade(0.7)} 176px, ${fade(0)} 320px` : `${fade(0.55)} 0px, ${fade(0)} 136px`});
 }
 html.tt-nd.tt-nd-watch.tt-nd-ctl #tt-nd-player { opacity: 1; }
 #tt-nd-player .tt-nd-back { position: absolute; left: 64px; top: 40px; height: 40px; line-height: 40px; font-size: 26px; font-weight: 500; }
@@ -172,13 +240,13 @@ html.tt-nd.tt-nd-watch.tt-nd-ctl #tt-nd-player { opacity: 1; }
 }
 #tt-nd-player .tt-nd-player-clock { position: absolute; right: 64px; top: 40px; font-size: 26px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-/* Channel line above the title, both moved from the top of the screen to just above the progress bar. */
-html.tt-nd.tt-nd-watch [idomkey="Metadata-Section"] { transform: translateY(424px); }
+/* Channel line above the title${player.place === 'bottom' ? ', both moved from the top of the screen to just above the progress bar' : ', at the top under Back'}. */
+html.tt-nd.tt-nd-watch [idomkey="Metadata-Section"] { transform: translateY(${player.place === 'bottom' ? 480 - (player.title + 8) : 16}px); }
 html.tt-nd.tt-nd-watch ytlr-watch-metadata { width: 1728px !important; max-width: 1728px !important; }
 html.tt-nd.tt-nd-watch ytlr-watch-metadata ytlr-video-title-tray { display: flex !important; flex-direction: column-reverse !important; }
 html.tt-nd.tt-nd-watch ytlr-watch-metadata [idomkey="title-text"] {
   width: 1728px !important; max-width: 1728px !important; margin-top: 8px;
-  font-size: 48px !important; line-height: 56px !important; font-weight: 700 !important; letter-spacing: -0.02em;
+  font-size: ${player.title}px !important; line-height: ${player.title + 8}px !important; font-weight: 700 !important; letter-spacing: -0.02em;
   white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; color: ${c.text} !important;
 }
 html.tt-nd.tt-nd-watch ytlr-watch-metadata [idomkey="details-container"] { font-size: 24px; color: ${c.text2}; font-variant-numeric: tabular-nums; }
@@ -196,9 +264,9 @@ html.tt-nd.tt-nd-watch [idomkey="transport-controls"] yt-button-container:not(.z
 }
 /* Subscribe is the one primary action in the player: the accent, while the viewer is not subscribed. */
 html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) {
-  background-color: ${c.accent} !important; border-color: transparent !important; color: ${c.text} !important;
+  background-color: ${c.accent} !important; border-color: transparent !important; color: ${c.onAccent} !important;
 }
-html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) * { color: ${c.text} !important; }
+html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) * { color: ${c.onAccent} !important; }
 
 /* Comments (video left, panel right, as YouTube already lays it out): a flat surface, no cards; the comment
    you are on is lighter with a white ring, the same focus as everywhere else. */
@@ -215,13 +283,13 @@ html.tt-nd ytlr-comment-thread-renderer.zylon-focus ytlr-comment-renderer {
 html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer * { color: ${c.text} !important; font-variant-numeric: tabular-nums; }
 html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer yt-formatted-string, html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer yt-icon { color: ${c.text2} !important; }
 
-/* YouTube plays the preview by shrinking the full-screen player onto the tile: move it into the featured area,
+${art ? `/* YouTube plays the preview by shrinking the full-screen player onto the tile: move it into the featured area,
    and keep the tile's own thumbnail (YouTube fades it out to show the video in its place). */
 html.tt-nd.tt-nd-home.tt-nd-hero.tt-nd-preview ytlr-player#player-container {
-  transform: translateX(${artLeft}px) translateY(0px) scaleX(${HERO.artScale}) scaleY(${HERO.artScale}) !important;
-  -webkit-clip-path: inset(0px 0px ${clipBottom}px 0px); clip-path: inset(0px 0px ${clipBottom}px 0px);
+  transform: translateX(${art.x}px) translateY(${art.y}px) scaleX(${hero.art.scale}) scaleY(${hero.art.scale}) !important;
+  -webkit-clip-path: inset(0px 0px ${art.clipBottom}px 0px); clip-path: inset(0px 0px ${art.clipBottom}px 0px);
   transition: none !important;
 }
-html.tt-nd.tt-nd-home.tt-nd-hero.tt-nd-preview ytlr-grid-renderer .fade-out-during-inline { opacity: 1 !important; }
-`;
+html.tt-nd.tt-nd-home.tt-nd-hero.tt-nd-preview ytlr-grid-renderer .fade-out-during-inline { opacity: 1 !important; }` : ''}
+${design.own ? ownCss(design) : ''}`;
 }

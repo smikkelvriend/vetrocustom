@@ -42,7 +42,7 @@ function updateButtons(downloadUrl, latestVersion, size) {
             { customAction: { action: 'UPDATE_REMIND_LATER', parameters: Math.floor(Date.now() / 1000) + REMIND_LATER_SECONDS } },
             closePopup(),
         ]),
-        buttonItem({ title: t('settings.options.updater.skipVersion.title', { version: latestVersion }), subtitle: t('settings.options.updater.skipVersion.subtitle') }, { icon: 'BLOCK' }, [
+        buttonItem({ title: t('settings.options.updater.skipVersion.title', { version: latestVersion }), subtitle: t('settings.options.updater.skipVersion.subtitle') }, { icon: 'NOT_INTERESTED' }, [
             { customAction: { action: 'UPDATE_SKIP_VERSION', parameters: latestVersion } },
             closePopup(),
         ]),

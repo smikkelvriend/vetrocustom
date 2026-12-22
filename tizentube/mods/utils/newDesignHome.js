@@ -285,3 +285,13 @@ export function remOf(transform) {
   const match = /translate[XY]\((-?[\d.]+)rem\)/.exec(String(transform || ''));
   return match ? Number(match[1]) : null;
 }
+
+// The next arrow key that brings the focus from grid cell `from` to `to` (-1: above the grid), or 0 when it is there.
+export function stepKey(from, to, columns = GRID_COLUMNS) {
+  if (from === to) return 0;
+  if (from < 0) return 40;
+  const row = Math.floor(from / columns);
+  const target = Math.floor(to / columns);
+  if (row !== target) return row < target ? 40 : 38;
+  return from < to ? 39 : 37;
+}

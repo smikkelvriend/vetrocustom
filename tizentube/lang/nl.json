@@ -1,9 +1,57 @@
 {
-  "__enHash": "4fe7d82c",
+  "__enHash": "c3e251e",
   "common": {
     "back": "Terug"
   },
   "newDesign": {
+    "own": {
+      "next": "Hierna"
+    },
+    "picker": {
+      "title": "Ontwerp kiezen",
+      "locale": "nl-NL",
+      "row": "Zes ontwerpen, elk met een voorbeeld",
+      "subtitle": "Loop door de lijst om elk ontwerp te zien. Druk op OK om het te gebruiken.",
+      "home": "Beginscherm",
+      "player": "Speler",
+      "sample": "Titel van de video",
+      "sampleChannel": "Kanaal",
+      "spotlight": {
+        "name": "Uitgelicht",
+        "short": "Grote foto met voorbeeld",
+        "long": "De video waar je op staat zie je groot bovenaan, met een voorbeeld dat met geluid speelt."
+      },
+      "cinema": {
+        "name": "Bioscoop",
+        "short": "Foto over de volle breedte",
+        "long": "De foto en het voorbeeld vullen bijna het hele scherm. Eén rij video's eronder, op diep zwart."
+      },
+      "compact": {
+        "name": "Compact",
+        "short": "Twee rijen in beeld",
+        "long": "Een lage balk bovenaan, zodat je meer video's tegelijk ziet."
+      },
+      "night": {
+        "name": "Nacht",
+        "short": "Gedimd, voor in het donker",
+        "long": "Zachte tekst op zwart. Alleen de video waar je op staat is helder."
+      },
+      "paper": {
+        "name": "Krant",
+        "short": "Genummerde titels op licht papier",
+        "long": "Een voorpagina met grote letters: een lijst met titels in plaats van plaatjes, met de video waar je op staat ernaast. Eigen menu, zonder de indeling van YouTube."
+      },
+      "zap": {
+        "name": "Zappen",
+        "short": "Eén video vult het scherm",
+        "long": "Net als televisie: met omhoog en omlaag ga je naar de volgende video, die vanzelf met geluid begint. Eigen menu, zonder de indeling van YouTube."
+      },
+      "original": {
+        "name": "Origineel YouTube",
+        "short": "Zonder ontwerp van TizenTube",
+        "long": "YouTube zoals het is, met rijen per onderwerp en alle menu-onderdelen."
+      }
+    },
     "hero": {
       "recommended": "Aanbevolen voor jou",
       "live": "Nu live",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.22 (custom, smikkelvriend/vetrocustom) — 2026-12-22
+
+- **TizenTube 2.8.0: five more designs, with a preview in the settings** (owner: "Geef in de instellingen nog 5 opties met ontwerpen. En met preview in de instellingen", "2 compleet anders ... YouTube niet meer herkenbaar"). Settings → "Choose a design" lists Spotlight (the default, unchanged), Cinema, Compact, Night, Newspaper, Zapping and Original YouTube. The free left side of the screen shows the home page and the player of the focused row, with the videos from the viewer's own home page. The "New design" switch stays first.
+- **Newspaper and Zapping have a home page and menu of their own**: a numbered list of titles on light paper, and one full-screen video with a television banner where up and down goes to the next one. YouTube's page keeps the focus underneath, so playing, the long-press menu, previews and loading more keep working. Search, channels and the library are still drawn by YouTube, in the design's colours and shapes. See `tizentube/DESIGN.md`.
+- Fixed: the featured area covered the top half of the TizenTube settings and YouTube's messages (z-index); the still picture made way for a preview that was still loading (black on a slow connection); a small stopped player could stay behind on the search page; empty gaps for icons YouTube does not have (captions, block, refresh, watch later, menu); a dark band behind "Sign in to see your library"; after going back to a design, the featured video could be one that is no longer on the page.
+
 ## 0.7.21 (custom, smikkelvriend/vetrocustom) — 2026-12-20
 
 - **TizenTube 2.7.2** (owner's photos: "Dit past niet helemaal netjes", "die rondjes om de iconen moeten weg"). Player buttons have no rings, fills or YouTube's inset edge any more; focus stays white. The comments panel only changes colour: the earlier border and `box-sizing` narrowed its inside, so items (the signed-in "add a comment" box) stuck out on the right. The like count YouTube shows under a focused thumb ("12K") is hidden in `ui/ui.css`, so also with the design off. Tests guard all three.

@@ -116,7 +116,7 @@ function blockChannelButton() {
             buttonRenderer: ButtonRenderer(
                 false,
                 t('player.blockChannel'),
-                'BLOCK',
+                'NOT_INTERESTED',
                 { customAction: { action: 'BLOCK_PLAYING_CHANNEL' } }
             )
         }

@@ -29,6 +29,7 @@ test('the top-level menu runs from playing, to blocking, to the app, to the proj
         'playback',
         'feed',
         'security',
+        'designs',
         'design',
     ];
     const ordered = orderSettings(ids.map((id) => (id ? { id } : null))).map((s) => s.id);

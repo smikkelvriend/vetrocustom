@@ -2,6 +2,7 @@
 // itself, and last the project (updates, about, links, support). Entries are tagged with an `id`; an unknown id keeps its place at the end.
 export const SETTINGS_ORDER = [
     'design',
+    'designs',
     'quality',
     'playback',
     'captions',

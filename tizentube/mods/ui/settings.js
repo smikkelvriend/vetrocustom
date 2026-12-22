@@ -8,6 +8,7 @@ import { LANGUAGES, nativeName } from '../translations/languages.js';
 import { resolveLanguage, deviceLocale, cacheInfo, APP_VERSION } from '../translations/i18n.js';
 import { orderSettings } from './settingsOrder.js';
 import { MENUS, buildMenus, tag } from './settingsLayout.js';
+import { DESIGNS, designById } from './designs.js';
 
 const qrcodes = {};
 
@@ -37,19 +38,19 @@ function blockedList(configKey, menuId, label) {
         return {
             id: menuId,
             name: title,
-            icon: 'BLOCK',
+            icon: 'NOT_INTERESTED',
             value: null,
             options: { title, subtitle, content: scrollPaneRenderer([overlayMessageRenderer(text('none'))]) }
         };
     }
     return {
         name: title,
-        icon: 'BLOCK',
+        icon: 'NOT_INTERESTED',
         value: null,
         menuId,
         arrayToEdit: configKey,
         menuHeader: { title, subtitle },
-        options: items.map((key) => ({ name: label(key), icon: 'BLOCK', value: key }))
+        options: items.map((key) => ({ name: label(key), icon: 'NOT_INTERESTED', value: key }))
     };
 }
 
@@ -169,7 +170,7 @@ export default function modernUI(update, parameters) {
         {
             id: 'recache',
             name: t('settings.options.language.recache.title'),
-            icon: 'REFRESH',
+            icon: 'SYNC',
             value: null,
             subtitle: recacheSubtitle(),
             menuHeader: {
@@ -179,7 +180,7 @@ export default function modernUI(update, parameters) {
             options: [
                 buttonItem(
                     { title: t('settings.options.language.recache.title') },
-                    { icon: 'REFRESH' },
+                    { icon: 'SYNC' },
                     [{ customAction: { action: 'RECACHE_LANGUAGE' } }]
                 )
             ]
@@ -189,6 +190,29 @@ export default function modernUI(update, parameters) {
             name: t('settings.options.misc.options.newDesign'),
             icon: 'TV',
             value: 'newDesign'
+        },
+        {
+            id: 'designs',
+            name: t('newDesign.picker.title'),
+            icon: 'TV',
+            value: null,
+            subtitle: t('newDesign.picker.row'),
+            menuId: 'tt-designs',
+            // Which row opens focused: the design in use.
+            selectedIndex: configRead('newDesign') === false ? DESIGNS.length : DESIGNS.indexOf(designById(configRead('designStyle'))),
+            menuHeader: { title: t('newDesign.picker.title'), subtitle: t('newDesign.picker.subtitle') },
+            // features/designPicker.js shows a preview of the focused row next to this menu.
+            options: DESIGNS.map(({ id }) => ({
+                name: t(`newDesign.picker.${id}.name`),
+                subtitle: t(`newDesign.picker.${id}.short`),
+                icon: 'TV',
+                writes: { newDesign: true, designStyle: id }
+            })).concat({
+                name: t('newDesign.picker.original.name'),
+                subtitle: t('newDesign.picker.original.short'),
+                icon: 'TV',
+                writes: { newDesign: false }
+            })
         },
         {
             id: 'adblock',
@@ -536,7 +560,7 @@ export default function modernUI(update, parameters) {
                         },
                         {
                             name: t('settings.options.videoPlayer.options.patching.options.showBlockChannelBtn'),
-                            icon: 'BLOCK',
+                            icon: 'NOT_INTERESTED',
                             value: 'enablePlayerBlockChannel'
                         },
                         {
@@ -801,7 +825,7 @@ export default function modernUI(update, parameters) {
                 },
                 {
                     name: t('captionRules.title'),
-                    icon: 'CLOSED_CAPTIONING',
+                    icon: 'CLOSED_CAPTION',
                     value: null,
                     menuId: 'tt-caption-rules',
                     options: [
@@ -823,12 +847,12 @@ export default function modernUI(update, parameters) {
                 },
                 {
                     name: t('settings.options.uiSettings.options.autoRemoveWatchLater'),
-                    icon: 'WATCH_LATER',
+                    icon: 'SCHEDULE',
                     value: 'autoRemoveWatchLater'
                 },
                 {
                     name: t('settings.options.uiSettings.options.sidebarRefresh'),
-                    icon: 'REFRESH',
+                    icon: 'SYNC',
                     value: 'showSidebarRefresh'
                 },
                 {
@@ -923,7 +947,7 @@ export default function modernUI(update, parameters) {
                 {
                     id: 'sidebarItems',
                     name: t('settings.options.uiSettings.options.disableSidebarContents.title'),
-                    icon: 'MENU',
+                    icon: 'LIST',
                     value: null,
                     action: {
                         customAction: {
@@ -935,7 +959,7 @@ export default function modernUI(update, parameters) {
                 {
                     id: 'sidebarOrder',
                     name: t('settings.options.uiSettings.options.sortSidebarContents.title'),
-                    icon: 'MENU',
+                    icon: 'LIST',
                     value: null,
                     action: {
                         customAction: {
@@ -1095,7 +1119,7 @@ export default function modernUI(update, parameters) {
                                 action: 'OPTIONS_SHOW',
                                 parameters: {
                                     options: setting.options,
-                                    selectedIndex: 0,
+                                    selectedIndex: setting.selectedIndex || 0,
                                     update: setting.options?.title ? 'customUI' : false,
                                     menuId: setting.menuId,
                                     arrayToEdit: setting.arrayToEdit,
@@ -1215,6 +1239,24 @@ export function optionShow(parameters, update) {
                 continue;
             }
             const isRadioChoice = option.key !== null && option.key !== undefined;
+            if (option.writes) {
+                // One choice that writes several settings at once (the designs).
+                const keys = Object.keys(option.writes);
+                const chosen = keys.every((key) => configRead(key) === option.writes[key]);
+                const settingDatas = keys.map((key) => ({
+                    clientSettingEnum: { item: key },
+                    [typeof option.writes[key] === 'boolean' ? 'boolValue' : 'stringValue']: option.writes[key]
+                }));
+                buttons.push(
+                    buttonItem(
+                        { title: option.name, subtitle: option.subtitle },
+                        { icon: option.icon, secondaryIcon: chosen ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED' },
+                        [{ setClientSettingEndpoint: { settingDatas } }, reopen(index)]
+                    )
+                );
+                index++;
+                continue;
+            }
             const currentVal = option.value === null ? undefined : configRead(isRadioChoice ? option.key : option.value);
             let commands;
             if (option.value === null) {

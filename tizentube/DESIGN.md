@@ -5,7 +5,10 @@ The new design is on by default. **Settings → "New design"** is the first entr
 Code:
 - `mods/features/newDesign.js`: page behaviour (classes, featured area, preview).
 - `mods/utils/newDesignHome.js`: pure response reshaping, unit-tested.
-- `mods/ui/newDesignStyle.js`: the one stylesheet.
+- `mods/ui/designs.js`: the designs to choose from, as data (colours, measurements).
+- `mods/ui/newDesignStyle.js`: turns a design into the one stylesheet.
+- `mods/features/designPicker.js`: the preview next to the "Choose a design" menu.
+- `mods/ui/ownView.js` and `mods/features/ownScreen.js`: drawing and running the two designs with a layout of their own.
 
 Tests: `mods/tests/newDesign*.test.js`.
 
@@ -20,7 +23,26 @@ Tests: `mods/tests/newDesign*.test.js`.
 - Menu (guide): Search, Home, Subscriptions, Library and Settings. Sign in stays. **No Shorts**, and none of the topic pages.
 - **Never show like/dislike counts or a video end time**, not even as an option. Tests guard this.
 
-## Design tokens
+## The designs
+
+Settings → "Choose a design" (`designStyle`, default `spotlight`). The owner asked for five extra ones, two of which must not be recognisable as YouTube.
+
+| Design | Home | Player |
+|---|---|---|
+| Spotlight (default) | Large picture on the right, text on the left | Title above the bar |
+| Cinema | Picture over the full width, pure black, amber | Larger title |
+| Compact | Low band, two rows of videos in view, blue-black | Title at the top |
+| Night | No picture, softer text, only the focused video at full brightness | Smaller title |
+| Newspaper (`paper`) | **Own layout**: numbered titles on light paper | Solid paper bar, square buttons |
+| Zapping (`zap`) | **Own layout**: one full-screen video with a banner; up/down = next | Solid black bar, square buttons |
+
+**The preview** is drawn from the same numbers as the stylesheet; for the two own layouts it is the same drawing code. It shows while a row of that menu has focus, also with YouTube's original design on.
+
+**Own layouts are a view of YouTube's page.** YouTube's grid and guide stay in place at `opacity: 0` and keep the focus (never `display: none`, which would lose it). Our list moves at once; 300 ms after the last press, ordinary arrow keys bring YouTube's focus to the same video (`stepKey`). So OK, the long-press menu, the preview and loading more are YouTube's own. If the focus has not caught up, OK plays the chosen video directly. The menu mirrors the guide's entries; if they can't be read, YouTube's guide is shown. Search, channels, library and settings are still YouTube's pages, in the design's colours and square shapes; for Newspaper those are dark, because YouTube's texts are made for a dark page.
+
+**The still picture stays until the preview plays** (`tt-nd-playing`, from the video's `playing` event); the player is put in place while it still loads.
+
+## Design tokens (Spotlight)
 
 | Token | Value |
 |---|---|
@@ -49,7 +71,7 @@ Further rules:
 
 "Load more" (`sectionListContinuation`) becomes `gridContinuation`. If a response doesn't look as expected, it is left untouched (`applyNewDesign` catches everything), so the page falls back to YouTube's own design rather than breaking.
 
-**The featured area is an overlay.** It is a fixed layer (`#tt-nd-hero`, z-index 1000, `pointer-events: none`). The grid is shifted down 400px under it while focus is in the first row. When focus moves down, the grid moves back up. Behaviour by where focus is:
+**The featured area is an overlay.** It is a fixed layer (`#tt-nd-hero`, z-index 90: under YouTube's menus and messages, which start at 97; `pointer-events: none`). The grid is shifted down 400px under it while focus is in the first row. When focus moves down, the grid moves back up. Behaviour by where focus is:
 - In the search bar, the featured area shows the first video.
 - In the guide, it is hidden, the way YouTube shows the guide.
 - In a side panel (long-press menu, TizenTube settings), only the picture is hidden and the text stays.

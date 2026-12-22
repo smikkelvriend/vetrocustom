@@ -14,6 +14,8 @@ import {
   heroInfo, heroImage, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
 } from '../utils/newDesignHome.js';
 import { newDesignCss } from '../ui/newDesignStyle.js';
+import { designById } from '../ui/designs.js';
+import { createOwnScreen } from './ownScreen.js';
 import resolveCommand from '../resolveCommand.js';
 import { fetchWatchNext, addToWatchLater } from '../utils/innerTubeCalls.js';
 import { showToast } from '../ui/ytUI.js';
@@ -29,6 +31,9 @@ const ON_BUTTONS = 'tt-nd-onbuttons';
 const WATCH = 'tt-nd-watch';
 const CONTROLS = 'tt-nd-ctl';
 const UNSUBSCRIBED = 'tt-nd-unsub';
+const RAW_MENU = 'tt-nd-rawmenu';
+const NO_VIDEO = 'tt-nd-novideo';
+const PLAYING = 'tt-nd-playing'; // the preview shows moving pictures, so the still can step aside
 // How long YouTube plays a tile preview (utils/deviceBudget.js asks for 40 s).
 const PREVIEW_MS = 40000;
 
@@ -50,6 +55,16 @@ function extraHomeIds() {
 
 export function enabled() {
   return configRead('newDesign') !== false;
+}
+
+// The chosen design (Settings → "Choose a design"); see ui/designs.js.
+function design() {
+  return designById(configRead('designStyle'));
+}
+
+// Videos on the home grid, for the previews in the settings.
+export function homeVideos() {
+  return home.items.filter(Boolean);
 }
 
 function hashIsHome() {
@@ -87,7 +102,10 @@ function reshape(r) {
   }
   if (r.continuationContents && r.continuationContents.sectionListContinuation && home.id && hashIsHome()) {
     const items = continuationToGrid(r, home.seen);
-    if (items) home.items = home.items.concat(items.map(heroInfo));
+    if (items) {
+      home.items = home.items.concat(items.map(heroInfo));
+      if (design().own) scheduleUpdate();
+    }
   }
 }
 
@@ -122,7 +140,7 @@ function installStyle() {
     styleEl = document.createElement('style');
     styleEl.id = 'tt-nd-style';
   }
-  styleEl.textContent = newDesignCss();
+  styleEl.textContent = newDesignCss(design());
   if (!styleEl.parentNode && document.head) document.head.appendChild(styleEl);
 }
 
@@ -190,8 +208,10 @@ function showHero(info) {
   if (!heroParts || !info || info.id === shownId) return;
   shownId = info.id;
   shownInfo = info;
+  const { hero } = design();
   const p = heroParts;
-  p.img.src = heroImage(info.id);
+  if (hero.art) p.img.src = heroImage(info.id);
+  if (!hero.text) return;
   p.channel.textContent = info.channel;
   p.subs.textContent = '';
   p.initials.textContent = initialsOf(info.channel);
@@ -214,6 +234,7 @@ let detailsTimer = 0;
 let shownInfo = null;
 
 function fillDetails(d) {
+  if (design().own) return own.render();
   if (!d || !heroParts) return;
   const p = heroParts;
   if (d.channel) {
@@ -259,9 +280,11 @@ function setHeroFocus(index, mode) {
 }
 
 function heroAction(index) {
-  const info = shownInfo;
+  act(HERO_ACTIONS[index], shownInfo);
+}
+
+function act(name, info) {
   if (!info) return;
-  const name = HERO_ACTIONS[index];
   if (name === 'play') {
     resolveCommand(info.command || { watchEndpoint: { videoId: info.id } });
   } else if (name === 'later') {
@@ -286,8 +309,44 @@ function firstRowFocused() {
   return !!found && rowOf(found.row) === 0;
 }
 
+// ---------------------------------------------------------------- designs with a layout of their own
+
+const own = createOwnScreen({
+  items: () => home.items,
+  focus() {
+    const active = document.activeElement;
+    const found = active ? findCell(active) : null;
+    return {
+      index: found ? cellIndex(columnOf(found.cell), rowOf(found.row), GRID_COLUMNS) : -1,
+      bar: !found && !!(active && closest(active, 'YTLR-SEARCH-BAR')),
+      guide: !!(active && closest(active, 'YTLR-GUIDE-RESPONSE')),
+    };
+  },
+  act,
+  select(info) {
+    if (!info || info.id === shownId) return;
+    shownId = info.id;
+    shownInfo = info;
+    if (!detailsCache.get(info.id)) requestDetails(info.id);
+  },
+  details: (info) => detailsCache.get(info.id),
+  playing: () => hasClass(PLAYING),
+  setMenu(on) {
+    const active = document.activeElement;
+    setClass(RAW_MENU, !on && !!(active && closest(active, 'YTLR-GUIDE-RESPONSE')));
+  },
+});
+
 function onHeroKey(event) {
-  if (!enabled() || !hasClass(HOME)) return;
+  if (enabled() && design().own) {
+    if (own.key(event)) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    }
+    return;
+  }
+  if (!enabled() || !hasClass(HOME) || !design().hero.buttons) return;
   const key = event.keyCode;
   const swallow = () => {
     event.preventDefault();
@@ -396,6 +455,7 @@ function tickClock() {
   const text = h + ':' + m;
   const nodes = typeof document.querySelectorAll === 'function' ? document.querySelectorAll('.tt-nd-clock') : [];
   for (let i = 0; i < nodes.length; i++) if (nodes[i].textContent !== text) nodes[i].textContent = text;
+  own.render();
   // TizenTube's own clock, when turned on, takes over.
   setClass(CLOCK_OFF, !!configRead('enableClock'));
   clearTimeout(clockTimer);
@@ -464,6 +524,28 @@ function onHomePage() {
   return enabled() && !!home.id && hashIsHome() && !!document.querySelector('ytlr-grid-renderer');
 }
 
+// Leaving a video just as its preview starts can leave the small, stopped player behind on the page. From the moment
+// the focus is in the menu or on the search page, it stays hidden until a video plays again or the player opens.
+let leftover = false;
+function updateLeftover() {
+  const focused = document.activeElement;
+  if (hasClass(WATCH)) leftover = false;
+  else if (focused && closest(focused, 'YTLR-GUIDE-RESPONSE', 'YTLR-CLASSIC-SEARCH-PAGE')
+    && !closest(focused, 'YTLR-PLAYBACK-PREVIEW', 'YTLR-TILE-RENDERER', 'YT-LOCKUP-VIEW-MODEL')) leftover = true;
+  setClass(NO_VIDEO, leftover);
+}
+
+// The player is put in place while it still loads; on a slow connection that is a black box for seconds.
+let videoRuns = false;
+function onVideoEvent(event) {
+  if (!event.target || event.target.tagName !== 'VIDEO') return;
+  videoRuns = event.type === 'playing';
+  if (observedPlayer) checkPlayer();
+  if (!videoRuns || !leftover) return;
+  leftover = false;
+  scheduleUpdate();
+}
+
 let pending = 0;
 function scheduleUpdate() {
   if (pending) return;
@@ -476,12 +558,21 @@ function scheduleUpdate() {
 function update() {
   if (!enabled()) return;
   updateWatch();
+  updateLeftover();
   const onHome = onHomePage();
   setClass(HOME, onHome);
+  own.update(design(), onHome);
+  if (onHome && design().own) {
+    setClass(HERO, true);
+    setClass(HERO_VISIBLE, false);
+    watchPlayer();
+    return;
+  }
   if (!onHome) {
     setClass(HERO, false);
     setClass(HERO_VISIBLE, false);
     setClass(PREVIEW, false);
+    setClass(PLAYING, false);
     setClass(PANEL, false);
     if (heroFocus >= 0) setHeroFocus(-1);
     return;
@@ -491,7 +582,8 @@ function update() {
   setClass(PANEL, inPanel && hasClass(HERO_VISIBLE));
   const found = active ? findCell(active) : null;
   const onBar = !found && !!(active && closest(active, 'YTLR-SEARCH-BAR'));
-  if (onBar && heroFocus < 0) setHeroFocus(0, 'bar');
+  const buttons = design().hero.buttons;
+  if (onBar && buttons && heroFocus < 0) setHeroFocus(0, 'bar');
   if (heroMode === 'bar' && !onBar) setHeroFocus(-1);
   if (heroMode === 'tile' && !(found && rowOf(found.row) === 0)) setHeroFocus(-1);
   if (!found) {
@@ -499,8 +591,9 @@ function update() {
       // Focus on the (hidden) search bar means: on the featured area's buttons, for the video last shown there.
       setClass(HERO, true);
       setClass(HERO_VISIBLE, true);
-      if (!shownId && home.items[0]) showHero(home.items[0]);
-      if (heroParts) setHeroFocus(heroFocus < 0 ? 0 : heroFocus, 'bar');
+      // ...unless home was loaded again and that video is no longer on it.
+      if (home.items[0] && !home.items.some((i) => i && i.id === shownId)) showHero(home.items[0]);
+      if (heroParts && buttons) setHeroFocus(heroFocus < 0 ? 0 : heroFocus, 'bar');
     } else if (active && closest(active, 'YTLR-GUIDE-RESPONSE', 'YTLR-GUIDE-ENTRY-RENDERER')) {
       // The guide opens over the page and pushes it aside: show the plain grid, as YouTube does.
       setClass(HERO, false);
@@ -540,8 +633,12 @@ function checkPlayer() {
   const scale = player ? scaleOf(player.style.transform) : 1;
   // YouTube shrinks the full-screen player onto the focused tile for a preview; full screen is scale 1.
   const on = hasClass(HERO) && scale > 0 && scale < 0.9;
-  if (on !== hasClass(PREVIEW)) trackPreview(on);
   setClass(PREVIEW, on);
+  const playing = on && videoRuns;
+  if (playing === hasClass(PLAYING)) return;
+  setClass(PLAYING, playing);
+  trackPreview(playing);
+  if (design().own) own.render();
 }
 
 function watchPlayer() {
@@ -557,19 +654,37 @@ function watchPlayer() {
 
 // ---------------------------------------------------------------- on / off
 
+let isOn = false;
+
 function turnOn() {
+  isOn = true;
   installStyle();
   setClass(ROOT, true);
   tickClock();
   update();
 }
 
+// Another design was chosen: every design uses the same page, so only the stylesheet and the featured video change.
+function switchDesign() {
+  installStyle();
+  setHeroFocus(-1);
+  setClass(HERO_VISIBLE, false);
+  shownId = null;
+  if (shownInfo && !design().own) showHero(shownInfo);
+  update();
+}
+
 function turnOff() {
+  isOn = false;
+  own.destroy();
+  setClass(RAW_MENU, false);
+  setClass(NO_VIDEO, false);
   setClass(ROOT, false);
   setClass(HOME, false);
   setClass(HERO, false);
   setClass(HERO_VISIBLE, false);
   setClass(PREVIEW, false);
+  setClass(PLAYING, false);
   setClass(PANEL, false);
   setClass(CLOCK_OFF, false);
   setHeroFocus(-1);
@@ -589,9 +704,16 @@ function start() {
   ['keydown', 'keypress', 'keyup'].forEach((type) => window.addEventListener(type, onHeroKey, true));
   document.addEventListener('focusin', scheduleUpdate, true);
   document.addEventListener('keydown', scheduleUpdate, true);
+  ['playing', 'pause', 'ended', 'emptied', 'error'].forEach((type) => document.addEventListener(type, onVideoEvent, true));
   window.addEventListener('hashchange', scheduleUpdate);
   configChangeEmitter.addEventListener('configChange', (event) => {
-    if (!event.detail || event.detail.key !== 'newDesign') return;
+    if (!event.detail) return;
+    if (event.detail.key === 'designStyle') {
+      if (enabled()) switchDesign();
+      return;
+    }
+    // Choosing a design writes this switch too; nothing to do when it did not change.
+    if (event.detail.key !== 'newDesign' || enabled() === isOn) return;
     const onHome = hashIsHome();
     if (enabled()) turnOn();
     else turnOff();

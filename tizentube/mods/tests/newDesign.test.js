@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { hiddenByNewDesign } from '../utils/guideEntry.js';
 import { SETTINGS_ORDER } from '../ui/settingsOrder.js';
-import { newDesignCss, TOKENS, HERO } from '../ui/newDesignStyle.js';
+import { newDesignCss, artBox, TOKENS } from '../ui/newDesignStyle.js';
+import { DESIGNS, GRID_TOP, designById } from '../ui/designs.js';
+import { ownScreenCss, firstRow, PAPER_ROWS } from '../ui/ownView.js';
+import { stepKey } from '../utils/newDesignHome.js';
+import en from '../translations/en.js';
 import { MENUS } from '../ui/settingsLayout.js';
 
 const src = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -43,15 +47,108 @@ test('one accent colour, kept for primary actions', () => {
   assert.doesNotMatch(css.replace(/box-shadow: none !important;/g, ''), /box-shadow/, 'no drop shadows (only removing YouTube\'s own)');
 });
 
-test('the featured area and the moved preview line up', () => {
-  assert.equal(HERO.artWidth, 1920 * HERO.artScale);
-  assert.equal(HERO.artHeight, 1080 * HERO.artScale);
-  // The preview is larger than the area and is cut off exactly at its bottom edge, never over the grid.
-  const clip = Number(/clip-path: inset\(0px 0px (\d+)px 0px\)/.exec(newDesignCss())[1]);
-  const visible = (1080 - clip) * HERO.artScale;
-  assert.ok(visible <= HERO.height && visible > HERO.height - 1, `preview ends at ${visible}px`);
-  // first-row thumbnails start at 210 px without the shift; they must stay below the featured area
-  assert.ok(210 + HERO.gridShift >= HERO.height, 'grid clears the featured area');
+test('every design: the featured area, its text and the moved preview line up', () => {
+  for (const design of DESIGNS) {
+    const { hero, id } = design;
+    // first-row thumbnails start at 210 px without the shift; they must stay below the featured area
+    if (!design.own) {
+      assert.ok(GRID_TOP + hero.gridShift >= hero.height, `${id}: grid clears the featured area`);
+      assert.ok(hero.headingTop + 40 <= hero.height, `${id}: heading inside the area`);
+    }
+    if (hero.text) {
+      assert.ok(hero.text.bottomAt <= hero.headingTop - 24, `${id}: text ends above the heading`);
+      assert.ok(hero.text.left + hero.text.width <= 1920 - 64, `${id}: text on screen`);
+      // channel 40, title, details 48, description 48, buttons 96
+      const t = hero.text;
+      const needed = 40 + 24 + t.lines * (t.title + 8) + 48 + (t.desc ? 48 : 0) + 96;
+      assert.ok(t.bottomAt - needed >= 0, `${id}: the longest text fits (${needed} of ${t.bottomAt})`);
+    }
+    const css = newDesignCss(design);
+    const moved = /player#player-container \{\s*transform: translateX\((\d+)px\) translateY\((\d+)px\) scaleX\(([\d.]+)\)/.exec(css);
+    if (!hero.art) {
+      assert.equal(moved, null, `${id}: the preview stays in its tile`);
+      continue;
+    }
+    const box = artBox(hero);
+    assert.deepEqual(moved.slice(1).map(Number), [box.x, box.y, hero.art.scale]);
+    assert.ok(box.x + box.width <= 1920, `${id}: picture on screen`);
+    // A preview larger than the area is cut off at its bottom edge, never over the grid.
+    const clip = Number(/clip-path: inset\(0px 0px (\d+)px 0px\)/.exec(css)[1]);
+    assert.equal(clip, box.clipBottom);
+    const end = box.y + (1080 - clip) * hero.art.scale;
+    assert.ok(end <= hero.height, `${id}: preview ends at ${end}px`);
+    if (clip) assert.ok(end > hero.height - 1);
+    if (design.own) {
+      // The preview plays exactly where the drawing leaves room for it.
+      const own = /\.o-art \{ left: (\d+)px; top: (\d+)px; width: ([\d.]+)px; height: ([\d.]+)px; \}/.exec(ownScreenCss(design));
+      assert.deepEqual(own.slice(1).map(Number), [box.x, box.y, box.width, box.height], id);
+    }
+    if (hero.text && !hero.art.fade) {
+      const apart = hero.text.left >= box.x + box.width || hero.text.left + hero.text.width <= box.x;
+      assert.ok(apart, `${id}: text next to an unshaded picture, not on it`);
+    }
+  }
+});
+
+test('every design: readable text, one accent, and only its own rules', () => {
+  const lum = (hex) => {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  assert.equal(new Set(DESIGNS.map((d) => d.id)).size, 6);
+  for (const design of DESIGNS) {
+    const c = design.pages || design.tokens;
+    for (const k of [design.tokens, c]) {
+      assert.ok(contrast(k.text, k.bg) >= 7, `${design.id}: text`);
+      assert.ok(contrast(k.text2, k.bg) >= 4.5, `${design.id}: second text`);
+      assert.ok(contrast(k.text3, k.bg) >= 3.5, `${design.id}: third text ${contrast(k.text3, k.bg)}`);
+      assert.ok(contrast(k.onAccent, k.accent) >= 3, `${design.id}: button label ${contrast(k.onAccent, k.accent)}`);
+    }
+    const css = newDesignCss(design).replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(css, /undefined|NaN|null|\[object/);
+    assert.equal(css.split('{').length, css.split('}').length);
+    assert.equal((css.match(new RegExp(c.accent, 'g')) || []).length, 3, `${design.id}: accent on Play, Subscribe and live only`);
+    for (const rule of css.split('}')) {
+      const selector = rule.split('{')[0].trim();
+      if (!selector) continue;
+      for (const part of selector.split(/,(?![^(]*\))/)) assert.match(part.trim(), /^(html\.tt-nd|#tt-nd-(hero|player))/, `${design.id}: ${part}`);
+    }
+  }
+  assert.equal(designById('something else').id, 'spotlight');
+  assert.equal(designById(undefined).id, 'spotlight');
+});
+
+test('our layers stay under YouTube\'s menus and messages (z-index 97 and up)', () => {
+  for (const [, z] of newDesignCss().matchAll(/z-index: (\d+)/g)) assert.ok(Number(z) < 97, z);
+  assert.match(src('features/designPicker.js'), /z-index:96;/);
+});
+
+test('the design menu: one row per design plus the original, each with its own texts, shown by the preview', () => {
+  const settings = src('ui/settings.js');
+  assert.match(settings, /writes: \{ newDesign: true, designStyle: id \}/);
+  assert.match(settings, /writes: \{ newDesign: false \}/);
+  assert.match(src('config.js'), /designStyle: 'spotlight',/);
+  assert.equal(SETTINGS_ORDER[1], 'designs');
+  const names = [];
+  for (const id of [...DESIGNS.map((d) => d.id), 'original']) {
+    const texts = en.newDesign.picker[id];
+    assert.ok(texts && texts.name && texts.short && texts.long, id);
+    names.push(texts.name);
+  }
+  // The preview finds the focused row by how its text starts, so no name may start with another one.
+  for (const a of names) for (const b of names) assert.ok(a === b || !a.startsWith(b), `${a} / ${b}`);
+  assert.doesNotMatch(src('features/designPicker.js'), /innerHTML/);
+});
+
+test('every icon in our menus and buttons is one YouTube has (an unknown one leaves a gap)', () => {
+  const known = new Set(JSON.parse(src('tests/fixtures/youtube-icons.json')));
+  for (const file of ['ui/settings.js', 'ui/settingsLayout.js', 'ui/customUI.js', 'features/updater.js']) {
+    for (const [, icon] of src(file).matchAll(/(?:icon|iconType|secondaryIcon)\s*:\s*[^,}\n]*?'([A-Z0-9_]{2,})'/g)) assert.ok(known.has(icon), `${file}: ${icon}`);
+  }
+  for (const name of ["'NOT_INTERESTED',", "'SYNC')"]) {
+    assert.ok(src('ui/customUI.js').includes(name) || src('ui/customGuideAction.js').includes(name), name);
+  }
 });
 
 test('menu: Shorts and topic pages go, Search, Home, Subscriptions, Library and channels stay', () => {
@@ -102,4 +199,63 @@ test('player buttons have no circles around the icons, and the comments panel ke
   assert.match(css, /\[idomkey="transport-controls"\] yt-button-container:not\(\.zylon-focus\) \{\s*background-color: transparent !important; border: 0 !important;/);
   const panel = /ytlr-animated-overlay > div:last-child \{([^}]*)\}/.exec(css)[1];
   assert.ok(!/border|box-sizing|padding|width/.test(panel), 'only the colour changes: ' + panel);
+});
+
+test('two designs have a layout of their own; YouTube\'s page is hidden but never removed, so it keeps the focus', () => {
+  const own = DESIGNS.filter((d) => d.own);
+  assert.deepEqual(own.map((d) => d.id), ['paper', 'zap']);
+  for (const design of own) {
+    const css = newDesignCss(design);
+    assert.match(css, /tt-nd-home ytlr-grid-renderer \{ opacity: 0 !important; \}/);
+    assert.match(css, /ytlr-guide-response \{ opacity: 0 !important; \}/);
+    // The way back to YouTube's own menu when ours cannot be drawn.
+    assert.match(css, /tt-nd-rawmenu ytlr-guide-response \{ opacity: 1 !important; \}/);
+    assert.doesNotMatch(css, /ytlr-(grid-renderer|guide-response)[^{]*\{[^}]*(display: none|visibility: hidden)/);
+    const drawn = ownScreenCss(design).replace(/\/\*[\s\S]*?\*\//g, '');
+    assert.doesNotMatch(drawn, /undefined|NaN|gradient|box-shadow/);
+    for (const rule of drawn.split('}')) {
+      const selector = rule.split('{')[0].trim();
+      if (selector) for (const part of selector.split(',')) assert.ok(part.trim().startsWith(`.tt-own-${design.id}`), part);
+    }
+  }
+  for (const design of DESIGNS.filter((d) => !d.own)) assert.doesNotMatch(newDesignCss(design), /tt-nd-menu|tt-nd-own/);
+});
+
+test('own layouts: arrow keys always bring YouTube\'s focus to the chosen video', () => {
+  const press = (at, key) => (key === 40 ? (at < 0 ? 0 : at + 3) : key === 38 ? at - 3 : key === 39 ? at + 1 : at - 1);
+  for (let from = -1; from < 24; from++) {
+    for (let to = 0; to < 24; to++) {
+      let at = from;
+      let n = 0;
+      for (let key = stepKey(at, to); key; key = stepKey(at, to)) {
+        // Left from the first column would open the menu, right from the last does nothing.
+        if (key === 37) assert.ok(at % 3 > 0);
+        if (key === 39) assert.ok(at % 3 < 2);
+        at = press(at, key);
+        assert.ok(++n < 15, `${from} to ${to}`);
+      }
+      assert.equal(at, to);
+    }
+  }
+});
+
+test('newspaper list: the chosen title is always in view, without empty rows', () => {
+  for (const count of [1, 5, 7, 8, 40]) {
+    for (let sel = 0; sel < count; sel++) {
+      const first = firstRow(sel, count, PAPER_ROWS);
+      assert.ok(first >= 0 && sel >= first && sel < first + PAPER_ROWS);
+      if (count >= PAPER_ROWS) assert.ok(first + PAPER_ROWS <= count);
+    }
+  }
+});
+
+test('the still picture stays until the preview really plays, and a leftover player is never shown', () => {
+  for (const design of DESIGNS) {
+    const css = newDesignCss(design);
+    assert.match(css, /html\.tt-nd-playing #tt-nd-hero \.tt-nd-hero-art \{ opacity: 0; \}/);
+    assert.match(css, /html\.tt-nd\.tt-nd-novideo ytlr-player#player-container \{ opacity: 0 !important; \}/);
+  }
+  const code = src('features/newDesign.js');
+  assert.match(code, /const playing = on && videoRuns;/);
+  assert.match(code, /'playing', 'pause', 'ended', 'emptied', 'error'/);
 });
