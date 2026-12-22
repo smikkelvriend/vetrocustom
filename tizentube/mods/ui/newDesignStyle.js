@@ -102,6 +102,10 @@ html.tt-nd ytlr-tile-renderer { opacity: ${design.dimTiles}; transition: opacity
 html.tt-nd ytlr-tile-renderer.zylon-focus { opacity: 1; }
 ` : ''}
 
+/* A channel's banner lies right behind white text; on a light banner YouTube leaves that unreadable. Multiply with
+   #666 makes even a white banner dark enough (5.7:1). */
+html.tt-nd ytlr-surface-page[style*="url("] { background-color: #666 !important; background-blend-mode: multiply !important; }
+
 /* In the menu or on the search page: no small player left over from a preview. */
 html.tt-nd.tt-nd-novideo ytlr-player#player-container { opacity: 0 !important; }
 

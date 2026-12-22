@@ -259,3 +259,10 @@ test('the still picture stays until the preview really plays, and a leftover pla
   assert.match(code, /const playing = on && videoRuns;/);
   assert.match(code, /'playing', 'pause', 'ended', 'emptied', 'error'/);
 });
+
+test('white text on a channel banner is readable, and the chosen video survives a visit to another page', () => {
+  assert.match(newDesignCss(DESIGNS[0]), /ytlr-surface-page\[style\*="url\("\] \{ background-color: #666 !important; background-blend-mode: multiply/);
+  const code = src('features/ownScreen.js');
+  assert.match(code, /if \(!visible \|\| leaving\) return;/);
+  assert.match(code, /if \(!show\) \{\s+stop\(\);\s+comeBack = true;/);
+});

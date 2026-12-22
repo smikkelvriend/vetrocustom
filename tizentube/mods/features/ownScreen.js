@@ -29,7 +29,8 @@ export function createOwnScreen(ctx) {
   let sending = false; // our own arrow keys are on their way to YouTube
   let timer = 0; // set while the focus is behind the list, or on its way to the menu
   let okPassed = false;
-  let fromMenu = false; // YouTube returns from its menu to the first column, not to the video the viewer was on
+  let comeBack = false; // after the menu or another page YouTube's focus may be on another video than the viewer was on
+  let leaving = false; // a video or channel is opening: keep the choice, whatever YouTube has in focus
   let firstId = null;
 
   function build(next) {
@@ -56,7 +57,8 @@ export function createOwnScreen(ctx) {
     visible = false;
     sel = 0;
     action = -1;
-    fromMenu = false;
+    comeBack = false;
+    leaving = false;
     firstId = null;
   }
 
@@ -151,20 +153,24 @@ export function createOwnScreen(ctx) {
     if (show !== visible) {
       visible = show;
       layer.style.display = show ? 'block' : 'none';
-      if (!show) stop();
+      if (!show) {
+        stop();
+        comeBack = true;
+      }
+      leaving = false;
     }
-    if (!visible) return;
+    if (!visible || leaving) return;
     const items = ctx.items();
     if (items[0] && items[0].id !== firstId) {
       // Another page of videos (home was loaded again): start where YouTube is.
       firstId = items[0].id;
-      fromMenu = false;
+      comeBack = false;
       stop();
       sel = Math.max(0, at.index);
     }
-    if (at.guide) fromMenu = true;
-    else if (fromMenu && at.index >= 0) {
-      fromMenu = false;
+    if (at.guide) comeBack = true;
+    else if (comeBack && at.index >= 0) {
+      comeBack = false;
       if (at.index !== sel) followList(0);
     }
     if (!timer && at.index >= 0 && at.index !== sel) {
@@ -184,6 +190,7 @@ export function createOwnScreen(ctx) {
     if (at.guide || (at.index < 0 && !at.bar)) return false;
     const code = event.keyCode;
     const down = event.type === 'keydown';
+    if (down) leaving = false; // still here, so nothing opened
     if (code === DOWN || code === UP) {
       if (down) {
         action = -1;
@@ -209,13 +216,23 @@ export function createOwnScreen(ctx) {
     }
     if (code === OK) {
       if (action >= 0) {
-        if (down && !event.repeat) ctx.act(OWN_ACTIONS[action], ctx.items()[sel]);
+        if (down && !event.repeat) {
+          if (OWN_ACTIONS[action] === 'channel') {
+            stop();
+            leaving = true;
+          }
+          ctx.act(OWN_ACTIONS[action], ctx.items()[sel]);
+        }
         return true;
       }
       // YouTube itself opens the video, and its own menu when OK is held. Decided on the press, kept until the release.
       if (down && !event.repeat) {
         okPassed = at.index === sel;
-        if (!okPassed) ctx.act('play', ctx.items()[sel]);
+        if (!okPassed) {
+          stop(); // no more arrow keys: they would land in the player that is about to open
+          leaving = true;
+          ctx.act('play', ctx.items()[sel]);
+        }
       }
       return !okPassed;
     }

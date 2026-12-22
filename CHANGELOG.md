@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.23 (custom, smikkelvriend/vetrocustom) — 2026-12-22
+
+- **TizenTube 2.8.1.** Newspaper and Zapping: after running quickly to a video and pressing OK at once, Back returns to that video instead of the first one, and no arrow key can land in the player that is opening. New designs: a channel's banner is darkened, because YouTube puts white text straight on it and a light banner made that unreadable.
+
 ## 0.7.22 (custom, smikkelvriend/vetrocustom) — 2026-12-22
 
 - **TizenTube 2.8.0: five more designs, with a preview in the settings** (owner: "Geef in de instellingen nog 5 opties met ontwerpen. En met preview in de instellingen", "2 compleet anders ... YouTube niet meer herkenbaar"). Settings → "Choose a design" lists Spotlight (the default, unchanged), Cinema, Compact, Night, Newspaper, Zapping and Original YouTube. The free left side of the screen shows the home page and the player of the focused row, with the videos from the viewer's own home page. The "New design" switch stays first.
