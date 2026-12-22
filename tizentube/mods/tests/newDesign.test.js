@@ -266,3 +266,14 @@ test('white text on a channel banner is readable, and the chosen video survives 
   assert.match(code, /if \(!visible \|\| leaving\) return;/);
   assert.match(code, /if \(!show\) \{\s+stop\(\);\s+comeBack = true;/);
 });
+
+test('our layer in the player never shades the title it lies on top of', () => {
+  for (const design of DESIGNS) {
+    const css = newDesignCss(design);
+    const layer = /#tt-nd-player \{(\s*display: block;[^}]*)\}/.exec(css)[1];
+    assert.match(layer, /height: 136px/, design.id);
+    if (design.player.place !== 'top') continue;
+    assert.doesNotMatch(layer, /background/, design.id);
+    assert.match(css, /ytlr-watch-default:before \{[^}]*z-index: -1/, design.id);
+  }
+});

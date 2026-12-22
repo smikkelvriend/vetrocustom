@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.24 (custom, smikkelvriend/vetrocustom) — 2026-12-22
+
+- **TizenTube 2.8.2.** Fixed: in the Compact design the shade at the top of the player lay over the video's title instead of behind it.
+
 ## 0.7.23 (custom, smikkelvriend/vetrocustom) — 2026-12-22
 
 - **TizenTube 2.8.1.** Newspaper and Zapping: after running quickly to a video and pressing OK at once, Back returns to that video instead of the first one, and no arrow key can land in the player that is opening. New designs: a channel's banner is darkened, because YouTube puts white text straight on it and a light banner made that unreadable.

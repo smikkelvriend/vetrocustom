@@ -228,11 +228,16 @@ html.tt-nd.tt-nd-home.tt-nd-herovis .ytLrMastheadLogo, html.tt-nd.tt-nd-home.tt-
 /* ---- player: YouTube's own controls, rearranged and restyled (every button and key keeps working) ---- */
 #tt-nd-player { display: none; }
 html.tt-nd.tt-nd-watch #tt-nd-player {
-  display: block; position: fixed; left: 0; top: 0; width: 1920px; height: ${player.place === 'top' ? 320 : 136}px; z-index: 90; pointer-events: none;
+  display: block; position: fixed; left: 0; top: 0; width: 1920px; height: 136px; z-index: 90; pointer-events: none;
   color: ${c.text}; opacity: 0; transition: opacity .2s linear;
-  background: linear-gradient(180deg, ${player.place === 'top' ? `${fade(0.85)} 0px, ${fade(0.7)} 176px, ${fade(0)} 320px` : `${fade(0.55)} 0px, ${fade(0)} 136px`});
+${player.place === 'top' ? '' : `  background: linear-gradient(180deg, ${fade(0.55)} 0px, ${fade(0)} 136px);`}
 }
 html.tt-nd.tt-nd-watch.tt-nd-ctl #tt-nd-player { opacity: 1; }
+${player.place === 'top' ? `/* The title is YouTube's and lies under our layer, so the shade behind it has to be in YouTube's own page. */
+html.tt-nd.tt-nd-watch.tt-nd-ctl ytlr-watch-default:before {
+  content: ''; position: fixed; left: 0; top: 0; width: 1920px; height: 320px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, ${fade(0.85)} 0px, ${fade(0.7)} 176px, ${fade(0)} 320px);
+}` : ''}
 #tt-nd-player .tt-nd-back { position: absolute; left: 64px; top: 40px; height: 40px; line-height: 40px; font-size: 26px; font-weight: 500; }
 #tt-nd-player .tt-nd-back > span { display: inline-block; vertical-align: middle; }
 #tt-nd-player .tt-nd-back-arrow { position: relative; width: 24px; height: 24px; margin-right: 16px; }
