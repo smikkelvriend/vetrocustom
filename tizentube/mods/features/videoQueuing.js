@@ -4,6 +4,7 @@ window.queuedVideos = {
 };
 
 import resolveCommand from '../resolveCommand.js';
+import { nextQueued } from '../utils/queueInsert.js';
 
 function addListener() {
     const videoPlayer = document.querySelector('.html5-video-player');
@@ -13,45 +14,16 @@ function addListener() {
         const playerStateObject = videoPlayer.getPlayerStateObject();
         const videoData = videoPlayer.getVideoData();
         if (window.queuedVideos.videos.length === 0) return;
+        // The previews on the home page run in the same player: they are not watching, and must not use up or start the queue.
+        if (location.hash.indexOf('/watch') === -1 && !window.isPipPlaying) return;
         if (playerStateObject.isEnded) {
-            const index = window.queuedVideos.videos.findIndex(v =>
-                (v.tileRenderer && v.tileRenderer.contentId === videoData.video_id) ||
-                (v.lockupViewModel && v.lockupViewModel.contentId === videoData.video_id)
-            );
-            if (index !== -1) {
-                if (index + 1 >= window.queuedVideos.videos.length) {
-                    resolveCommand({
-                        customAction: {
-                            action: 'CLEAR_QUEUE'
-                        }
-                    });
-                    return;
-                }
-                const element = window.queuedVideos.videos[index + 1];
-                const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                setTimeout(() => resolveCommand(videoWatchEndpoint), 500);
-            } else if (window.queuedVideos.lastVideoId) {
-                const lastIndex = window.queuedVideos.videos.findIndex(v =>
-                    v.tileRenderer?.contentId === window.queuedVideos.lastVideoId ||
-                    v.lockupViewModel?.contentId === window.queuedVideos.lastVideoId
-                );
-                if (lastIndex !== -1 && lastIndex + 1 < window.queuedVideos.videos.length) {
-                    const element = window.queuedVideos.videos[lastIndex + 1];
-                    const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                    setTimeout(() => resolveCommand(videoWatchEndpoint), 500);
-                } else {
-                    resolveCommand({
-                        customAction: {
-                            action: 'CLEAR_QUEUE'
-                        }
-                    });
-                    return;
-                }
-            } else {
-                const element = window.queuedVideos.videos[0];
-                const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
-                setTimeout(() => resolveCommand(videoWatchEndpoint), 500);
+            const element = nextQueued(window.queuedVideos.videos, videoData.video_id, window.queuedVideos.lastVideoId);
+            if (!element) {
+                resolveCommand({ customAction: { action: 'CLEAR_QUEUE' } });
+                return;
             }
+            const videoWatchEndpoint = element.tileRenderer ? element.tileRenderer.onSelectCommand : element.lockupViewModel.rendererContext.commandContext.onTap.innertubeCommand;
+            setTimeout(() => resolveCommand(videoWatchEndpoint), 500);
         } else if (playerStateObject.isPlaying) {
             document.getElementById('container')?.style.setProperty('opacity', '1', 'important');
             // Queued videos are whole {tileRenderer|lockupViewModel} items, so contentId is nested.
