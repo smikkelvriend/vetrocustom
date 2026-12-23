@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "ফিরে যান"
   },
@@ -117,8 +117,6 @@
           "longPress": "দীর্ঘ চাপের অ্যাকশন চালু করুন",
           "shorts": "Shorts চালু করুন",
           "videoPreviews": "ভিডিও প্রিভিউ চালু করুন",
-          "showVideoEndTime": "ভিডিও কখন শেষ হবে তা দেখান",
-          "showDislikes": "লাইক ও ডিসলাইকের সংখ্যা দেখান",
           "hideYouTubeLogo": "YouTube লোগো লুকান",
           "sleepTimer": {
             "title": "স্লিপ টাইমার",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "এই ভিডিও শেয়ার করতে নিচের QR কোড স্ক্যান করুন।"
     },
     "screenOff": "স্ক্রিন বন্ধ করুন",
-    "endsAt": "শেষ হবে {{time}}",
-    "likes": "{{likes}} লাইক, {{dislikes}} ডিসলাইক",
     "queue": {
       "title": "সারিতে থাকা ভিডিও",
       "clear": "সারি পরিষ্কার করুন"

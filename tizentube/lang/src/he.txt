@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|הפעלת תמונות ממוזער�
 settings.options.misc.options.longPress|הפעלת פעולות בלחיצה ארוכה
 settings.options.misc.options.shorts|הפעלת Shorts
 settings.options.misc.options.videoPreviews|הפעלת תצוגות מקדימות של סרטונים
-settings.options.misc.options.showVideoEndTime|הצגת השעה שבה הסרטון מסתיים
-settings.options.misc.options.showDislikes|הצגת מספר הלייקים והדיסלייקים
 settings.options.misc.options.hideYouTubeLogo|הסתרת הלוגו של YouTube
 settings.options.misc.options.sleepTimer.title|טיימר שינה
 settings.options.misc.options.sleepTimer.subtitle|השהיית הניגון לאחר זמן מה. פועל ב-Samsung וב-Android TV.
@@ -301,8 +299,6 @@ player.share.title|שיתוף
 player.share.button|שיתוף
 player.share.qrCodeScanMessage|סרקו את קוד ה-QR שלמטה כדי לשתף את הסרטון הזה.
 player.screenOff|כיבוי המסך
-player.endsAt|מסתיים ב-{{time}}
-player.likes|{{likes}} לייקים, {{dislikes}} דיסלייקים
 player.queue.title|סרטונים בתור
 player.queue.clear|ניקוי התור
 player.subtitles.otherLanguages|שפות אחרות

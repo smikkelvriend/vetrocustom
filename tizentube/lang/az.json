@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Geri"
   },
@@ -117,8 +117,6 @@
           "longPress": "Uzun basma əməliyyatlarını aktiv et",
           "shorts": "Shorts-u aktiv et",
           "videoPreviews": "Video önizləmələrini aktiv et",
-          "showVideoEndTime": "Videonun nə vaxt bitdiyini göstər",
-          "showDislikes": "Bəyənmə və bəyənməmə saylarını göstər",
           "hideYouTubeLogo": "YouTube loqosunu gizlət",
           "sleepTimer": {
             "title": "Yuxu taymeri",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Bu videonu paylaşmaq üçün aşağıdakı QR kodu skan edin."
     },
     "screenOff": "Ekranı söndür",
-    "endsAt": "Bitmə vaxtı: {{time}}",
-    "likes": "{{likes}} bəyənmə, {{dislikes}} bəyənməmə",
     "queue": {
       "title": "Növbədəki videolar",
       "clear": "Növbəni təmizlə"

@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Vorschaubilder in hoher Qualität akt
 settings.options.misc.options.longPress|Aktionen bei langem Drücken aktivieren
 settings.options.misc.options.shorts|Shorts aktivieren
 settings.options.misc.options.videoPreviews|Videovorschau aktivieren
-settings.options.misc.options.showVideoEndTime|Anzeigen, wann das Video endet
-settings.options.misc.options.showDislikes|Anzahl der Likes und Dislikes anzeigen
 settings.options.misc.options.hideYouTubeLogo|YouTube-Logo ausblenden
 settings.options.misc.options.sleepTimer.title|Schlaftimer
 settings.options.misc.options.sleepTimer.subtitle|Hält die Wiedergabe nach einer Weile an. Funktioniert auf Samsung und Android TV.
@@ -300,9 +298,8 @@ player.withTizenTube|mit tube
 player.share.title|Teilen
 player.share.button|Teilen
 player.share.qrCodeScanMessage|Scanne den QR-Code unten, um dieses Video zu teilen.
+player.chapters|Kapitel
 player.screenOff|Bildschirm ausschalten
-player.endsAt|Endet um {{time}}
-player.likes|{{likes}} Likes, {{dislikes}} Dislikes
 player.queue.title|Videos in der Warteschlange
 player.queue.clear|Warteschlange leeren
 player.subtitles.otherLanguages|Weitere Sprachen

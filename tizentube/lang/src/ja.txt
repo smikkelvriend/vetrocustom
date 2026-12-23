@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|高画質のサムネイルを有効�
 settings.options.misc.options.longPress|長押し操作を有効にする
 settings.options.misc.options.shorts|ショートを有効にする
 settings.options.misc.options.videoPreviews|動画のプレビューを有効にする
-settings.options.misc.options.showVideoEndTime|動画の終了時刻を表示
-settings.options.misc.options.showDislikes|高評価と低評価の数を表示
 settings.options.misc.options.hideYouTubeLogo|YouTubeのロゴを非表示
 settings.options.misc.options.sleepTimer.title|スリープタイマー
 settings.options.misc.options.sleepTimer.subtitle|しばらくすると再生を一時停止します。SamsungとAndroid TVで動作します。
@@ -301,8 +299,6 @@ player.share.title|共有
 player.share.button|共有
 player.share.qrCodeScanMessage|下のQRコードを読み取って、この動画を共有します。
 player.screenOff|画面をオフにする
-player.endsAt|{{time}}に終了
-player.likes|高評価 {{likes}}、低評価 {{dislikes}}
 player.queue.title|キューの動画
 player.queue.clear|キューをクリア
 player.subtitles.otherLanguages|その他の言語

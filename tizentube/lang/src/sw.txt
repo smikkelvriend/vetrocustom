@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Washa picha ndogo za ubora wa juu
 settings.options.misc.options.longPress|Washa vitendo vya kubonyeza kwa muda mrefu
 settings.options.misc.options.shorts|Washa Shorts
 settings.options.misc.options.videoPreviews|Washa onyesho la awali la video
-settings.options.misc.options.showVideoEndTime|Onyesha video inaisha saa ngapi
-settings.options.misc.options.showDislikes|Onyesha idadi ya zilizopendwa na zisizopendwa
 settings.options.misc.options.hideYouTubeLogo|Ficha nembo ya YouTube
 settings.options.misc.options.sleepTimer.title|Kipima muda cha kulala
 settings.options.misc.options.sleepTimer.subtitle|Sitisha kucheza baada ya muda. Hufanya kazi kwenye Samsung na Android TV.
@@ -301,8 +299,6 @@ player.share.title|Shiriki
 player.share.button|Shiriki
 player.share.qrCodeScanMessage|Changanua msimbo wa QR ulio hapa chini ili kushiriki video hii.
 player.screenOff|Zima skrini
-player.endsAt|Inaisha {{time}}
-player.likes|Zilizopendwa {{likes}}, zisizopendwa {{dislikes}}
 player.queue.title|Video zilizopangwa foleni
 player.queue.clear|Futa foleni
 player.subtitles.otherLanguages|Lugha nyingine

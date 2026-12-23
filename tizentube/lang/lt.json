@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Atgal"
   },
@@ -117,8 +117,6 @@
           "longPress": "Įjungti ilgo paspaudimo veiksmus",
           "shorts": "Įjungti Shorts",
           "videoPreviews": "Įjungti vaizdo įrašų peržiūras",
-          "showVideoEndTime": "Rodyti, kada vaizdo įrašas baigiasi",
-          "showDislikes": "Rodyti patiktukų ir nepatiktukų skaičių",
           "hideYouTubeLogo": "Slėpti YouTube logotipą",
           "sleepTimer": {
             "title": "Miego laikmatis",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Nuskaitykite toliau pateiktą QR kodą, kad pasidalytumėte šiuo vaizdo įrašu."
     },
     "screenOff": "Išjungti ekraną",
-    "endsAt": "Baigiasi {{time}}",
-    "likes": "Patinka: {{likes}}, nepatinka: {{dislikes}}",
     "queue": {
       "title": "Eilėje esantys vaizdo įrašai",
       "clear": "Išvalyti eilę"

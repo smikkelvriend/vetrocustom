@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "返回"
   },
@@ -117,8 +117,6 @@
           "longPress": "啟用長按操作",
           "shorts": "啟用 Shorts",
           "videoPreviews": "啟用影片預覽",
-          "showVideoEndTime": "顯示影片的結束時間",
-          "showDislikes": "顯示喜歡和不喜歡的數量",
           "hideYouTubeLogo": "隱藏 YouTube 標誌",
           "sleepTimer": {
             "title": "睡眠定時器",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "掃描下方 QR 碼分享這部影片。"
     },
     "screenOff": "關閉螢幕",
-    "endsAt": "將於 {{time}} 結束",
-    "likes": "{{likes}} 個喜歡，{{dislikes}} 個不喜歡",
     "queue": {
       "title": "佇列中的影片",
       "clear": "清空佇列"

@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|اعلیٰ معیار کے تھمب �
 settings.options.misc.options.longPress|دیر تک دبانے کے عمل فعال کریں
 settings.options.misc.options.shorts|Shorts فعال کریں
 settings.options.misc.options.videoPreviews|ویڈیو پیش منظر فعال کریں
-settings.options.misc.options.showVideoEndTime|دکھائیں کہ ویڈیو کس وقت ختم ہوگی
-settings.options.misc.options.showDislikes|لائکس اور ڈس لائکس کی تعداد دکھائیں
 settings.options.misc.options.hideYouTubeLogo|YouTube کا لوگو چھپائیں
 settings.options.misc.options.sleepTimer.title|سلیپ ٹائمر
 settings.options.misc.options.sleepTimer.subtitle|کچھ دیر بعد پلے بیک روک دیں۔ Samsung اور Android TV پر کام کرتا ہے۔
@@ -301,8 +299,6 @@ player.share.title|شیئر کریں
 player.share.button|شیئر کریں
 player.share.qrCodeScanMessage|یہ ویڈیو شیئر کرنے کے لیے نیچے دیا گیا QR کوڈ اسکین کریں۔
 player.screenOff|اسکرین بند کریں
-player.endsAt|{{time}} پر ختم ہوگی
-player.likes|{{likes}} لائکس، {{dislikes}} ڈس لائکس
 player.queue.title|قطار میں لگی ویڈیوز
 player.queue.clear|قطار صاف کریں
 player.subtitles.otherLanguages|دیگر زبانیں

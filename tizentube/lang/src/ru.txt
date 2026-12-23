@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Включить миниатюры �
 settings.options.misc.options.longPress|Включить действия по долгому нажатию
 settings.options.misc.options.shorts|Включить Shorts
 settings.options.misc.options.videoPreviews|Включить предпросмотр видео
-settings.options.misc.options.showVideoEndTime|Показывать, во сколько закончится видео
-settings.options.misc.options.showDislikes|Показывать число отметок «Нравится» и «Не нравится»
 settings.options.misc.options.hideYouTubeLogo|Скрыть логотип YouTube
 settings.options.misc.options.sleepTimer.title|Таймер сна
 settings.options.misc.options.sleepTimer.subtitle|Приостанавливает воспроизведение через некоторое время. Работает на Samsung и Android TV.
@@ -301,8 +299,6 @@ player.share.title|Поделиться
 player.share.button|Поделиться
 player.share.qrCodeScanMessage|Отсканируйте QR-код ниже, чтобы поделиться этим видео.
 player.screenOff|Выключить экран
-player.endsAt|Закончится в {{time}}
-player.likes|Нравится: {{likes}}, не нравится: {{dislikes}}
 player.queue.title|Видео в очереди
 player.queue.clear|Очистить очередь
 player.subtitles.otherLanguages|Другие языки

@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Enrere"
   },
@@ -117,8 +117,6 @@
           "longPress": "Activa les accions de pulsació llarga",
           "shorts": "Activa Shorts",
           "videoPreviews": "Activa les previsualitzacions de vídeo",
-          "showVideoEndTime": "Mostra a quina hora acaba el vídeo",
-          "showDislikes": "Mostra el nombre de m'agrada i no m'agrada",
           "hideYouTubeLogo": "Amaga el logotip de YouTube",
           "sleepTimer": {
             "title": "Temporitzador de repòs",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Escanegeu el codi QR de sota per compartir aquest vídeo."
     },
     "screenOff": "Apaga la pantalla",
-    "endsAt": "Acaba a les {{time}}",
-    "likes": "{{likes}} m'agrada, {{dislikes}} no m'agrada",
     "queue": {
       "title": "Vídeos a la cua",
       "clear": "Buida la cua"

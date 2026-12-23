@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Siar"
   },
@@ -117,8 +117,6 @@
           "longPress": "Cumasaigh gníomhartha brú fada",
           "shorts": "Cumasaigh Shorts",
           "videoPreviews": "Cumasaigh réamhamhairc físe",
-          "showVideoEndTime": "Taispeáin cén t-am a chríochnaíonn an físeán",
-          "showDislikes": "Taispeáin líon na \"Is maith liom\" agus na \"Ní maith liom\"",
           "hideYouTubeLogo": "Folaigh lógó YouTube",
           "sleepTimer": {
             "title": "Uainitheoir codlata",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Scan an cód QR thíos chun an físeán seo a chomhroinnt."
     },
     "screenOff": "Cuir an scáileán as",
-    "endsAt": "Críochnaíonn ag {{time}}",
-    "likes": "{{likes}} Is maith liom, {{dislikes}} Ní maith liom",
     "queue": {
       "title": "Físeáin sa scuaine",
       "clear": "Glan an scuaine"

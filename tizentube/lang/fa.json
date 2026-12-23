@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "بازگشت"
   },
@@ -117,8 +117,6 @@
           "longPress": "فعال‌سازی عملکردهای نگه‌داشتن طولانی",
           "shorts": "فعال‌سازی Shorts",
           "videoPreviews": "فعال‌سازی پیش‌نمایش ویدیو",
-          "showVideoEndTime": "نمایش زمان پایان ویدیو",
-          "showDislikes": "نمایش تعداد پسندها و نپسندها",
           "hideYouTubeLogo": "پنهان کردن نشان YouTube",
           "sleepTimer": {
             "title": "زمان‌سنج خواب",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "برای اشتراک‌گذاری این ویدیو، کد QR زیر را اسکن کنید."
     },
     "screenOff": "خاموش کردن صفحه",
-    "endsAt": "پایان: {{time}}",
-    "likes": "{{likes}} پسند، {{dislikes}} نپسند",
     "queue": {
       "title": "ویدیوهای صف",
       "clear": "پاک کردن صف"

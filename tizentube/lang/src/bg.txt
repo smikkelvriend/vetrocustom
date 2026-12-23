@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Включване на миниат�
 settings.options.misc.options.longPress|Включване на действията при продължително натискане
 settings.options.misc.options.shorts|Включване на Shorts
 settings.options.misc.options.videoPreviews|Включване на визуализациите на видеа
-settings.options.misc.options.showVideoEndTime|Показване кога свършва видеото
-settings.options.misc.options.showDislikes|Показване на броя харесвания и нехаресвания
 settings.options.misc.options.hideYouTubeLogo|Скриване на логото на YouTube
 settings.options.misc.options.sleepTimer.title|Таймер за заспиване
 settings.options.misc.options.sleepTimer.subtitle|Спиране на възпроизвеждането след известно време. Работи на Samsung и Android TV.
@@ -301,8 +299,6 @@ player.share.title|Споделяне
 player.share.button|Споделяне
 player.share.qrCodeScanMessage|Сканирайте QR кода по-долу, за да споделите това видео.
 player.screenOff|Изключване на екрана
-player.endsAt|Свършва в {{time}}
-player.likes|{{likes}} харесвания, {{dislikes}} нехаресвания
 player.queue.title|Видеа на опашката
 player.queue.clear|Изчистване на опашката
 player.subtitles.otherLanguages|Други езици

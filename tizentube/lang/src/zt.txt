@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|啟用高品質縮圖
 settings.options.misc.options.longPress|啟用長按操作
 settings.options.misc.options.shorts|啟用 Shorts
 settings.options.misc.options.videoPreviews|啟用影片預覽
-settings.options.misc.options.showVideoEndTime|顯示影片的結束時間
-settings.options.misc.options.showDislikes|顯示喜歡和不喜歡的數量
 settings.options.misc.options.hideYouTubeLogo|隱藏 YouTube 標誌
 settings.options.misc.options.sleepTimer.title|睡眠定時器
 settings.options.misc.options.sleepTimer.subtitle|經過一段時間後暫停播放。適用於三星和 Android TV。
@@ -301,8 +299,6 @@ player.share.title|分享
 player.share.button|分享
 player.share.qrCodeScanMessage|掃描下方 QR 碼分享這部影片。
 player.screenOff|關閉螢幕
-player.endsAt|將於 {{time}} 結束
-player.likes|{{likes}} 個喜歡，{{dislikes}} 個不喜歡
 player.queue.title|佇列中的影片
 player.queue.clear|清空佇列
 player.subtitles.otherLanguages|其他語言

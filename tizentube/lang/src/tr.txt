@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Yüksek kaliteli küçük resimleri e
 settings.options.misc.options.longPress|Uzun basma eylemlerini etkinleştir
 settings.options.misc.options.shorts|Shorts'u etkinleştir
 settings.options.misc.options.videoPreviews|Video önizlemelerini etkinleştir
-settings.options.misc.options.showVideoEndTime|Videonun ne zaman biteceğini göster
-settings.options.misc.options.showDislikes|Beğenme ve beğenmeme sayılarını göster
 settings.options.misc.options.hideYouTubeLogo|YouTube logosunu gizle
 settings.options.misc.options.sleepTimer.title|Uyku zamanlayıcısı
 settings.options.misc.options.sleepTimer.subtitle|Bir süre sonra oynatmayı duraklatır. Samsung ve Android TV'de çalışır.
@@ -301,8 +299,6 @@ player.share.title|Paylaş
 player.share.button|Paylaş
 player.share.qrCodeScanMessage|Bu videoyu paylaşmak için aşağıdaki QR kodunu tarayın.
 player.screenOff|Ekranı kapat
-player.endsAt|{{time}} saatinde biter
-player.likes|{{likes}} beğeni, {{dislikes}} beğenmeme
 player.queue.title|Sıradaki videolar
 player.queue.clear|Sırayı temizle
 player.subtitles.otherLanguages|Diğer diller

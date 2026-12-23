@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Ota korkealaatuiset pikkukuvat käytt
 settings.options.misc.options.longPress|Ota pitkän painalluksen toiminnot käyttöön
 settings.options.misc.options.shorts|Ota Shorts käyttöön
 settings.options.misc.options.videoPreviews|Ota videoiden esikatselut käyttöön
-settings.options.misc.options.showVideoEndTime|Näytä, mihin aikaan video päättyy
-settings.options.misc.options.showDislikes|Näytä tykkäys- ja ei-tykkäysmäärät
 settings.options.misc.options.hideYouTubeLogo|Piilota YouTube-logo
 settings.options.misc.options.sleepTimer.title|Uniajastin
 settings.options.misc.options.sleepTimer.subtitle|Keskeytä toisto tietyn ajan kuluttua. Toimii Samsungilla ja Android TV:llä.
@@ -301,8 +299,6 @@ player.share.title|Jaa
 player.share.button|Jaa
 player.share.qrCodeScanMessage|Skannaa alla oleva QR-koodi jakaaksesi tämän videon.
 player.screenOff|Sammuta näyttö
-player.endsAt|Päättyy {{time}}
-player.likes|{{likes}} tykkäystä, {{dislikes}} ei-tykkäystä
 player.queue.title|Jonossa olevat videot
 player.queue.clear|Tyhjennä jono
 player.subtitles.otherLanguages|Muut kielet

@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Tillbaka"
   },
@@ -117,8 +117,6 @@
           "longPress": "Aktivera åtgärder vid långt tryck",
           "shorts": "Aktivera Shorts",
           "videoPreviews": "Aktivera videoförhandsvisningar",
-          "showVideoEndTime": "Visa när videon slutar",
-          "showDislikes": "Visa antal gilla- och ogillamarkeringar",
           "hideYouTubeLogo": "Dölj YouTube-logotypen",
           "sleepTimer": {
             "title": "Sovtimer",
@@ -477,9 +475,8 @@
       "button": "Dela",
       "qrCodeScanMessage": "Skanna QR-koden nedan för att dela den här videon."
     },
+    "chapters": "Kapitel",
     "screenOff": "Stäng av skärmen",
-    "endsAt": "Slutar {{time}}",
-    "likes": "{{likes}} gillar, {{dislikes}} ogillar",
     "queue": {
       "title": "Köade videor",
       "clear": "Töm kön"

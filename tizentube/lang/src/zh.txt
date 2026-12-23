@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|启用高质量缩略图
 settings.options.misc.options.longPress|启用长按操作
 settings.options.misc.options.shorts|启用 Shorts
 settings.options.misc.options.videoPreviews|启用视频预览
-settings.options.misc.options.showVideoEndTime|显示视频的结束时间
-settings.options.misc.options.showDislikes|显示点赞数和点踩数
 settings.options.misc.options.hideYouTubeLogo|隐藏 YouTube 标志
 settings.options.misc.options.sleepTimer.title|睡眠定时器
 settings.options.misc.options.sleepTimer.subtitle|一段时间后暂停播放。适用于三星和 Android TV。
@@ -301,8 +299,6 @@ player.share.title|分享
 player.share.button|分享
 player.share.qrCodeScanMessage|扫描下方二维码分享此视频。
 player.screenOff|关闭屏幕
-player.endsAt|将于 {{time}} 结束
-player.likes|{{likes}} 个赞，{{dislikes}} 个踩
 player.queue.title|队列中的视频
 player.queue.clear|清空队列
 player.subtitles.otherLanguages|其他语言

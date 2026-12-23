@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "واپس"
   },
@@ -117,8 +117,6 @@
           "longPress": "دیر تک دبانے کے عمل فعال کریں",
           "shorts": "Shorts فعال کریں",
           "videoPreviews": "ویڈیو پیش منظر فعال کریں",
-          "showVideoEndTime": "دکھائیں کہ ویڈیو کس وقت ختم ہوگی",
-          "showDislikes": "لائکس اور ڈس لائکس کی تعداد دکھائیں",
           "hideYouTubeLogo": "YouTube کا لوگو چھپائیں",
           "sleepTimer": {
             "title": "سلیپ ٹائمر",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "یہ ویڈیو شیئر کرنے کے لیے نیچے دیا گیا QR کوڈ اسکین کریں۔"
     },
     "screenOff": "اسکرین بند کریں",
-    "endsAt": "{{time}} پر ختم ہوگی",
-    "likes": "{{likes}} لائکس، {{dislikes}} ڈس لائکس",
     "queue": {
       "title": "قطار میں لگی ویڈیوز",
       "clear": "قطار صاف کریں"

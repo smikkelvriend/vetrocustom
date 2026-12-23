@@ -228,8 +228,8 @@ html.tt-nd-playing #tt-nd-hero .tt-nd-hero-preview { opacity: 1; }
   position: absolute; left: ${168 - RAIL}px; top: ${hero.headingTop}px; font-size: 28px; line-height: 36px; font-weight: 600;
   letter-spacing: -0.02em; color: ${c.text};
 }
-/* A side panel (long-press menu, TizenTube settings) covers the right half: the picture, preview and buttons step aside. */
-html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-art, html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-preview,
+/* A side panel (long-press menu, TizenTube settings) covers the right part: the picture stays, the preview line, buttons and clock step aside. */
+html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-preview,
 html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-actions, html.tt-nd.tt-nd-panel #tt-nd-hero .tt-nd-hero-clock { opacity: 0; }
 /* On the featured area's buttons YouTube keeps focus on the first-row tile: the grid steps back so it does not look focused. */
 html.tt-nd.tt-nd-home ytlr-grid-renderer { transition: transform .2s ease-out, opacity .2s linear; }

@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Prapa"
   },
@@ -117,8 +117,6 @@
           "longPress": "Aktivizo veprimet me shtypje të gjatë",
           "shorts": "Aktivizo Shorts",
           "videoPreviews": "Aktivizo pamjet paraprake të videove",
-          "showVideoEndTime": "Shfaq se në ç’orë mbaron videoja",
-          "showDislikes": "Shfaq numrin e pëlqimeve dhe mospëlqimeve",
           "hideYouTubeLogo": "Fshih logon e YouTube",
           "sleepTimer": {
             "title": "Kohëmatësi i fjetjes",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Skanoni kodin QR më poshtë për ta ndarë këtë video."
     },
     "screenOff": "Fik ekranin",
-    "endsAt": "Mbaron në {{time}}",
-    "likes": "{{likes}} pëlqime, {{dislikes}} mospëlqime",
     "queue": {
       "title": "Videot në radhë",
       "clear": "Pastro radhën"

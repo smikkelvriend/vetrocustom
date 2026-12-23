@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "กลับ"
   },
@@ -117,8 +117,6 @@
           "longPress": "เปิดใช้การกดค้าง",
           "shorts": "เปิดใช้ Shorts",
           "videoPreviews": "เปิดใช้ตัวอย่างวิดีโอ",
-          "showVideoEndTime": "แสดงเวลาที่วิดีโอจบ",
-          "showDislikes": "แสดงจำนวนถูกใจและไม่ถูกใจ",
           "hideYouTubeLogo": "ซ่อนโลโก้ YouTube",
           "sleepTimer": {
             "title": "ตั้งเวลาปิดเครื่อง",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "สแกนคิวอาร์โค้ดด้านล่างเพื่อแชร์วิดีโอนี้"
     },
     "screenOff": "ปิดหน้าจอ",
-    "endsAt": "จบเวลา {{time}}",
-    "likes": "ถูกใจ {{likes}} ไม่ถูกใจ {{dislikes}}",
     "queue": {
       "title": "วิดีโอในคิว",
       "clear": "ล้างคิว"

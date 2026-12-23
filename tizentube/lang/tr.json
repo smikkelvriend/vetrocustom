@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Geri"
   },
@@ -117,8 +117,6 @@
           "longPress": "Uzun basma eylemlerini etkinleştir",
           "shorts": "Shorts'u etkinleştir",
           "videoPreviews": "Video önizlemelerini etkinleştir",
-          "showVideoEndTime": "Videonun ne zaman biteceğini göster",
-          "showDislikes": "Beğenme ve beğenmeme sayılarını göster",
           "hideYouTubeLogo": "YouTube logosunu gizle",
           "sleepTimer": {
             "title": "Uyku zamanlayıcısı",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Bu videoyu paylaşmak için aşağıdaki QR kodunu tarayın."
     },
     "screenOff": "Ekranı kapat",
-    "endsAt": "{{time}} saatinde biter",
-    "likes": "{{likes}} beğeni, {{dislikes}} beğenmeme",
     "queue": {
       "title": "Sıradaki videolar",
       "clear": "Sırayı temizle"

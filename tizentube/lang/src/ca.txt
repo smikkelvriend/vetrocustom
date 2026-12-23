@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Activa les miniatures d'alta qualitat
 settings.options.misc.options.longPress|Activa les accions de pulsació llarga
 settings.options.misc.options.shorts|Activa Shorts
 settings.options.misc.options.videoPreviews|Activa les previsualitzacions de vídeo
-settings.options.misc.options.showVideoEndTime|Mostra a quina hora acaba el vídeo
-settings.options.misc.options.showDislikes|Mostra el nombre de m'agrada i no m'agrada
 settings.options.misc.options.hideYouTubeLogo|Amaga el logotip de YouTube
 settings.options.misc.options.sleepTimer.title|Temporitzador de repòs
 settings.options.misc.options.sleepTimer.subtitle|Atura la reproducció al cap d'un temps. Funciona a Samsung i Android TV.
@@ -301,8 +299,6 @@ player.share.title|Comparteix
 player.share.button|Comparteix
 player.share.qrCodeScanMessage|Escanegeu el codi QR de sota per compartir aquest vídeo.
 player.screenOff|Apaga la pantalla
-player.endsAt|Acaba a les {{time}}
-player.likes|{{likes}} m'agrada, {{dislikes}} no m'agrada
 player.queue.title|Vídeos a la cua
 player.queue.clear|Buida la cua
 player.subtitles.otherLanguages|Altres idiomes

@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Yüksək keyfiyyətli miniatürləri 
 settings.options.misc.options.longPress|Uzun basma əməliyyatlarını aktiv et
 settings.options.misc.options.shorts|Shorts-u aktiv et
 settings.options.misc.options.videoPreviews|Video önizləmələrini aktiv et
-settings.options.misc.options.showVideoEndTime|Videonun nə vaxt bitdiyini göstər
-settings.options.misc.options.showDislikes|Bəyənmə və bəyənməmə saylarını göstər
 settings.options.misc.options.hideYouTubeLogo|YouTube loqosunu gizlət
 settings.options.misc.options.sleepTimer.title|Yuxu taymeri
 settings.options.misc.options.sleepTimer.subtitle|Müəyyən müddətdən sonra oxutmanı dayandırın. Samsung və Android TV-də işləyir.
@@ -301,8 +299,6 @@ player.share.title|Paylaş
 player.share.button|Paylaş
 player.share.qrCodeScanMessage|Bu videonu paylaşmaq üçün aşağıdakı QR kodu skan edin.
 player.screenOff|Ekranı söndür
-player.endsAt|Bitmə vaxtı: {{time}}
-player.likes|{{likes}} bəyənmə, {{dislikes}} bəyənməmə
 player.queue.title|Növbədəki videolar
 player.queue.clear|Növbəni təmizlə
 player.subtitles.otherLanguages|Digər dillər

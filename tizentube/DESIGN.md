@@ -74,7 +74,7 @@ Further rules:
 **The featured area is an overlay.** It is a fixed layer (`#tt-nd-hero`, z-index 90: under YouTube's menus and messages, which start at 97; `pointer-events: none`). The grid is shifted down 400px under it while focus is in the first row. When focus moves down, the grid moves back up. Behaviour by where focus is:
 - In the search bar, the featured area shows the first video.
 - In the guide, it is hidden, the way YouTube shows the guide.
-- In a side panel (long-press menu, TizenTube settings), only the picture is hidden and the text stays.
+- In a side panel (long-press menu, TizenTube settings), the picture and text stay; the buttons, preview line and clock are hidden.
 - In any other dialog, it is hidden.
 
 The layer is built with `createElement`, because the page enforces Trusted Types, so `innerHTML` throws.
@@ -87,7 +87,7 @@ The layer is built with `createElement`, because the page enforces Trusted Types
 
 **Player.** CSS on YouTube's stable `idomkey` attributes (`Metadata-Section`, `title-text`, `time-label`, `transport-controls`, …); `#tt-nd-player` adds Back and the clock. `watchTick` (250 ms, only on `#/watch`) mirrors whether the controls show, and whether the subscribe button still reads "Subscribe" (`unsubscribedLabelOf` from the watch-next response). No ±10 s buttons: Left/Right on the bar seek, and TizenTube's seek keys stay.
 
-**Chapters.** YouTube's TV app gets no chapter list for many videos, so `utils/chapters.js` reads them from the description in the watch-next response, by YouTube's own rules (first at 0:00, at least three, in order). `drawChapters` runs with `watchTick` while the controls show and takes the time from the bar itself, so the name also follows while seeking. No chapters found means nothing is drawn. In a video with chapters the remote's channel keys jump to the next chapter, or back to the start of this one (`chapterJump`); `utils/channelKeys.js` borrows those keys from the TV only while something uses them.
+**Chapters.** YouTube's TV app gets no chapter list for many videos, so `utils/chapters.js` reads them from the description in the watch-next response, by YouTube's own rules (first at 0:00, at least three, in order). `drawChapters` runs with `watchTick` while the controls show and takes the time from the bar itself, so the name also follows while seeking. No chapters found means nothing is drawn. In a video with chapters the remote's channel keys jump to the next chapter, or back to the start of this one (`chapterJump`); `utils/channelKeys.js` borrows those keys from the TV only while something uses them. The gear menu gets a chapter list and the sleep timer from `ui/playerMenu.js`; YouTube takes two "back" commands in a row for one, so closing both menus needs a pause in between.
 
 **Accent and evening.** `withAccent` returns the same object for the same design and accent, so a changed design is a changed reference. `refreshDesign` is the only place that switches, and never while a video plays.
 

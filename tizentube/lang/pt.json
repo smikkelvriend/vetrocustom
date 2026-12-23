@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Voltar"
   },
@@ -117,8 +117,6 @@
           "longPress": "Ativar ações de pressão longa",
           "shorts": "Ativar Shorts",
           "videoPreviews": "Ativar pré-visualizações de vídeo",
-          "showVideoEndTime": "Mostrar a que horas o vídeo termina",
-          "showDislikes": "Mostrar o número de gostos e não gostos",
           "hideYouTubeLogo": "Ocultar o logótipo do YouTube",
           "sleepTimer": {
             "title": "Temporizador de suspensão",
@@ -477,9 +475,8 @@
       "button": "Partilhar",
       "qrCodeScanMessage": "Leia o código QR abaixo para partilhar este vídeo."
     },
+    "chapters": "Capítulos",
     "screenOff": "Desligar o ecrã",
-    "endsAt": "Termina às {{time}}",
-    "likes": "{{likes}} gostos, {{dislikes}} não gostos",
     "queue": {
       "title": "Vídeos em fila",
       "clear": "Limpar a fila"

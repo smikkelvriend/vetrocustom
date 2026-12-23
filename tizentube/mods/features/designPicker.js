@@ -37,6 +37,7 @@ function picture(parent, x, y, w, h, video, c, css) {
   const frame = box(parent, x, y, w, h, `background:${c.surface};${css || ''}`);
   if (video && video.id) {
     const img = document.createElement('img');
+    img.onerror = () => { img.style.visibility = 'hidden'; };
     // Small stills are enough at this size, and light on the TV.
     img.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/mqdefault.jpg`;
     img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';

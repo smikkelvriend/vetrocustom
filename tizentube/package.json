@@ -1,7 +1,7 @@
 {
   "name": "@foxreis/tizentube",
   "appName": "tube",
-  "version": "2.9.1",
+  "version": "2.9.2",
   "description": "tube is a maintained version of the original TizenTube. One YouTube mod for Samsung Tizen and Android TV.",
   "packageType": "mods",
   "websiteURL": "https://youtube.com/tv?additionalDataUrl=http%3A%2F%2Flocalhost%3A8085%2Fdial%2Fapps%2FYouTube",

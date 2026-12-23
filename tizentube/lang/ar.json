@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "رجوع"
   },
@@ -117,8 +117,6 @@
           "longPress": "تفعيل إجراءات الضغط المطوّل",
           "shorts": "تفعيل Shorts",
           "videoPreviews": "تفعيل معاينات الفيديو",
-          "showVideoEndTime": "عرض وقت انتهاء الفيديو",
-          "showDislikes": "عرض عدد الإعجابات وعدم الإعجابات",
           "hideYouTubeLogo": "إخفاء شعار YouTube",
           "sleepTimer": {
             "title": "مؤقّت السكون",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "امسح رمز الاستجابة السريعة أدناه لمشاركة هذا الفيديو."
     },
     "screenOff": "إيقاف الشاشة",
-    "endsAt": "ينتهي في {{time}}",
-    "likes": "{{likes}} إعجاب، {{dislikes}} عدم إعجاب",
     "queue": {
       "title": "الفيديوهات في قائمة الانتظار",
       "clear": "مسح قائمة الانتظار"

@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Zurück"
   },
@@ -117,8 +117,6 @@
           "longPress": "Aktionen bei langem Drücken aktivieren",
           "shorts": "Shorts aktivieren",
           "videoPreviews": "Videovorschau aktivieren",
-          "showVideoEndTime": "Anzeigen, wann das Video endet",
-          "showDislikes": "Anzahl der Likes und Dislikes anzeigen",
           "hideYouTubeLogo": "YouTube-Logo ausblenden",
           "sleepTimer": {
             "title": "Schlaftimer",
@@ -477,9 +475,8 @@
       "button": "Teilen",
       "qrCodeScanMessage": "Scanne den QR-Code unten, um dieses Video zu teilen."
     },
+    "chapters": "Kapitel",
     "screenOff": "Bildschirm ausschalten",
-    "endsAt": "Endet um {{time}}",
-    "likes": "{{likes}} Likes, {{dislikes}} Dislikes",
     "queue": {
       "title": "Videos in der Warteschlange",
       "clear": "Warteschlange leeren"

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.27 (custom, smikkelvriend/vetrocustom) — 2026-12-23
+
+- **TizenTube 2.9.2**, after using the player in Chromium 76, the browser version of the owner's TV.
+- New: the remote's **channel keys jump between chapters** (`chapterJump`, `utils/channelKeys.js`), and the player's gear menu has a **chapter list** and the **sleep timer** (`ui/playerMenu.js`).
+- Changed: a darker ground behind the player's title and buttons, lighter above; no glow around focused buttons; plain labels under them. No chapter marks when there are so many that the bar becomes a dotted line.
+- Changed: SponsorBlock's "skip to highlight" has a star; it looked the same as "next video".
+- Fixed: tile titles on search looked different from the ones on home, and Night did not dim them. The featured photo stays beside the long-press menu. No broken pictures without a network.
+- Removed: four unused strings for the end time and like counts, in every language.
+
 ## 0.7.26 (custom, smikkelvriend/vetrocustom) — 2026-12-23
 
 - **TizenTube 2.9.1**, after running it in Chromium 76, the browser version of the owner's TV.

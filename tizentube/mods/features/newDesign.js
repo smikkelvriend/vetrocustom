@@ -13,7 +13,7 @@ import {
   browseIdOf, browseIdFromHash, isHomeBrowseId, homeToGrid, continuationToGrid,
   heroInfo, heroImage, removeLikeCount, descriptionOf, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
 } from '../utils/newDesignHome.js';
-import { parseChapters, chapterAt, chapterMarks, chapterJump, secondsOf } from '../utils/chapters.js';
+import { parseChapters, chapterAt, chapterMarks, chapterJump, chaptersOf, secondsOf } from '../utils/chapters.js';
 import { useChannelKeys, CHANNEL_UP, CHANNEL_DOWN } from '../utils/channelKeys.js';
 import { newDesignCss } from '../ui/newDesignStyle.js';
 import { designById, withAccent, isNight } from '../ui/designs.js';
@@ -218,7 +218,9 @@ function buildHero() {
   img.onerror = () => {
     // maxresdefault does not exist for every video; hqdefault always does.
     if (img.src.indexOf('maxresdefault') >= 0 && shownId) img.src = heroImage(shownId, 'hqdefault');
+    else img.style.visibility = 'hidden'; // no network: rather nothing than a broken picture
   };
+  img.onload = () => { img.style.visibility = ''; };
   avatarImg.onerror = () => { avatar.className = 'tt-nd-avatar'; };
   avatarImg.onload = () => { avatar.className = 'tt-nd-avatar tt-nd-avatar-loaded'; };
   document.body.appendChild(heroEl);
@@ -444,7 +446,6 @@ function onHeroKey(event) {
 
 let unsubscribedLabel = '';
 let playerEl = null;
-const chaptersOf = new Map(); // video id → chapters from its description
 let chapterEl = null;
 let marksEl = null;
 let marksKey = '';

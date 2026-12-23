@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Vissza"
   },
@@ -117,8 +117,6 @@
           "longPress": "Hosszú megnyomásos műveletek engedélyezése",
           "shorts": "Shorts engedélyezése",
           "videoPreviews": "Videóelőnézetek engedélyezése",
-          "showVideoEndTime": "Annak megjelenítése, hogy mikor ér véget a videó",
-          "showDislikes": "Tetszik és nem tetszik számok megjelenítése",
           "hideYouTubeLogo": "A YouTube-logó elrejtése",
           "sleepTimer": {
             "title": "Alvásidőzítő",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Olvasd be az alábbi QR-kódot a videó megosztásához."
     },
     "screenOff": "Képernyő kikapcsolása",
-    "endsAt": "Vége: {{time}}",
-    "likes": "{{likes}} tetszik, {{dislikes}} nem tetszik",
     "queue": {
       "title": "Várólistán lévő videók",
       "clear": "Várólista törlése"

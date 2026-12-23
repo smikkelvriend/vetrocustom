@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Quay lại"
   },
@@ -117,8 +117,6 @@
           "longPress": "Bật thao tác nhấn giữ",
           "shorts": "Bật Shorts",
           "videoPreviews": "Bật xem trước video",
-          "showVideoEndTime": "Hiện thời điểm video kết thúc",
-          "showDislikes": "Hiện số lượt thích và không thích",
           "hideYouTubeLogo": "Ẩn biểu tượng YouTube",
           "sleepTimer": {
             "title": "Hẹn giờ ngủ",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Quét mã QR bên dưới để chia sẻ video này."
     },
     "screenOff": "Tắt màn hình",
-    "endsAt": "Kết thúc lúc {{time}}",
-    "likes": "{{likes}} lượt thích, {{dislikes}} lượt không thích",
     "queue": {
       "title": "Video trong hàng đợi",
       "clear": "Xóa hàng đợi"

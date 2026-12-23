@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "戻る"
   },
@@ -117,8 +117,6 @@
           "longPress": "長押し操作を有効にする",
           "shorts": "ショートを有効にする",
           "videoPreviews": "動画のプレビューを有効にする",
-          "showVideoEndTime": "動画の終了時刻を表示",
-          "showDislikes": "高評価と低評価の数を表示",
           "hideYouTubeLogo": "YouTubeのロゴを非表示",
           "sleepTimer": {
             "title": "スリープタイマー",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "下のQRコードを読み取って、この動画を共有します。"
     },
     "screenOff": "画面をオフにする",
-    "endsAt": "{{time}}に終了",
-    "likes": "高評価 {{likes}}、低評価 {{dislikes}}",
     "queue": {
       "title": "キューの動画",
       "clear": "キューをクリア"

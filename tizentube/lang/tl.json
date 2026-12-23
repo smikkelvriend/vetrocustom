@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Bumalik"
   },
@@ -117,8 +117,6 @@
           "longPress": "I-enable ang mga aksyon sa matagal na pagpindot",
           "shorts": "I-enable ang Shorts",
           "videoPreviews": "I-enable ang mga preview ng video",
-          "showVideoEndTime": "Ipakita kung anong oras matatapos ang video",
-          "showDislikes": "Ipakita ang bilang ng like at dislike",
           "hideYouTubeLogo": "Itago ang logo ng YouTube",
           "sleepTimer": {
             "title": "Sleep timer",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "I-scan ang QR code sa ibaba para ibahagi ang video na ito."
     },
     "screenOff": "I-off ang screen",
-    "endsAt": "Matatapos {{time}}",
-    "likes": "{{likes}} like, {{dislikes}} dislike",
     "queue": {
       "title": "Mga video sa pila",
       "clear": "I-clear ang pila"

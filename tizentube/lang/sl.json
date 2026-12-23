@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Nazaj"
   },
@@ -117,8 +117,6 @@
           "longPress": "Omogoči dejanja z dolgim pritiskom",
           "shorts": "Omogoči Shorts",
           "videoPreviews": "Omogoči predoglede videov",
-          "showVideoEndTime": "Prikaži, ob kateri uri se video konča",
-          "showDislikes": "Prikaži število všečkov in nevšečkov",
           "hideYouTubeLogo": "Skrij logotip YouTube",
           "sleepTimer": {
             "title": "Časovnik za izklop",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Skenirajte spodnjo kodo QR, da delite ta video."
     },
     "screenOff": "Izklopi zaslon",
-    "endsAt": "Konča se ob {{time}}",
-    "likes": "{{likes}} všečkov, {{dislikes}} nevšečkov",
     "queue": {
       "title": "Videi v čakalni vrsti",
       "clear": "Izprazni čakalno vrsto"

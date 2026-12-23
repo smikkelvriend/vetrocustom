@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|उच्च गुणवत्ता
 settings.options.misc.options.longPress|लंबे समय तक दबाने की क्रियाएँ चालू करें
 settings.options.misc.options.shorts|Shorts चालू करें
 settings.options.misc.options.videoPreviews|वीडियो पूर्वावलोकन चालू करें
-settings.options.misc.options.showVideoEndTime|दिखाएँ कि वीडियो कितने बजे खत्म होगा
-settings.options.misc.options.showDislikes|लाइक और डिसलाइक की गिनती दिखाएँ
 settings.options.misc.options.hideYouTubeLogo|YouTube लोगो छिपाएँ
 settings.options.misc.options.sleepTimer.title|स्लीप टाइमर
 settings.options.misc.options.sleepTimer.subtitle|कुछ देर बाद प्लेबैक रोक देता है। Samsung और Android TV पर काम करता है।
@@ -301,8 +299,6 @@ player.share.title|साझा करें
 player.share.button|साझा करें
 player.share.qrCodeScanMessage|यह वीडियो साझा करने के लिए नीचे दिया QR कोड स्कैन करें।
 player.screenOff|स्क्रीन बंद करें
-player.endsAt|{{time}} पर खत्म होगा
-player.likes|{{likes}} लाइक, {{dislikes}} डिसलाइक
 player.queue.title|कतार में लगे वीडियो
 player.queue.clear|कतार खाली करें
 player.subtitles.otherLanguages|अन्य भाषाएँ

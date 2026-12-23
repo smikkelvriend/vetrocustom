@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|I-enable ang mga thumbnail na mataas 
 settings.options.misc.options.longPress|I-enable ang mga aksyon sa matagal na pagpindot
 settings.options.misc.options.shorts|I-enable ang Shorts
 settings.options.misc.options.videoPreviews|I-enable ang mga preview ng video
-settings.options.misc.options.showVideoEndTime|Ipakita kung anong oras matatapos ang video
-settings.options.misc.options.showDislikes|Ipakita ang bilang ng like at dislike
 settings.options.misc.options.hideYouTubeLogo|Itago ang logo ng YouTube
 settings.options.misc.options.sleepTimer.title|Sleep timer
 settings.options.misc.options.sleepTimer.subtitle|I-pause ang pag-play pagkatapos ng ilang sandali. Gumagana sa Samsung at Android TV.
@@ -301,8 +299,6 @@ player.share.title|Ibahagi
 player.share.button|Ibahagi
 player.share.qrCodeScanMessage|I-scan ang QR code sa ibaba para ibahagi ang video na ito.
 player.screenOff|I-off ang screen
-player.endsAt|Matatapos {{time}}
-player.likes|{{likes}} like, {{dislikes}} dislike
 player.queue.title|Mga video sa pila
 player.queue.clear|I-clear ang pila
 player.subtitles.otherLanguages|Iba pang wika

@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Atzera"
   },
@@ -117,8 +117,6 @@
           "longPress": "Gaitu sakatuta mantentzeko ekintzak",
           "shorts": "Gaitu Shorts",
           "videoPreviews": "Gaitu bideoen aurrebistak",
-          "showVideoEndTime": "Erakutsi bideoa zer ordutan amaitzen den",
-          "showDislikes": "Erakutsi gogoko eta ez-gogoko kopuruak",
           "hideYouTubeLogo": "Ezkutatu YouTube logotipoa",
           "sleepTimer": {
             "title": "Lo-tenporizadorea",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Eskaneatu beheko QR kodea bideo hau partekatzeko."
     },
     "screenOff": "Itzali pantaila",
-    "endsAt": "Amaiera: {{time}}",
-    "likes": "{{likes}} gogoko, {{dislikes}} ez-gogoko",
     "queue": {
       "title": "Ilarako bideoak",
       "clear": "Garbitu ilara"

@@ -38,3 +38,9 @@ test('jumping: next, back to the start, and one further back when it has just be
   assert.deepEqual([to(0, 1), to(60, 1), to(300, 1)], ['b', 'c', null]);
   assert.deepEqual([to(100, -1), to(61, -1), to(1, -1), to(400, -1)], ['b', 'a', 'a', 'c']);
 });
+
+test('no marks when there are so many that the bar would become a dotted line', () => {
+  const many = (n) => Array.from({ length: n }, (_, i) => ({ start: i * 10, title: 'c' + i }));
+  assert.equal(chapterMarks(many(24), 240, 1728).length, 23);
+  assert.deepEqual(chapterMarks(many(80), 800, 1728), []);
+});

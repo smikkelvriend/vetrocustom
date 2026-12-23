@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Luba kvaliteetsed pisipildid
 settings.options.misc.options.longPress|Luba pika vajutuse toimingud
 settings.options.misc.options.shorts|Luba Shorts
 settings.options.misc.options.videoPreviews|Luba videoeelvaated
-settings.options.misc.options.showVideoEndTime|Näita, mis kell video lõpeb
-settings.options.misc.options.showDislikes|Näita meeldimiste ja mittemeeldimiste arvu
 settings.options.misc.options.hideYouTubeLogo|Peida YouTube'i logo
 settings.options.misc.options.sleepTimer.title|Unetaimer
 settings.options.misc.options.sleepTimer.subtitle|Peatab esituse mõne aja pärast. Töötab Samsungis ja Android TV-s.
@@ -301,8 +299,6 @@ player.share.title|Jaga
 player.share.button|Jaga
 player.share.qrCodeScanMessage|Selle video jagamiseks skanni allolev QR-kood.
 player.screenOff|Lülita ekraan välja
-player.endsAt|Lõpeb kell {{time}}
-player.likes|{{likes}} meeldimist, {{dislikes}} mittemeeldimist
 player.queue.title|Järjekorras videod
 player.queue.clear|Tühjenda järjekord
 player.subtitles.otherLanguages|Muud keeled

@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|فعال‌سازی تصاویر بن
 settings.options.misc.options.longPress|فعال‌سازی عملکردهای نگه‌داشتن طولانی
 settings.options.misc.options.shorts|فعال‌سازی Shorts
 settings.options.misc.options.videoPreviews|فعال‌سازی پیش‌نمایش ویدیو
-settings.options.misc.options.showVideoEndTime|نمایش زمان پایان ویدیو
-settings.options.misc.options.showDislikes|نمایش تعداد پسندها و نپسندها
 settings.options.misc.options.hideYouTubeLogo|پنهان کردن نشان YouTube
 settings.options.misc.options.sleepTimer.title|زمان‌سنج خواب
 settings.options.misc.options.sleepTimer.subtitle|پخش را پس از مدتی متوقف می‌کند. روی سامسونگ و Android TV کار می‌کند.
@@ -301,8 +299,6 @@ player.share.title|اشتراک‌گذاری
 player.share.button|اشتراک‌گذاری
 player.share.qrCodeScanMessage|برای اشتراک‌گذاری این ویدیو، کد QR زیر را اسکن کنید.
 player.screenOff|خاموش کردن صفحه
-player.endsAt|پایان: {{time}}
-player.likes|{{likes}} پسند، {{dislikes}} نپسند
 player.queue.title|ویدیوهای صف
 player.queue.clear|پاک کردن صف
 player.subtitles.otherLanguages|زبان‌های دیگر

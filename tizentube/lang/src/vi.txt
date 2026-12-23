@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Bật hình thu nhỏ chất lượng
 settings.options.misc.options.longPress|Bật thao tác nhấn giữ
 settings.options.misc.options.shorts|Bật Shorts
 settings.options.misc.options.videoPreviews|Bật xem trước video
-settings.options.misc.options.showVideoEndTime|Hiện thời điểm video kết thúc
-settings.options.misc.options.showDislikes|Hiện số lượt thích và không thích
 settings.options.misc.options.hideYouTubeLogo|Ẩn biểu tượng YouTube
 settings.options.misc.options.sleepTimer.title|Hẹn giờ ngủ
 settings.options.misc.options.sleepTimer.subtitle|Tạm dừng phát sau một khoảng thời gian. Hoạt động trên Samsung và Android TV.
@@ -301,8 +299,6 @@ player.share.title|Chia sẻ
 player.share.button|Chia sẻ
 player.share.qrCodeScanMessage|Quét mã QR bên dưới để chia sẻ video này.
 player.screenOff|Tắt màn hình
-player.endsAt|Kết thúc lúc {{time}}
-player.likes|{{likes}} lượt thích, {{dislikes}} lượt không thích
 player.queue.title|Video trong hàng đợi
 player.queue.clear|Xóa hàng đợi
 player.subtitles.otherLanguages|Ngôn ngữ khác

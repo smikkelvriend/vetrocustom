@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Aktivizo miniaturat me cilësi të la
 settings.options.misc.options.longPress|Aktivizo veprimet me shtypje të gjatë
 settings.options.misc.options.shorts|Aktivizo Shorts
 settings.options.misc.options.videoPreviews|Aktivizo pamjet paraprake të videove
-settings.options.misc.options.showVideoEndTime|Shfaq se në ç’orë mbaron videoja
-settings.options.misc.options.showDislikes|Shfaq numrin e pëlqimeve dhe mospëlqimeve
 settings.options.misc.options.hideYouTubeLogo|Fshih logon e YouTube
 settings.options.misc.options.sleepTimer.title|Kohëmatësi i fjetjes
 settings.options.misc.options.sleepTimer.subtitle|Pezullon luajtjen pas njëfarë kohe. Funksionon në Samsung dhe Android TV.
@@ -301,8 +299,6 @@ player.share.title|Ndaj
 player.share.button|Ndaj
 player.share.qrCodeScanMessage|Skanoni kodin QR më poshtë për ta ndarë këtë video.
 player.screenOff|Fik ekranin
-player.endsAt|Mbaron në {{time}}
-player.likes|{{likes}} pëlqime, {{dislikes}} mospëlqime
 player.queue.title|Videot në radhë
 player.queue.clear|Pastro radhën
 player.subtitles.otherLanguages|Gjuhë të tjera

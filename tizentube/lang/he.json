@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "חזרה"
   },
@@ -117,8 +117,6 @@
           "longPress": "הפעלת פעולות בלחיצה ארוכה",
           "shorts": "הפעלת Shorts",
           "videoPreviews": "הפעלת תצוגות מקדימות של סרטונים",
-          "showVideoEndTime": "הצגת השעה שבה הסרטון מסתיים",
-          "showDislikes": "הצגת מספר הלייקים והדיסלייקים",
           "hideYouTubeLogo": "הסתרת הלוגו של YouTube",
           "sleepTimer": {
             "title": "טיימר שינה",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "סרקו את קוד ה-QR שלמטה כדי לשתף את הסרטון הזה."
     },
     "screenOff": "כיבוי המסך",
-    "endsAt": "מסתיים ב-{{time}}",
-    "likes": "{{likes}} לייקים, {{dislikes}} דיסלייקים",
     "queue": {
       "title": "סרטונים בתור",
       "clear": "ניקוי התור"

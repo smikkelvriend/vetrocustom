@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Cumasaigh mionsamhlacha ardchaighdeá
 settings.options.misc.options.longPress|Cumasaigh gníomhartha brú fada
 settings.options.misc.options.shorts|Cumasaigh Shorts
 settings.options.misc.options.videoPreviews|Cumasaigh réamhamhairc físe
-settings.options.misc.options.showVideoEndTime|Taispeáin cén t-am a chríochnaíonn an físeán
-settings.options.misc.options.showDislikes|Taispeáin líon na "Is maith liom" agus na "Ní maith liom"
 settings.options.misc.options.hideYouTubeLogo|Folaigh lógó YouTube
 settings.options.misc.options.sleepTimer.title|Uainitheoir codlata
 settings.options.misc.options.sleepTimer.subtitle|Cuireann sé an seinm ar sos tar éis tamaill. Oibríonn sé ar Samsung agus Android TV.
@@ -301,8 +299,6 @@ player.share.title|Comhroinn
 player.share.button|Comhroinn
 player.share.qrCodeScanMessage|Scan an cód QR thíos chun an físeán seo a chomhroinnt.
 player.screenOff|Cuir an scáileán as
-player.endsAt|Críochnaíonn ag {{time}}
-player.likes|{{likes}} Is maith liom, {{dislikes}} Ní maith liom
 player.queue.title|Físeáin sa scuaine
 player.queue.clear|Glan an scuaine
 player.subtitles.otherLanguages|Teangacha eile

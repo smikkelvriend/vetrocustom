@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Gaitu kalitate handiko miniaturak
 settings.options.misc.options.longPress|Gaitu sakatuta mantentzeko ekintzak
 settings.options.misc.options.shorts|Gaitu Shorts
 settings.options.misc.options.videoPreviews|Gaitu bideoen aurrebistak
-settings.options.misc.options.showVideoEndTime|Erakutsi bideoa zer ordutan amaitzen den
-settings.options.misc.options.showDislikes|Erakutsi gogoko eta ez-gogoko kopuruak
 settings.options.misc.options.hideYouTubeLogo|Ezkutatu YouTube logotipoa
 settings.options.misc.options.sleepTimer.title|Lo-tenporizadorea
 settings.options.misc.options.sleepTimer.subtitle|Pausatu erreprodukzioa denbora baten buruan. Samsung eta Android TV gailuetan dabil.
@@ -301,8 +299,6 @@ player.share.title|Partekatu
 player.share.button|Partekatu
 player.share.qrCodeScanMessage|Eskaneatu beheko QR kodea bideo hau partekatzeko.
 player.screenOff|Itzali pantaila
-player.endsAt|Amaiera: {{time}}
-player.likes|{{likes}} gogoko, {{dislikes}} ez-gogoko
 player.queue.title|Ilarako bideoak
 player.queue.clear|Garbitu ilara
 player.subtitles.otherLanguages|Beste hizkuntza batzuk

@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|เปิดใช้ภาพขน�
 settings.options.misc.options.longPress|เปิดใช้การกดค้าง
 settings.options.misc.options.shorts|เปิดใช้ Shorts
 settings.options.misc.options.videoPreviews|เปิดใช้ตัวอย่างวิดีโอ
-settings.options.misc.options.showVideoEndTime|แสดงเวลาที่วิดีโอจบ
-settings.options.misc.options.showDislikes|แสดงจำนวนถูกใจและไม่ถูกใจ
 settings.options.misc.options.hideYouTubeLogo|ซ่อนโลโก้ YouTube
 settings.options.misc.options.sleepTimer.title|ตั้งเวลาปิดเครื่อง
 settings.options.misc.options.sleepTimer.subtitle|หยุดเล่นชั่วคราวหลังจากผ่านไปสักพัก ใช้ได้กับ Samsung และ Android TV
@@ -301,8 +299,6 @@ player.share.title|แชร์
 player.share.button|แชร์
 player.share.qrCodeScanMessage|สแกนคิวอาร์โค้ดด้านล่างเพื่อแชร์วิดีโอนี้
 player.screenOff|ปิดหน้าจอ
-player.endsAt|จบเวลา {{time}}
-player.likes|ถูกใจ {{likes}} ไม่ถูกใจ {{dislikes}}
 player.queue.title|วิดีโอในคิว
 player.queue.clear|ล้างคิว
 player.subtitles.otherLanguages|ภาษาอื่น ๆ

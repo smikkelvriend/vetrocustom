@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Tilbage"
   },
@@ -117,8 +117,6 @@
           "longPress": "Aktivér handlinger ved langt tryk",
           "shorts": "Aktivér Shorts",
           "videoPreviews": "Aktivér videoeksempler",
-          "showVideoEndTime": "Vis, hvornår videoen slutter",
-          "showDislikes": "Vis antal likes og dislikes",
           "hideYouTubeLogo": "Skjul YouTube-logoet",
           "sleepTimer": {
             "title": "Slumretimer",
@@ -477,9 +475,8 @@
       "button": "Del",
       "qrCodeScanMessage": "Scan QR-koden nedenfor for at dele denne video."
     },
+    "chapters": "Kapitler",
     "screenOff": "Slå skærmen fra",
-    "endsAt": "Slutter kl. {{time}}",
-    "likes": "{{likes}} likes, {{dislikes}} dislikes",
     "queue": {
       "title": "Videoer i kø",
       "clear": "Ryd kø"

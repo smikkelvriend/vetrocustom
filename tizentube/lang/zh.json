@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "返回"
   },
@@ -117,8 +117,6 @@
           "longPress": "启用长按操作",
           "shorts": "启用 Shorts",
           "videoPreviews": "启用视频预览",
-          "showVideoEndTime": "显示视频的结束时间",
-          "showDislikes": "显示点赞数和点踩数",
           "hideYouTubeLogo": "隐藏 YouTube 标志",
           "sleepTimer": {
             "title": "睡眠定时器",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "扫描下方二维码分享此视频。"
     },
     "screenOff": "关闭屏幕",
-    "endsAt": "将于 {{time}} 结束",
-    "likes": "{{likes}} 个赞，{{dislikes}} 个踩",
     "queue": {
       "title": "队列中的视频",
       "clear": "清空队列"

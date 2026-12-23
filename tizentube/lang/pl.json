@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Wstecz"
   },
@@ -117,8 +117,6 @@
           "longPress": "Włącz akcje długiego naciśnięcia",
           "shorts": "Włącz Shorts",
           "videoPreviews": "Włącz podglądy wideo",
-          "showVideoEndTime": "Pokazuj, o której kończy się wideo",
-          "showDislikes": "Pokazuj liczbę polubień i łapek w dół",
           "hideYouTubeLogo": "Ukryj logo YouTube",
           "sleepTimer": {
             "title": "Wyłącznik czasowy",
@@ -477,9 +475,8 @@
       "button": "Udostępnij",
       "qrCodeScanMessage": "Zeskanuj kod QR poniżej, aby udostępnić ten film."
     },
+    "chapters": "Rozdziały",
     "screenOff": "Wyłącz ekran",
-    "endsAt": "Kończy się o {{time}}",
-    "likes": "Polubienia: {{likes}}, łapki w dół: {{dislikes}}",
     "queue": {
       "title": "Filmy w kolejce",
       "clear": "Wyczyść kolejkę"

@@ -178,9 +178,10 @@ test('the home grid is applied after TizenTube\'s own filters, previews and menu
   assert.ok(at > code.indexOf('processShelves(r.continuationContents.sectionListContinuation.contents)'));
 });
 
-test('a side panel (long-press menu, settings) only hides the featured picture; the hero is gone off the home page', () => {
+test('a side panel (long-press menu, settings) keeps the featured picture and hides the buttons it covers; the hero is gone off the home page', () => {
   const css = newDesignCss();
-  assert.match(css, /html\.tt-nd\.tt-nd-panel #tt-nd-hero \.tt-nd-hero-art/);
+  assert.doesNotMatch(css, /tt-nd-panel #tt-nd-hero \.tt-nd-hero-art/);
+  assert.match(css, /tt-nd-panel #tt-nd-hero \.tt-nd-hero-actions/);
   assert.match(css, /html\.tt-nd:not\(\.tt-nd-home\) #tt-nd-hero \{ display: none; \}/);
   const code = src('features/newDesign.js');
   assert.match(code, /closest\(active, 'YTLR-OVERLAY-PANEL-RENDERER'\)/);

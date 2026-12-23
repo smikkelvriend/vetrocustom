@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Dayakan Gambar Kecil Berkualiti Tingg
 settings.options.misc.options.longPress|Dayakan Tindakan Tekan Lama
 settings.options.misc.options.shorts|Dayakan Shorts
 settings.options.misc.options.videoPreviews|Dayakan Pratonton Video
-settings.options.misc.options.showVideoEndTime|Papar Waktu Video Tamat
-settings.options.misc.options.showDislikes|Papar Bilangan Suka dan Tidak Suka
 settings.options.misc.options.hideYouTubeLogo|Sembunyikan Logo YouTube
 settings.options.misc.options.sleepTimer.title|Pemasa Tidur
 settings.options.misc.options.sleepTimer.subtitle|Jeda main balik selepas beberapa lama. Berfungsi pada Samsung dan Android TV.
@@ -301,8 +299,6 @@ player.share.title|Kongsi
 player.share.button|Kongsi
 player.share.qrCodeScanMessage|Imbas kod QR di bawah untuk berkongsi video ini.
 player.screenOff|Matikan skrin
-player.endsAt|Tamat {{time}}
-player.likes|{{likes}} suka, {{dislikes}} tidak suka
 player.queue.title|Video dalam Baris Gilir
 player.queue.clear|Kosongkan Baris Gilir
 player.subtitles.otherLanguages|Bahasa Lain

@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Ieslēgt augstas kvalitātes sīktēl
 settings.options.misc.options.longPress|Ieslēgt ilgās nospiešanas darbības
 settings.options.misc.options.shorts|Ieslēgt Shorts
 settings.options.misc.options.videoPreviews|Ieslēgt video priekšskatījumus
-settings.options.misc.options.showVideoEndTime|Rādīt, cikos video beidzas
-settings.options.misc.options.showDislikes|Rādīt atzīmju Patīk un Nepatīk skaitu
 settings.options.misc.options.hideYouTubeLogo|Paslēpt YouTube logotipu
 settings.options.misc.options.sleepTimer.title|Miega taimeris
 settings.options.misc.options.sleepTimer.subtitle|Apturēt atskaņošanu pēc kāda laika. Darbojas Samsung un Android TV.
@@ -301,8 +299,6 @@ player.share.title|Kopīgot
 player.share.button|Kopīgot
 player.share.qrCodeScanMessage|Noskenējiet tālāk redzamo QR kodu, lai kopīgotu šo video.
 player.screenOff|Izslēgt ekrānu
-player.endsAt|Beidzas {{time}}
-player.likes|Patīk: {{likes}}, nepatīk: {{dislikes}}
 player.queue.title|Rindā esošie video
 player.queue.clear|Notīrīt rindu
 player.subtitles.otherLanguages|Citas valodas

@@ -3,6 +3,7 @@ import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
+import { playerMenuRows, showChapters, showSleepTimer, setSleepTimer, seekTo } from './ui/playerMenu.js';
 import { insertAfterCurrent } from './utils/queueInsert.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updates.js';
@@ -179,6 +180,8 @@ export function patchResolveCommand() {
                         ])
                     );
 
+                    items.splice(2, 0, ...playerMenuRows());
+
                     if (window.h5vcc && window.h5vcc.tizentube && window.h5vcc.tizentube.HasSystemFeature &&
                         window.h5vcc.tizentube.HasSystemFeature('android.software.picture_in_picture')) {
                         cmd.openPopupAction.popup.overlaySectionRenderer.overlay.overlayTwoPanelRenderer.actionPanel.overlayPanelRenderer.content.overlayPanelItemListRenderer.items.splice(3, 0,
@@ -266,6 +269,18 @@ function customAction(action, parameters) {
             break;
         case 'TT_SPEED_SETTINGS_SHOW':
             speedSettings();
+            break;
+        case 'TT_CHAPTERS_SHOW':
+            showChapters();
+            break;
+        case 'TT_SLEEP_SHOW':
+            showSleepTimer();
+            break;
+        case 'TT_SLEEP_SET':
+            setSleepTimer(Number(parameters));
+            break;
+        case 'TT_SEEK':
+            seekTo(Number(parameters));
             break;
         case 'UPDATE_REMIND_LATER':
             configWrite('dontCheckUpdateUntil', parameters);

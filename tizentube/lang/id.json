@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Kembali"
   },
@@ -117,8 +117,6 @@
           "longPress": "Aktifkan tindakan tekan lama",
           "shorts": "Aktifkan Shorts",
           "videoPreviews": "Aktifkan pratinjau video",
-          "showVideoEndTime": "Tampilkan jam video berakhir",
-          "showDislikes": "Tampilkan jumlah suka dan tidak suka",
           "hideYouTubeLogo": "Sembunyikan logo YouTube",
           "sleepTimer": {
             "title": "Timer tidur",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Pindai kode QR di bawah untuk membagikan video ini."
     },
     "screenOff": "Matikan layar",
-    "endsAt": "Berakhir pukul {{time}}",
-    "likes": "{{likes}} suka, {{dislikes}} tidak suka",
     "queue": {
       "title": "Video dalam antrean",
       "clear": "Kosongkan antrean"

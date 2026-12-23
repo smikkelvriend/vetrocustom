@@ -55,6 +55,8 @@ export function chapterMarks(chapters, duration, width, gap = 12) {
     marks.push(x);
     last = x;
   }
+  // Dozens of chapters (a music mix) would turn the bar into a dotted line; the name above it still tells where you are.
+  if (width / (marks.length + 1) < 48) return [];
   return marks;
 }
 
@@ -64,4 +66,15 @@ export function chapterJump(chapters, seconds, by) {
   const started = chapters.filter((chapter) => chapter.start <= seconds);
   const current = started[started.length - 1] || null;
   return current && seconds - current.start < 3 && started.length > 1 ? started[started.length - 2] : current;
+}
+
+export const chaptersOf = new Map(); // video id → chapters from its description
+
+// 3725 → "1:02:05"
+export function clockOf(seconds) {
+  const s = Math.max(0, Math.floor(seconds));
+  const two = (n) => (n < 10 ? '0' : '') + n;
+  const h = Math.floor(s / 3600);
+  const m = Math.floor(s / 60) % 60;
+  return (h ? h + ':' + two(m) : String(m)) + ':' + two(s % 60);
 }

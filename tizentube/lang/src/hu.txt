@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Jó minőségű miniatűrök engedél
 settings.options.misc.options.longPress|Hosszú megnyomásos műveletek engedélyezése
 settings.options.misc.options.shorts|Shorts engedélyezése
 settings.options.misc.options.videoPreviews|Videóelőnézetek engedélyezése
-settings.options.misc.options.showVideoEndTime|Annak megjelenítése, hogy mikor ér véget a videó
-settings.options.misc.options.showDislikes|Tetszik és nem tetszik számok megjelenítése
 settings.options.misc.options.hideYouTubeLogo|A YouTube-logó elrejtése
 settings.options.misc.options.sleepTimer.title|Alvásidőzítő
 settings.options.misc.options.sleepTimer.subtitle|Egy idő után szünetelteti a lejátszást. Samsung és Android TV készüléken működik.
@@ -301,8 +299,6 @@ player.share.title|Megosztás
 player.share.button|Megosztás
 player.share.qrCodeScanMessage|Olvasd be az alábbi QR-kódot a videó megosztásához.
 player.screenOff|Képernyő kikapcsolása
-player.endsAt|Vége: {{time}}
-player.likes|{{likes}} tetszik, {{dislikes}} nem tetszik
 player.queue.title|Várólistán lévő videók
 player.queue.clear|Várólista törlése
 player.subtitles.otherLanguages|Más nyelvek

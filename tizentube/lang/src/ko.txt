@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|고화질 썸네일 사용
 settings.options.misc.options.longPress|길게 누르기 동작 사용
 settings.options.misc.options.shorts|쇼츠 사용
 settings.options.misc.options.videoPreviews|동영상 미리보기 사용
-settings.options.misc.options.showVideoEndTime|동영상이 끝나는 시각 표시
-settings.options.misc.options.showDislikes|좋아요 및 싫어요 수 표시
 settings.options.misc.options.hideYouTubeLogo|YouTube 로고 숨기기
 settings.options.misc.options.sleepTimer.title|취침 타이머
 settings.options.misc.options.sleepTimer.subtitle|일정 시간이 지나면 재생을 일시중지합니다. 삼성 및 Android TV에서 작동합니다.
@@ -301,8 +299,6 @@ player.share.title|공유
 player.share.button|공유
 player.share.qrCodeScanMessage|아래 QR 코드를 스캔해 이 동영상을 공유하세요.
 player.screenOff|화면 끄기
-player.endsAt|{{time}}에 종료
-player.likes|좋아요 {{likes}}개, 싫어요 {{dislikes}}개
 player.queue.title|대기열의 동영상
 player.queue.clear|대기열 비우기
 player.subtitles.otherLanguages|다른 언어

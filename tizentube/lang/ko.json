@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "뒤로"
   },
@@ -117,8 +117,6 @@
           "longPress": "길게 누르기 동작 사용",
           "shorts": "쇼츠 사용",
           "videoPreviews": "동영상 미리보기 사용",
-          "showVideoEndTime": "동영상이 끝나는 시각 표시",
-          "showDislikes": "좋아요 및 싫어요 수 표시",
           "hideYouTubeLogo": "YouTube 로고 숨기기",
           "sleepTimer": {
             "title": "취침 타이머",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "아래 QR 코드를 스캔해 이 동영상을 공유하세요."
     },
     "screenOff": "화면 끄기",
-    "endsAt": "{{time}}에 종료",
-    "likes": "좋아요 {{likes}}개, 싫어요 {{dislikes}}개",
     "queue": {
       "title": "대기열의 동영상",
       "clear": "대기열 비우기"

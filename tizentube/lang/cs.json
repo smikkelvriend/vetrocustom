@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Zpět"
   },
@@ -117,8 +117,6 @@
           "longPress": "Povolit akce dlouhým stisknutím",
           "shorts": "Povolit Shorts",
           "videoPreviews": "Povolit náhledy videí",
-          "showVideoEndTime": "Zobrazit, v kolik hodin video skončí",
-          "showDislikes": "Zobrazit počty líbí se a nelíbí se",
           "hideYouTubeLogo": "Skrýt logo YouTube",
           "sleepTimer": {
             "title": "Časovač vypnutí",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Naskenujte QR kód níže a sdílejte toto video."
     },
     "screenOff": "Vypnout obrazovku",
-    "endsAt": "Končí {{time}}",
-    "likes": "{{likes}} líbí se, {{dislikes}} nelíbí se",
     "queue": {
       "title": "Videa ve frontě",
       "clear": "Vymazat frontu"

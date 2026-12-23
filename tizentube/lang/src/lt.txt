@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Įjungti aukštos kokybės miniatiūr
 settings.options.misc.options.longPress|Įjungti ilgo paspaudimo veiksmus
 settings.options.misc.options.shorts|Įjungti Shorts
 settings.options.misc.options.videoPreviews|Įjungti vaizdo įrašų peržiūras
-settings.options.misc.options.showVideoEndTime|Rodyti, kada vaizdo įrašas baigiasi
-settings.options.misc.options.showDislikes|Rodyti patiktukų ir nepatiktukų skaičių
 settings.options.misc.options.hideYouTubeLogo|Slėpti YouTube logotipą
 settings.options.misc.options.sleepTimer.title|Miego laikmatis
 settings.options.misc.options.sleepTimer.subtitle|Sustabdyti atkūrimą po tam tikro laiko. Veikia Samsung ir Android TV.
@@ -301,8 +299,6 @@ player.share.title|Bendrinti
 player.share.button|Bendrinti
 player.share.qrCodeScanMessage|Nuskaitykite toliau pateiktą QR kodą, kad pasidalytumėte šiuo vaizdo įrašu.
 player.screenOff|Išjungti ekraną
-player.endsAt|Baigiasi {{time}}
-player.likes|Patinka: {{likes}}, nepatinka: {{dislikes}}
 player.queue.title|Eilėje esantys vaizdo įrašai
 player.queue.clear|Išvalyti eilę
 player.subtitles.otherLanguages|Kitos kalbos

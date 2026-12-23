@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Aktivér miniaturebilleder i høj kva
 settings.options.misc.options.longPress|Aktivér handlinger ved langt tryk
 settings.options.misc.options.shorts|Aktivér Shorts
 settings.options.misc.options.videoPreviews|Aktivér videoeksempler
-settings.options.misc.options.showVideoEndTime|Vis, hvornår videoen slutter
-settings.options.misc.options.showDislikes|Vis antal likes og dislikes
 settings.options.misc.options.hideYouTubeLogo|Skjul YouTube-logoet
 settings.options.misc.options.sleepTimer.title|Slumretimer
 settings.options.misc.options.sleepTimer.subtitle|Sætter afspilningen på pause efter et stykke tid. Virker på Samsung og Android TV.
@@ -300,9 +298,8 @@ player.withTizenTube|med tube
 player.share.title|Del
 player.share.button|Del
 player.share.qrCodeScanMessage|Scan QR-koden nedenfor for at dele denne video.
+player.chapters|Kapitler
 player.screenOff|Slå skærmen fra
-player.endsAt|Slutter kl. {{time}}
-player.likes|{{likes}} likes, {{dislikes}} dislikes
 player.queue.title|Videoer i kø
 player.queue.clear|Ryd kø
 player.subtitles.otherLanguages|Andre sprog

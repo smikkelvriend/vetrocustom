@@ -114,7 +114,9 @@ export function createOwnView(design, parent, options) {
   let shown = null;
   img.onerror = () => {
     if (shown && img.src.indexOf('maxresdefault') >= 0) img.src = still(shown, 'hqdefault');
+    else img.style.visibility = 'hidden'; // no network: rather nothing than a broken picture
   };
+  img.onload = () => { img.style.visibility = ''; };
   const p = { clock: node('o-clock', root) };
   const actions = (into) => {
     const bar = node('o-actions', into);

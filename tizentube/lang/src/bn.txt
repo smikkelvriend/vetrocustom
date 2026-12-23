@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|উচ্চ মানের থা�
 settings.options.misc.options.longPress|দীর্ঘ চাপের অ্যাকশন চালু করুন
 settings.options.misc.options.shorts|Shorts চালু করুন
 settings.options.misc.options.videoPreviews|ভিডিও প্রিভিউ চালু করুন
-settings.options.misc.options.showVideoEndTime|ভিডিও কখন শেষ হবে তা দেখান
-settings.options.misc.options.showDislikes|লাইক ও ডিসলাইকের সংখ্যা দেখান
 settings.options.misc.options.hideYouTubeLogo|YouTube লোগো লুকান
 settings.options.misc.options.sleepTimer.title|স্লিপ টাইমার
 settings.options.misc.options.sleepTimer.subtitle|কিছুক্ষণ পর প্লেব্যাক থামিয়ে দিন। Samsung ও Android TV-তে কাজ করে।
@@ -301,8 +299,6 @@ player.share.title|শেয়ার
 player.share.button|শেয়ার
 player.share.qrCodeScanMessage|এই ভিডিও শেয়ার করতে নিচের QR কোড স্ক্যান করুন।
 player.screenOff|স্ক্রিন বন্ধ করুন
-player.endsAt|শেষ হবে {{time}}
-player.likes|{{likes}} লাইক, {{dislikes}} ডিসলাইক
 player.queue.title|সারিতে থাকা ভিডিও
 player.queue.clear|সারি পরিষ্কার করুন
 player.subtitles.otherLanguages|অন্যান্য ভাষা

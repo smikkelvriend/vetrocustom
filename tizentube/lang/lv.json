@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Atpakaļ"
   },
@@ -117,8 +117,6 @@
           "longPress": "Ieslēgt ilgās nospiešanas darbības",
           "shorts": "Ieslēgt Shorts",
           "videoPreviews": "Ieslēgt video priekšskatījumus",
-          "showVideoEndTime": "Rādīt, cikos video beidzas",
-          "showDislikes": "Rādīt atzīmju Patīk un Nepatīk skaitu",
           "hideYouTubeLogo": "Paslēpt YouTube logotipu",
           "sleepTimer": {
             "title": "Miega taimeris",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Noskenējiet tālāk redzamo QR kodu, lai kopīgotu šo video."
     },
     "screenOff": "Izslēgt ekrānu",
-    "endsAt": "Beidzas {{time}}",
-    "likes": "Patīk: {{likes}}, nepatīk: {{dislikes}}",
     "queue": {
       "title": "Rindā esošie video",
       "clear": "Notīrīt rindu"

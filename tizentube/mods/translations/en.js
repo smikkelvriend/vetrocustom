@@ -178,14 +178,12 @@ export default {
                     "longPress": "Enable Long Press Actions",
                     "shorts": "Enable Shorts",
                     "videoPreviews": "Enable Video Previews",
-                    "showVideoEndTime": "Show What Time the Video Ends",
-                    "showDislikes": "Show Like and Dislike Counts",
                     "hideYouTubeLogo": "Hide the YouTube Logo",
                     "newDesign": "New design",
                     "newDesignSubtitle": "Off = the original YouTube design",
                     "sleepTimer": {
                         "title": "Sleep Timer",
-                        "subtitle": "Pause playback after a while. Works on Samsung and Android TV.",
+                        "subtitle": "Pauses the video after a while.",
                         "off": "Off"
                     },
                     "ttWelcomeMsg": "Show Welcome Message",
@@ -540,9 +538,8 @@ export default {
             "button": "Share",
             "qrCodeScanMessage": "Scan the QR code below to share this video."
         },
+        "chapters": "Chapters",
         "screenOff": "Turn off screen",
-        "endsAt": "Ends {{time}}",
-        "likes": "{{likes}} likes, {{dislikes}} dislikes",
         "queue": {
             "title": "Queued Videos",
             "clear": "Clear Queue"

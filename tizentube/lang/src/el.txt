@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Ενεργοποίηση μικρογ
 settings.options.misc.options.longPress|Ενεργοποίηση ενεργειών με παρατεταμένο πάτημα
 settings.options.misc.options.shorts|Ενεργοποίηση Shorts
 settings.options.misc.options.videoPreviews|Ενεργοποίηση προεπισκοπήσεων βίντεο
-settings.options.misc.options.showVideoEndTime|Εμφάνιση της ώρας λήξης του βίντεο
-settings.options.misc.options.showDislikes|Εμφάνιση αριθμού «Μου αρέσει» και «Δεν μου αρέσει»
 settings.options.misc.options.hideYouTubeLogo|Απόκρυψη του λογότυπου YouTube
 settings.options.misc.options.sleepTimer.title|Χρονοδιακόπτης ύπνου
 settings.options.misc.options.sleepTimer.subtitle|Παύει την αναπαραγωγή μετά από λίγο. Λειτουργεί σε Samsung και Android TV.
@@ -301,8 +299,6 @@ player.share.title|Κοινοποίηση
 player.share.button|Κοινοποίηση
 player.share.qrCodeScanMessage|Σαρώστε τον παρακάτω κωδικό QR για να κοινοποιήσετε αυτό το βίντεο.
 player.screenOff|Απενεργοποίηση οθόνης
-player.endsAt|Τελειώνει στις {{time}}
-player.likes|{{likes}} «Μου αρέσει», {{dislikes}} «Δεν μου αρέσει»
 player.queue.title|Βίντεο στην ουρά
 player.queue.clear|Εκκαθάριση ουράς
 player.subtitles.otherLanguages|Άλλες γλώσσες

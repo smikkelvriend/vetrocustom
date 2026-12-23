@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Terug"
   },
@@ -196,14 +196,12 @@
           "longPress": "Acties bij lang indrukken inschakelen",
           "shorts": "Shorts inschakelen",
           "videoPreviews": "Videovoorbeelden inschakelen",
-          "showVideoEndTime": "Tonen hoe laat de video eindigt",
-          "showDislikes": "Aantal likes en dislikes tonen",
           "hideYouTubeLogo": "Het YouTube-logo verbergen",
           "newDesign": "Nieuw ontwerp",
           "newDesignSubtitle": "Uit = het originele YouTube-ontwerp",
           "sleepTimer": {
             "title": "Slaaptimer",
-            "subtitle": "Pauzeert het afspelen na een tijd. Werkt op Samsung en Android TV.",
+            "subtitle": "Pauzeert de video na een tijd.",
             "off": "Uit"
           },
           "ttWelcomeMsg": "Welkomstbericht tonen",
@@ -558,9 +556,8 @@
       "button": "Delen",
       "qrCodeScanMessage": "Scan de onderstaande QR-code om deze video te delen."
     },
+    "chapters": "Hoofdstukken",
     "screenOff": "Scherm uitschakelen",
-    "endsAt": "Eindigt om {{time}}",
-    "likes": "{{likes}} likes, {{dislikes}} dislikes",
     "queue": {
       "title": "Video's in de wachtrij",
       "clear": "Wachtrij wissen"

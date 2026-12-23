@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Увімкнути мініатюри
 settings.options.misc.options.longPress|Увімкнути дії за довгим натисканням
 settings.options.misc.options.shorts|Увімкнути Shorts
 settings.options.misc.options.videoPreviews|Увімкнути попередній перегляд відео
-settings.options.misc.options.showVideoEndTime|Показувати, коли закінчиться відео
-settings.options.misc.options.showDislikes|Показувати кількість вподобань і невподобань
 settings.options.misc.options.hideYouTubeLogo|Приховати логотип YouTube
 settings.options.misc.options.sleepTimer.title|Таймер сну
 settings.options.misc.options.sleepTimer.subtitle|Призупиняє відтворення через деякий час. Працює на Samsung та Android TV.
@@ -301,8 +299,6 @@ player.share.title|Поділитися
 player.share.button|Поділитися
 player.share.qrCodeScanMessage|Відскануйте QR-код нижче, щоб поділитися цим відео.
 player.screenOff|Вимкнути екран
-player.endsAt|Закінчиться о {{time}}
-player.likes|Вподобань: {{likes}}, невподобань: {{dislikes}}
 player.queue.title|Відео в черзі
 player.queue.clear|Очистити чергу
 player.subtitles.otherLanguages|Інші мови

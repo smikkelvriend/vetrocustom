@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Rudi"
   },
@@ -117,8 +117,6 @@
           "longPress": "Washa vitendo vya kubonyeza kwa muda mrefu",
           "shorts": "Washa Shorts",
           "videoPreviews": "Washa onyesho la awali la video",
-          "showVideoEndTime": "Onyesha video inaisha saa ngapi",
-          "showDislikes": "Onyesha idadi ya zilizopendwa na zisizopendwa",
           "hideYouTubeLogo": "Ficha nembo ya YouTube",
           "sleepTimer": {
             "title": "Kipima muda cha kulala",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Changanua msimbo wa QR ulio hapa chini ili kushiriki video hii."
     },
     "screenOff": "Zima skrini",
-    "endsAt": "Inaisha {{time}}",
-    "likes": "Zilizopendwa {{likes}}, zisizopendwa {{dislikes}}",
     "queue": {
       "title": "Video zilizopangwa foleni",
       "clear": "Futa foleni"

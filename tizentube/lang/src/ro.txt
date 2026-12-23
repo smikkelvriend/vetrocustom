@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Activează miniaturile de înaltă ca
 settings.options.misc.options.longPress|Activează acțiunile la apăsare lungă
 settings.options.misc.options.shorts|Activează Shorts
 settings.options.misc.options.videoPreviews|Activează previzualizările video
-settings.options.misc.options.showVideoEndTime|Afișează ora la care se termină videoclipul
-settings.options.misc.options.showDislikes|Afișează numărul de aprecieri și neaprecieri
 settings.options.misc.options.hideYouTubeLogo|Ascunde sigla YouTube
 settings.options.misc.options.sleepTimer.title|Temporizator de oprire
 settings.options.misc.options.sleepTimer.subtitle|Întrerupe redarea după un timp. Funcționează pe Samsung și Android TV.
@@ -301,8 +299,6 @@ player.share.title|Distribuie
 player.share.button|Distribuie
 player.share.qrCodeScanMessage|Scanează codul QR de mai jos pentru a distribui acest videoclip.
 player.screenOff|Oprește ecranul
-player.endsAt|Se termină la {{time}}
-player.likes|{{likes}} aprecieri, {{dislikes}} neaprecieri
 player.queue.title|Videoclipuri în coadă
 player.queue.clear|Golește coada
 player.subtitles.otherLanguages|Alte limbi

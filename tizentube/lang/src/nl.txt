@@ -122,13 +122,11 @@ settings.options.misc.options.hqThumbnails|Thumbnails van hoge kwaliteit inschak
 settings.options.misc.options.longPress|Acties bij lang indrukken inschakelen
 settings.options.misc.options.shorts|Shorts inschakelen
 settings.options.misc.options.videoPreviews|Videovoorbeelden inschakelen
-settings.options.misc.options.showVideoEndTime|Tonen hoe laat de video eindigt
-settings.options.misc.options.showDislikes|Aantal likes en dislikes tonen
 settings.options.misc.options.hideYouTubeLogo|Het YouTube-logo verbergen
 settings.options.misc.options.newDesign|Nieuw ontwerp
 settings.options.misc.options.newDesignSubtitle|Uit = het originele YouTube-ontwerp
 settings.options.misc.options.sleepTimer.title|Slaaptimer
-settings.options.misc.options.sleepTimer.subtitle|Pauzeert het afspelen na een tijd. Werkt op Samsung en Android TV.
+settings.options.misc.options.sleepTimer.subtitle|Pauzeert de video na een tijd.
 settings.options.misc.options.sleepTimer.off|Uit
 settings.options.misc.options.ttWelcomeMsg|Welkomstbericht tonen
 settings.options.misc.options.guestSignInReminder|Herinnering om in te loggen voor gasten tonen
@@ -355,9 +353,8 @@ player.withTizenTube|met TizenTube
 player.share.title|Delen
 player.share.button|Delen
 player.share.qrCodeScanMessage|Scan de onderstaande QR-code om deze video te delen.
+player.chapters|Hoofdstukken
 player.screenOff|Scherm uitschakelen
-player.endsAt|Eindigt om {{time}}
-player.likes|{{likes}} likes, {{dislikes}} dislikes
 player.queue.title|Video's in de wachtrij
 player.queue.clear|Wachtrij wissen
 player.subtitles.otherLanguages|Andere talen

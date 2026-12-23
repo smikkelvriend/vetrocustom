@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Înapoi"
   },
@@ -117,8 +117,6 @@
           "longPress": "Activează acțiunile la apăsare lungă",
           "shorts": "Activează Shorts",
           "videoPreviews": "Activează previzualizările video",
-          "showVideoEndTime": "Afișează ora la care se termină videoclipul",
-          "showDislikes": "Afișează numărul de aprecieri și neaprecieri",
           "hideYouTubeLogo": "Ascunde sigla YouTube",
           "sleepTimer": {
             "title": "Temporizator de oprire",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Scanează codul QR de mai jos pentru a distribui acest videoclip."
     },
     "screenOff": "Oprește ecranul",
-    "endsAt": "Se termină la {{time}}",
-    "likes": "{{likes}} aprecieri, {{dislikes}} neaprecieri",
     "queue": {
       "title": "Videoclipuri în coadă",
       "clear": "Golește coada"

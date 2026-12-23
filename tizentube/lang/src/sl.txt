@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Omogoči sličice visoke kakovosti
 settings.options.misc.options.longPress|Omogoči dejanja z dolgim pritiskom
 settings.options.misc.options.shorts|Omogoči Shorts
 settings.options.misc.options.videoPreviews|Omogoči predoglede videov
-settings.options.misc.options.showVideoEndTime|Prikaži, ob kateri uri se video konča
-settings.options.misc.options.showDislikes|Prikaži število všečkov in nevšečkov
 settings.options.misc.options.hideYouTubeLogo|Skrij logotip YouTube
 settings.options.misc.options.sleepTimer.title|Časovnik za izklop
 settings.options.misc.options.sleepTimer.subtitle|Po določenem času začasno ustavi predvajanje. Deluje na Samsung in Android TV.
@@ -301,8 +299,6 @@ player.share.title|Deli
 player.share.button|Deli
 player.share.qrCodeScanMessage|Skenirajte spodnjo kodo QR, da delite ta video.
 player.screenOff|Izklopi zaslon
-player.endsAt|Konča se ob {{time}}
-player.likes|{{likes}} všečkov, {{dislikes}} nevšečkov
 player.queue.title|Videi v čakalni vrsti
 player.queue.clear|Izprazni čakalno vrsto
 player.subtitles.otherLanguages|Drugi jeziki

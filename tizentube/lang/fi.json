@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Takaisin"
   },
@@ -117,8 +117,6 @@
           "longPress": "Ota pitkän painalluksen toiminnot käyttöön",
           "shorts": "Ota Shorts käyttöön",
           "videoPreviews": "Ota videoiden esikatselut käyttöön",
-          "showVideoEndTime": "Näytä, mihin aikaan video päättyy",
-          "showDislikes": "Näytä tykkäys- ja ei-tykkäysmäärät",
           "hideYouTubeLogo": "Piilota YouTube-logo",
           "sleepTimer": {
             "title": "Uniajastin",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Skannaa alla oleva QR-koodi jakaaksesi tämän videon."
     },
     "screenOff": "Sammuta näyttö",
-    "endsAt": "Päättyy {{time}}",
-    "likes": "{{likes}} tykkäystä, {{dislikes}} ei-tykkäystä",
     "queue": {
       "title": "Jonossa olevat videot",
       "clear": "Tyhjennä jono"

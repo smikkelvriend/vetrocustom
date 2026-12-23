@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|تفعيل الصور المصغّر�
 settings.options.misc.options.longPress|تفعيل إجراءات الضغط المطوّل
 settings.options.misc.options.shorts|تفعيل Shorts
 settings.options.misc.options.videoPreviews|تفعيل معاينات الفيديو
-settings.options.misc.options.showVideoEndTime|عرض وقت انتهاء الفيديو
-settings.options.misc.options.showDislikes|عرض عدد الإعجابات وعدم الإعجابات
 settings.options.misc.options.hideYouTubeLogo|إخفاء شعار YouTube
 settings.options.misc.options.sleepTimer.title|مؤقّت السكون
 settings.options.misc.options.sleepTimer.subtitle|يوقف التشغيل مؤقتًا بعد فترة. يعمل على أجهزة Samsung وAndroid TV.
@@ -301,8 +299,6 @@ player.share.title|مشاركة
 player.share.button|مشاركة
 player.share.qrCodeScanMessage|امسح رمز الاستجابة السريعة أدناه لمشاركة هذا الفيديو.
 player.screenOff|إيقاف الشاشة
-player.endsAt|ينتهي في {{time}}
-player.likes|{{likes}} إعجاب، {{dislikes}} عدم إعجاب
 player.queue.title|الفيديوهات في قائمة الانتظار
 player.queue.clear|مسح قائمة الانتظار
 player.subtitles.otherLanguages|لغات أخرى

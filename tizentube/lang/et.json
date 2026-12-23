@@ -1,5 +1,5 @@
 {
-  "__enHash": "ff6f3065",
+  "__enHash": "380d5f1d",
   "common": {
     "back": "Tagasi"
   },
@@ -117,8 +117,6 @@
           "longPress": "Luba pika vajutuse toimingud",
           "shorts": "Luba Shorts",
           "videoPreviews": "Luba videoeelvaated",
-          "showVideoEndTime": "Näita, mis kell video lõpeb",
-          "showDislikes": "Näita meeldimiste ja mittemeeldimiste arvu",
           "hideYouTubeLogo": "Peida YouTube'i logo",
           "sleepTimer": {
             "title": "Unetaimer",
@@ -478,8 +476,6 @@
       "qrCodeScanMessage": "Selle video jagamiseks skanni allolev QR-kood."
     },
     "screenOff": "Lülita ekraan välja",
-    "endsAt": "Lõpeb kell {{time}}",
-    "likes": "{{likes}} meeldimist, {{dislikes}} mittemeeldimist",
     "queue": {
       "title": "Järjekorras videod",
       "clear": "Tühjenda järjekord"

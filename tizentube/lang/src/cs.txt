@@ -69,8 +69,6 @@ settings.options.misc.options.hqThumbnails|Povolit náhledy ve vysoké kvalitě
 settings.options.misc.options.longPress|Povolit akce dlouhým stisknutím
 settings.options.misc.options.shorts|Povolit Shorts
 settings.options.misc.options.videoPreviews|Povolit náhledy videí
-settings.options.misc.options.showVideoEndTime|Zobrazit, v kolik hodin video skončí
-settings.options.misc.options.showDislikes|Zobrazit počty líbí se a nelíbí se
 settings.options.misc.options.hideYouTubeLogo|Skrýt logo YouTube
 settings.options.misc.options.sleepTimer.title|Časovač vypnutí
 settings.options.misc.options.sleepTimer.subtitle|Po určité době pozastaví přehrávání. Funguje na Samsung a Android TV.
@@ -301,8 +299,6 @@ player.share.title|Sdílet
 player.share.button|Sdílet
 player.share.qrCodeScanMessage|Naskenujte QR kód níže a sdílejte toto video.
 player.screenOff|Vypnout obrazovku
-player.endsAt|Končí {{time}}
-player.likes|{{likes}} líbí se, {{dislikes}} nelíbí se
 player.queue.title|Videa ve frontě
 player.queue.clear|Vymazat frontu
 player.subtitles.otherLanguages|Další jazyky
