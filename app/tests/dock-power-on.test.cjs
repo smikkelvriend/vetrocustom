@@ -101,7 +101,7 @@ function runScript(answers, opts) {
     // 1b. Arn0 Launcher (and the Arn0+ fork, same id) can be the custom launcher: a user-installed app with a launcher entry
     const arn0Row = {appId: 'Arn0Lnchr0.Launcher', name: 'Arn0 Launcher', system: false, removable: true, show: true, disabled: false};
     assert.equal(dockMod.customCandidate(arn0Row), true, 'Arn0Lnchr0.Launcher passes customCandidate');
-    assert.deepEqual(dockMod.customAppCheck([arn0Row], 'Arn0Lnchr0.Launcher', true), {ok: true, label: 'Arn0 Launcher'});
+    assert.deepEqual(dockMod.customAppCheck([arn0Row], 'Arn0Lnchr0.Launcher', true), {ok: true, label: 'Arn0 Launcher', packageId: null});
 
     // 2. the setting: off by default, bounded, read back, survives a restart, corrupt and stale files read as off
     let f = fixture();
