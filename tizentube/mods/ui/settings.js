@@ -72,6 +72,38 @@ function recacheSubtitle() {
 }
 
 
+function designsRow() {
+    return {
+        id: 'designs',
+        name: t('newDesign.picker.title'),
+        icon: 'TV',
+        value: null,
+        subtitle: t('newDesign.picker.row'),
+        menuId: 'tt-designs',
+        // Which row opens focused: the design in use.
+        selectedIndex: configRead('newDesign') === false ? DESIGNS.length : DESIGNS.indexOf(designById(configRead('designStyle'))),
+        menuHeader: { title: t('newDesign.picker.title'), subtitle: t('newDesign.picker.subtitle') },
+        // features/designPicker.js shows a preview of the focused row next to this menu.
+        options: DESIGNS.map(({ id }) => ({
+            name: t(`newDesign.picker.${id}.name`),
+            subtitle: t(`newDesign.picker.${id}.short`),
+            icon: 'TV',
+            writes: { newDesign: true, designStyle: id }
+        })).concat({
+            name: t('newDesign.picker.original.name'),
+            subtitle: t('newDesign.picker.original.short'),
+            icon: 'TV',
+            writes: { newDesign: false }
+        })
+    };
+}
+
+// The red key opens the list of designs directly.
+export function showDesigns() {
+    const { options, selectedIndex, menuId, menuHeader } = designsRow();
+    optionShow({ options, selectedIndex, menuId, menuHeader }, false);
+}
+
 export default function modernUI(update, parameters) {
     const hasInstaller = Boolean(window.h5vcc && window.h5vcc.tizentube);
     const runningVersion = hasInstaller ? window.h5vcc.tizentube.GetVersion() : APP_VERSION;
@@ -192,29 +224,7 @@ export default function modernUI(update, parameters) {
             icon: 'TV',
             value: 'newDesign'
         },
-        {
-            id: 'designs',
-            name: t('newDesign.picker.title'),
-            icon: 'TV',
-            value: null,
-            subtitle: t('newDesign.picker.row'),
-            menuId: 'tt-designs',
-            // Which row opens focused: the design in use.
-            selectedIndex: configRead('newDesign') === false ? DESIGNS.length : DESIGNS.indexOf(designById(configRead('designStyle'))),
-            menuHeader: { title: t('newDesign.picker.title'), subtitle: t('newDesign.picker.subtitle') },
-            // features/designPicker.js shows a preview of the focused row next to this menu.
-            options: DESIGNS.map(({ id }) => ({
-                name: t(`newDesign.picker.${id}.name`),
-                subtitle: t(`newDesign.picker.${id}.short`),
-                icon: 'TV',
-                writes: { newDesign: true, designStyle: id }
-            })).concat({
-                name: t('newDesign.picker.original.name'),
-                subtitle: t('newDesign.picker.original.short'),
-                icon: 'TV',
-                writes: { newDesign: false }
-            })
-        },
+        designsRow(),
         {
             id: 'accent',
             name: t('newDesign.accent.title'),

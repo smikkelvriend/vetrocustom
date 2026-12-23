@@ -32,3 +32,15 @@ test('the end-time and like/dislike overlay is gone, not merely switched off', a
         assert.ok(!source.includes('showDislikes'), `${file} still offers showDislikes`);
     }
 });
+
+test('the sleep timer resumes only when its end is still to come, never from the start the next day', async () => {
+    const { readFileSync } = await import('node:fs');
+    const source = readFileSync(new URL('../features/playbackExtras.js', import.meta.url), 'utf8');
+    const body = /export function resumedSleep\(stored, now\) \{([\s\S]*?)\n\}/.exec(source)[1];
+    const resumedSleep = new Function('stored', 'now', body);
+    assert.equal(resumedSleep('5000', 1000), 5000);
+    assert.equal(resumedSleep('5000', 6000), 0);
+    assert.equal(resumedSleep(null, 6000), 0);
+    assert.equal(resumedSleep('x', 6000), 0);
+    assert.match(source, /else if \(configRead\('sleepTimerMinutes'\)\) configWrite\('sleepTimerMinutes', 0\)/);
+});

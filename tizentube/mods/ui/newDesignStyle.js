@@ -119,6 +119,8 @@ html.tt-nd:not(.tt-nd-runs) .fade-out-during-inline { opacity: 1 !important; }
 
 /* In the menu or on the search page: no small player left over from a preview. */
 html.tt-nd.tt-nd-novideo ytlr-player#player-container { opacity: 0 !important; }
+/* The mini player stays above the featured area and our own layouts. */
+html.tt-nd.tt-nd-mini ytlr-player-container { z-index: 92 !important; }
 
 /* Signed out: the grey boxes behind "Sign in to see ..." fade to YouTube's own background colour, which is not ours. */
 html.tt-nd ytlr-generic-promo-renderer > div:not([idomkey]) { opacity: 0 !important; }

@@ -11,7 +11,7 @@ import { configRead, configChangeEmitter } from '../config.js';
 import { t, onDictionary } from '../translations/t.js';
 import {
   browseIdOf, browseIdFromHash, isHomeBrowseId, homeToGrid, continuationToGrid,
-  heroInfo, heroImage, removeLikeCount, descriptionOf, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
+  heroInfo, heroImage, removeLikeCount, descriptionOf, descriptionUnder, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
 } from '../utils/newDesignHome.js';
 import { parseChapters, chapterAt, chapterMarks, chapterJump, chaptersOf, secondsOf } from '../utils/chapters.js';
 import { useChannelKeys, CHANNEL_UP, CHANNEL_DOWN } from '../utils/channelKeys.js';
@@ -35,6 +35,7 @@ const CONTROLS = 'tt-nd-ctl';
 const UNSUBSCRIBED = 'tt-nd-unsub';
 const RAW_MENU = 'tt-nd-rawmenu';
 const NO_VIDEO = 'tt-nd-novideo';
+const MINI = 'tt-nd-mini'; // the mini player is up
 const BELOW = 'tt-nd-below'; // on home, further down than the first row
 const RUNS = 'tt-nd-runs'; // some video on the page is playing
 const PLAYING = 'tt-nd-playing'; // the preview shows moving pictures, so the still can step aside
@@ -283,7 +284,7 @@ function fillDetails(d) {
   }
   p.subs.textContent = d.subscribers ? '· ' + d.subscribers : '';
   if (d.avatar) p.avatarImg.src = d.avatar;
-  p.desc.textContent = d.description || '';
+  p.desc.textContent = descriptionUnder(p.title.textContent, d.description);
 }
 
 function requestDetails(id) {
@@ -644,10 +645,11 @@ function onHomePage() {
 let leftover = false;
 function updateLeftover() {
   const focused = document.activeElement;
-  if (hasClass(WATCH)) leftover = false;
+  if (hasClass(WATCH) || window.isPipPlaying) leftover = false;
   else if (focused && closest(focused, 'YTLR-GUIDE-RESPONSE', 'YTLR-CLASSIC-SEARCH-PAGE')
     && !closest(focused, 'YTLR-PLAYBACK-PREVIEW', 'YTLR-TILE-RENDERER', 'YT-LOCKUP-VIEW-MODEL')) leftover = true;
   setClass(NO_VIDEO, leftover);
+  setClass(MINI, !!window.isPipPlaying);
 }
 
 // The player is put in place while it still loads; on a slow connection that is a black box for seconds.
@@ -837,6 +839,7 @@ function turnOff() {
   own.destroy();
   setClass(RAW_MENU, false);
   setClass(NO_VIDEO, false);
+  setClass(MINI, false);
   setClass(RUNS, false);
   setClass(BELOW, false);
   setClass(ROOT, false);

@@ -90,27 +90,27 @@
       },
       "playback": {
         "title": "Afspelen en speler",
-        "subtitle": "Snelheid, spoelen, hervatten en het spelerscherm"
+        "subtitle": "Snelheid, spoelen, hervatten en de speler"
       },
       "captions": {
         "title": "Ondertiteling",
-        "subtitle": "Welke ondertitels worden getoond en hoe ze eruitzien"
+        "subtitle": "Welke ondertitels je ziet, en hoe"
       },
       "feed": {
         "title": "Start, feeds en zijbalk",
-        "subtitle": "Wat er verschijnt, wat verborgen is en waar de app start"
+        "subtitle": "Wat je ziet en waar de app start"
       },
       "appearance": {
         "title": "Weergave",
-        "subtitle": "Kleuren, klok, thumbnails en schermbescherming"
+        "subtitle": "Kleuren, klok en schermbescherming"
       },
       "security": {
         "title": "Privacy en toegang",
-        "subtitle": "Pincode, wie er kijkt en herinneringen om in te loggen"
+        "subtitle": "Pincode, wie er kijkt en inloggen"
       },
       "device": {
         "title": "Deze tv",
-        "subtitle": "Slaaptimer, back-up van instellingen en welkomstbericht"
+        "subtitle": "Slaaptimer, back-up en welkomstbericht"
       }
     },
     "options": {
@@ -134,7 +134,7 @@
       },
       "language": {
         "title": "Taal",
-        "subtitle": "Taal voor de menu's en berichten van tube. YouTube volgt je YouTube-account.",
+        "subtitle": "Taal voor de menu's en berichten van TizenTube. YouTube volgt je YouTube-account.",
         "auto": "Automatisch",
         "current": "Nu: {{name}}",
         "recache": {
@@ -440,7 +440,7 @@
         },
         "upToDate": {
           "title": "TizenTube is up-to-date",
-          "subtitle": "Je gebruikt de nieuwste versie ({{version}}) van tube."
+          "subtitle": "Je gebruikt de nieuwste versie ({{version}}) van TizenTube."
         },
         "noCompatibleApk": "Er is geen compatibele update-APK beschikbaar voor dit apparaat.",
         "checkFailed": {
@@ -458,7 +458,7 @@
       },
       "backup": {
         "title": "Back-up van instellingen",
-        "subtitle": "Toont een code waarmee je je instellingen op elke tv herstelt",
+        "subtitle": "Een code om alles op elke tv te herstellen",
         "instructions": "Scan de QR-code of schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen.",
         "instructionsNoQr": "Je instellingen zijn te groot voor één QR-code. Schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen."
       }
@@ -504,7 +504,7 @@
     "current": "Voer de huidige pincode in",
     "set": {
       "title": "Pincode instellen",
-      "subtitle": "Bij elke start van de app om een pincode van 4 cijfers vragen"
+      "subtitle": "Vraag bij elke start om een code"
     },
     "remove": {
       "title": "Pincode verwijderen",

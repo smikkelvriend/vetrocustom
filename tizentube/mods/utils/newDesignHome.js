@@ -214,12 +214,14 @@ export function heroInfo(item) {
 
 // A short, readable description for the hero: the first lines of the video description, without links, hashtags or
 // promotion lines, cut on a word.
+const PROMO = /\bp\.?\s?o\.?\s?box\b|\bmerch\b|\bdiscount\b|\buse code\b|\bsponsored by\b|\b(like and|please|don'?t forget to) subscribe\b/i;
+
 export function shortDescription(text, max = 170) {
   const lines = String(text || '').split('\n').map((l) => l.trim());
   const kept = [];
   for (const line of lines) {
     if (!line) { if (kept.length) break; continue; }
-    if (/https?:\/\/|www\.|@\w|^#|^[-–—=_*•]{2,}|:$/i.test(line)) { if (kept.length) break; continue; }
+    if (/https?:\/\/|www\.|@\w|^#|^[-–—=_*•]{2,}|:$/i.test(line) || PROMO.test(line)) { if (kept.length) break; continue; }
     kept.push(line);
     if (kept.join(' ').length >= max) break;
   }
@@ -230,6 +232,13 @@ export function shortDescription(text, max = 170) {
     out = (cut > max * 0.6 ? out.slice(0, cut) : out).replace(/[\s,;:.-]+$/, '') + '…';
   }
   return out;
+}
+
+// Many descriptions open with the title, or are nothing else; under the title that is noise.
+export function descriptionUnder(title, description) {
+  const plain = (s) => String(s || '').toLowerCase().replace(/[\s.,!?"'…:;()[\]|/*-]+/g, ' ').trim();
+  const text = String(description || '');
+  return plain(text) && plain(title).indexOf(plain(text.replace(/…$/, ''))) === 0 ? '' : text;
 }
 
 function findKey(obj, key, depth = 0) {

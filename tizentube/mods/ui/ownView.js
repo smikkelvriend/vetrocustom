@@ -5,6 +5,7 @@
 // Every rule is scoped to .tt-own-<id>, so both can be on the page at the same time. 1920x1080, 8 px grid.
 
 import { t } from '../translations/t.js';
+import { descriptionUnder } from '../utils/newDesignHome.js';
 
 export const OWN_ACTIONS = ['later', 'channel'];
 export const PAPER_ROWS = 7;
@@ -192,7 +193,7 @@ export function createOwnView(design, parent, options) {
         return;
       }
       put(p.date, dateLine());
-      put(p.desc, (state.details && state.details.description) || '');
+      put(p.desc, descriptionUnder(info && info.title, state.details && state.details.description));
       const first = firstRow(sel, items.length, PAPER_ROWS);
       p.rows.forEach((r, i) => {
         const v = items[first + i];

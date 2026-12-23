@@ -5,7 +5,8 @@ import { configRead, configWrite, appliedRecommendations } from '../config.js';
 import { applyRuntimeBudget, isBackKey, isSelectKey } from '../utils/deviceBudget.js';
 import updateStyle from './theme.js';
 import { showToast } from './ytUI.js';
-import modernUI from './settings.js';
+import modernUI, { showDesigns } from './settings.js';
+import { screenOnKey } from '../features/screenOff.js';
 import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
@@ -137,6 +138,11 @@ function execute_once_dom_loaded() {
   } catch { }
 
   var eventHandler = (evt) => {
+    if (screenOnKey(evt.type)) {
+      evt.preventDefault();
+      evt.stopImmediatePropagation();
+      return false;
+    }
     // We handle key events ourselves.
     console.info(
       'Key event:',
@@ -156,15 +162,6 @@ function execute_once_dom_loaded() {
 
     const container = document.getElementById('container');
 
-    if (window.screenTurnedOffAt && Date.now() - window.screenTurnedOffAt > 1000) {
-      for (const child of document.body.children) {
-        if (child.tagName.toLowerCase() === 'script' || child.tagName.toLowerCase() === 'svg') continue;
-
-        child.style.setProperty('display', 'block', 'important');
-      }
-      window.screenTurnedOffAt = null;
-    }
-
     if (configRead('enableScreenDimming')) {
       if (keyTimeout) {
         clearTimeout(keyTimeout);
@@ -176,6 +173,13 @@ function execute_once_dom_loaded() {
         if (!container || playerStateObject?.isPlaying) return;
         container.style.setProperty('opacity', (1 - configRead('dimmingOpacity')).toString(), 'important');
       }, configRead('dimmingTimeout') * 1000);
+    }
+    if (evt.keyCode === 403 && configRead('newDesign') !== false) {
+      // The colour panel below sets colours the new design does not use: here the red key opens the list of designs.
+      evt.preventDefault();
+      evt.stopPropagation();
+      if (evt.type === 'keydown' && !document.querySelector('ytlr-overlay-panel-renderer')) showDesigns();
+      return false;
     }
     if (evt.keyCode === 403) {
       console.info('Taking over!');

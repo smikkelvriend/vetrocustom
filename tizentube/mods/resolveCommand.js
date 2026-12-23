@@ -8,6 +8,7 @@ import { insertAfterCurrent } from './utils/queueInsert.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updates.js';
 import { startUpdate } from './features/updateDownload.js';
+import { screenOff } from './features/screenOff.js';
 import { t } from './translations/t.js';
 import { recache, resolveLanguage, deviceLocale } from './translations/i18n.js';
 import { nativeName } from './translations/languages.js';
@@ -450,11 +451,7 @@ function customAction(action, parameters) {
             showToast(t('toasts.sidebarContentsUpdated.title'), t('toasts.sidebarContentsUpdated.subtitle'));
             break;
         case 'SCREEN_OFF':
-            for (const child of document.body.children) {
-                if (child.tagName.toLowerCase() === 'script' || child.tagName.toLowerCase() === 'svg') continue;
-                child.style.setProperty('display', 'none', 'important');
-            }
-            window.screenTurnedOffAt = Date.now();
+            screenOff();
             break;
     }
 }

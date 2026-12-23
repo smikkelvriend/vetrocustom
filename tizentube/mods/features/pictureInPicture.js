@@ -16,9 +16,32 @@ Object.defineProperty(window, 'isPipPlaying', {
     set(value) {
         pipPlaying = !!value;
         syncPipObserver();
+        watchPipEnd();
     }
 });
 let PlayerService = null;
+
+// YouTube can stop the mini player by itself (opening home does). Left on, isPipPlaying would block every preview until
+// the next video is opened, so it goes off once the player has been empty for three seconds.
+let pipWatch = null;
+let emptyFor = 0;
+function watchPipEnd() {
+    if (!pipPlaying) {
+        if (pipWatch) clearInterval(pipWatch);
+        pipWatch = null;
+        return;
+    }
+    if (pipWatch || typeof setInterval !== 'function') return;
+    emptyFor = 0;
+    pipWatch = setInterval(() => {
+        const video = document.querySelector('video');
+        emptyFor = video && (video.src || video.readyState > 0) ? 0 : emptyFor + 1;
+        if (emptyFor < 3) return;
+        const container = document.querySelector('ytlr-player-container');
+        if (container) container.style.removeProperty('z-index');
+        window.isPipPlaying = false;
+    }, 1000);
+}
 
 function pipLoad() {
     const mappings = Object.values(window._yttv || {}).find(a => a && a.mappings);

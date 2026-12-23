@@ -7,41 +7,55 @@ import { t } from '../translations/t.js';
 
 let sleepTimer = null;
 let sleepAt = 0;
+// When the timer ends, kept outside the settings: the page can reload in between, and a TV that was switched off before
+// the end must not start counting again the next day.
+const SLEEP_AT_KEY = 'tt-sleep-at';
 
-function armSleepTimer(minutes, schedule, pause) {
+function store(value) {
+    try {
+        if (value) localStorage.setItem(SLEEP_AT_KEY, String(value));
+        else localStorage.removeItem(SLEEP_AT_KEY);
+    } catch (e) { /* private mode: the timer still works until the page reloads */ }
+}
+
+function finish() {
+    const video = document.querySelector('video');
+    if (video) video.pause();
+    showToast('TizenTube', t('toasts.sleepTimerDone'));
+    configWrite('sleepTimerMinutes', 0);
+}
+
+function countTo(at) {
     if (sleepTimer) clearTimeout(sleepTimer);
     sleepTimer = null;
-    sleepAt = 0;
-    const wait = Number(minutes) || 0;
-    if (wait <= 0) return;
-    sleepAt = Date.now() + wait * 60 * 1000;
-    sleepTimer = schedule(() => {
-        sleepTimer = null;
-        sleepAt = 0;
-        pause();
-        showToast('TizenTube', t('toasts.sleepTimerDone'));
-        configWrite('sleepTimerMinutes', 0);
-    }, wait * 60 * 1000);
+    sleepAt = at;
+    store(at);
+    if (at) sleepTimer = setTimeout(finish, Math.max(0, at - Date.now()));
 }
 
 export function sleepMinutesLeft() {
     return sleepAt ? Math.max(1, Math.ceil((sleepAt - Date.now()) / 60000)) : 0;
 }
 
-function armFromConfig() {
-    armSleepTimer(configRead('sleepTimerMinutes'), setTimeout, () => {
-        const video = document.querySelector('video');
-        if (video) video.pause();
-    });
+// What is left of the timer when the app starts: the stored end if that is still to come, otherwise nothing.
+export function resumedSleep(stored, now) {
+    const at = Number(stored) || 0;
+    return at > now ? at : 0;
 }
 
 configChangeEmitter.addEventListener('configChange', (event) => {
-    if (event.detail?.key === 'sleepTimerMinutes') armFromConfig();
+    if (event.detail?.key !== 'sleepTimerMinutes') return;
+    const minutes = Number(configRead('sleepTimerMinutes')) || 0;
+    countTo(minutes > 0 ? Date.now() + minutes * 60000 : 0);
 });
 
 function startPlaybackExtras() {
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
-    armFromConfig();
+    let stored = 0;
+    try { stored = localStorage.getItem(SLEEP_AT_KEY); } catch (e) { /* none */ }
+    const at = resumedSleep(stored, Date.now());
+    if (at) countTo(at);
+    else if (configRead('sleepTimerMinutes')) configWrite('sleepTimerMinutes', 0);
 }
 
 startPlaybackExtras();

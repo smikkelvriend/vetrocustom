@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   browseIdOf, browseIdFromHash, isHomeBrowseId, isGridVideo, collectVideos, homeToGrid, continuationToGrid,
-  heroInfo, cellIndex, remOf, GRID_COLUMNS,
+  heroInfo, cellIndex, remOf, GRID_COLUMNS, descriptionUnder,
 } from '../utils/newDesignHome.js';
 
 const video = (id, extra = {}) => ({
@@ -231,4 +231,13 @@ test('tile metadata: channel on its own line, then views · age (spoken age)', a
   const badgeFirst = { tileRenderer: { metadata: { tileMetadataRenderer: { lines: [{ lineRenderer: { items: [icon, t('LIVE'), t(' '), t('Chan')] } }] } } } };
   assert.equal(twoLineMetadata(badgeFirst), false);
   assert.equal(twoLineMetadata({ lockupViewModel: {} }), false);
+});
+
+test('a description that only repeats the title is not shown under it; promotion lines are skipped', () => {
+  assert.equal(descriptionUnder('6 HOURS OF THE "BEST" MOMENTS!', '6 hours of the best moments'), '');
+  assert.equal(descriptionUnder('A very long title that goes on', 'A very long title…'), '');
+  assert.equal(descriptionUnder('Zombies', 'We play zombies tonight.'), 'We play zombies tonight.');
+  assert.equal(descriptionUnder('Zombies', undefined), '');
+  assert.equal(shortDescription('Send stuff to my PO BOX address! 1 Some St\nWe build a boat.'), 'We build a boat.');
+  assert.equal(shortDescription('Today we subscribe to a magazine.'), 'Today we subscribe to a magazine.');
 });

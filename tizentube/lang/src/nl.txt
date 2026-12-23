@@ -55,17 +55,17 @@ newDesign.hero.savedLaterFailed|De video kon niet worden opgeslagen (ben je inge
 settings.groups.quality.title|Videokwaliteit
 settings.groups.quality.subtitle|Resolutie, codecs en framerate
 settings.groups.playback.title|Afspelen en speler
-settings.groups.playback.subtitle|Snelheid, spoelen, hervatten en het spelerscherm
+settings.groups.playback.subtitle|Snelheid, spoelen, hervatten en de speler
 settings.groups.captions.title|Ondertiteling
-settings.groups.captions.subtitle|Welke ondertitels worden getoond en hoe ze eruitzien
+settings.groups.captions.subtitle|Welke ondertitels je ziet, en hoe
 settings.groups.feed.title|Start, feeds en zijbalk
-settings.groups.feed.subtitle|Wat er verschijnt, wat verborgen is en waar de app start
+settings.groups.feed.subtitle|Wat je ziet en waar de app start
 settings.groups.appearance.title|Weergave
-settings.groups.appearance.subtitle|Kleuren, klok, thumbnails en schermbescherming
+settings.groups.appearance.subtitle|Kleuren, klok en schermbescherming
 settings.groups.security.title|Privacy en toegang
-settings.groups.security.subtitle|Pincode, wie er kijkt en herinneringen om in te loggen
+settings.groups.security.subtitle|Pincode, wie er kijkt en inloggen
 settings.groups.device.title|Deze tv
-settings.groups.device.subtitle|Slaaptimer, back-up van instellingen en welkomstbericht
+settings.groups.device.subtitle|Slaaptimer, back-up en welkomstbericht
 settings.options.about.title|Over tube
 settings.options.about.subtitle|Versie {{version}}
 settings.options.about.fork|tube is een onderhouden fork van TizenTube van Reis Can (reisxd), https://github.com/reisxd/TizenTube. Bedankt voor het oorspronkelijke werk.
@@ -81,7 +81,7 @@ settings.options.socialMedia.githubSponsors|Steunen op GitHub
 settings.options.socialMedia.issues|Een probleem melden
 settings.options.socialMedia.original|Oorspronkelijke TizenTube van Reis Can
 settings.options.language.title|Taal
-settings.options.language.subtitle|Taal voor de menu's en berichten van tube. YouTube volgt je YouTube-account.
+settings.options.language.subtitle|Taal voor de menu's en berichten van TizenTube. YouTube volgt je YouTube-account.
 settings.options.language.auto|Automatisch
 settings.options.language.current|Nu: {{name}}
 settings.options.language.recache.title|Vertalingen vernieuwen
@@ -278,7 +278,7 @@ settings.options.updater.howTo.pin|Om hem nu te krijgen, verwijder je de module 
 settings.options.updater.remindLater.title|Herinner me later
 settings.options.updater.remindLater.subtitle|Later controleren op updates.
 settings.options.updater.upToDate.title|TizenTube is up-to-date
-settings.options.updater.upToDate.subtitle|Je gebruikt de nieuwste versie ({{version}}) van tube.
+settings.options.updater.upToDate.subtitle|Je gebruikt de nieuwste versie ({{version}}) van TizenTube.
 settings.options.updater.noCompatibleApk|Er is geen compatibele update-APK beschikbaar voor dit apparaat.
 settings.options.updater.checkFailed.title|Controle op TizenTube-updates mislukt
 settings.options.updater.checkFailed.subtitle|Kon niet controleren op updates.
@@ -287,7 +287,7 @@ settings.options.updater.downloading.subtitle|De download- en installatiebeheerd
 settings.options.updater.startFailed.title|Kon de update niet starten
 settings.options.updater.startFailed.subtitle|Probeer het opnieuw.
 settings.options.backup.title|Back-up van instellingen
-settings.options.backup.subtitle|Toont een code waarmee je je instellingen op elke tv herstelt
+settings.options.backup.subtitle|Een code om alles op elke tv te herstellen
 settings.options.backup.instructions|Scan de QR-code of schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen.
 settings.options.backup.instructionsNoQr|Je instellingen zijn te groot voor één QR-code. Schrijf de code hieronder op. Om te herstellen typ je hem in het zoekvak en zoek je. Spaties worden genegeerd. Je kunt ook ttrestore en een link naar een tekstbestand met de code typen.
 settings.ttSettings.title|TizenTube-instellingen
@@ -320,7 +320,7 @@ pin.saved|Pincode ingesteld. Hij wordt bij elke start van de app gevraagd.
 pin.removed|Pincode verwijderd.
 pin.current|Voer de huidige pincode in
 pin.set.title|Pincode instellen
-pin.set.subtitle|Bij elke start van de app om een pincode van 4 cijfers vragen
+pin.set.subtitle|Vraag bij elke start om een code
 pin.remove.title|Pincode verwijderen
 pin.remove.subtitle|Niet meer om een pincode vragen
 sidebar.refresh|Vernieuwen
