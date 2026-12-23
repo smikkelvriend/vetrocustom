@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.7.28 (custom, smikkelvriend/vetrocustom) — 2026-12-23
+
+- **TizenTube 2.9.3**, after trying every feature by hand in Chromium 76.
+- Fixed: **the PIN could only be typed with number keys**, which most TV remotes do not have; setting one could lock the owner out. A row of digits now works with the arrows and OK.
+- Fixed: **the queue**. A preview on home counted as watching the queued video, so it was skipped later; a new queue after a finished one was cleared instead of played (`nextQueued` in `mods/utils/queueInsert.js`).
+- Fixed: the **sleep timer** forgot its time on a reload; it now keeps its end time and never starts again the next day.
+- Fixed: the **mini player** was invisible with the new design, and stayed "on" after YouTube had stopped it, which blocked previews.
+- Fixed: **Turn off screen** hid and showed every element, which left an old panel over the picture. It is one black sheet now (`mods/features/screenOff.js`).
+- Fixed: **Back Up Settings** drew its text over the QR code: the code has its own screen now.
+- Fixed: Back and the chapter name lay over YouTube's end screen and over the videos below the player; the featured area stayed empty after a settings submenu.
+- Changed: with the new design, the red key opens the list of designs instead of the old colour panel. The clock has a dark ground on light photos. Promotion lines are left out of the description. Shorter Dutch subtitles.
+
 ## 0.7.27 (custom, smikkelvriend/vetrocustom) — 2026-12-23
 
 - **TizenTube 2.9.2**, after using the player in Chromium 76, the browser version of the owner's TV.

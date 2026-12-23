@@ -98,3 +98,7 @@ The layer is built with `createElement`, because the page enforces Trusted Types
 The TV (Tizen 6) runs Chromium 76. Google's snapshot archive still has it (`chromium-browser-snapshots/Linux_x64/665006`); Playwright is too new to drive it, but the DevTools protocol works directly. Try the script both before the page loads and after it (`Runtime.evaluate`), because the TV can start it late.
 
 A guest has no recommendations: `FEtopics` contains only a search bar. To see the design, treat a topic page as home by setting `localStorage['tt-nd-test-home'] = 'FEtopics_gaming'` (a comma list), then open `#/browse?c=FEtopics_gaming`. Use a TV user agent.
+
+**Keys and layers.** With the new design on, the red key opens the list of designs (`showDesigns`); the old colour panel only exists for the original look. While the mini player is up (`window.isPipPlaying`, class `tt-nd-mini`) it lies above our layers and the "left-over player" rule does not apply. Our player layer is hidden on YouTube's end screen (the controls have no size there), and the chapter name while the progress bar is faded out.
+
+**QR codes and long text.** YouTube's panel list gives every row the same height, so a QR code must be the last row; its text pane flows but cannot draw a QR code.
