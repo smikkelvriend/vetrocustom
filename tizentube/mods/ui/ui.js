@@ -9,6 +9,7 @@ import modernUI from './settings.js';
 import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
+import { filtered } from '../features/adblock.js';
 import { t } from '../translations/t.js';
 import { APP_VERSION } from '../translations/i18n.js';
 
@@ -239,7 +240,8 @@ function execute_once_dom_loaded() {
           }
         });
       }
-    } else {
+    } else if (!filtered.page) {
+      // Only when the page on screen missed our filters: loading it again takes seconds and moves the focus back.
       resolveCommand({
         signalAction: {
           signal: 'SOFT_RELOAD_PAGE'

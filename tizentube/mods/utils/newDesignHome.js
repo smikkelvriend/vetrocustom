@@ -6,6 +6,9 @@
 
 import { readTimeBadge } from './contentFilter.js';
 
+// YouTube's lists, or an empty one when it sends something else: one odd item must never cost the whole page.
+const arr = (value) => (Array.isArray(value) ? value : []);
+
 // Browse ids of the home page: signed in it is "what to watch", as a guest the bare topics page.
 export const HOME_BROWSE_IDS = ['FEwhat_to_watch', 'FEtopics'];
 
@@ -27,8 +30,8 @@ function textOf(text) {
 
 // The browse id the response was made for, from YouTube's own tracking parameters.
 export function browseIdOf(r) {
-  for (const service of r?.responseContext?.serviceTrackingParams ?? []) {
-    for (const param of service?.params ?? []) {
+  for (const service of arr(r?.responseContext?.serviceTrackingParams)) {
+    for (const param of arr(service?.params)) {
       if (param?.key === 'browse_id' && param.value) return String(param.value);
     }
   }
@@ -75,10 +78,10 @@ export function isGridVideo(item) {
 // Every video of the home shelves, in order, without duplicates.
 export function collectVideos(sections, seen = new Set()) {
   const out = [];
-  for (const section of sections ?? []) {
+  for (const section of arr(sections)) {
     const shelf = section?.shelfRenderer;
     if (!shelf || shelf.tvhtml5ShelfRendererType === 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS') continue;
-    const items = shelf.content?.horizontalListRenderer?.items ?? shelf.content?.gridRenderer?.items ?? [];
+    const items = arr(shelf.content?.horizontalListRenderer?.items ?? shelf.content?.gridRenderer?.items);
     for (const item of items) {
       if (!isGridVideo(item)) continue;
       const id = videoIdOf(item);
@@ -139,9 +142,9 @@ function partText(part) {
 
 // How much of the video was watched, 0-100.
 export function watchedShare(item) {
-  const resume = (item?.tileRenderer?.header?.tileHeaderRenderer?.thumbnailOverlays ?? [])
+  const resume = arr(item?.tileRenderer?.header?.tileHeaderRenderer?.thumbnailOverlays)
     .map((o) => o?.thumbnailOverlayResumePlaybackRenderer).find(Boolean);
-  const bar = (item?.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays ?? [])
+  const bar = arr(item?.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays)
     .map((o) => o?.thumbnailBottomOverlayViewModel?.progressBar?.thumbnailOverlayProgressBarViewModel).find(Boolean);
   const percent = Number(resume?.percentDurationWatched ?? bar?.startPercent);
   return percent > 0 ? Math.min(100, percent) : 0;
@@ -151,8 +154,8 @@ export function watchedShare(item) {
 // likes always come first; with likes hidden by the channel there are only two, and nothing is removed.
 export function removeLikeCount(r) {
   let removed = false;
-  for (const panel of r?.engagementPanels ?? []) {
-    for (const item of panel?.engagementPanelSectionListRenderer?.content?.structuredDescriptionContentRenderer?.items ?? []) {
+  for (const panel of arr(r?.engagementPanels)) {
+    for (const item of arr(panel?.engagementPanelSectionListRenderer?.content?.structuredDescriptionContentRenderer?.items)) {
       const header = item?.videoDescriptionHeaderRenderer;
       if (Array.isArray(header?.factoid) && header.factoid.length === 3) {
         header.factoid = header.factoid.slice(1);
@@ -172,11 +175,11 @@ export function heroInfo(item) {
     const meta = tile.metadata?.tileMetadataRenderer;
     // Lines come in two shapes: one line per fact ("Channel" / "7.5M views", "•", "10 hours ago"), or everything
     // on one line ("Channel", " ", icon, "7.5M", " ", "10h ago"). Either way: first part is the channel.
-    const lines = (meta?.lines ?? []).map((line) => (line?.lineRenderer?.items ?? []).map(partText).filter(Boolean)).filter((parts) => parts.length);
+    const lines = arr(meta?.lines).map((line) => arr(line?.lineRenderer?.items).map(partText).filter(Boolean)).filter((parts) => parts.length);
     const parts = lines.length === 1 ? lines[0] : lines.map((p) => p.join(' · '));
     const channel = parts[0] || '';
     const details = parts.slice(1).join(' · ');
-    const overlays = tile.header?.tileHeaderRenderer?.thumbnailOverlays ?? [];
+    const overlays = arr(tile.header?.tileHeaderRenderer?.thumbnailOverlays);
     const status = overlays.map((o) => o?.thumbnailOverlayTimeStatusRenderer).find(Boolean);
     return {
       id,
@@ -190,11 +193,11 @@ export function heroInfo(item) {
     };
   }
   const lockup = item.lockupViewModel;
-  const rows = lockup?.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows ?? [];
-  const rowText = rows.map((row) => (row?.metadataParts ?? []).map((part) => textOf(part?.text)).filter(Boolean).join(' · ')).filter(Boolean);
+  const rows = arr(lockup?.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows);
+  const rowText = rows.map((row) => arr(row?.metadataParts).map((part) => textOf(part?.text)).filter(Boolean).join(' · ')).filter(Boolean);
   const badges = [];
-  for (const overlay of lockup?.contentImage?.thumbnailViewModel?.overlays ?? []) {
-    for (const badge of overlay?.thumbnailBottomOverlayViewModel?.badges ?? []) badges.push(textOf(badge?.thumbnailBadgeViewModel?.text));
+  for (const overlay of arr(lockup?.contentImage?.thumbnailViewModel?.overlays)) {
+    for (const badge of arr(overlay?.thumbnailBottomOverlayViewModel?.badges)) badges.push(textOf(badge?.thumbnailBadgeViewModel?.text));
   }
   const { live } = readTimeBadge(item);
   return {
@@ -216,7 +219,7 @@ export function shortDescription(text, max = 170) {
   const kept = [];
   for (const line of lines) {
     if (!line) { if (kept.length) break; continue; }
-    if (/https?:\/\/|www\.|@\w|^#|^[-–—=_*•]{2,}/i.test(line)) { if (kept.length) break; continue; }
+    if (/https?:\/\/|www\.|@\w|^#|^[-–—=_*•]{2,}|:$/i.test(line)) { if (kept.length) break; continue; }
     kept.push(line);
     if (kept.join(' ').length >= max) break;
   }
@@ -244,7 +247,7 @@ function findKey(obj, key, depth = 0) {
 export function parseWatchNext(r) {
   if (!r || typeof r !== 'object') return null;
   const owner = findKey(r.contents, 'videoOwnerRenderer') || findKey(r.engagementPanels, 'videoOwnerRenderer');
-  const thumbs = owner?.thumbnail?.thumbnails ?? [];
+  const thumbs = arr(owner?.thumbnail?.thumbnails);
   const avatar = (thumbs.find((t) => t && t.width >= 88) || thumbs[thumbs.length - 1] || {}).url || '';
   const body = findKey(r.engagementPanels, 'descriptionBodyText');
   const comments = findKey(r.engagementPanels, 'commentsEntryPointRenderer');

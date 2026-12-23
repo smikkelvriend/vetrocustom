@@ -97,6 +97,7 @@ export function newDesignCss(design = DESIGNS[0]) {
   const art = hero.art ? artBox(hero) : null;
   const text = hero.text;
   const fade = (a) => `rgba(10,10,10,${a})`;
+  const longTitle = text ? Math.round((text.title * 0.75) / 8) * 8 : 48; // three quarters, on the 8 px grid
   return `
 html.tt-nd, html.tt-nd body { background: ${c.bg} !important; }
 html.tt-nd #container { background-color: ${c.bg} !important; }
@@ -174,6 +175,7 @@ html.tt-nd-noclock .tt-nd-clock { display: none; }
   margin-top: ${text && text.title > 48 ? 24 : 16}px; font-size: ${text ? text.title : 64}px; line-height: ${text ? text.title + 8 : 72}px; font-weight: 700; letter-spacing: -0.02em; color: ${c.text};
   display: -webkit-box; -webkit-line-clamp: ${text ? text.lines : 2}; -webkit-box-orient: vertical; overflow: hidden; max-height: ${text ? text.lines * (text.title + 8) : 144}px;
 }
+#tt-nd-hero .tt-nd-hero-title-long { font-size: ${longTitle}px; line-height: ${longTitle + 8}px; }
 #tt-nd-hero .tt-nd-hero-meta { margin-top: 16px; font-size: 24px; line-height: 32px; color: ${c.text2}; }
 #tt-nd-hero .tt-nd-live { color: ${c.text}; font-weight: 600; margin-right: 16px; }
 #tt-nd-hero .tt-nd-live:before {

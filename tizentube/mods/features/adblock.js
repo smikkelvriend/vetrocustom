@@ -13,6 +13,10 @@ import { setCurrentChannelId } from '../utils/channelSpeed.js';
 import { restoreFromQuery } from '../utils/searchRestore.js';
 import { applyNewDesign } from './newDesign.js';
 
+// Whether a page of videos has come through here. On some TVs this script starts after YouTube has already loaded home;
+// then that page still has its ads and Shorts, and ui/ui.js loads it once more.
+export const filtered = { page: false };
+
 /**
  * This is a minimal reimplementation of the following uBlock Origin rule:
  * https://github.com/uBlockOrigin/uAssets/blob/3497eebd440f4871830b9b45af0afc406c6eb593/filters/filters.txt#L116
@@ -293,6 +297,7 @@ function processInnertube(r) {
 
     // Last, so the grid gets tiles that TizenTube's own filters, previews and menus already handled.
     applyNewDesign(r);
+    if (r?.contents?.tvBrowseRenderer) filtered.page = true;
 
     if (r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.header?.channelHeaderRenderer?.buttons) {
       let browseId = null;

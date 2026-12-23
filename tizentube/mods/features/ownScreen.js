@@ -150,7 +150,7 @@ export function createOwnScreen(ctx) {
     if (sel >= items.length) sel = Math.max(0, items.length - 1);
     const info = items[sel];
     // Only when YouTube is previewing this very video.
-    const playing = ctx.playing() && ctx.focus().index === sel;
+    const playing = !!info && ctx.playing(info.id) && ctx.focus().index === sel;
     if (!playing || design.own !== 'zap' || action >= 0) wake();
     else if (!quiet && !quietTimer) {
       quietTimer = setTimeout(() => {

@@ -200,6 +200,7 @@ test('the hero reads channel, avatar, subscribers, channel link, description and
 test('the short description skips links and promotion lines and is cut on a word', () => {
   assert.equal(shortDescription('Hello world.\nSecond line.\n\nhttps://x.y'), 'Hello world. Second line.');
   assert.equal(shortDescription('https://shop.example\nSubscribe @me\nReal text here'), 'Real text here');
+  assert.equal(shortDescription('Other channels:\nReal text here'), 'Real text here');
   const long = shortDescription('word '.repeat(80));
   assert.ok(long.endsWith('…') && long.length <= 171, long);
   assert.equal(shortDescription(''), '');

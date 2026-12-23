@@ -8,7 +8,7 @@
 // See tizentube/DESIGN.md for the decisions behind it.
 
 import { configRead, configChangeEmitter } from '../config.js';
-import { t } from '../translations/t.js';
+import { t, onDictionary } from '../translations/t.js';
 import {
   browseIdOf, browseIdFromHash, isHomeBrowseId, homeToGrid, continuationToGrid,
   heroInfo, heroImage, removeLikeCount, descriptionOf, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
@@ -115,6 +115,8 @@ function reshape(r) {
     home.id = id;
     home.seen = new Set(items.map(videoIdOf));
     home.items = items.map(heroInfo);
+    // YouTube draws the page after this. When the focus stays where it was, no event tells us the videos changed.
+    setTimeout(scheduleUpdate, 600);
     return;
   }
   if (r.contents && r.contents.singleColumnWatchNextResults) {
@@ -249,7 +251,10 @@ function showHero(info) {
   p.initials.textContent = initialsOf(info.channel);
   p.avatar.className = 'tt-nd-avatar';
   p.avatarImg.removeAttribute('src');
+  p.title.className = 'tt-nd-hero-title';
   p.title.textContent = info.title;
+  // Too long for its lines: a size smaller rather than cut off.
+  if (p.title.scrollHeight > p.title.clientHeight + 4) p.title.className = 'tt-nd-hero-title tt-nd-hero-title-long';
   p.meta.textContent = '';
   if (info.live) el('span', 'tt-nd-live', p.meta).textContent = t('newDesign.hero.live');
   p.meta.appendChild(document.createTextNode([info.details, info.duration].filter(Boolean).join(' · ')));
@@ -360,9 +365,10 @@ const own = createOwnScreen({
     shownId = info.id;
     shownInfo = info;
     if (!detailsCache.get(info.id)) requestDetails(info.id);
+    checkPlayer();
   },
   details: (info) => detailsCache.get(info.id),
-  playing: () => hasClass(PLAYING),
+  playing: (id) => hasClass(PREVIEW) && videoRuns && plays(id),
   setMenu(on) {
     const active = document.activeElement;
     setClass(RAW_MENU, !on && !!(active && closest(active, 'YTLR-GUIDE-RESPONSE')));
@@ -635,6 +641,8 @@ function scheduleUpdate() {
   }, 30);
 }
 
+const stillListed = (id) => home.items.some((i) => i && i.id === id);
+
 function update() {
   if (!enabled()) return;
   updateWatch();
@@ -675,7 +683,7 @@ function update() {
       setClass(HERO_VISIBLE, true);
       setClass(BELOW, false);
       // ...unless home was loaded again and that video is no longer on it.
-      if (home.items[0] && !home.items.some((i) => i && i.id === shownId)) showHero(home.items[0]);
+      if (!stillListed(shownId)) showHero(home.items[0]);
       if (heroParts && buttons) setHeroFocus(heroFocus < 0 ? 0 : heroFocus, 'bar');
     } else if (active && closest(active, 'YTLR-GUIDE-RESPONSE', 'YTLR-GUIDE-ENTRY-RENDERER')) {
       // The guide opens over the page and pushes it aside: show the plain grid, as YouTube does.
@@ -695,6 +703,8 @@ function update() {
   const col = columnOf(found.cell);
   // On the buttons, YouTube's focus stays on the tile below: the shown video must not change under them.
   if (heroMode === 'tile' && row === 0) {
+    // ...unless home was loaded again and that video is no longer on it.
+    if (!stillListed(shownId)) showHero(home.items[cellIndex(col, row, GRID_COLUMNS)] || home.items[0]);
     watchPlayer();
     return;
   }
@@ -713,13 +723,23 @@ function scaleOf(transform) {
   return m ? Number(m[1]) : 1;
 }
 
+// After moving to another video, YouTube lets the old preview run for about two more seconds. That is not the video in the
+// featured area, so ask the player which one it has. A player that cannot tell gets the benefit of the doubt.
+function plays(id) {
+  let playing = '';
+  try {
+    playing = document.querySelector('.html5-video-player').getVideoData().video_id;
+  } catch (e) { /* another player */ }
+  return !playing || playing === id;
+}
+
 function checkPlayer() {
   const player = observedPlayer;
   const scale = player ? scaleOf(player.style.transform) : 1;
   // YouTube shrinks the full-screen player onto the focused tile for a preview; full screen is scale 1.
   const on = hasClass(HERO) && scale > 0 && scale < 0.9;
   setClass(PREVIEW, on);
-  const playing = on && videoRuns;
+  const playing = on && videoRuns && (!shownInfo || plays(shownInfo.id));
   if (playing === hasClass(PLAYING)) return;
   setClass(PLAYING, playing);
   trackPreview(playing);
@@ -760,6 +780,28 @@ function switchDesign() {
   update();
 }
 
+// Everything we put on the page, for when the design goes off (without the stylesheet it would be plain text on
+// YouTube's page) or the language changes.
+function removeElements() {
+  [heroEl, document.getElementById('tt-nd-top'), playerEl].forEach((node) => { if (node && node.parentNode) node.parentNode.removeChild(node); });
+  heroEl = null;
+  heroParts = null;
+  shownId = null;
+  playerEl = null;
+  chapterEl = null;
+  marksEl = null;
+  marksKey = '';
+}
+
+// The translation can arrive after the first screen was built.
+function relabel() {
+  if (!isOn) return;
+  own.destroy();
+  removeElements();
+  switchDesign();
+  tickClock();
+}
+
 function turnOff() {
   isOn = false;
   own.destroy();
@@ -781,21 +823,14 @@ function turnOff() {
   trackPreview(false);
   clearTimeout(clockTimer);
   if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
-  // Without the stylesheet our elements would be plain text on YouTube's page.
-  [heroEl, document.getElementById('tt-nd-top'), playerEl].forEach((node) => { if (node && node.parentNode) node.parentNode.removeChild(node); });
-  heroEl = null;
-  heroParts = null;
-  shownId = null;
-  playerEl = null;
-  chapterEl = null;
-  marksEl = null;
-  marksKey = '';
+  removeElements();
   if (playerObserver) playerObserver.disconnect();
   playerObserver = null;
   observedPlayer = null;
 }
 
 function start() {
+  onDictionary(relabel);
   if (enabled()) turnOn();
   // Before YouTube's own key handling, so the featured area's buttons get OK, left and right.
   ['keydown', 'keypress', 'keyup'].forEach((type) => window.addEventListener(type, onHeroKey, true));

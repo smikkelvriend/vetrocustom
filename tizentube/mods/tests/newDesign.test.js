@@ -6,7 +6,8 @@ import { SETTINGS_ORDER } from '../ui/settingsOrder.js';
 import { newDesignCss, artBox, TOKENS } from '../ui/newDesignStyle.js';
 import { DESIGNS, GRID_TOP, designById, ACCENTS, contrast, withAccent, isNight } from '../ui/designs.js';
 import { ownScreenCss, firstRow, PAPER_ROWS } from '../ui/ownView.js';
-import { stepKey, removeLikeCount, watchedShare } from '../utils/newDesignHome.js';
+import { onDictionary, setDictionary } from '../translations/t.js';
+import { heroInfo, stepKey, removeLikeCount, watchedShare } from '../utils/newDesignHome.js';
 import en from '../translations/en.js';
 import { MENUS } from '../ui/settingsLayout.js';
 
@@ -256,7 +257,8 @@ test('the still picture stays until the preview really plays, and a leftover pla
     assert.match(css, /html\.tt-nd\.tt-nd-novideo ytlr-player#player-container \{ opacity: 0 !important; \}/);
   }
   const code = src('features/newDesign.js');
-  assert.match(code, /const playing = on && videoRuns;/);
+  assert.match(code, /const playing = on && videoRuns && \(!shownInfo \|\| plays\(shownInfo\.id\)\);/, 'and only the video it belongs to');
+  assert.match(src('features/ownScreen.js'), /ctx\.playing\(info\.id\) && ctx\.focus\(\)\.index === sel/);
   assert.match(code, /'playing', 'pause', 'ended', 'emptied', 'error'/);
 });
 
@@ -348,4 +350,32 @@ test('turning the design off takes its own elements away, not just its styleshee
 
 test('picking a colour in the evening does not undo a design picked by hand', () => {
   assert.match(src('features/newDesign.js'), /if \(event\.detail\.key !== 'designAccent'\) nightSkipped = event\.detail\.key === 'designStyle';/);
+});
+
+test('odd data from YouTube never throws: one strange item must not cost the whole page', () => {
+  const odd = [null, 0, '', [], {}, { engagementPanels: {} }, { engagementPanels: [null, { engagementPanelSectionListRenderer: { content: { structuredDescriptionContentRenderer: { items: {} } } } }] },
+    { tileRenderer: { contentId: 'x', metadata: { tileMetadataRenderer: { lines: {} } }, header: { tileHeaderRenderer: { thumbnailOverlays: {} } } } },
+    { lockupViewModel: { contentId: 'x', contentImage: { thumbnailViewModel: { overlays: 'x' } }, metadata: { lockupMetadataViewModel: { metadata: { contentMetadataViewModel: { metadataRows: {} } } } } } }];
+  for (const value of odd) for (const f of [heroInfo, watchedShare, removeLikeCount]) assert.doesNotThrow(() => f(value), JSON.stringify(value));
+});
+
+test('a translation that arrives late rebuilds what is on screen', () => {
+  let calls = 0;
+  onDictionary(() => { calls++; });
+  setDictionary({ common: { back: 'Terug' } }, 'nl');
+  assert.equal(calls, 1);
+  setDictionary(null);
+  setDictionary(null);
+  assert.equal(calls, 2, 'no change, no rebuild');
+  assert.match(src('features/newDesign.js'), /onDictionary\(relabel\);/);
+});
+
+test('the featured video is always one that is on the page', () => {
+  const code = src('features/newDesign.js');
+  assert.equal((code.match(/if \(!stillListed\(shownId\)\) showHero\(/g) || []).length, 2);
+});
+
+test('home is only loaded a second time at startup when the first one missed the filters', () => {
+  assert.match(src('ui/ui.js'), /\} else if \(!filtered\.page\) \{[^}]*SOFT_RELOAD_PAGE/);
+  assert.match(src('features/adblock.js'), /applyNewDesign\(r\);\n\s*if \(r\?\.contents\?\.tvBrowseRenderer\) filtered\.page = true;/);
 });

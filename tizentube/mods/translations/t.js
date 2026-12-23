@@ -7,6 +7,12 @@ import strings from './en.js';
 // shows up on screen and never throws.
 let dictionary = null;
 let language = 'en';
+const listeners = [];
+
+// Screens that stay up are built once, sometimes before the translation has arrived: they rebuild when it does.
+export function onDictionary(listener) {
+    listeners.push(listener);
+}
 
 function lookup(tree, key) {
     let node = tree;
@@ -26,8 +32,17 @@ function find(key) {
 }
 
 export function setDictionary(dict, code) {
+    const before = dictionary;
     dictionary = dict && typeof dict === 'object' ? dict : null;
     language = dictionary && code ? code : 'en';
+    if (dictionary === before) return;
+    listeners.forEach((listener) => {
+        try {
+            listener();
+        } catch (e) {
+            console.warn('[i18n] listener', e);
+        }
+    });
 }
 
 export function getLanguage() {

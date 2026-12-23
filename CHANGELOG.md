@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.26 (custom, smikkelvriend/vetrocustom) — 2026-12-23
+
+- **TizenTube 2.9.1**, after running it in Chromium 76, the browser version of the owner's TV.
+- Fixed: **home was loaded a second time a few seconds after every start**, which moved the focus back to the top. It now happens only when the script started too late to filter the first page (`filtered` in `mods/features/adblock.js`).
+- Fixed: after moving to another video, the old preview was shown next to the new title for about two seconds. The still now stays until the player really has this video.
+- Fixed: labels stayed English when the translation arrived after the screen was built (`onDictionary` in `mods/translations/t.js`).
+- Fixed: the featured area could keep a video that is no longer on the page after YouTube loaded home again; one odd item in YouTube's data could cost the whole new home page.
+- Long titles in the featured area get a size smaller instead of being cut off; heading lines ("Other channels:") are left out of the description.
+
 ## 0.7.25 (custom, smikkelvriend/vetrocustom) — 2026-12-23
 
 - **TizenTube 2.9.0** (owner: "Ga nog 2 uur door hiermee om alles beter en netter te maken", "je eigen creativiteit").
