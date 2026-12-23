@@ -79,3 +79,43 @@ test('PIN: the hash never travels in a settings backup, and a backup cannot remo
         assert.equal(config.configRead('pinHash'), before);
     } finally { restore(); }
 });
+
+test('PIN: can be typed with only the arrows and OK, as most remotes have no number keys', async () => {
+    const { pin, config, restore } = await load();
+    const listeners = {};
+    const node = () => ({ style: {}, children: [], textContent: '', appendChild(c) { this.children.push(c); c.parentNode = this; },
+        removeChild(c) { this.children.splice(this.children.indexOf(c), 1); c.parentNode = null; } });
+    const body = node();
+    try {
+        config.configWrite('pinHash', '');
+        globalThis.document = { createElement: node, body, addEventListener() {}, getElementsByTagName: () => [], querySelector: () => null };
+        globalThis.MutationObserver = class { observe() {} disconnect() {} };
+        window.addEventListener = (type, fn) => { listeners[type] = fn; };
+        window.removeEventListener = (type) => { delete listeners[type]; };
+        // Timers that the imported modules start must not keep the test process alive.
+        const realInterval = globalThis.setInterval;
+        const realTimeout = globalThis.setTimeout;
+        globalThis.setInterval = (...args) => realInterval(...args).unref();
+        globalThis.setTimeout = (...args) => realTimeout(...args).unref();
+        const { changePin } = await import('../features/pinLock.js');
+        const press = (keyCode, repeat = false) => listeners.keydown({ type: 'keydown', keyCode, repeat, preventDefault() {}, stopImmediatePropagation() {} });
+        changePin();
+        assert.equal(body.children.length, 1);
+        for (let round = 0; round < 2; round++) {
+            press(13); // 1
+            press(13, true); // held: not again
+            press(39); press(13); // 2
+            press(37); press(37); press(13); // 0
+            press(56); // the number key 8 still works
+        }
+        assert.equal(body.children.length, 0);
+        assert.equal(pin.checkPin('1208'), true);
+        globalThis.setInterval = realInterval;
+        globalThis.setTimeout = realTimeout;
+    } finally {
+        config.configWrite('pinHash', '');
+        delete globalThis.document;
+        delete globalThis.MutationObserver;
+        restore();
+    }
+});

@@ -163,7 +163,7 @@ html.tt-nd-playing #tt-nd-hero .tt-nd-hero-art { opacity: 0; }
   background: ${shadeOf(design)};
 }
 #tt-nd-hero .tt-nd-hero-clock {
-  ${hero.clockRight === null ? 'display: none;' : `position: absolute; top: 40px; right: ${hero.clockRight}px;`} font-size: 26px; line-height: 32px; font-weight: 500; color: ${c.text};
+  ${hero.clockRight === null ? 'display: none;' : `position: absolute; top: 32px; right: ${hero.clockRight - 12}px; padding: 8px 12px; border-radius: 8px; background: rgba(10,10,10,.72);`} font-size: 26px; line-height: 32px; font-weight: 500; color: ${c.text};
 }
 html.tt-nd-noclock .tt-nd-clock { display: none; }
 #tt-nd-hero .tt-nd-hero-text {
