@@ -279,7 +279,7 @@ function processInnertube(r) {
               buttonRenderer: ButtonRenderer(
                 false,
                 t('sponsorblock.toasts.skipToHighlight'),
-                'SKIP_NEXT',
+                'STAR', // not SKIP_NEXT: that is the button for the next video
                 {
                   clickTrackingParams: null,
                   customAction: {

@@ -6,6 +6,7 @@
 
 import { configRead } from '../config.js';
 import { stepKey } from '../utils/newDesignHome.js';
+import { useChannelKeys, CHANNEL_UP, CHANNEL_DOWN } from '../utils/channelKeys.js';
 import { createOwnView, ownScreenCss, OWN_ACTIONS, PAPER_ROWS } from '../ui/ownView.js';
 
 const UP = 38;
@@ -13,8 +14,6 @@ const DOWN = 40;
 const LEFT = 37;
 const RIGHT = 39;
 const OK = 13;
-const CHANNEL_UP = 427;
-const CHANNEL_DOWN = 428;
 const QUIET_AFTER = 6000; // Zapping: without a key the banner makes way for the picture
 const BACK_KEYS = [8, 27, 461, 10009];
 
@@ -37,22 +36,6 @@ export function createOwnScreen(ctx) {
   let firstId = null;
   let quiet = false;
   let quietTimer = 0;
-  let channelKeys = false;
-
-  // The remote's channel keys belong to the TV until an app asks for them, and go back as soon as our page is gone.
-  function useChannelKeys(on) {
-    const device = window.tizen && window.tizen.tvinputdevice;
-    if (!device || on === channelKeys) return;
-    channelKeys = on;
-    ['ChannelUp', 'ChannelDown'].forEach((name) => {
-      try {
-        if (on) device.registerKey(name);
-        else device.unregisterKey(name);
-      } catch (e) {
-        console.warn('[nd] ' + name, e);
-      }
-    });
-  }
 
   function wake() {
     clearTimeout(quietTimer);
@@ -75,7 +58,7 @@ export function createOwnScreen(ctx) {
   function destroy() {
     stop();
     wake();
-    useChannelKeys(false);
+    useChannelKeys('home', false);
     closeMenu();
     if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
     if (style && style.parentNode) style.parentNode.removeChild(style);
@@ -190,7 +173,7 @@ export function createOwnScreen(ctx) {
     if (show !== visible) {
       visible = show;
       layer.style.display = show ? 'block' : 'none';
-      useChannelKeys(show);
+      useChannelKeys('home', show);
       if (!show) {
         stop();
         comeBack = true;

@@ -6,6 +6,7 @@ import { SETTINGS_ORDER } from '../ui/settingsOrder.js';
 import { newDesignCss, artBox, TOKENS } from '../ui/newDesignStyle.js';
 import { DESIGNS, GRID_TOP, designById, ACCENTS, contrast, withAccent, isNight } from '../ui/designs.js';
 import { ownScreenCss, firstRow, PAPER_ROWS } from '../ui/ownView.js';
+import { useChannelKeys } from '../utils/channelKeys.js';
 import { onDictionary, setDictionary } from '../translations/t.js';
 import { heroInfo, stepKey, removeLikeCount, watchedShare } from '../utils/newDesignHome.js';
 import en from '../translations/en.js';
@@ -338,9 +339,19 @@ test('SponsorBlock segments stay on the bar while seeking', () => {
 });
 
 test('Zapping: the banner goes quiet by itself, and channel keys belong to the TV elsewhere', () => {
-  const code = src('features/ownScreen.js');
-  assert.match(code, /registerKey/);
-  assert.match(code, /unregisterKey/);
+  const calls = [];
+  globalThis.window = { tizen: { tvinputdevice: { registerKey: (k) => calls.push('+' + k), unregisterKey: (k) => calls.push('-' + k) } } };
+  try {
+    useChannelKeys('home', true);
+    useChannelKeys('chapters', true);
+    useChannelKeys('home', false);
+    assert.deepEqual(calls, ['+ChannelUp', '+ChannelDown'], 'still used by the player');
+    useChannelKeys('chapters', false);
+    useChannelKeys('chapters', false);
+    assert.deepEqual(calls.slice(2), ['-ChannelUp', '-ChannelDown']);
+  } finally {
+    delete globalThis.window;
+  }
   assert.match(src('ui/ownView.js'), /o-quiet/);
 });
 
@@ -378,4 +389,12 @@ test('the featured video is always one that is on the page', () => {
 test('home is only loaded a second time at startup when the first one missed the filters', () => {
   assert.match(src('ui/ui.js'), /\} else if \(!filtered\.page\) \{[^}]*SOFT_RELOAD_PAGE/);
   assert.match(src('features/adblock.js'), /applyNewDesign\(r\);\n\s*if \(r\?\.contents\?\.tvBrowseRenderer\) filtered\.page = true;/);
+});
+
+test('player icons without fills get a dark ground, and search titles look like the ones on home', () => {
+  const css = newDesignCss(DESIGNS[0]);
+  assert.match(css, /ytlr-watch-default > \[idomkey="shadow"\] \{[^}]*rgba\(0,0,0,\.84\) 760px/);
+  assert.match(css, /html\.tt-nd yt-button-container \{ box-shadow: none !important; \}/);
+  const size = (selector) => /font-size: (\d+)px/.exec(css.slice(css.indexOf(selector)))[1];
+  assert.equal(size('ytlr-tile-metadata-renderer > div:first-child yt-formatted-string'), size('yt-lockup-metadata-view-model > yt-core-attributed-string:first-child'));
 });

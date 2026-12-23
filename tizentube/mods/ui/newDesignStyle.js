@@ -72,6 +72,7 @@ ${watch} ytlr-watch-default > [idomkey="shadow"] {
   background-color: transparent !important; background-image: linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 488px, ${p.bg} 488px, ${p.bg} 1080px) !important;
 }
 ${watch} ytlr-watch-metadata [idomkey="title-text"], ${watch} ytlr-watch-metadata [idomkey="title-text"] * { color: ${p.text} !important; text-shadow: none !important; ${paper ? "font-family: Georgia, 'Noto Serif', 'Times New Roman', serif !important;" : ''} }
+${watch} ytlr-watch-default yt-icon-button > div > yt-formatted-string { color: ${p.text} !important; }
 ${watch} ytlr-watch-metadata [idomkey="details-container"] * { color: ${p.text2} !important; text-shadow: none !important; }
 ${watch} ytlr-progress-bar > [idomkey="time-label"] [idomkey="elapsedTime"] { color: ${p.text} !important; }
 ${watch} ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"] { color: ${p.text2} !important; }
@@ -104,8 +105,8 @@ html.tt-nd #container { background-color: ${c.bg} !important; }
 html.tt-nd ytlr-guide-response > div { background-color: ${c.rail} !important; }
 ${design.dimTiles ? `
 /* Only the video you are on is at full brightness. */
-html.tt-nd ytlr-tile-renderer { opacity: ${design.dimTiles}; transition: opacity .2s linear; }
-html.tt-nd ytlr-tile-renderer.zylon-focus { opacity: 1; }
+html.tt-nd ytlr-tile-renderer, html.tt-nd yt-lockup-view-model { opacity: ${design.dimTiles}; transition: opacity .2s linear; }
+html.tt-nd ytlr-tile-renderer.zylon-focus, html.tt-nd yt-lockup-view-model.zylon-focus { opacity: 1; }
 ` : ''}
 
 /* A channel's banner lies right behind white text; on a light banner YouTube leaves that unreadable. Multiply with
@@ -133,6 +134,11 @@ html.tt-nd ytlr-tile-metadata-renderer > div:first-child yt-formatted-string {
 html.tt-nd ytlr-tile-metadata-renderer ytlr-line, html.tt-nd ytlr-tile-metadata-renderer ytlr-line * { font-size: 22px !important; line-height: 30px !important; color: ${c.text2} !important; }
 html.tt-nd ytlr-tile-metadata-renderer ytlr-line + ytlr-line, html.tt-nd ytlr-tile-metadata-renderer ytlr-line + ytlr-line * { color: ${c.text3} !important; }
 html.tt-nd ytlr-tile-metadata-renderer ytlr-line yt-icon { width: 22px !important; height: 22px !important; font-size: 22px !important; vertical-align: -4px; }
+/* Search, channels and the library use YouTube's other kind of tile: the same titles there. */
+html.tt-nd:not(.tt-nd-watch) yt-lockup-metadata-view-model > yt-core-attributed-string:first-child {
+  font-size: 26px !important; line-height: 32px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: ${c.text} !important; height: auto !important; max-height: 64px; margin-bottom: 8px;
+}
+html.tt-nd:not(.tt-nd-watch) yt-lockup-metadata-view-model yt-content-metadata-view-model, html.tt-nd:not(.tt-nd-watch) yt-lockup-metadata-view-model yt-content-metadata-view-model * { font-size: 22px !important; line-height: 30px !important; color: ${c.text2} !important; }
 
 /* ---- home: featured area above the grid ---- */
 #tt-nd-hero { display: none; }
@@ -297,6 +303,18 @@ html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="dura
 
 /* The part already played is neutral, also while seeking (YouTube turns it red), so the SponsorBlock colours stand out. */
 html.tt-nd.tt-nd-watch ytlr-progress-bar [idomkey="slider"] > div:nth-child(2) { background-color: ${c.text} !important; background-image: none !important; }
+
+/* The name under an icon button: one line of plain text, no grey box behind the letters. */
+html.tt-nd.tt-nd-watch ytlr-watch-default yt-icon-button > div > yt-formatted-string { background-color: transparent !important; font-size: 20px !important; white-space: nowrap !important; }
+
+/* YouTube puts a white glow around the focused button; its solid fill already shows the focus. */
+html.tt-nd yt-button-container { box-shadow: none !important; }
+
+/* Without fills the icons need a dark ground on any picture: darkest behind title, bar and buttons, light above. */
+html.tt-nd.tt-nd-watch ytlr-watch-default > [idomkey="shadow"] {
+  background-color: transparent !important;
+  background-image: linear-gradient(180deg, rgba(0,0,0,.4) 0px, rgba(0,0,0,.24) 200px, rgba(0,0,0,.24) 340px, rgba(0,0,0,.64) 520px, rgba(0,0,0,.76) 620px, rgba(0,0,0,.84) 760px, rgba(0,0,0,.92) 1080px) !important;
+}
 
 /* Buttons: no circles or fills around the icons (owner: "die rondjes om de iconen moeten weg"); focus stays YouTube's white. */
 html.tt-nd.tt-nd-watch [idomkey="transport-controls"] yt-button-container:not(.zylon-focus) {

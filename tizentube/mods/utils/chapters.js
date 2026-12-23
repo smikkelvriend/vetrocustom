@@ -57,3 +57,11 @@ export function chapterMarks(chapters, duration, width, gap = 12) {
   }
   return marks;
 }
+
+// Where a jump goes: `by` 1 is the next chapter, -1 the start of this one, or the one before when it has just begun.
+export function chapterJump(chapters, seconds, by) {
+  if (by > 0) return chapters.find((chapter) => chapter.start > seconds + 0.5) || null;
+  const started = chapters.filter((chapter) => chapter.start <= seconds);
+  const current = started[started.length - 1] || null;
+  return current && seconds - current.start < 3 && started.length > 1 ? started[started.length - 2] : current;
+}

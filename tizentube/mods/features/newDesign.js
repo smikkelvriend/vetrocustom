@@ -13,7 +13,8 @@ import {
   browseIdOf, browseIdFromHash, isHomeBrowseId, homeToGrid, continuationToGrid,
   heroInfo, heroImage, removeLikeCount, descriptionOf, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
 } from '../utils/newDesignHome.js';
-import { parseChapters, chapterAt, chapterMarks, secondsOf } from '../utils/chapters.js';
+import { parseChapters, chapterAt, chapterMarks, chapterJump, secondsOf } from '../utils/chapters.js';
+import { useChannelKeys, CHANNEL_UP, CHANNEL_DOWN } from '../utils/channelKeys.js';
 import { newDesignCss } from '../ui/newDesignStyle.js';
 import { designById, withAccent, isNight } from '../ui/designs.js';
 import { createOwnScreen } from './ownScreen.js';
@@ -376,6 +377,11 @@ const own = createOwnScreen({
 });
 
 function onHeroKey(event) {
+  if (enabled() && onChapterKey(event)) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
   if (enabled() && design().own) {
     if (own.key(event)) {
       event.preventDefault();
@@ -464,11 +470,32 @@ function opacityOf(node) {
   return op;
 }
 
+function watchedId() {
+  const match = /[?&]v=([\w-]+)/.exec((window.location && window.location.hash) || '');
+  return match ? match[1] : '';
+}
+
+// The remote's channel keys go to the next chapter, or back to the start of this one, in a video that has them.
+function onChapterKey(event) {
+  if ((event.keyCode !== CHANNEL_UP && event.keyCode !== CHANNEL_DOWN) || !hasClass(WATCH)) return false;
+  const chapters = chaptersOf.get(watchedId()) || [];
+  const video = document.querySelector('video');
+  if (!chapters.length || !video) return false;
+  if (event.type === 'keydown') {
+    const target = chapterJump(chapters, video.currentTime, event.keyCode === CHANNEL_UP ? 1 : -1);
+    if (target) {
+      video.currentTime = target.start;
+      showToast(target.title, '');
+    }
+  }
+  return true;
+}
+
 // The name of the chapter at the time the bar shows (so it also follows while seeking), and a mark at every start.
 function drawChapters() {
   if (!chapterEl || !marksEl) return;
-  const match = /[?&]v=([\w-]+)/.exec((window.location && window.location.hash) || '');
-  const chapters = (match && chaptersOf.get(match[1])) || [];
+  const id = watchedId();
+  const chapters = chaptersOf.get(id) || [];
   const bar = chapters.length ? document.querySelector('ytlr-progress-bar [idomkey="slider"]') : null;
   const time = (key) => {
     const node = document.querySelector(`ytlr-progress-bar [idomkey="${key}"]`);
@@ -482,7 +509,7 @@ function drawChapters() {
   marksEl.style.display = chapter ? 'block' : 'none';
   if (!chapter) return;
   const box = bar.getBoundingClientRect();
-  const key = [match[1], length, box.left, box.top, box.width, box.height].join();
+  const key = [id, length, box.left, box.top, box.width, box.height].join();
   const at = (now / length) * box.width;
   if (key !== marksKey) {
     marksKey = key;
@@ -504,6 +531,7 @@ function watchTick() {
   const controls = document.querySelector('yt-focus-container[idomkey="controls"]');
   setClass(CONTROLS, !!controls && opacityOf(controls) > 0.5);
   if (hasClass(CONTROLS)) drawChapters();
+  useChannelKeys('chapters', !!(chaptersOf.get(watchedId()) || []).length);
   const sub = document.querySelector('[idomkey="transport-controls"] ytlr-subscribe-button-renderer');
   const label = sub ? (sub.textContent || '').trim() : '';
   setClass(UNSUBSCRIBED, !!label && !!unsubscribedLabel && label === unsubscribedLabel);
@@ -523,6 +551,7 @@ function updateWatch() {
       setTimeout(refreshDesign, 0);
     }
     watchTimer = 0;
+    useChannelKeys('chapters', false);
     setClass(CONTROLS, false);
     setClass(UNSUBSCRIBED, false);
   }

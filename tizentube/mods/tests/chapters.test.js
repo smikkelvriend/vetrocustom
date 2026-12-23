@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseChapters, chapterAt, chapterMarks, secondsOf } from '../utils/chapters.js';
+import { parseChapters, chapterAt, chapterMarks, chapterJump, secondsOf } from '../utils/chapters.js';
 
 test('times', () => {
   assert.deepEqual(['0:00', '1:09', '13:02:52', '61:05'].map(secondsOf), [0, 69, 46972, 3665]);
@@ -30,4 +30,11 @@ test('the chapter at a time, and marks that never crowd', () => {
   assert.equal(chapterAt([], 5), null);
   assert.deepEqual(chapterMarks(list, 600, 1000), [100, 500]);
   assert.deepEqual(chapterMarks(list, 0, 1000), []);
+});
+
+test('jumping: next, back to the start, and one further back when it has just begun', () => {
+  const list = parseChapters('0:00 a\n1:00 b\n5:00 c');
+  const to = (at, by) => { const c = chapterJump(list, at, by); return c && c.title; };
+  assert.deepEqual([to(0, 1), to(60, 1), to(300, 1)], ['b', 'c', null]);
+  assert.deepEqual([to(100, -1), to(61, -1), to(1, -1), to(400, -1)], ['b', 'a', 'a', 'c']);
 });
