@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.25 (custom, smikkelvriend/vetrocustom) — 2026-12-23
+
+- **TizenTube 2.9.0** (owner: "Ga nog 2 uur door hiermee om alles beter en netter te maken", "je eigen creativiteit").
+- New: **accent colour** (six colours, or the design's own) and **Night in the evening** (from 20:00-23:00 until 7:00; a design picked by hand stays for that evening). Both are in the settings under "Choose a design".
+- New: **chapters** in the player, read from the video's description (`mods/utils/chapters.js`): the name of the current one above the bar, also while seeking, and a gap in the bar where each one starts.
+- New in Zapping and Newspaper: the remote's channel keys go to the next video or page, the watched part is shown, and Zapping's banner makes way after 6 seconds of preview.
+- Fixed: **SponsorBlock segments vanished from the bar while seeking** (in the original script too). YouTube marks the bar as not focusable at that moment, and the script took that for hidden.
+- Fixed: a black tile while its preview was loading; the like count in the description panel; the grey shapes behind the player's icons; red for the played part while seeking; white seek knob and time on Newspaper's light bar; YouTube's rounded panels in Newspaper and Zapping; elements left on the page after turning the design off.
+- Tidier: a heading and clock instead of an empty strip further down the home page; the settings call the app TizenTube everywhere; a shorter "New design" row.
+
 ## 0.7.24 (custom, smikkelvriend/vetrocustom) — 2026-12-22
 
 - **TizenTube 2.8.2.** Fixed: in the Compact design the shade at the top of the player lay over the video's title instead of behind it.

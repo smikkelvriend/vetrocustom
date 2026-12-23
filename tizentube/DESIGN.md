@@ -87,7 +87,11 @@ The layer is built with `createElement`, because the page enforces Trusted Types
 
 **Player.** CSS on YouTube's stable `idomkey` attributes (`Metadata-Section`, `title-text`, `time-label`, `transport-controls`, …); `#tt-nd-player` adds Back and the clock. `watchTick` (250 ms, only on `#/watch`) mirrors whether the controls show, and whether the subscribe button still reads "Subscribe" (`unsubscribedLabelOf` from the watch-next response). No ±10 s buttons: Left/Right on the bar seek, and TizenTube's seek keys stay.
 
-**SponsorBlock.** All segments are drawn (`allSegments`). The minimum-length setting only decides what is skipped. The overlay is aligned to the slider's real position.
+**Chapters.** YouTube's TV app gets no chapter list for many videos, so `utils/chapters.js` reads them from the description in the watch-next response, by YouTube's own rules (first at 0:00, at least three, in order). `drawChapters` runs with `watchTick` while the controls show and takes the time from the bar itself, so the name also follows while seeking. No chapters found means nothing is drawn.
+
+**Accent and evening.** `withAccent` returns the same object for the same design and accent, so a changed design is a changed reference. `refreshDesign` is the only place that switches, and never while a video plays.
+
+**SponsorBlock.** All segments are drawn (`allSegments`). They stay while seeking: YouTube then sets `hybridnavfocusable="false"` on the bar although it is on screen with focus. The minimum-length setting only decides what is skipped. The overlay is aligned to the slider's real position.
 
 ## Testing in a browser (guest mode)
 

@@ -806,7 +806,8 @@ function start() {
   configChangeEmitter.addEventListener('configChange', (event) => {
     if (!event.detail) return;
     if (['designStyle', 'designAccent', 'nightDesign'].indexOf(event.detail.key) >= 0) {
-      nightSkipped = event.detail.key === 'designStyle';
+      // A new colour says nothing about which design to show, so it leaves the choice for this evening alone.
+      if (event.detail.key !== 'designAccent') nightSkipped = event.detail.key === 'designStyle';
       refreshDesign();
       return;
     }

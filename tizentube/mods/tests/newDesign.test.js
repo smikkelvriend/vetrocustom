@@ -345,3 +345,7 @@ test('Zapping: the banner goes quiet by itself, and channel keys belong to the T
 test('turning the design off takes its own elements away, not just its stylesheet', () => {
   assert.match(src('features/newDesign.js'), /\[heroEl, document\.getElementById\('tt-nd-top'\), playerEl\]\.forEach/);
 });
+
+test('picking a colour in the evening does not undo a design picked by hand', () => {
+  assert.match(src('features/newDesign.js'), /if \(event\.detail\.key !== 'designAccent'\) nightSkipped = event\.detail\.key === 'designStyle';/);
+});
