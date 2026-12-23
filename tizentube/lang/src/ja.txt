@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|再生リストに保存
 videoMenu.addToQueue|キューに追加
 videoMenu.goToChannel|チャンネルへ移動
 videoMenu.videoOptions|動画のオプション
-toasts.staleBuild|tube {{latest}} が公開されていますが、このテレビはまだ {{current}} を使っています。モジュールのキャッシュは最大12時間残ることがあります。TizenBrewを再起動するか、whoisjayd/TizenTube@v{{latest}} としてモジュールを追加すると、すぐに更新できます。
 toasts.languageRecached|{{name}}の翻訳を更新しました（{{count}}件）。
 toasts.languageRecacheFailed|{{name}}をダウンロードできませんでした。接続を確認してください。保存済みのコピーを引き続き使用します。
 toasts.languageEnglish|英語は組み込み済みなので、ダウンロードするものはありません。

@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Geri"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Video seçenekleri"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} yayınlandı ancak bu TV hâlâ {{current}} sürümünü çalıştırıyor. Modül önbelleği 12 saate kadar sürebilir. Hemen güncellemek için TizenBrew'u yeniden başlatın veya modülü whoisjayd/TizenTube@v{{latest}} olarak ekleyin.",
     "languageRecached": "{{name}} çevirileri güncellendi ({{count}} metin).",
     "languageRecacheFailed": "{{name}} indirilemedi. Bağlantınızı kontrol edin. Kayıtlı kopya kullanılmaya devam ediyor.",
     "languageEnglish": "İngilizce yerleşik olduğundan indirilecek bir şey yok.",

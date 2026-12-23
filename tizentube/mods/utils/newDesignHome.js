@@ -137,6 +137,32 @@ function partText(part) {
   return value && !SEPARATOR.test(value) ? value : '';
 }
 
+// How much of the video was watched, 0-100.
+export function watchedShare(item) {
+  const resume = (item?.tileRenderer?.header?.tileHeaderRenderer?.thumbnailOverlays ?? [])
+    .map((o) => o?.thumbnailOverlayResumePlaybackRenderer).find(Boolean);
+  const bar = (item?.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays ?? [])
+    .map((o) => o?.thumbnailBottomOverlayViewModel?.progressBar?.thumbnailOverlayProgressBarViewModel).find(Boolean);
+  const percent = Number(resume?.percentDurationWatched ?? bar?.startPercent);
+  return percent > 0 ? Math.min(100, percent) : 0;
+}
+
+// The description panel opens with three figures: likes, views, date. The owner wants no like counts anywhere, and the
+// likes always come first; with likes hidden by the channel there are only two, and nothing is removed.
+export function removeLikeCount(r) {
+  let removed = false;
+  for (const panel of r?.engagementPanels ?? []) {
+    for (const item of panel?.engagementPanelSectionListRenderer?.content?.structuredDescriptionContentRenderer?.items ?? []) {
+      const header = item?.videoDescriptionHeaderRenderer;
+      if (Array.isArray(header?.factoid) && header.factoid.length === 3) {
+        header.factoid = header.factoid.slice(1);
+        removed = true;
+      }
+    }
+  }
+  return removed;
+}
+
 // What the hero above the grid shows for one tile.
 export function heroInfo(item) {
   const tile = item?.tileRenderer;
@@ -160,6 +186,7 @@ export function heroInfo(item) {
       details,
       live: status?.style === 'LIVE',
       duration: status && status.style !== 'LIVE' ? textOf(status.text) : '',
+      watched: watchedShare(item),
     };
   }
   const lockup = item.lockupViewModel;
@@ -178,6 +205,7 @@ export function heroInfo(item) {
     details: rowText.slice(1).join(' · '),
     live,
     duration: live ? '' : (badges.find((b) => /^\d{1,2}(:\d{2}){1,2}$/.test(b.trim())) || ''),
+    watched: watchedShare(item),
   };
 }
 
@@ -231,6 +259,12 @@ export function parseWatchNext(r) {
     comments: textOf(comments?.commentCount),
   };
   return out.channel || out.description || out.avatar ? out : null;
+}
+
+// The whole description text of a /next response, and the video it belongs to.
+export function descriptionOf(r) {
+  const id = r?.currentVideoEndpoint?.watchEndpoint?.videoId;
+  return id ? { id, text: textOf(findKey(r.engagementPanels, 'descriptionBodyText')) } : null;
 }
 
 // The text YouTube puts on the subscribe button while the viewer is not subscribed ("Subscribe", in their language).

@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Išsaugoti į grojaraštį
 videoMenu.addToQueue|Pridėti į eilę
 videoMenu.goToChannel|Eiti į kanalą
 videoMenu.videoOptions|Vaizdo įrašo parinktys
-toasts.staleBuild|Išleista tube {{latest}}, bet šis televizorius vis dar naudoja {{current}}. Modulio talpykla gali galioti iki 12 valandų. Iš naujo paleiskite TizenBrew arba pridėkite modulį kaip whoisjayd/TizenTube@v{{latest}}, kad atnaujintumėte dabar.
 toasts.languageRecached|{{name}} vertimai atnaujinti (eilučių: {{count}}).
 toasts.languageRecacheFailed|Nepavyko atsisiųsti: {{name}}. Patikrinkite ryšį. Vis dar naudojama išsaugota kopija.
 toasts.languageEnglish|Anglų kalba yra integruota, todėl nėra ko atsisiųsti.

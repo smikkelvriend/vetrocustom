@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Simpan ke Senarai Main
 videoMenu.addToQueue|Tambah ke Baris Gilir
 videoMenu.goToChannel|Pergi Ke Saluran
 videoMenu.videoOptions|Pilihan video
-toasts.staleBuild|tube {{latest}} sudah dikeluarkan, tetapi TV ini masih menjalankan {{current}}. Cache modul boleh mengambil masa sehingga 12 jam. Mulakan semula TizenBrew, atau tambah modul sebagai whoisjayd/TizenTube@v{{latest}} untuk mengemas kini sekarang.
 toasts.languageRecached|Terjemahan {{name}} dikemas kini ({{count}} teks).
 toasts.languageRecacheFailed|Tidak dapat memuat turun {{name}}. Semak sambungan anda. Salinan yang disimpan masih digunakan.
 toasts.languageEnglish|Bahasa Inggeris sudah terbina dalam, jadi tiada apa yang perlu dimuat turun.

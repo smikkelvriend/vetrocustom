@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Tilbage"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Videoindstillinger"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} er udkommet, men dette tv kører stadig {{current}}. Modulets cache kan vare op til 12 timer. Genstart TizenBrew, eller tilføj modulet som whoisjayd/TizenTube@v{{latest}} for at opdatere nu.",
     "languageRecached": "Oversættelser til {{name}} opdateret ({{count}} tekster).",
     "languageRecacheFailed": "Kunne ikke downloade {{name}}. Tjek din forbindelse. Den gemte kopi bruges stadig.",
     "languageEnglish": "Engelsk er indbygget, så der er intet at downloade.",

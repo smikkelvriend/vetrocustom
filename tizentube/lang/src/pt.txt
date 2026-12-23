@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Guardar na lista de reprodução
 videoMenu.addToQueue|Adicionar à fila
 videoMenu.goToChannel|Ir para o canal
 videoMenu.videoOptions|Opções do vídeo
-toasts.staleBuild|O tube {{latest}} já saiu, mas esta TV ainda usa a {{current}}. A cache do módulo pode demorar até 12 horas. Reinicie o TizenBrew ou adicione o módulo como whoisjayd/TizenTube@v{{latest}} para atualizar já.
 toasts.languageRecached|Traduções de {{name}} atualizadas ({{count}} textos).
 toasts.languageRecacheFailed|Não foi possível transferir {{name}}. Verifique a ligação. A cópia guardada continua em uso.
 toasts.languageEnglish|O inglês já está incluído, por isso não há nada para transferir.

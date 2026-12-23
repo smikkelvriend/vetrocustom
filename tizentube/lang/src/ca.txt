@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Desa a la llista de reproducció
 videoMenu.addToQueue|Afegeix a la cua
 videoMenu.goToChannel|Ves al canal
 videoMenu.videoOptions|Opcions del vídeo
-toasts.staleBuild|tube {{latest}} ja està disponible, però aquest televisor encara executa {{current}}. La memòria cau del mòdul pot trigar fins a 12 hores. Reinicieu TizenBrew o afegiu el mòdul com a whoisjayd/TizenTube@v{{latest}} per actualitzar ara.
 toasts.languageRecached|Traduccions de {{name}} actualitzades ({{count}} cadenes).
 toasts.languageRecacheFailed|No s'ha pogut baixar {{name}}. Comproveu la connexió. Encara s'usa la còpia desada.
 toasts.languageEnglish|L'anglès ja està integrat, així que no hi ha res per baixar.

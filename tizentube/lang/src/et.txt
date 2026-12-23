@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Salvesta esitusloendisse
 videoMenu.addToQueue|Lisa järjekorda
 videoMenu.goToChannel|Ava kanal
 videoMenu.videoOptions|Video valikud
-toasts.staleBuild|tube {{latest}} on välja tulnud, aga see teler kasutab endiselt versiooni {{current}}. Mooduli vahemälu võib kesta kuni 12 tundi. Taaskäivita TizenBrew või lisa moodul kujul whoisjayd/TizenTube@v{{latest}}, et kohe uuendada.
 toasts.languageRecached|Keele {{name}} tõlked uuendati ({{count}} teksti).
 toasts.languageRecacheFailed|Keele {{name}} allalaadimine ei õnnestunud. Kontrolli ühendust. Salvestatud koopiat kasutatakse endiselt.
 toasts.languageEnglish|Inglise keel on sisseehitatud, seega pole midagi alla laadida.

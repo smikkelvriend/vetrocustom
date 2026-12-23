@@ -4,9 +4,9 @@
 // It is a drawing made from the same numbers as the real stylesheet (ui/designs.js), at 1920x1080 and scaled down.
 // All styling is inline, so it also works while YouTube's original design is on and no stylesheet is installed.
 
-import { configChangeEmitter } from '../config.js';
+import { configRead, configChangeEmitter } from '../config.js';
 import { t } from '../translations/t.js';
-import { DESIGNS, GRID_TOP, RAIL } from '../ui/designs.js';
+import { ACCENTS, DESIGNS, GRID_TOP, RAIL, designById, withAccent } from '../ui/designs.js';
 import { artBox } from '../ui/newDesignStyle.js';
 import { createOwnView, ownScreenCss } from '../ui/ownView.js';
 import { homeVideos } from './newDesign.js';
@@ -173,10 +173,10 @@ function scaled(x, y, scale) {
 }
 
 function show(design) {
-  if (shown === design.id && layer) return;
+  if (shown === design && layer) return;
   hide();
   if (!document.body) return;
-  shown = design.id;
+  shown = design;
   layer = document.createElement('div');
   layer.id = 'tt-design-preview';
   // Above the page, under YouTube's menus (z-index 97); the menu starts at 1200 px.
@@ -209,9 +209,15 @@ export function focusedDesign(active) {
   const panel = active && up(active, 'YTLR-OVERLAY-PANEL-RENDERER');
   const row = panel && up(active, 'YTLR-COMPACT-LINK-RENDERER');
   const header = row && panel.querySelector('ytlr-overlay-panel-header-renderer');
-  if (!header || (header.textContent || '').trim().indexOf(t('newDesign.picker.title')) !== 0) return null;
-  const text = (row.textContent || '').trim();
-  return DESIGNS.concat(ORIGINAL).filter((d) => text.indexOf(t(`newDesign.picker.${d.id}.name`)) === 0)[0] || null;
+  const title = header ? (header.textContent || '').trim() : '';
+  const text = row ? (row.textContent || '').trim() : '';
+  if (title.indexOf(t('newDesign.accent.title')) === 0) {
+    const accent = ACCENTS.filter((a) => text.indexOf(t(`newDesign.accent.${a.id}`)) === 0)[0];
+    return withAccent(designById(configRead('designStyle')), accent && accent.id);
+  }
+  if (title.indexOf(t('newDesign.picker.title')) !== 0) return null;
+  const found = DESIGNS.concat(ORIGINAL).filter((d) => text.indexOf(t(`newDesign.picker.${d.id}.name`)) === 0)[0];
+  return found && found !== ORIGINAL ? withAccent(found, configRead('designAccent')) : found || null;
 }
 
 function check() {

@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Αποθήκευση στη λίστα αναπαραγ
 videoMenu.addToQueue|Προσθήκη στην ουρά
 videoMenu.goToChannel|Μετάβαση στο κανάλι
 videoMenu.videoOptions|Επιλογές βίντεο
-toasts.staleBuild|Το tube {{latest}} κυκλοφόρησε, αλλά αυτή η τηλεόραση εξακολουθεί να τρέχει το {{current}}. Η κρυφή μνήμη της μονάδας μπορεί να διαρκέσει έως 12 ώρες. Επανεκκινήστε το TizenBrew ή προσθέστε τη μονάδα ως whoisjayd/TizenTube@v{{latest}} για άμεση ενημέρωση.
 toasts.languageRecached|Οι μεταφράσεις για {{name}} ενημερώθηκαν ({{count}} κείμενα).
 toasts.languageRecacheFailed|Δεν ήταν δυνατή η λήψη της γλώσσας {{name}}. Ελέγξτε τη σύνδεσή σας. Το αποθηκευμένο αντίγραφο εξακολουθεί να χρησιμοποιείται.
 toasts.languageEnglish|Τα Αγγλικά είναι ενσωματωμένα, επομένως δεν υπάρχει τίποτα για λήψη.

@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Uložit do playlistu
 videoMenu.addToQueue|Přidat do fronty
 videoMenu.goToChannel|Přejít na kanál
 videoMenu.videoOptions|Možnosti videa
-toasts.staleBuild|tube {{latest}} je venku, ale tato televize stále používá {{current}}. Mezipaměť modulu může trvat až 12 hodin. Restartujte TizenBrew, nebo přidejte modul jako whoisjayd/TizenTube@v{{latest}} a aktualizujte hned.
 toasts.languageRecached|Překlady {{name}} aktualizovány ({{count}} řetězců).
 toasts.languageRecacheFailed|Nepodařilo se stáhnout {{name}}. Zkontrolujte připojení. Uložená kopie se stále používá.
 toasts.languageEnglish|Angličtina je zabudovaná, není co stahovat.

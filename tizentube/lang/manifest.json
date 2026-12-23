@@ -1,194 +1,194 @@
 {
   "version": "2.8.2",
-  "enHash": "c3e251e",
+  "enHash": "ff6f3065",
   "languages": [
     {
       "code": "ar",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "az",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "bg",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "bn",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ca",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "cs",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "da",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "de",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "el",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "es",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "et",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "eu",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "fa",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "fi",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "fr",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ga",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "gl",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "he",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "hi",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "hu",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "id",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "it",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ja",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ko",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "lt",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "lv",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ms",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "nb",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "nl",
-      "strings": 391
+      "strings": 407
     },
     {
       "code": "pl",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "pb",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "pt",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ro",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ru",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "sk",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "sl",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "sq",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "sv",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "sw",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "th",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "tl",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "tr",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "uk",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "ur",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "vi",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "zh",
-      "strings": 352
+      "strings": 351
     },
     {
       "code": "zt",
-      "strings": 352
+      "strings": 351
     }
   ]
 }

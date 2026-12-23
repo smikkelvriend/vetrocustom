@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Pleylistə yadda saxla
 videoMenu.addToQueue|Növbəyə əlavə et
 videoMenu.goToChannel|Kanala keç
 videoMenu.videoOptions|Video seçimləri
-toasts.staleBuild|tube {{latest}} buraxılıb, lakin bu televizor hələ də {{current}} işlədir. Modul keşi 12 saata qədər çəkə bilər. TizenBrew-u yenidən başladın və ya indi yeniləmək üçün modulu whoisjayd/TizenTube@v{{latest}} kimi əlavə edin.
 toasts.languageRecached|{{name}} tərcümələri yeniləndi ({{count}} sətir).
 toasts.languageRecacheFailed|{{name}} endirilə bilmədi. Bağlantınızı yoxlayın. Saxlanmış nüsxə hələ də istifadə olunur.
 toasts.languageEnglish|İngilis dili daxilidir, ona görə endiriləcək heç nə yoxdur.

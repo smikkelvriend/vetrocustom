@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "返回"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "影片選項"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} 已發布，但這台電視仍在執行 {{current}}。模組快取最長可保留 12 小時。重新啟動 TizenBrew，或將模組以 whoisjayd/TizenTube@v{{latest}} 重新加入，即可立即更新。",
     "languageRecached": "{{name}}翻譯已更新（{{count}} 則）。",
     "languageRecacheFailed": "無法下載{{name}}。請檢查網路連線。仍在使用已儲存的副本。",
     "languageEnglish": "英文已內建，不需要下載。",

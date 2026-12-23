@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Atrás"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Opcións do vídeo"
   },
   "toasts": {
-    "staleBuild": "Xa está dispoñible tube {{latest}}, pero esta TV aínda executa {{current}}. A caché do módulo pode tardar ata 12 horas. Reinicia TizenBrew ou engade o módulo como whoisjayd/TizenTube@v{{latest}} para actualizar agora.",
     "languageRecached": "Traducións de {{name}} actualizadas ({{count}} cadeas).",
     "languageRecacheFailed": "Non se puido descargar {{name}}. Comproba a conexión. Segue en uso a copia gardada.",
     "languageEnglish": "O inglés vén integrado, así que non hai nada que descargar.",

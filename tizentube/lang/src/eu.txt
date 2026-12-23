@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Gorde erreprodukzio-zerrendan
 videoMenu.addToQueue|Gehitu ilarara
 videoMenu.goToChannel|Joan kanalera
 videoMenu.videoOptions|Bideoaren aukerak
-toasts.staleBuild|tube {{latest}} kaleratu da, baina telebista honek {{current}} erabiltzen jarraitzen du. Moduluaren cachea 12 ordu arte egon daiteke. Berrabiarazi TizenBrew, edo gehitu modulua whoisjayd/TizenTube@v{{latest}} gisa orain eguneratzeko.
 toasts.languageRecached|{{name}} hizkuntzako itzulpenak eguneratu dira ({{count}} testu).
 toasts.languageRecacheFailed|Ezin izan da {{name}} deskargatu. Egiaztatu konexioa. Gordetako kopia erabiltzen jarraitzen da.
 toasts.languageEnglish|Ingelesa integratuta dago, beraz ez dago ezer deskargatzeko.

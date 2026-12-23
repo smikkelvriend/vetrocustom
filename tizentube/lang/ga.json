@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Siar"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Roghanna físe"
   },
   "toasts": {
-    "staleBuild": "Tá tube {{latest}} eisithe, ach tá an teilifís seo fós ag rith {{current}}. Is féidir le taisce an mhodúil maireachtáil suas le 12 uair an chloig. Atosaigh TizenBrew nó cuir an modúl leis mar whoisjayd/TizenTube@v{{latest}} chun nuashonrú anois.",
     "languageRecached": "Nuashonraíodh aistriúcháin {{name}} ({{count}} téacs).",
     "languageRecacheFailed": "Níorbh fhéidir {{name}} a íoslódáil. Seiceáil do cheangal. Tá an chóip shábháilte fós in úsáid.",
     "languageEnglish": "Tá an Béarla ionsuite, mar sin níl aon rud le híoslódáil.",

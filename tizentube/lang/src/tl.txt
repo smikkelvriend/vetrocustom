@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|I-save sa playlist
 videoMenu.addToQueue|Idagdag sa pila
 videoMenu.goToChannel|Pumunta sa channel
 videoMenu.videoOptions|Mga opsyon ng video
-toasts.staleBuild|Inilabas na ang tube {{latest}}, pero {{current}} pa rin ang tumatakbo sa TV na ito. Maaaring abutin ng hanggang 12 oras ang cache ng module. I-restart ang TizenBrew, o idagdag ang module bilang whoisjayd/TizenTube@v{{latest}} para mag-update ngayon.
 toasts.languageRecached|Na-update ang mga salin sa {{name}} ({{count}} string).
 toasts.languageRecacheFailed|Hindi ma-download ang {{name}}. Tingnan ang iyong koneksyon. Ginagamit pa rin ang naka-save na kopya.
 toasts.languageEnglish|Built-in ang Ingles, kaya walang ida-download.

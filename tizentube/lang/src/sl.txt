@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Shrani na seznam predvajanja
 videoMenu.addToQueue|Dodaj v čakalno vrsto
 videoMenu.goToChannel|Pojdi na kanal
 videoMenu.videoOptions|Možnosti videa
-toasts.staleBuild|Izšla je različica tube {{latest}}, vendar ta televizor še vedno poganja {{current}}. Predpomnilnik modula lahko traja do 12 ur. Znova zaženite TizenBrew ali dodajte modul kot whoisjayd/TizenTube@v{{latest}}, da posodobite zdaj.
 toasts.languageRecached|Prevodi za {{name}} so posodobljeni ({{count}} nizov).
 toasts.languageRecacheFailed|Prenos {{name}} ni uspel. Preverite povezavo. Shranjena kopija je še vedno v uporabi.
 toasts.languageEnglish|Angleščina je vgrajena, zato ni ničesar za prenesti.

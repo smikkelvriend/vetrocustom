@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Voltar"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Opções do vídeo"
   },
   "toasts": {
-    "staleBuild": "O tube {{latest}} já saiu, mas esta TV ainda usa a {{current}}. A cache do módulo pode demorar até 12 horas. Reinicie o TizenBrew ou adicione o módulo como whoisjayd/TizenTube@v{{latest}} para atualizar já.",
     "languageRecached": "Traduções de {{name}} atualizadas ({{count}} textos).",
     "languageRecacheFailed": "Não foi possível transferir {{name}}. Verifique a ligação. A cópia guardada continua em uso.",
     "languageEnglish": "O inglês já está incluído, por isso não há nada para transferir.",

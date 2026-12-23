@@ -10,6 +10,25 @@ export default {
         "own": {
             "next": "Next"
         },
+        "accent": {
+            "title": "Accent colour",
+            "row": "The colour of Play and Subscribe",
+            "subtitle": "Used for Play, Subscribe and the number in Zapping.",
+            "auto": "The design's own colour",
+            "red": "Red",
+            "orange": "Orange",
+            "yellow": "Yellow",
+            "green": "Green",
+            "blue": "Blue",
+            "white": "White"
+        },
+        "evening": {
+            "title": "Night in the evening",
+            "row": "Switches to the Night design by itself",
+            "subtitle": "Until 7:00 in the morning. Choosing another design yourself turns it off for that evening.",
+            "off": "Off",
+            "from": "From {{hour}}:00"
+        },
         "picker": {
             "title": "Choose a design",
             "locale": "en-GB",
@@ -97,7 +116,7 @@ export default {
             },
             "language": {
                 "title": "Language",
-                "subtitle": "Language for tube's own menus and messages. YouTube follows your YouTube account.",
+                "subtitle": "Language for TizenTube's own menus and messages. YouTube follows your YouTube account.",
                 "auto": "Automatic",
                 "current": "Now: {{name}}",
                 "recache": {
@@ -162,7 +181,8 @@ export default {
                     "showVideoEndTime": "Show What Time the Video Ends",
                     "showDislikes": "Show Like and Dislike Counts",
                     "hideYouTubeLogo": "Hide the YouTube Logo",
-                    "newDesign": "New design (turn off to go back to the original YouTube design)",
+                    "newDesign": "New design",
+                    "newDesignSubtitle": "Off = the original YouTube design",
                     "sleepTimer": {
                         "title": "Sleep Timer",
                         "subtitle": "Pause playback after a while. Works on Samsung and Android TV.",
@@ -337,7 +357,7 @@ export default {
                     },
                     "launchToOnStartup": {
                         "title": "Launch To on Startup",
-                        "subtitle": "Choose the default page tube opens to on startup"
+                        "subtitle": "Choose the default page TizenTube opens to on startup"
                     },
                     "categories": {
                         "search": "Search",
@@ -373,8 +393,8 @@ export default {
                 }
             },
             "updater": {
-                "title": "tube Updater",
-                "menuSubtitle": "Check for new versions of tube",
+                "title": "TizenTube Updater",
+                "menuSubtitle": "Check for new versions of TizenTube",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
@@ -382,7 +402,7 @@ export default {
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of tube is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of TizenTube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -395,7 +415,7 @@ export default {
                     "subtitle": "Do not ask again about this version. A newer one will still be announced."
                 },
                 "howTo": {
-                    "restart": "Close tube and open it again. If this screen comes back, the TV is still using a saved copy of the old version.",
+                    "restart": "Close TizenTube and open it again. If this screen comes back, the TV is still using a saved copy of the old version.",
                     "pin": "To get it now, remove the module in TizenBrew and add it again as whoisjayd/TizenTube@v{{version}}. A saved copy expires by itself within 12 hours."
                 },
                 "remindLater": {
@@ -403,12 +423,12 @@ export default {
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "tube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of tube."
+                    "title": "TizenTube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of TizenTube."
                 },
                 "noCompatibleApk": "No compatible update APK is available for this device.",
                 "checkFailed": {
-                    "title": "tube update check failed",
+                    "title": "TizenTube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
@@ -428,9 +448,9 @@ export default {
             }
         },
         "ttSettings": {
-            "title": "tube settings",
+            "title": "TizenTube settings",
             "madeByText": "Version {{version}}. A maintained fork of TizenTube by Reis Can.",
-            "summary": "Open tube settings"
+            "summary": "Open TizenTube settings"
         },
         "supportTT": {
             "title": "Support tube",
@@ -479,10 +499,10 @@ export default {
         "refresh": "Refresh"
     },
     "welcomeMsg": {
-        "title": "tube",
-        "subtitle": "Version {{version}}. Open tube settings to change anything.",
+        "title": "TizenTube",
+        "subtitle": "Version {{version}}. Open TizenTube settings to change anything.",
         "tunedTitle": "Tuned for your TV",
-        "tunedSubtitle": "Video previews are off to keep this TV smooth. You can turn them on in tube settings."
+        "tunedSubtitle": "Video previews are off to keep this TV smooth. You can turn them on in TizenTube settings."
     },
     "sponsorblock": {
         "segments": {
@@ -514,7 +534,7 @@ export default {
         "pictureInPicture": "Picture in Picture",
         "previous": "Previous",
         "next": "Next",
-        "withTizenTube": "with tube",
+        "withTizenTube": "with TizenTube",
         "share": {
             "title": "Share",
             "button": "Share",
@@ -550,7 +570,7 @@ export default {
         "videoOptions": "Video options"
     },
     "toasts": {
-        "staleBuild": "tube {{latest}} is out, but this TV is still running {{current}}. The module cache can take up to 12 hours. Restart TizenBrew, or add the module as whoisjayd/TizenTube@v{{latest}} to update now.",
+        "staleBuild": "TizenTube {{latest}} is out; this TV is still running {{current}}. Update it from the Vetro dashboard, then restart the TV.",
         "languageRecached": "{{name}} translations updated ({{count}} strings).",
         "languageRecacheFailed": "Could not download {{name}}. Check your connection. The saved copy is still in use.",
         "languageEnglish": "English is built in, so there is nothing to download.",

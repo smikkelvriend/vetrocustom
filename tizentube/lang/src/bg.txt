@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Запазване в плейлист
 videoMenu.addToQueue|Добавяне към опашката
 videoMenu.goToChannel|Към канала
 videoMenu.videoOptions|Опции на видеото
-toasts.staleBuild|tube {{latest}} е излязъл, но този телевизор още работи с {{current}}. Кешът на модула може да отнеме до 12 часа. Рестартирайте TizenBrew или добавете модула като whoisjayd/TizenTube@v{{latest}}, за да актуализирате веднага.
 toasts.languageRecached|Преводите на {{name}} са обновени ({{count}} реда).
 toasts.languageRecacheFailed|{{name}} не можа да се изтегли. Проверете връзката си. Запазеното копие все още се използва.
 toasts.languageEnglish|Английският е вграден, така че няма какво да се изтегля.

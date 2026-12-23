@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Hifadhi kwenye orodha ya kucheza
 videoMenu.addToQueue|Ongeza kwenye foleni
 videoMenu.goToChannel|Nenda kwenye kituo
 videoMenu.videoOptions|Chaguo za video
-toasts.staleBuild|tube {{latest}} imetoka, lakini runinga hii bado inatumia {{current}}. Akiba ya moduli inaweza kuchukua hadi saa 12. Anzisha upya TizenBrew, au ongeza moduli kama whoisjayd/TizenTube@v{{latest}} ili kusasisha sasa.
 toasts.languageRecached|Tafsiri za {{name}} zimesasishwa (maandishi {{count}}).
 toasts.languageRecacheFailed|Haikuweza kupakua {{name}}. Angalia muunganisho wako. Nakala iliyohifadhiwa bado inatumika.
 toasts.languageEnglish|Kiingereza kimejengwa ndani, kwa hivyo hakuna cha kupakua.

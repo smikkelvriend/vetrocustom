@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "חזרה"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "אפשרויות סרטון"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} יצא, אבל הטלוויזיה הזו עדיין מריצה {{current}}. מטמון המודול עשוי להימשך עד 12 שעות. הפעילו מחדש את TizenBrew או הוסיפו את המודול בשם whoisjayd/TizenTube@v{{latest}} כדי לעדכן עכשיו.",
     "languageRecached": "תרגומי {{name}} עודכנו ({{count}} מחרוזות).",
     "languageRecacheFailed": "לא ניתן היה להוריד את {{name}}. בדקו את החיבור. העותק השמור עדיין בשימוש.",
     "languageEnglish": "אנגלית מובנית, ולכן אין מה להוריד.",

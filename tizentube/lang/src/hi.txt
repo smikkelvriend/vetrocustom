@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|प्लेलिस्ट में सहेजे�
 videoMenu.addToQueue|कतार में जोड़ें
 videoMenu.goToChannel|चैनल पर जाएँ
 videoMenu.videoOptions|वीडियो विकल्प
-toasts.staleBuild|tube {{latest}} आ गया है, पर यह टीवी अब भी {{current}} चला रहा है। मॉड्यूल कैश को 12 घंटे तक लग सकते हैं। अभी अपडेट करने के लिए TizenBrew दोबारा शुरू करें या मॉड्यूल को whoisjayd/TizenTube@v{{latest}} के रूप में जोड़ें।
 toasts.languageRecached|{{name}} के अनुवाद अपडेट हुए ({{count}} स्ट्रिंग)।
 toasts.languageRecacheFailed|{{name}} डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें। सहेजी हुई प्रति अब भी इस्तेमाल में है।
 toasts.languageEnglish|अंग्रेज़ी पहले से शामिल है, इसलिए डाउनलोड करने के लिए कुछ नहीं है।

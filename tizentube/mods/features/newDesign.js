@@ -11,10 +11,11 @@ import { configRead, configChangeEmitter } from '../config.js';
 import { t } from '../translations/t.js';
 import {
   browseIdOf, browseIdFromHash, isHomeBrowseId, homeToGrid, continuationToGrid,
-  heroInfo, heroImage, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
+  heroInfo, heroImage, removeLikeCount, descriptionOf, cellIndex, remOf, videoIdOf, GRID_COLUMNS, parseWatchNext, unsubscribedLabelOf,
 } from '../utils/newDesignHome.js';
+import { parseChapters, chapterAt, chapterMarks, secondsOf } from '../utils/chapters.js';
 import { newDesignCss } from '../ui/newDesignStyle.js';
-import { designById } from '../ui/designs.js';
+import { designById, withAccent, isNight } from '../ui/designs.js';
 import { createOwnScreen } from './ownScreen.js';
 import resolveCommand from '../resolveCommand.js';
 import { fetchWatchNext, addToWatchLater } from '../utils/innerTubeCalls.js';
@@ -33,6 +34,8 @@ const CONTROLS = 'tt-nd-ctl';
 const UNSUBSCRIBED = 'tt-nd-unsub';
 const RAW_MENU = 'tt-nd-rawmenu';
 const NO_VIDEO = 'tt-nd-novideo';
+const BELOW = 'tt-nd-below'; // on home, further down than the first row
+const RUNS = 'tt-nd-runs'; // some video on the page is playing
 const PLAYING = 'tt-nd-playing'; // the preview shows moving pictures, so the still can step aside
 // How long YouTube plays a tile preview (utils/deviceBudget.js asks for 40 s).
 const PREVIEW_MS = 40000;
@@ -57,9 +60,27 @@ export function enabled() {
   return configRead('newDesign') !== false;
 }
 
-// The chosen design (Settings → "Choose a design"); see ui/designs.js.
+// The design in use: the chosen one (Settings → "Choose a design"; see ui/designs.js) in the chosen accent, or Night in
+// the evening when the viewer asked for that. It only changes in refreshDesign(), never halfway through drawing.
+let current = null;
+let nightSkipped = false; // the viewer picked a design by hand this evening: that one stays until the morning
+
+function pickDesign() {
+  const night = isNight(configRead('nightDesign'), new Date());
+  if (!night) nightSkipped = false;
+  return withAccent(designById(night && !nightSkipped ? 'night' : configRead('designStyle')), configRead('designAccent'));
+}
+
 function design() {
-  return designById(configRead('designStyle'));
+  if (!current) current = pickDesign();
+  return current;
+}
+
+function refreshDesign() {
+  const next = pickDesign();
+  if (next === current) return;
+  current = next;
+  if (isOn) switchDesign();
 }
 
 // Videos on the home grid, for the previews in the settings.
@@ -77,6 +98,7 @@ function hashIsHome() {
 export function applyNewDesign(r) {
   // Never let the design break a response: if YouTube sends something unexpected, the page stays as YouTube made it.
   try {
+    if (r && r.engagementPanels) removeLikeCount(r);
     reshape(r);
   } catch (e) {
     console.warn('[nd] left the response as it was', e);
@@ -98,6 +120,11 @@ function reshape(r) {
   if (r.contents && r.contents.singleColumnWatchNextResults) {
     const label = unsubscribedLabelOf(r);
     if (label) unsubscribedLabel = label;
+    const description = descriptionOf(r);
+    if (description) {
+      if (chaptersOf.size > 20) chaptersOf.delete(chaptersOf.keys().next().value);
+      chaptersOf.set(description.id, parseChapters(description.text));
+    }
     return;
   }
   if (r.continuationContents && r.continuationContents.sectionListContinuation && home.id && hashIsHome()) {
@@ -192,6 +219,11 @@ function buildHero() {
   avatarImg.onerror = () => { avatar.className = 'tt-nd-avatar'; };
   avatarImg.onload = () => { avatar.className = 'tt-nd-avatar tt-nd-avatar-loaded'; };
   document.body.appendChild(heroEl);
+  // Further down the page the featured area is gone; one line keeps the top of the screen from being empty.
+  const top = el('div', '', document.body);
+  top.id = 'tt-nd-top';
+  el('span', 'tt-nd-top-heading', top).textContent = t('newDesign.hero.recommended');
+  el('span', 'tt-nd-clock tt-nd-top-clock', top);
   tickClock();
 }
 
@@ -400,6 +432,10 @@ function onHeroKey(event) {
 
 let unsubscribedLabel = '';
 let playerEl = null;
+const chaptersOf = new Map(); // video id → chapters from its description
+let chapterEl = null;
+let marksEl = null;
+let marksKey = '';
 let watchTimer = 0;
 
 function buildPlayerOverlay() {
@@ -410,6 +446,8 @@ function buildPlayerOverlay() {
   el('span', 'tt-nd-back-arrow', back);
   el('span', '', back).textContent = t('common.back');
   el('div', 'tt-nd-clock tt-nd-player-clock', playerEl);
+  chapterEl = el('div', 'tt-nd-chapter', playerEl);
+  marksEl = el('div', 'tt-nd-marks', playerEl);
   document.body.appendChild(playerEl);
   tickClock();
 }
@@ -420,10 +458,46 @@ function opacityOf(node) {
   return op;
 }
 
+// The name of the chapter at the time the bar shows (so it also follows while seeking), and a mark at every start.
+function drawChapters() {
+  if (!chapterEl || !marksEl) return;
+  const match = /[?&]v=([\w-]+)/.exec((window.location && window.location.hash) || '');
+  const chapters = (match && chaptersOf.get(match[1])) || [];
+  const bar = chapters.length ? document.querySelector('ytlr-progress-bar [idomkey="slider"]') : null;
+  const time = (key) => {
+    const node = document.querySelector(`ytlr-progress-bar [idomkey="${key}"]`);
+    return node ? secondsOf(node.textContent) : null;
+  };
+  const now = bar ? time('elapsedTime') : null;
+  const length = bar ? time('duration') : null;
+  const chapter = now === null || !length ? null : chapterAt(chapters, now);
+  const name = chapter ? chapter.title : '';
+  if (chapterEl.textContent !== name) chapterEl.textContent = name;
+  marksEl.style.display = chapter ? 'block' : 'none';
+  if (!chapter) return;
+  const box = bar.getBoundingClientRect();
+  const key = [match[1], length, box.left, box.top, box.width, box.height].join();
+  const at = (now / length) * box.width;
+  if (key !== marksKey) {
+    marksKey = key;
+    marksEl.style.left = box.left + 'px';
+    marksEl.style.top = box.top + 'px';
+    marksEl.style.height = box.height + 'px';
+    while (marksEl.firstChild) marksEl.removeChild(marksEl.firstChild);
+    chapterMarks(chapters, length, box.width).forEach((x) => { el('span', '', marksEl).style.left = x - 2 + 'px'; });
+  }
+  // Not over the round knob.
+  for (let i = 0; i < marksEl.children.length; i++) {
+    const mark = marksEl.children[i];
+    mark.style.opacity = Math.abs(parseFloat(mark.style.left) + 2 - at) < 20 ? '0' : '1';
+  }
+}
+
 // YouTube shows and hides the player bar by fading it; the overlay (Back, clock) follows it.
 function watchTick() {
   const controls = document.querySelector('yt-focus-container[idomkey="controls"]');
   setClass(CONTROLS, !!controls && opacityOf(controls) > 0.5);
+  if (hasClass(CONTROLS)) drawChapters();
   const sub = document.querySelector('[idomkey="transport-controls"] ytlr-subscribe-button-renderer');
   const label = sub ? (sub.textContent || '').trim() : '';
   setClass(UNSUBSCRIBED, !!label && !!unsubscribedLabel && label === unsubscribedLabel);
@@ -437,7 +511,11 @@ function updateWatch() {
     if (!watchTimer) watchTimer = setInterval(watchTick, 250);
     watchTick();
   } else {
-    if (watchTimer) clearInterval(watchTimer);
+    if (watchTimer) {
+      clearInterval(watchTimer);
+      // Night may have fallen during the video; the look never changes while one is playing.
+      setTimeout(refreshDesign, 0);
+    }
     watchTimer = 0;
     setClass(CONTROLS, false);
     setClass(UNSUBSCRIBED, false);
@@ -456,6 +534,7 @@ function tickClock() {
   const nodes = typeof document.querySelectorAll === 'function' ? document.querySelectorAll('.tt-nd-clock') : [];
   for (let i = 0; i < nodes.length; i++) if (nodes[i].textContent !== text) nodes[i].textContent = text;
   own.render();
+  if (!hasClass(WATCH)) refreshDesign();
   // TizenTube's own clock, when turned on, takes over.
   setClass(CLOCK_OFF, !!configRead('enableClock'));
   clearTimeout(clockTimer);
@@ -540,6 +619,7 @@ let videoRuns = false;
 function onVideoEvent(event) {
   if (!event.target || event.target.tagName !== 'VIDEO') return;
   videoRuns = event.type === 'playing';
+  setClass(RUNS, videoRuns && isOn);
   if (observedPlayer) checkPlayer();
   if (!videoRuns || !leftover) return;
   leftover = false;
@@ -563,6 +643,7 @@ function update() {
   setClass(HOME, onHome);
   own.update(design(), onHome);
   if (onHome && design().own) {
+    setClass(BELOW, false);
     setClass(HERO, true);
     setClass(HERO_VISIBLE, false);
     watchPlayer();
@@ -574,6 +655,7 @@ function update() {
     setClass(PREVIEW, false);
     setClass(PLAYING, false);
     setClass(PANEL, false);
+    setClass(BELOW, false);
     if (heroFocus >= 0) setHeroFocus(-1);
     return;
   }
@@ -591,6 +673,7 @@ function update() {
       // Focus on the (hidden) search bar means: on the featured area's buttons, for the video last shown there.
       setClass(HERO, true);
       setClass(HERO_VISIBLE, true);
+      setClass(BELOW, false);
       // ...unless home was loaded again and that video is no longer on it.
       if (home.items[0] && !home.items.some((i) => i && i.id === shownId)) showHero(home.items[0]);
       if (heroParts && buttons) setHeroFocus(heroFocus < 0 ? 0 : heroFocus, 'bar');
@@ -598,6 +681,7 @@ function update() {
       // The guide opens over the page and pushes it aside: show the plain grid, as YouTube does.
       setClass(HERO, false);
       setClass(HERO_VISIBLE, false);
+      setClass(BELOW, false);
     } else if (inPanel) {
       // The side panel (long-press menu, TizenTube settings) covers the right half: only the picture steps aside,
       // the featured text on the left stays, so the top of the screen is not left empty.
@@ -616,6 +700,7 @@ function update() {
   }
   setClass(HERO, row === 0);
   setClass(HERO_VISIBLE, row === 0);
+  setClass(BELOW, row > 0);
   const info = home.items[cellIndex(col, row, GRID_COLUMNS)];
   if (row === 0 && info) showHero(info);
   watchPlayer();
@@ -660,6 +745,7 @@ function turnOn() {
   isOn = true;
   installStyle();
   setClass(ROOT, true);
+  setClass(RUNS, videoRuns);
   tickClock();
   update();
 }
@@ -679,6 +765,8 @@ function turnOff() {
   own.destroy();
   setClass(RAW_MENU, false);
   setClass(NO_VIDEO, false);
+  setClass(RUNS, false);
+  setClass(BELOW, false);
   setClass(ROOT, false);
   setClass(HOME, false);
   setClass(HERO, false);
@@ -693,6 +781,15 @@ function turnOff() {
   trackPreview(false);
   clearTimeout(clockTimer);
   if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
+  // Without the stylesheet our elements would be plain text on YouTube's page.
+  [heroEl, document.getElementById('tt-nd-top'), playerEl].forEach((node) => { if (node && node.parentNode) node.parentNode.removeChild(node); });
+  heroEl = null;
+  heroParts = null;
+  shownId = null;
+  playerEl = null;
+  chapterEl = null;
+  marksEl = null;
+  marksKey = '';
   if (playerObserver) playerObserver.disconnect();
   playerObserver = null;
   observedPlayer = null;
@@ -708,8 +805,9 @@ function start() {
   window.addEventListener('hashchange', scheduleUpdate);
   configChangeEmitter.addEventListener('configChange', (event) => {
     if (!event.detail) return;
-    if (event.detail.key === 'designStyle') {
-      if (enabled()) switchDesign();
+    if (['designStyle', 'designAccent', 'nightDesign'].indexOf(event.detail.key) >= 0) {
+      nightSkipped = event.detail.key === 'designStyle';
+      refreshDesign();
       return;
     }
     // Choosing a design writes this switch too; nothing to do when it did not change.

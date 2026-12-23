@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Tillbaka"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Videoalternativ"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} har kommit, men den här TV:n kör fortfarande {{current}}. Modulcachen kan ta upp till 12 timmar. Starta om TizenBrew eller lägg till modulen som whoisjayd/TizenTube@v{{latest}} för att uppdatera nu.",
     "languageRecached": "Översättningar för {{name}} uppdaterade ({{count}} strängar).",
     "languageRecacheFailed": "Det gick inte att ladda ner {{name}}. Kontrollera anslutningen. Den sparade kopian används fortfarande.",
     "languageEnglish": "Engelska är inbyggt, så det finns inget att ladda ner.",

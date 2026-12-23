@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Nazaj"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Možnosti videa"
   },
   "toasts": {
-    "staleBuild": "Izšla je različica tube {{latest}}, vendar ta televizor še vedno poganja {{current}}. Predpomnilnik modula lahko traja do 12 ur. Znova zaženite TizenBrew ali dodajte modul kot whoisjayd/TizenTube@v{{latest}}, da posodobite zdaj.",
     "languageRecached": "Prevodi za {{name}} so posodobljeni ({{count}} nizov).",
     "languageRecacheFailed": "Prenos {{name}} ni uspel. Preverite povezavo. Shranjena kopija je še vedno v uporabi.",
     "languageEnglish": "Angleščina je vgrajena, zato ni ničesar za prenesti.",

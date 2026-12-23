@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|প্লেলিস্টে সংরক্ষণ �
 videoMenu.addToQueue|সারিতে যোগ করুন
 videoMenu.goToChannel|চ্যানেলে যান
 videoMenu.videoOptions|ভিডিওর বিকল্প
-toasts.staleBuild|tube {{latest}} প্রকাশিত হয়েছে, কিন্তু এই টিভি এখনও {{current}} চালাচ্ছে। মডিউল ক্যাশ হতে ১২ ঘণ্টা পর্যন্ত লাগতে পারে। TizenBrew আবার চালু করুন, অথবা এখনই আপডেট করতে মডিউলটি whoisjayd/TizenTube@v{{latest}} হিসেবে যোগ করুন।
 toasts.languageRecached|{{name}} অনুবাদ আপডেট হয়েছে ({{count}}টি স্ট্রিং)।
 toasts.languageRecacheFailed|{{name}} ডাউনলোড করা যায়নি। আপনার সংযোগ পরীক্ষা করুন। সংরক্ষিত কপিটিই এখনও ব্যবহার হচ্ছে।
 toasts.languageEnglish|ইংরেজি আগে থেকেই অন্তর্নির্মিত, তাই ডাউনলোড করার কিছু নেই।

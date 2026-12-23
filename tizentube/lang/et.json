@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Tagasi"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Video valikud"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} on välja tulnud, aga see teler kasutab endiselt versiooni {{current}}. Mooduli vahemälu võib kesta kuni 12 tundi. Taaskäivita TizenBrew või lisa moodul kujul whoisjayd/TizenTube@v{{latest}}, et kohe uuendada.",
     "languageRecached": "Keele {{name}} tõlked uuendati ({{count}} teksti).",
     "languageRecacheFailed": "Keele {{name}} allalaadimine ei õnnestunud. Kontrolli ühendust. Salvestatud koopiat kasutatakse endiselt.",
     "languageEnglish": "Inglise keel on sisseehitatud, seega pole midagi alla laadida.",

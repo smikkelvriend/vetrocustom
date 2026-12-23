@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Gem på afspilningsliste
 videoMenu.addToQueue|Føj til kø
 videoMenu.goToChannel|Gå til kanal
 videoMenu.videoOptions|Videoindstillinger
-toasts.staleBuild|tube {{latest}} er udkommet, men dette tv kører stadig {{current}}. Modulets cache kan vare op til 12 timer. Genstart TizenBrew, eller tilføj modulet som whoisjayd/TizenTube@v{{latest}} for at opdatere nu.
 toasts.languageRecached|Oversættelser til {{name}} opdateret ({{count}} tekster).
 toasts.languageRecacheFailed|Kunne ikke downloade {{name}}. Tjek din forbindelse. Den gemte kopi bruges stadig.
 toasts.languageEnglish|Engelsk er indbygget, så der er intet at downloade.

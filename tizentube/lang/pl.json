@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Wstecz"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Opcje filmu"
   },
   "toasts": {
-    "staleBuild": "Wyszedł tube {{latest}}, ale ten telewizor nadal używa wersji {{current}}. Pamięć podręczna modułu może trwać do 12 godzin. Uruchom ponownie TizenBrew lub dodaj moduł jako whoisjayd/TizenTube@v{{latest}}, aby zaktualizować od razu.",
     "languageRecached": "Zaktualizowano tłumaczenia dla języka {{name}} (tekstów: {{count}}).",
     "languageRecacheFailed": "Nie udało się pobrać języka {{name}}. Sprawdź połączenie. Nadal używana jest zapisana kopia.",
     "languageEnglish": "Angielski jest wbudowany, więc nie ma czego pobierać.",

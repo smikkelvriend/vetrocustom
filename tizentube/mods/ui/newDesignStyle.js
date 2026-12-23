@@ -62,7 +62,9 @@ html.tt-nd #tt-nd-menu .tt-nd-menu-on { background: ${p.text}; color: ${p.bg}; }
 html.tt-nd ytlr-text-box, html.tt-nd ytlr-tv-surface-content-renderer yt-button-container, html.tt-nd ytlr-search-suggestions-chip yt-button-container,
 html.tt-nd ytlr-tile-header-renderer, html.tt-nd ytlr-tile-header-renderer:after, html.tt-nd ytlr-tile-header-renderer div,
 html.tt-nd yt-lockup-view-model > thumbnail, html.tt-nd yt-lockup-view-model > thumbnail:after, html.tt-nd yt-lockup-view-model > thumbnail > div, html.tt-nd yt-lockup-view-model > thumbnail image,
-html.tt-nd yt-thumbnail-bottom-overlay-view-model, html.tt-nd yt-keyboard-key { border-radius: 0 !important; }
+html.tt-nd yt-thumbnail-bottom-overlay-view-model, html.tt-nd yt-keyboard-key,
+html.tt-nd ytlr-animated-overlay > div, html.tt-nd ytlr-sidesheet-item, html.tt-nd ytlr-compact-link-renderer, html.tt-nd ytlr-compact-link-renderer ytlr-button,
+html.tt-nd ytlr-overlay-panel-header-renderer ytlr-thumbnail-details, html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer { border-radius: 0 !important; }
 ${paper ? "html.tt-nd ytlr-shelf-header yt-formatted-string { font-family: Georgia, 'Noto Serif', 'Times New Roman', serif !important; }" : ''}
 
 /* Player: a solid bar across the screen instead of controls on a dimmed picture. */
@@ -75,12 +77,15 @@ ${watch} ytlr-progress-bar > [idomkey="time-label"] [idomkey="elapsedTime"] { co
 ${watch} ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"] { color: ${p.text2} !important; }
 ${watch} ytlr-progress-bar [idomkey="slider"] { background-color: ${paper ? '#CFC8B8' : '#4A4A4A'} !important; }
 ${watch} ytlr-progress-bar [idomkey="slider"] > div:nth-child(1) { background-color: ${paper ? '#A8A08E' : '#6E6E6E'} !important; }
-${watch} ytlr-progress-bar [idomkey="slider"] > div:nth-child(2) { background-color: ${p.text} !important; }
-${buttons} > div > div { background-color: transparent !important; }
+${watch} ytlr-progress-bar [idomkey="slider"] > div:nth-child(2) { background-color: ${p.text} !important; background-image: none !important; }
+${paper ? `${watch} ytlr-playhead [idomkey="playheadKnob"] > div { background-color: ${p.text} !important; }
+${watch} ytlr-storyboard [idomkey="time-label"] { color: ${p.text} !important; text-shadow: none !important; }` : ''}
 ${buttons} yt-button-container { border-radius: 0 !important; }
 ${buttons} yt-button-container:not(.zylon-focus), ${buttons} yt-button-container:not(.zylon-focus) * { color: ${p.text} !important; }
 ${buttons} yt-button-container.zylon-focus { background-color: ${p.text} !important; box-shadow: none !important; }
 ${buttons} yt-button-container.zylon-focus * { color: ${p.bg} !important; }
+${paper ? `${watch}.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) { background-color: ${p.accent} !important; }
+${watch}.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) * { color: ${p.onAccent} !important; }` : ''}
 ${watch} [idomkey="pivot"] ytlr-shelf-header * { color: ${p.text} !important; }
 `;
 }
@@ -105,6 +110,10 @@ html.tt-nd ytlr-tile-renderer.zylon-focus { opacity: 1; }
 /* A channel's banner lies right behind white text; on a light banner YouTube leaves that unreadable. Multiply with
    #666 makes even a white banner dark enough (5.7:1). */
 html.tt-nd ytlr-surface-page[style*="url("] { background-color: #666 !important; background-blend-mode: multiply !important; }
+
+/* YouTube takes the focused tile's picture away as soon as it starts loading a preview, which leaves a black tile on a
+   slow connection. Here the picture stays until a video really plays. */
+html.tt-nd:not(.tt-nd-runs) .fade-out-during-inline { opacity: 1 !important; }
 
 /* In the menu or on the search page: no small player left over from a preview. */
 html.tt-nd.tt-nd-novideo ytlr-player#player-container { opacity: 0 !important; }
@@ -220,6 +229,15 @@ html.tt-nd.tt-nd-home.tt-nd-onbuttons ytlr-grid-renderer { opacity: .45; }
 /* The search bar stands in for the featured area's buttons (see features/newDesign.js); search is in the guide. */
 ${hero.buttons ? 'html.tt-nd.tt-nd-home ytlr-search-bar { opacity: 0 !important; }' : ''}
 
+/* Further down the page: one line at the top, on the same left edge as the videos. */
+html.tt-nd #tt-nd-top {
+  position: fixed; left: 156px; right: 64px; top: 112px; height: 56px; line-height: 56px; z-index: 90; pointer-events: none;
+  opacity: 0; transition: opacity .2s linear; color: ${c.text}; font-variant-numeric: tabular-nums;
+}
+html.tt-nd.tt-nd-home.tt-nd-below #tt-nd-top { opacity: 1; }
+html.tt-nd #tt-nd-top .tt-nd-top-heading { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+html.tt-nd #tt-nd-top .tt-nd-top-clock { position: absolute; right: 0; top: 0; font-size: 26px; font-weight: 500; }
+
 /* The grid makes room for the featured area while its first row has focus. */
 html.tt-nd.tt-nd-home.tt-nd-hero ytlr-grid-renderer { transform: translateY(${hero.gridShift}px); }
 html.tt-nd.tt-nd-home.tt-nd-herovis ytlr-logo-entity, html.tt-nd.tt-nd-home.tt-nd-herovis ytlr-logo, html.tt-nd.tt-nd-home.tt-nd-herovis .ytLrLogo,
@@ -249,6 +267,14 @@ html.tt-nd.tt-nd-watch.tt-nd-ctl ytlr-watch-default:before {
 }
 #tt-nd-player .tt-nd-player-clock { position: absolute; right: 64px; top: 40px; font-size: 26px; line-height: 40px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
+/* The chapter you are in, on the line of the time, and a gap in the bar where each one starts. */
+#tt-nd-player .tt-nd-chapter {
+  position: absolute; right: 96px; top: 660px; width: 1100px; font-size: 24px; line-height: 32px; font-weight: 500; text-align: right;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${player.bar ? design.tokens.text : c.text};
+}
+#tt-nd-player .tt-nd-marks { display: none; position: absolute; }
+#tt-nd-player .tt-nd-marks span { position: absolute; top: 0; width: 4px; height: 100%; background: ${player.bar ? design.tokens.bg : c.bg}; }
+
 /* Channel line above the title${player.place === 'bottom' ? ', both moved from the top of the screen to just above the progress bar' : ', at the top under Back'}. */
 html.tt-nd.tt-nd-watch [idomkey="Metadata-Section"] { transform: translateY(${player.place === 'bottom' ? 480 - (player.title + 8) : 16}px); }
 html.tt-nd.tt-nd-watch ytlr-watch-metadata { width: 1728px !important; max-width: 1728px !important; }
@@ -267,10 +293,14 @@ html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="elap
 html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"] { position: static !important; color: ${c.text2} !important; margin-left: 8px; }
 html.tt-nd.tt-nd-watch ytlr-progress-bar > [idomkey="time-label"] [idomkey="duration"]:before { content: '/ '; }
 
+/* The part already played is neutral, also while seeking (YouTube turns it red), so the SponsorBlock colours stand out. */
+html.tt-nd.tt-nd-watch ytlr-progress-bar [idomkey="slider"] > div:nth-child(2) { background-color: ${c.text} !important; background-image: none !important; }
+
 /* Buttons: no circles or fills around the icons (owner: "die rondjes om de iconen moeten weg"); focus stays YouTube's white. */
 html.tt-nd.tt-nd-watch [idomkey="transport-controls"] yt-button-container:not(.zylon-focus) {
   background-color: transparent !important; border: 0 !important; box-shadow: none !important;
 }
+html.tt-nd.tt-nd-watch [idomkey="transport-controls"] > div > div { background-color: transparent !important; }
 /* Subscribe is the one primary action in the player: the accent, while the viewer is not subscribed. */
 html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe-button-renderer yt-button-container:not(.zylon-focus) {
   background-color: ${c.accent} !important; border-color: transparent !important; color: ${c.onAccent} !important;
@@ -280,7 +310,7 @@ html.tt-nd.tt-nd-watch.tt-nd-unsub [idomkey="transport-controls"] ytlr-subscribe
 /* Comments (video left, panel right, as YouTube already lays it out): a flat surface, no cards; the comment
    you are on is lighter with a white ring, the same focus as everywhere else. */
 /* Only the colour: a border or box-sizing here narrows the panel's inside and its items stick out on the right. */
-html.tt-nd ytlr-engagement-panel-section-list-renderer ytlr-animated-overlay > div:last-child { background-color: ${c.surface} !important; }
+html.tt-nd ytlr-engagement-panel-section-list-renderer ytlr-animated-overlay > div:last-child, html.tt-nd ytlr-overlay-panel-renderer ytlr-animated-overlay > div:last-child { background-color: ${c.surface} !important; }
 html.tt-nd ytlr-engagement-panel-title-header-renderer { letter-spacing: -0.02em; }
 html.tt-nd ytlr-engagement-panel-title-header-renderer [idomkey="header-contextualInfo"] { color: ${c.text2} !important; font-variant-numeric: tabular-nums; }
 html.tt-nd ytlr-comment-thread-renderer ytlr-comment-renderer {

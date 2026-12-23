@@ -100,6 +100,62 @@ export const DESIGNS = [
 
 export const DEFAULT_DESIGN = DESIGNS[0].id;
 
+// The accent (play, subscribe, the number in Zapping) can be set by the viewer. `ink` is the shade for light paper,
+// where the accent is also used for text.
+export const ACCENTS = [
+  { id: 'red', color: '#FF3B30', ink: '#9C2B1F' },
+  { id: 'orange', color: '#FF8A1F', ink: '#8F4500' },
+  { id: 'yellow', color: '#FFD400', ink: '#6F5400' },
+  { id: 'green', color: '#3DDC84', ink: '#1E6638' },
+  { id: 'blue', color: '#4C8DFF', ink: '#1F4FA8' },
+  { id: 'white', color: '#F4F4F5', ink: '#1C1A16' },
+];
+
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+export function contrast(a, b) {
+  const lum = (hex) => channels(hex).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)))
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const x = lum(a);
+  const y = lum(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+const DARK_INK = '#0A0A0A';
+const LIGHT_INK = '#FFFFFF';
+const inkOn = (color) => (contrast(color, DARK_INK) >= contrast(color, LIGHT_INK) ? DARK_INK : LIGHT_INK);
+const withColor = (tokens, accent) => ({ ...tokens, accent, onAccent: inkOn(accent) });
+// Night stays easy on the eyes: the same colour, less bright.
+const dimmed = (hex) => '#' + channels(hex).map((v) => ('0' + Math.round(v * 0.7).toString(16)).slice(-2)).join('').toUpperCase();
+
+const made = {};
+
+// The design in another accent. The same question gives the same object, so callers can compare designs with ===.
+export function withAccent(design, accentId) {
+  const accent = ACCENTS.filter((a) => a.id === accentId)[0];
+  if (!accent) return design;
+  const key = design.id + '/' + accent.id;
+  if (!made[key]) {
+    const color = design.dimTiles ? dimmed(accent.color) : accent.color;
+    made[key] = {
+      ...design,
+      tokens: withColor(design.tokens, design.pages ? accent.ink : color),
+      ...(design.pages ? { pages: withColor(design.pages, color) } : {}),
+    };
+  }
+  return made[key];
+}
+
+// "Night in the evening": from the chosen hour until seven in the morning.
+export const NIGHT_HOURS = ['20', '21', '22', '23'];
+const NIGHT_ENDS = 7;
+
+export function isNight(from, date) {
+  if (NIGHT_HOURS.indexOf(String(from)) < 0) return false;
+  const hour = date.getHours();
+  return hour >= Number(from) || hour < NIGHT_ENDS;
+}
+
 // An unknown name (an old backup, a newer version's design) falls back to the default one.
 export function designById(id) {
   return DESIGNS.filter((d) => d.id === id)[0] || DESIGNS[0];

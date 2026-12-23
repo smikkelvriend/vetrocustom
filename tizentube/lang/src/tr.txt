@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Oynatma listesine kaydet
 videoMenu.addToQueue|Sıraya ekle
 videoMenu.goToChannel|Kanala git
 videoMenu.videoOptions|Video seçenekleri
-toasts.staleBuild|tube {{latest}} yayınlandı ancak bu TV hâlâ {{current}} sürümünü çalıştırıyor. Modül önbelleği 12 saate kadar sürebilir. Hemen güncellemek için TizenBrew'u yeniden başlatın veya modülü whoisjayd/TizenTube@v{{latest}} olarak ekleyin.
 toasts.languageRecached|{{name}} çevirileri güncellendi ({{count}} metin).
 toasts.languageRecacheFailed|{{name}} indirilemedi. Bağlantınızı kontrol edin. Kayıtlı kopya kullanılmaya devam ediyor.
 toasts.languageEnglish|İngilizce yerleşik olduğundan indirilecek bir şey yok.

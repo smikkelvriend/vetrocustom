@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { hiddenByNewDesign } from '../utils/guideEntry.js';
 import { SETTINGS_ORDER } from '../ui/settingsOrder.js';
 import { newDesignCss, artBox, TOKENS } from '../ui/newDesignStyle.js';
-import { DESIGNS, GRID_TOP, designById } from '../ui/designs.js';
+import { DESIGNS, GRID_TOP, designById, ACCENTS, contrast, withAccent, isNight } from '../ui/designs.js';
 import { ownScreenCss, firstRow, PAPER_ROWS } from '../ui/ownView.js';
-import { stepKey } from '../utils/newDesignHome.js';
+import { stepKey, removeLikeCount, watchedShare } from '../utils/newDesignHome.js';
 import en from '../translations/en.js';
 import { MENUS } from '../ui/settingsLayout.js';
 
@@ -14,7 +14,7 @@ const src = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8
 
 test('the new design is on by default and its switch back to the original is the first entry of the settings menu', () => {
   assert.match(src('config.js'), /newDesign: true,/);
-  assert.match(src('ui/settings.js'), /id: 'design',\n\s*name: t\('settings\.options\.misc\.options\.newDesign'\),\n\s*icon: 'TV',\n\s*value: 'newDesign'/);
+  assert.match(src('ui/settings.js'), /id: 'design',\n\s*name: t\('settings\.options\.misc\.options\.newDesign'\),\n\s*subtitle: t\('settings\.options\.misc\.options\.newDesignSubtitle'\),\n\s*icon: 'TV',\n\s*value: 'newDesign'/);
   assert.equal(SETTINGS_ORDER[0], 'design');
   assert.ok(!MENUS.some((m) => m.items.includes('newDesign')), 'not also tucked away in a submenu');
 });
@@ -276,4 +276,72 @@ test('our layer in the player never shades the title it lies on top of', () => {
     assert.doesNotMatch(layer, /background/, design.id);
     assert.match(css, /ytlr-watch-default:before \{[^}]*z-index: -1/, design.id);
   }
+});
+
+test('accent colours: readable on every design, the same object every time, unknown ones change nothing', () => {
+  for (const design of DESIGNS) {
+    assert.equal(withAccent(design, 'auto'), design);
+    assert.equal(withAccent(design, 'nope'), design);
+    for (const accent of ACCENTS) {
+      const made = withAccent(design, accent.id);
+      assert.equal(made, withAccent(design, accent.id));
+      assert.equal(made.id, design.id);
+      for (const c of [made.tokens, made.pages].filter(Boolean)) {
+        assert.ok(contrast(c.accent, c.onAccent) >= 4.5, `${design.id} ${accent.id}: text on the accent`);
+        assert.ok(contrast(c.accent, c.bg) >= 3, `${design.id} ${accent.id}: accent on the page ${contrast(c.accent, c.bg)}`);
+      }
+      // On paper the accent is also a text colour.
+      if (design.own === 'paper') assert.ok(contrast(made.tokens.accent, made.tokens.bg) >= 4.5, accent.id);
+      assert.ok(newDesignCss(made).includes(made.tokens.accent) || !design.hero.buttons);
+      assert.ok(en.newDesign.accent[accent.id]);
+    }
+  }
+});
+
+test('night in the evening: from the chosen hour until seven, and off by default', () => {
+  const at = (h) => new Date(2026, 0, 5, h, 30);
+  assert.deepEqual([21, 22, 23, 0, 6, 7, 12].map((h) => isNight('22', at(h))), [false, true, true, true, true, false, false]);
+  for (const from of ['off', undefined, '5', '']) assert.equal(isNight(from, at(23)), false);
+  assert.match(src('config.js'), /designAccent: 'auto',/);
+  assert.match(src('config.js'), /nightDesign: 'off',/);
+});
+
+test('the like count is taken out of the description panel; views and date stay', () => {
+  const panel = (factoid) => ({ engagementPanels: [{}, { engagementPanelSectionListRenderer: { content: { structuredDescriptionContentRenderer: { items: [{ videoDescriptionHeaderRenderer: { factoid } }] } } } }] });
+  const left = (r) => r.engagementPanels[1].engagementPanelSectionListRenderer.content.structuredDescriptionContentRenderer.items[0].videoDescriptionHeaderRenderer.factoid;
+  const full = panel(['likes', 'views', 'date']);
+  assert.equal(removeLikeCount(full), true);
+  assert.deepEqual(left(full), ['views', 'date']);
+  assert.equal(removeLikeCount(full), false);
+  assert.deepEqual(left(full), ['views', 'date']);
+  for (const odd of [null, {}, { engagementPanels: [null] }]) assert.equal(removeLikeCount(odd), false);
+});
+
+test('own layouts know how far a video was watched', () => {
+  const tile = (n) => ({ tileRenderer: { header: { tileHeaderRenderer: { thumbnailOverlays: [{ thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: n } }] } } } });
+  assert.equal(watchedShare(tile(42)), 42);
+  assert.equal(watchedShare(tile('130')), 100);
+  for (const odd of [tile('x'), tile(-3), {}, null]) assert.equal(watchedShare(odd), 0);
+});
+
+test('a tile keeps its picture until a video really plays (no black tile while a preview loads)', () => {
+  for (const design of DESIGNS) assert.match(newDesignCss(design), /html\.tt-nd:not\(\.tt-nd-runs\) \.fade-out-during-inline \{ opacity: 1 !important; \}/);
+  assert.match(src('features/newDesign.js'), /setClass\(RUNS, videoRuns && isOn\);/);
+});
+
+test('SponsorBlock segments stay on the bar while seeking', () => {
+  const code = src('features/sponsorblock.js');
+  assert.match(code, /=== 'false' && !progressBar\.classList\.contains\('zylon-focus'\)/);
+  assert.match(code, /attributeFilter: \['hybridnavfocusable', 'class'\]/);
+});
+
+test('Zapping: the banner goes quiet by itself, and channel keys belong to the TV elsewhere', () => {
+  const code = src('features/ownScreen.js');
+  assert.match(code, /registerKey/);
+  assert.match(code, /unregisterKey/);
+  assert.match(src('ui/ownView.js'), /o-quiet/);
+});
+
+test('turning the design off takes its own elements away, not just its stylesheet', () => {
+  assert.match(src('features/newDesign.js'), /\[heroEl, document\.getElementById\('tt-nd-top'\), playerEl\]\.forEach/);
 });

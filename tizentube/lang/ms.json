@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Kembali"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Pilihan video"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} sudah dikeluarkan, tetapi TV ini masih menjalankan {{current}}. Cache modul boleh mengambil masa sehingga 12 jam. Mulakan semula TizenBrew, atau tambah modul sebagai whoisjayd/TizenTube@v{{latest}} untuk mengemas kini sekarang.",
     "languageRecached": "Terjemahan {{name}} dikemas kini ({{count}} teks).",
     "languageRecacheFailed": "Tidak dapat memuat turun {{name}}. Semak sambungan anda. Salinan yang disimpan masih digunakan.",
     "languageEnglish": "Bahasa Inggeris sudah terbina dalam, jadi tiada apa yang perlu dimuat turun.",

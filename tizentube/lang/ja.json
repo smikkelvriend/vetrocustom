@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "戻る"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "動画のオプション"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} が公開されていますが、このテレビはまだ {{current}} を使っています。モジュールのキャッシュは最大12時間残ることがあります。TizenBrewを再起動するか、whoisjayd/TizenTube@v{{latest}} としてモジュールを追加すると、すぐに更新できます。",
     "languageRecached": "{{name}}の翻訳を更新しました（{{count}}件）。",
     "languageRecacheFailed": "{{name}}をダウンロードできませんでした。接続を確認してください。保存済みのコピーを引き続き使用します。",
     "languageEnglish": "英語は組み込み済みなので、ダウンロードするものはありません。",

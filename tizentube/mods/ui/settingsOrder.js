@@ -3,6 +3,8 @@
 export const SETTINGS_ORDER = [
     'design',
     'designs',
+    'accent',
+    'night',
     'quality',
     'playback',
     'captions',

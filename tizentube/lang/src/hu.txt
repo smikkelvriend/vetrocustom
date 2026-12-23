@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Mentés lejátszási listába
 videoMenu.addToQueue|Hozzáadás a várólistához
 videoMenu.goToChannel|Ugrás a csatornához
 videoMenu.videoOptions|Videó beállításai
-toasts.staleBuild|Megjelent a tube {{latest}}, de ez a tévé még a(z) {{current}} verziót futtatja. A modul gyorsítótára akár 12 órán át is megmaradhat. Indítsd újra a TizenBrew-t, vagy add hozzá a modult whoisjayd/TizenTube@v{{latest}} néven az azonnali frissítéshez.
 toasts.languageRecached|A(z) {{name}} fordításai frissítve ({{count}} szöveg).
 toasts.languageRecacheFailed|A(z) {{name}} letöltése nem sikerült. Ellenőrizd a kapcsolatot. A mentett másolat továbbra is használatban van.
 toasts.languageEnglish|Az angol beépített, ezért nincs mit letölteni.

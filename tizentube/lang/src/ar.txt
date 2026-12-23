@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|حفظ في قائمة التشغيل
 videoMenu.addToQueue|إضافة إلى قائمة الانتظار
 videoMenu.goToChannel|الانتقال إلى القناة
 videoMenu.videoOptions|خيارات الفيديو
-toasts.staleBuild|صدر tube {{latest}}، لكن هذا التلفاز ما زال يشغّل {{current}}. قد تبقى ذاكرة الوحدة المؤقتة حتى 12 ساعة. أعد تشغيل TizenBrew أو أضف الوحدة باسم whoisjayd/TizenTube@v{{latest}} للتحديث الآن.
 toasts.languageRecached|تم تحديث ترجمات {{name}} ({{count}} نصًا).
 toasts.languageRecacheFailed|تعذّر تنزيل {{name}}. تحقق من اتصالك. ما زالت النسخة المحفوظة قيد الاستخدام.
 toasts.languageEnglish|اللغة الإنجليزية مضمّنة، فلا يوجد ما يُنزَّل.

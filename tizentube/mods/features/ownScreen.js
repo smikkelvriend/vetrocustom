@@ -6,13 +6,16 @@
 
 import { configRead } from '../config.js';
 import { stepKey } from '../utils/newDesignHome.js';
-import { createOwnView, ownScreenCss, OWN_ACTIONS } from '../ui/ownView.js';
+import { createOwnView, ownScreenCss, OWN_ACTIONS, PAPER_ROWS } from '../ui/ownView.js';
 
 const UP = 38;
 const DOWN = 40;
 const LEFT = 37;
 const RIGHT = 39;
 const OK = 13;
+const CHANNEL_UP = 427;
+const CHANNEL_DOWN = 428;
+const QUIET_AFTER = 6000; // Zapping: without a key the banner makes way for the picture
 const BACK_KEYS = [8, 27, 461, 10009];
 
 // ctx: { items(), focus() -> { index, bar, guide }, act(name, info), select(info), details(info), playing(), setMenu(on) }
@@ -32,6 +35,30 @@ export function createOwnScreen(ctx) {
   let comeBack = false; // after the menu or another page YouTube's focus may be on another video than the viewer was on
   let leaving = false; // a video or channel is opening: keep the choice, whatever YouTube has in focus
   let firstId = null;
+  let quiet = false;
+  let quietTimer = 0;
+  let channelKeys = false;
+
+  // The remote's channel keys belong to the TV until an app asks for them, and go back as soon as our page is gone.
+  function useChannelKeys(on) {
+    const device = window.tizen && window.tizen.tvinputdevice;
+    if (!device || on === channelKeys) return;
+    channelKeys = on;
+    ['ChannelUp', 'ChannelDown'].forEach((name) => {
+      try {
+        if (on) device.registerKey(name);
+        else device.unregisterKey(name);
+      } catch (e) {
+        console.warn('[nd] ' + name, e);
+      }
+    });
+  }
+
+  function wake() {
+    clearTimeout(quietTimer);
+    quietTimer = 0;
+    quiet = false;
+  }
 
   function build(next) {
     destroy();
@@ -47,6 +74,8 @@ export function createOwnScreen(ctx) {
 
   function destroy() {
     stop();
+    wake();
+    useChannelKeys(false);
     closeMenu();
     if (layer && layer.parentNode) layer.parentNode.removeChild(layer);
     if (style && style.parentNode) style.parentNode.removeChild(style);
@@ -120,11 +149,19 @@ export function createOwnScreen(ctx) {
     const items = ctx.items();
     if (sel >= items.length) sel = Math.max(0, items.length - 1);
     const info = items[sel];
+    // Only when YouTube is previewing this very video.
+    const playing = ctx.playing() && ctx.focus().index === sel;
+    if (!playing || design.own !== 'zap' || action >= 0) wake();
+    else if (!quiet && !quietTimer) {
+      quietTimer = setTimeout(() => {
+        quietTimer = 0;
+        quiet = true;
+        render();
+      }, QUIET_AFTER);
+    }
     view.render({
-      items, sel, action,
+      items, sel, action, quiet, playing,
       details: info ? ctx.details(info) : null,
-      // Only when YouTube is previewing this very video.
-      playing: ctx.playing() && ctx.focus().index === sel,
       twelve: configRead('isClock12HourFormat'),
     });
   }
@@ -146,13 +183,14 @@ export function createOwnScreen(ctx) {
       if (design) destroy();
       return;
     }
-    if (!design || design.id !== next.id) build(next);
+    if (design !== next) build(next);
     const at = ctx.focus();
     updateMenu(at.guide);
     const show = onHome && ctx.items().length > 0;
     if (show !== visible) {
       visible = show;
       layer.style.display = show ? 'block' : 'none';
+      useChannelKeys(show);
       if (!show) {
         stop();
         comeBack = true;
@@ -190,7 +228,21 @@ export function createOwnScreen(ctx) {
     if (at.guide || (at.index < 0 && !at.bar)) return false;
     const code = event.keyCode;
     const down = event.type === 'keydown';
-    if (down) leaving = false; // still here, so nothing opened
+    if (down) {
+      leaving = false; // still here, so nothing opened
+      const wasQuiet = quiet;
+      wake();
+      if (wasQuiet) render();
+    }
+    if (code === CHANNEL_UP || code === CHANNEL_DOWN) {
+      if (down) {
+        action = -1;
+        // Zapping: channel up is the next number. Newspaper: a page of titles at a time.
+        if (design.own === 'zap') move(code === CHANNEL_UP ? 1 : -1);
+        else move(code === CHANNEL_DOWN ? PAPER_ROWS : -PAPER_ROWS);
+      }
+      return true;
+    }
     if (code === DOWN || code === UP) {
       if (down) {
         action = -1;

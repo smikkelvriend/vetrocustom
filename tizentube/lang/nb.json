@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Tilbake"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Videoalternativer"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} er ute, men denne TV-en kjører fortsatt {{current}}. Modulbufferen kan vare i opptil 12 timer. Start TizenBrew på nytt, eller legg til modulen som whoisjayd/TizenTube@v{{latest}} for å oppdatere nå.",
     "languageRecached": "Oversettelsene for {{name}} er oppdatert ({{count}} tekster).",
     "languageRecacheFailed": "Kunne ikke laste ned {{name}}. Sjekk tilkoblingen din. Den lagrede kopien brukes fortsatt.",
     "languageEnglish": "Engelsk er innebygd, så det er ingenting å laste ned.",

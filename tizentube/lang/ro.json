@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Înapoi"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Opțiuni video"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} a apărut, dar acest televizor rulează încă {{current}}. Memoria cache a modulului poate dura până la 12 ore. Repornește TizenBrew sau adaugă modulul ca whoisjayd/TizenTube@v{{latest}} pentru a actualiza acum.",
     "languageRecached": "Traducerile {{name}} au fost actualizate ({{count}} șiruri).",
     "languageRecacheFailed": "Nu s-a putut descărca {{name}}. Verifică conexiunea. Copia salvată este în continuare folosită.",
     "languageEnglish": "Engleza este încorporată, deci nu e nimic de descărcat.",

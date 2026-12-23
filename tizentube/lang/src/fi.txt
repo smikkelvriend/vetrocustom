@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Tallenna soittolistalle
 videoMenu.addToQueue|Lisää jonoon
 videoMenu.goToChannel|Siirry kanavalle
 videoMenu.videoOptions|Videon asetukset
-toasts.staleBuild|tube {{latest}} on julkaistu, mutta tämä televisio käyttää yhä versiota {{current}}. Moduulin välimuisti voi kestää jopa 12 tuntia. Käynnistä TizenBrew uudelleen tai lisää moduuli nimellä whoisjayd/TizenTube@v{{latest}} päivittääksesi heti.
 toasts.languageRecached|Kielen {{name}} käännökset päivitetty ({{count}} tekstiä).
 toasts.languageRecacheFailed|Kielen {{name}} lataus epäonnistui. Tarkista yhteytesi. Tallennettua kopiota käytetään edelleen.
 toasts.languageEnglish|Englanti on sisäänrakennettu, joten ladattavaa ei ole.

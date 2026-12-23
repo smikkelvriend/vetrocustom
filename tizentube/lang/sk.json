@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Späť"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Možnosti videa"
   },
   "toasts": {
-    "staleBuild": "Vyšla verzia tube {{latest}}, ale tento televízor stále používa {{current}}. Vyrovnávacia pamäť modulu môže trvať až 12 hodín. Reštartujte TizenBrew alebo pridajte modul ako whoisjayd/TizenTube@v{{latest}} a aktualizujte hneď.",
     "languageRecached": "Preklady {{name}} boli aktualizované ({{count}} reťazcov).",
     "languageRecacheFailed": "Nepodarilo sa stiahnuť {{name}}. Skontrolujte pripojenie. Uložená kópia sa stále používa.",
     "languageEnglish": "Angličtina je vstavaná, takže nie je čo sťahovať.",

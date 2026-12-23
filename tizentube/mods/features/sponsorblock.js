@@ -250,11 +250,13 @@ class SponsorBlockHandler {
     const progressBar = document.querySelector('ytlr-progress-bar');
     if (progressBar) {
       const syncOverlay = () => {
-        const hidden = progressBar.getAttribute('hybridnavfocusable') === 'false';
+        // While seeking, YouTube marks the bar as not focusable too, but then it has the focus and is on screen:
+        // that is exactly when the segments are needed.
+        const hidden = progressBar.getAttribute('hybridnavfocusable') === 'false' && !progressBar.classList.contains('zylon-focus');
         this.segmentsoverlay.style.setProperty('display', hidden ? 'none' : 'block', 'important');
       };
       this.progressObserver = new MutationObserver(syncOverlay);
-      this.progressObserver.observe(progressBar, { attributes: true, attributeFilter: ['hybridnavfocusable'] });
+      this.progressObserver.observe(progressBar, { attributes: true, attributeFilter: ['hybridnavfocusable', 'class'] });
       syncOverlay();
     }
 

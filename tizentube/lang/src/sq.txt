@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Ruaj në listën e luajtjes
 videoMenu.addToQueue|Shto në radhë
 videoMenu.goToChannel|Shko te kanali
 videoMenu.videoOptions|Opsionet e videos
-toasts.staleBuild|tube {{latest}} ka dalë, por ky televizor ende përdor {{current}}. Memoria e modulit mund të zgjasë deri në 12 orë. Rinisni TizenBrew ose shtojeni modulin si whoisjayd/TizenTube@v{{latest}} për të përditësuar tani.
 toasts.languageRecached|Përkthimet e {{name}} u përditësuan ({{count}} vargje).
 toasts.languageRecacheFailed|{{name}} nuk u shkarkua dot. Kontrolloni lidhjen. Kopja e ruajtur ende përdoret.
 toasts.languageEnglish|Anglishtja është e integruar, ndaj nuk ka çfarë të shkarkohet.

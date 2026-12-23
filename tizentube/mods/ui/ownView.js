@@ -20,12 +20,17 @@ ${me} .o-cut { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 ${me} .o-art { position: absolute; background: ${c.surface}; overflow: hidden; }
 ${me} .o-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 ${me}.o-playing .o-art { opacity: 0; }
+${me} .o-watched { position: absolute; background: ${c.surface}; }
+${me} .o-watched-fill { height: 100%; background: ${c.accent}; }
 ${me} .o-clock { position: absolute; font-weight: 600; }
 `;
   if (design.own === 'zap') {
     return base + `
 ${me} .o-art { left: 0px; top: 0px; width: 1920px; height: 1080px; }
 ${me} .o-banner { position: absolute; left: 64px; top: 760px; width: 1792px; height: 256px; background: ${c.bg}; }
+${me} .o-banner, ${me} .o-clock { transition: opacity .3s linear; }
+${me}.o-quiet .o-banner, ${me}.o-quiet .o-clock { opacity: 0; }
+${me} .o-watched { left: 256px; right: 0; bottom: 0; height: 8px; }
 ${me} .o-number { position: absolute; left: 0; top: 0; width: 256px; height: 256px; background: ${c.accent}; color: ${c.onAccent}; font-size: 136px; line-height: 256px; font-weight: 700; letter-spacing: -0.04em; text-align: center; }
 ${me} .o-main { position: absolute; left: 304px; top: 32px; width: 912px; height: 192px; }
 ${me} .o-channel { font-size: 26px; line-height: 32px; color: ${c.text2}; }
@@ -56,6 +61,7 @@ ${me} .o-row.o-on .o-row-line { background: transparent; }
 ${me}.o-in-actions .o-row.o-on { background: ${c.surface}; }
 ${me}.o-in-actions .o-row.o-on div { color: ${c.text}; }
 ${me} .o-art { left: 1176px; top: 224px; width: 648px; height: 364.5px; }
+${me} .o-watched { left: 1176px; top: 589px; width: 648px; height: 8px; }
 ${me} .o-side { position: absolute; left: 1176px; top: 616px; width: 648px; height: 328px; overflow: hidden; }
 ${me} .o-channel { font-size: 24px; line-height: 32px; font-weight: 600; color: ${c.accent}; }
 ${me} .o-title { margin-top: 8px; font-family: ${SERIF}; font-size: 40px; line-height: 48px; max-height: 144px; font-weight: 700; letter-spacing: -0.02em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
@@ -152,21 +158,25 @@ export function createOwnView(design, parent, options) {
     p.desc = node('o-desc', side);
     p.actions = actions(root);
   }
+  p.watched = node('o-watched', design.own === 'zap' ? p.number.parentNode : root);
+  p.watchedFill = node('o-watched-fill', p.watched);
 
   return {
     root,
-    // state: { items, sel, action (-1 = on the list), details, playing, twelve }
+    // state: { items, sel, action (-1 = on the list), details, playing, quiet, twelve }
     render(state) {
       const { items, sel } = state;
       const info = items[sel];
       const action = state.action >= 0 ? state.action : -1;
-      root.className = `tt-own-${design.id}` + (state.playing ? ' o-playing' : '') + (action >= 0 ? ' o-in-actions' : '');
+      root.className = `tt-own-${design.id}` + (state.playing ? ' o-playing' : '') + (state.quiet ? ' o-quiet' : '') + (action >= 0 ? ' o-in-actions' : '');
       put(p.clock, timeLine(state.twelve));
       p.actions.forEach((a, i) => { a.className = 'o-action' + (i === action ? ' o-on' : ''); });
       if (info && info.id !== shown) {
         shown = info.id;
         img.src = still(info.id, small ? 'mqdefault' : 'maxresdefault');
       }
+      p.watched.style.display = info && info.watched ? '' : 'none';
+      p.watchedFill.style.width = (info && info.watched || 0) + '%';
       const live = info && info.live ? t('newDesign.hero.live') : '';
       put(p.channel, info ? info.channel || '' : t('newDesign.picker.sampleChannel'));
       put(p.title, info ? info.title || '' : t('newDesign.picker.sample'));

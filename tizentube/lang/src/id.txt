@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Simpan ke playlist
 videoMenu.addToQueue|Tambahkan ke antrean
 videoMenu.goToChannel|Buka channel
 videoMenu.videoOptions|Opsi video
-toasts.staleBuild|tube {{latest}} sudah rilis, tetapi TV ini masih memakai {{current}}. Cache modul bisa bertahan hingga 12 jam. Mulai ulang TizenBrew atau tambahkan modul sebagai whoisjayd/TizenTube@v{{latest}} untuk memperbarui sekarang.
 toasts.languageRecached|Terjemahan {{name}} diperbarui ({{count}} teks).
 toasts.languageRecacheFailed|Tidak dapat mengunduh {{name}}. Periksa koneksi Anda. Salinan tersimpan tetap dipakai.
 toasts.languageEnglish|Bahasa Inggris sudah tersedia bawaan, jadi tidak ada yang perlu diunduh.

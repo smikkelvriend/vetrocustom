@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Takaisin"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Videon asetukset"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} on julkaistu, mutta tämä televisio käyttää yhä versiota {{current}}. Moduulin välimuisti voi kestää jopa 12 tuntia. Käynnistä TizenBrew uudelleen tai lisää moduuli nimellä whoisjayd/TizenTube@v{{latest}} päivittääksesi heti.",
     "languageRecached": "Kielen {{name}} käännökset päivitetty ({{count}} tekstiä).",
     "languageRecacheFailed": "Kielen {{name}} lataus epäonnistui. Tarkista yhteytesi. Tallennettua kopiota käytetään edelleen.",
     "languageEnglish": "Englanti on sisäänrakennettu, joten ladattavaa ei ole.",

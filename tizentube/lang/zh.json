@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "返回"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "视频选项"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} 已发布，但这台电视仍在运行 {{current}}。模块缓存最长可保留 12 小时。重启 TizenBrew，或将模块以 whoisjayd/TizenTube@v{{latest}} 重新添加，即可立即更新。",
     "languageRecached": "{{name}}翻译已更新（{{count}} 条）。",
     "languageRecacheFailed": "无法下载{{name}}。请检查网络连接。仍在使用已保存的副本。",
     "languageEnglish": "英语已内置，无需下载。",

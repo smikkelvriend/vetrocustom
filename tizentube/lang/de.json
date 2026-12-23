@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Zurück"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Videooptionen"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} ist erschienen, aber dieser Fernseher nutzt noch {{current}}. Der Modul-Cache kann bis zu 12 Stunden halten. Starte TizenBrew neu oder füge das Modul als whoisjayd/TizenTube@v{{latest}} hinzu, um sofort zu aktualisieren.",
     "languageRecached": "Übersetzungen für {{name}} aktualisiert ({{count}} Texte).",
     "languageRecacheFailed": "{{name}} konnte nicht heruntergeladen werden. Prüfe deine Verbindung. Die gespeicherte Kopie wird weiter verwendet.",
     "languageEnglish": "Englisch ist fest eingebaut, daher gibt es nichts herunterzuladen.",

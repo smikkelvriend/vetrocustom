@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Saglabāt atskaņošanas sarakstā
 videoMenu.addToQueue|Pievienot rindai
 videoMenu.goToChannel|Pāriet uz kanālu
 videoMenu.videoOptions|Video opcijas
-toasts.staleBuild|Iznācis tube {{latest}}, bet šis televizors joprojām izmanto {{current}}. Moduļa kešatmiņa var turēties līdz 12 stundām. Pārstartējiet TizenBrew vai pievienojiet moduli kā whoisjayd/TizenTube@v{{latest}}, lai atjauninātu tagad.
 toasts.languageRecached|{{name}} tulkojumi atjaunināti (tekstu skaits: {{count}}).
 toasts.languageRecacheFailed|Neizdevās lejupielādēt: {{name}}. Pārbaudiet savienojumu. Joprojām tiek izmantota saglabātā kopija.
 toasts.languageEnglish|Angļu valoda ir iebūvēta, tāpēc nav ko lejupielādēt.

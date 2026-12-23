@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Atzera"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Bideoaren aukerak"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} kaleratu da, baina telebista honek {{current}} erabiltzen jarraitzen du. Moduluaren cachea 12 ordu arte egon daiteke. Berrabiarazi TizenBrew, edo gehitu modulua whoisjayd/TizenTube@v{{latest}} gisa orain eguneratzeko.",
     "languageRecached": "{{name}} hizkuntzako itzulpenak eguneratu dira ({{count}} testu).",
     "languageRecacheFailed": "Ezin izan da {{name}} deskargatu. Egiaztatu konexioa. Gordetako kopia erabiltzen jarraitzen da.",
     "languageEnglish": "Ingelesa integratuta dago, beraz ez dago ezer deskargatzeko.",

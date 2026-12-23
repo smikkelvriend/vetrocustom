@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Bumalik"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Mga opsyon ng video"
   },
   "toasts": {
-    "staleBuild": "Inilabas na ang tube {{latest}}, pero {{current}} pa rin ang tumatakbo sa TV na ito. Maaaring abutin ng hanggang 12 oras ang cache ng module. I-restart ang TizenBrew, o idagdag ang module bilang whoisjayd/TizenTube@v{{latest}} para mag-update ngayon.",
     "languageRecached": "Na-update ang mga salin sa {{name}} ({{count}} string).",
     "languageRecacheFailed": "Hindi ma-download ang {{name}}. Tingnan ang iyong koneksyon. Ginagamit pa rin ang naka-save na kopya.",
     "languageEnglish": "Built-in ang Ingles, kaya walang ida-download.",

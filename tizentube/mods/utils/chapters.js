@@ -1,0 +1,59 @@
+// Chapters from a video's description. YouTube's TV app does not get them for every video, while the maker has listed
+// them in the text ("0:00 Intro"). Same rules as YouTube: the first one starts at 0:00, at least three, in order.
+
+const TIME = '(?:\\d{1,2}:)?\\d{1,2}:\\d{2}';
+const FIRST = new RegExp(`^[^\\w\\d]*(${TIME})(?!\\d)[^\\S\\n]*(?:[-–—to]+\\s*${TIME})?[\\])]*[\\s\\-–—:|.•]*(.*)$`);
+const LAST = new RegExp(`^(.*?)[\\s\\-–—:|.•([]*(${TIME})[\\])]*\\s*$`);
+
+// "1:02:44" → 3764; null when it is not a time.
+export function secondsOf(text) {
+  const clean = String(text || '').trim();
+  if (!/^\d{1,3}(:\d{1,2}){1,2}$/.test(clean)) return null;
+  return clean.split(':').reduce((sum, part) => sum * 60 + Number(part), 0);
+}
+
+export function parseChapters(description) {
+  const found = [];
+  for (const raw of String(description || '').split('\n')) {
+    const line = raw.trim();
+    if (!line || line.length > 200) continue;
+    let match = FIRST.exec(line);
+    let entry = match && { start: secondsOf(match[1]), title: match[2] };
+    if (!entry) {
+      match = LAST.exec(line);
+      entry = match && { start: secondsOf(match[2]), title: match[1].replace(/^[^\w\u00C0-\uFFFF"'(]+/, '') };
+    }
+    if (!entry || entry.start === null) continue;
+    // YouTube marks bold text with asterisks.
+    const title = entry.title.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+    if (!title || /^https?:/.test(title)) continue;
+    // The list starts at 0:00; times mentioned before it are something else.
+    if (!found.length && entry.start !== 0) continue;
+    if (found.length && entry.start <= found[found.length - 1].start) break;
+    found.push({ start: entry.start, title });
+  }
+  return found.length >= 3 ? found : [];
+}
+
+export function chapterAt(chapters, seconds) {
+  let current = null;
+  for (const chapter of chapters) {
+    if (chapter.start > seconds) break;
+    current = chapter;
+  }
+  return current;
+}
+
+// Where the marks go on a bar of `width` px: one at every chapter start but the first, none closer than `gap` px.
+export function chapterMarks(chapters, duration, width, gap = 12) {
+  if (!(duration > 0) || !(width > 0)) return [];
+  const marks = [];
+  let last = 0;
+  for (const { start } of chapters) {
+    const x = Math.round((start / duration) * width);
+    if (start <= 0 || x - last < gap || width - x < gap) continue;
+    marks.push(x);
+    last = x;
+  }
+  return marks;
+}

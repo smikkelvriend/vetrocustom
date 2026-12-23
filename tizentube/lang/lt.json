@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Atgal"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Vaizdo įrašo parinktys"
   },
   "toasts": {
-    "staleBuild": "Išleista tube {{latest}}, bet šis televizorius vis dar naudoja {{current}}. Modulio talpykla gali galioti iki 12 valandų. Iš naujo paleiskite TizenBrew arba pridėkite modulį kaip whoisjayd/TizenTube@v{{latest}}, kad atnaujintumėte dabar.",
     "languageRecached": "{{name}} vertimai atnaujinti (eilučių: {{count}}).",
     "languageRecacheFailed": "Nepavyko atsisiųsti: {{name}}. Patikrinkite ryšį. Vis dar naudojama išsaugota kopija.",
     "languageEnglish": "Anglų kalba yra integruota, todėl nėra ko atsisiųsti.",

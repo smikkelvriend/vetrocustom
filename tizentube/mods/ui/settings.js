@@ -8,7 +8,7 @@ import { LANGUAGES, nativeName } from '../translations/languages.js';
 import { resolveLanguage, deviceLocale, cacheInfo, APP_VERSION } from '../translations/i18n.js';
 import { orderSettings } from './settingsOrder.js';
 import { MENUS, buildMenus, tag } from './settingsLayout.js';
-import { DESIGNS, designById } from './designs.js';
+import { ACCENTS, DESIGNS, NIGHT_HOURS, designById } from './designs.js';
 
 const qrcodes = {};
 
@@ -188,6 +188,7 @@ export default function modernUI(update, parameters) {
         {
             id: 'design',
             name: t('settings.options.misc.options.newDesign'),
+            subtitle: t('settings.options.misc.options.newDesignSubtitle'),
             icon: 'TV',
             value: 'newDesign'
         },
@@ -213,6 +214,36 @@ export default function modernUI(update, parameters) {
                 icon: 'TV',
                 writes: { newDesign: false }
             })
+        },
+        {
+            id: 'accent',
+            name: t('newDesign.accent.title'),
+            icon: 'TV',
+            value: null,
+            subtitle: t('newDesign.accent.row'),
+            menuId: 'tt-design-accent',
+            selectedIndex: ACCENTS.map((a) => a.id).indexOf(configRead('designAccent')) + 1,
+            menuHeader: { title: t('newDesign.accent.title'), subtitle: t('newDesign.accent.subtitle') },
+            options: ['auto'].concat(ACCENTS.map((a) => a.id)).map((id) => ({
+                name: t(`newDesign.accent.${id}`),
+                icon: 'TV',
+                writes: { designAccent: id }
+            }))
+        },
+        {
+            id: 'night',
+            name: t('newDesign.evening.title'),
+            icon: 'SCHEDULE',
+            value: null,
+            subtitle: t('newDesign.evening.row'),
+            menuId: 'tt-design-night',
+            selectedIndex: NIGHT_HOURS.indexOf(configRead('nightDesign')) + 1,
+            menuHeader: { title: t('newDesign.evening.title'), subtitle: t('newDesign.evening.subtitle') },
+            options: ['off'].concat(NIGHT_HOURS).map((from) => ({
+                name: from === 'off' ? t('newDesign.evening.off') : t('newDesign.evening.from', { hour: from }),
+                icon: 'SCHEDULE',
+                writes: { nightDesign: from }
+            }))
         },
         {
             id: 'adblock',

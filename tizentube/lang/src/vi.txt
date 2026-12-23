@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Lưu vào danh sách phát
 videoMenu.addToQueue|Thêm vào hàng đợi
 videoMenu.goToChannel|Đi tới kênh
 videoMenu.videoOptions|Tùy chọn video
-toasts.staleBuild|tube {{latest}} đã ra mắt nhưng TV này vẫn đang chạy {{current}}. Bộ nhớ đệm của mô-đun có thể kéo dài đến 12 giờ. Hãy khởi động lại TizenBrew hoặc thêm mô-đun là whoisjayd/TizenTube@v{{latest}} để cập nhật ngay.
 toasts.languageRecached|Đã cập nhật bản dịch {{name}} ({{count}} chuỗi).
 toasts.languageRecacheFailed|Không thể tải {{name}}. Hãy kiểm tra kết nối. Bản sao đã lưu vẫn đang được dùng.
 toasts.languageEnglish|Tiếng Anh đã được tích hợp sẵn nên không cần tải xuống.

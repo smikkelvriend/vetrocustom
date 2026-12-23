@@ -60,7 +60,7 @@ test('t() uses the loaded dictionary and falls back to English for anything it l
     assert.equal(getLanguage(), 'fr');
     assert.equal(t('common.back'), 'Retour');
     assert.equal(t('toasts.channelBlocked', { name: 'Ann' }), 'Ann bloqué.');
-    assert.equal(t('welcomeMsg.title'), 'tube', 'missing from the dictionary: English');
+    assert.equal(t('welcomeMsg.title'), 'TizenTube', 'missing from the dictionary: English');
     assert.equal(t('no.such.key'), 'no.such.key');
     setDictionary(null);
     assert.equal(getLanguage(), 'en');

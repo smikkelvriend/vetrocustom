@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { t } from '../translations/t.js';
 
 test('t() looks up dotted keys, fills placeholders and picks plural forms', () => {
-    assert.equal(t('welcomeMsg.title'), 'tube');
+    assert.equal(t('welcomeMsg.title'), 'TizenTube');
     assert.equal(t('toasts.channelBlocked', { name: 'Ann' }).includes('Ann'), true);
     assert.equal(t('settings.options.uiSettings.options.hiddenVideos.count', { count: 1 }), '1 video hidden');
     assert.equal(t('settings.options.uiSettings.options.hiddenVideos.count', { count: 3 }), '3 videos hidden');
@@ -17,7 +17,7 @@ test('t() never throws: unknown keys return the key, unknown placeholders stay, 
     assert.equal(t('welcomeMsg'), 'welcomeMsg', 'a branch is not a string');
     assert.equal(t('constructor'), 'constructor');
     assert.equal(t('toasts.channelBlocked', {}).includes('{{name}}'), true);
-    assert.equal(t('welcomeMsg.title', null), 'tube');
+    assert.equal(t('welcomeMsg.title', null), 'TizenTube');
 });
 
 test('every t(...) key used in the source exists in English', () => {

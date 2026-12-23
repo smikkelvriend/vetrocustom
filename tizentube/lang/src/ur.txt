@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|پلے لسٹ میں محفوظ کریں
 videoMenu.addToQueue|قطار میں شامل کریں
 videoMenu.goToChannel|چینل پر جائیں
 videoMenu.videoOptions|ویڈیو کے اختیارات
-toasts.staleBuild|tube {{latest}} آ چکا ہے، لیکن یہ ٹی وی اب بھی {{current}} چلا رہا ہے۔ ماڈیول کیش کو 12 گھنٹے تک لگ سکتے ہیں۔ TizenBrew دوبارہ شروع کریں، یا ابھی اپ ڈیٹ کرنے کے لیے ماڈیول کو whoisjayd/TizenTube@v{{latest}} کے طور پر شامل کریں۔
 toasts.languageRecached|{{name}} کے ترجمے اپ ڈیٹ ہو گئے ({{count}} اسٹرنگز)۔
 toasts.languageRecacheFailed|{{name}} ڈاؤن لوڈ نہیں ہو سکی۔ اپنا کنکشن چیک کریں۔ محفوظ کاپی اب بھی استعمال میں ہے۔
 toasts.languageEnglish|انگریزی پہلے سے شامل ہے، اس لیے ڈاؤن لوڈ کرنے کو کچھ نہیں۔

@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Salvează într-o listă de redare
 videoMenu.addToQueue|Adaugă în coadă
 videoMenu.goToChannel|Mergi la canal
 videoMenu.videoOptions|Opțiuni video
-toasts.staleBuild|tube {{latest}} a apărut, dar acest televizor rulează încă {{current}}. Memoria cache a modulului poate dura până la 12 ore. Repornește TizenBrew sau adaugă modulul ca whoisjayd/TizenTube@v{{latest}} pentru a actualiza acum.
 toasts.languageRecached|Traducerile {{name}} au fost actualizate ({{count}} șiruri).
 toasts.languageRecacheFailed|Nu s-a putut descărca {{name}}. Verifică conexiunea. Copia salvată este în continuare folosită.
 toasts.languageEnglish|Engleza este încorporată, deci nu e nimic de descărcat.

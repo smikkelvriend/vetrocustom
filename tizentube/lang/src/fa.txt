@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|ذخیره در فهرست پخش
 videoMenu.addToQueue|افزودن به صف
 videoMenu.goToChannel|رفتن به کانال
 videoMenu.videoOptions|گزینه‌های ویدیو
-toasts.staleBuild|tube {{latest}} منتشر شده، اما این تلویزیون هنوز {{current}} را اجرا می‌کند. حافظهٔ نهان ماژول تا ۱۲ ساعت می‌تواند طول بکشد. TizenBrew را دوباره راه‌اندازی کنید یا ماژول را به‌صورت whoisjayd/TizenTube@v{{latest}} اضافه کنید تا هم‌اکنون به‌روز شود.
 toasts.languageRecached|ترجمه‌های {{name}} به‌روز شد ({{count}} رشته).
 toasts.languageRecacheFailed|دانلود {{name}} ممکن نبود. اتصال خود را بررسی کنید. نسخهٔ ذخیره‌شده همچنان استفاده می‌شود.
 toasts.languageEnglish|انگلیسی به‌صورت داخلی موجود است، پس چیزی برای دانلود نیست.

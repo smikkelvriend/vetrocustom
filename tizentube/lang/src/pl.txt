@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Zapisz na liście odtwarzania
 videoMenu.addToQueue|Dodaj do kolejki
 videoMenu.goToChannel|Przejdź do kanału
 videoMenu.videoOptions|Opcje filmu
-toasts.staleBuild|Wyszedł tube {{latest}}, ale ten telewizor nadal używa wersji {{current}}. Pamięć podręczna modułu może trwać do 12 godzin. Uruchom ponownie TizenBrew lub dodaj moduł jako whoisjayd/TizenTube@v{{latest}}, aby zaktualizować od razu.
 toasts.languageRecached|Zaktualizowano tłumaczenia dla języka {{name}} (tekstów: {{count}}).
 toasts.languageRecacheFailed|Nie udało się pobrać języka {{name}}. Sprawdź połączenie. Nadal używana jest zapisana kopia.
 toasts.languageEnglish|Angielski jest wbudowany, więc nie ma czego pobierać.

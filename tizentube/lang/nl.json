@@ -1,11 +1,30 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Terug"
   },
   "newDesign": {
     "own": {
       "next": "Hierna"
+    },
+    "accent": {
+      "title": "Accentkleur",
+      "row": "De kleur van Afspelen en Abonneren",
+      "subtitle": "Voor Afspelen, Abonneren en het nummer bij Zappen.",
+      "auto": "Eigen kleur van het ontwerp",
+      "red": "Rood",
+      "orange": "Oranje",
+      "yellow": "Geel",
+      "green": "Groen",
+      "blue": "Blauw",
+      "white": "Wit"
+    },
+    "evening": {
+      "title": "'s Avonds automatisch Nacht",
+      "row": "Gaat vanzelf naar het ontwerp Nacht",
+      "subtitle": "Tot 7:00 uur 's ochtends. Kies je zelf een ander ontwerp, dan blijft dat die avond staan.",
+      "off": "Uit",
+      "from": "Vanaf {{hour}}:00 uur"
     },
     "picker": {
       "title": "Ontwerp kiezen",
@@ -180,7 +199,8 @@
           "showVideoEndTime": "Tonen hoe laat de video eindigt",
           "showDislikes": "Aantal likes en dislikes tonen",
           "hideYouTubeLogo": "Het YouTube-logo verbergen",
-          "newDesign": "Nieuw ontwerp (uitzetten = terug naar het originele YouTube-ontwerp)",
+          "newDesign": "Nieuw ontwerp",
+          "newDesignSubtitle": "Uit = het originele YouTube-ontwerp",
           "sleepTimer": {
             "title": "Slaaptimer",
             "subtitle": "Pauzeert het afspelen na een tijd. Werkt op Samsung en Android TV.",
@@ -355,7 +375,7 @@
           },
           "launchToOnStartup": {
             "title": "Startpagina bij het opstarten",
-            "subtitle": "Kies de pagina die tube standaard opent bij het opstarten"
+            "subtitle": "Kies de pagina die TizenTube standaard opent bij het opstarten"
           },
           "categories": {
             "search": "Zoeken",
@@ -391,8 +411,8 @@
         }
       },
       "updater": {
-        "title": "tube-updater",
-        "menuSubtitle": "Controleren op nieuwe versies van tube",
+        "title": "TizenTube-updater",
+        "menuSubtitle": "Controleren op nieuwe versies van TizenTube",
         "versionSubtitle": "Huidige versie: {{version}}",
         "options": {
           "checkForUpdates": "Controleren op updates",
@@ -400,7 +420,7 @@
         },
         "updateAvailable": {
           "title": "Update beschikbaar",
-          "subtitle": "Er is een nieuwe versie van tube beschikbaar: {{latestVersion}}, huidig: {{currentVersion}}"
+          "subtitle": "Er is een nieuwe versie van TizenTube beschikbaar: {{latestVersion}}, huidig: {{currentVersion}}"
         },
         "releaseDate": "Releasedatum: {{date}}",
         "updateNow": {
@@ -413,7 +433,7 @@
           "subtitle": "Niet meer vragen over deze versie. Een nieuwere versie wordt nog wel aangekondigd."
         },
         "howTo": {
-          "restart": "Sluit tube af en open het opnieuw. Als dit scherm terugkomt, gebruikt de tv nog een opgeslagen kopie van de oude versie.",
+          "restart": "Sluit TizenTube af en open het opnieuw. Als dit scherm terugkomt, gebruikt de tv nog een opgeslagen kopie van de oude versie.",
           "pin": "Om hem nu te krijgen, verwijder je de module in TizenBrew en voeg je hem opnieuw toe als whoisjayd/TizenTube@v{{version}}. Een opgeslagen kopie verloopt vanzelf binnen 12 uur."
         },
         "remindLater": {
@@ -421,12 +441,12 @@
           "subtitle": "Later controleren op updates."
         },
         "upToDate": {
-          "title": "tube is up-to-date",
+          "title": "TizenTube is up-to-date",
           "subtitle": "Je gebruikt de nieuwste versie ({{version}}) van tube."
         },
         "noCompatibleApk": "Er is geen compatibele update-APK beschikbaar voor dit apparaat.",
         "checkFailed": {
-          "title": "Controle op tube-updates mislukt",
+          "title": "Controle op TizenTube-updates mislukt",
           "subtitle": "Kon niet controleren op updates."
         },
         "downloading": {
@@ -446,9 +466,9 @@
       }
     },
     "ttSettings": {
-      "title": "tube-instellingen",
+      "title": "TizenTube-instellingen",
       "madeByText": "Versie {{version}}. Een onderhouden fork van TizenTube van Reis Can.",
-      "summary": "tube-instellingen openen"
+      "summary": "TizenTube-instellingen openen"
     },
     "supportTT": {
       "title": "tube steunen",
@@ -497,10 +517,10 @@
     "refresh": "Vernieuwen"
   },
   "welcomeMsg": {
-    "title": "tube",
-    "subtitle": "Versie {{version}}. Open de tube-instellingen om alles aan te passen.",
+    "title": "TizenTube",
+    "subtitle": "Versie {{version}}. Open de TizenTube-instellingen om alles aan te passen.",
     "tunedTitle": "Afgestemd op je tv",
-    "tunedSubtitle": "Videovoorbeelden staan uit om deze tv soepel te houden. Je kunt ze aanzetten in de tube-instellingen."
+    "tunedSubtitle": "Videovoorbeelden staan uit om deze tv soepel te houden. Je kunt ze aanzetten in de TizenTube-instellingen."
   },
   "sponsorblock": {
     "segments": {
@@ -532,7 +552,7 @@
     "pictureInPicture": "Beeld-in-beeld",
     "previous": "Vorige",
     "next": "Volgende",
-    "withTizenTube": "met tube",
+    "withTizenTube": "met TizenTube",
     "share": {
       "title": "Delen",
       "button": "Delen",
@@ -568,7 +588,7 @@
     "videoOptions": "Video-opties"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} is uit, maar deze tv draait nog {{current}}. De modulecache kan tot 12 uur blijven staan. Start TizenBrew opnieuw op of voeg de module toe als whoisjayd/TizenTube@v{{latest}} om nu bij te werken.",
+    "staleBuild": "TizenTube {{latest}} is uit; deze tv draait nog {{current}}. Werk bij via het dashboard van Vetro en herstart daarna de tv.",
     "languageRecached": "Vertalingen voor {{name}} bijgewerkt ({{count}} teksten).",
     "languageRecacheFailed": "Kon {{name}} niet downloaden. Controleer je verbinding. De opgeslagen kopie blijft in gebruik.",
     "languageEnglish": "Engels is ingebouwd, dus er valt niets te downloaden.",

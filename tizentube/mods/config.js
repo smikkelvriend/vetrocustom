@@ -12,6 +12,8 @@ export const defaultConfig = {
   skipUpdateVersion: '',
   newDesign: true, // the redesigned look (features/newDesign.js); off = YouTube's original TV design
   designStyle: 'spotlight', // which of the designs in ui/designs.js
+  designAccent: 'auto', // 'auto' = the design's own colour, else one of ACCENTS in ui/designs.js
+  nightDesign: 'off', // from this hour ('20'-'23') until 7:00 the Night design is used
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,

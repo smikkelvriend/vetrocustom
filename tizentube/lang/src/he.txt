@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|שמירה ברשימת השמעה
 videoMenu.addToQueue|הוספה לתור
 videoMenu.goToChannel|מעבר לערוץ
 videoMenu.videoOptions|אפשרויות סרטון
-toasts.staleBuild|tube {{latest}} יצא, אבל הטלוויזיה הזו עדיין מריצה {{current}}. מטמון המודול עשוי להימשך עד 12 שעות. הפעילו מחדש את TizenBrew או הוסיפו את המודול בשם whoisjayd/TizenTube@v{{latest}} כדי לעדכן עכשיו.
 toasts.languageRecached|תרגומי {{name}} עודכנו ({{count}} מחרוזות).
 toasts.languageRecacheFailed|לא ניתן היה להוריד את {{name}}. בדקו את החיבור. העותק השמור עדיין בשימוש.
 toasts.languageEnglish|אנגלית מובנית, ולכן אין מה להוריד.

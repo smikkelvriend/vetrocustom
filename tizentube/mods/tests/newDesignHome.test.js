@@ -132,7 +132,7 @@ test('hero text from a tile with one line per fact', () => {
     ] } },
     header: { tileHeaderRenderer: { thumbnailOverlays: [{ thumbnailOverlayTimeStatusRenderer: { style: 'DEFAULT', text: { simpleText: '15:00' } } }] } },
   });
-  assert.deepEqual(heroInfo(item), { id: 'a', command: { watchEndpoint: { videoId: 'a' } }, title: 'Big video', channel: 'Channel', details: '7.5M views · 10 hours ago', live: false, duration: '15:00' });
+  assert.deepEqual(heroInfo(item), { id: 'a', command: { watchEndpoint: { videoId: 'a' } }, title: 'Big video', channel: 'Channel', details: '7.5M views · 10 hours ago', live: false, duration: '15:00', watched: 0 });
 });
 
 test('hero text from a tile with everything on one line uses the spoken labels', () => {
@@ -163,7 +163,7 @@ test('hero text from a lockup item', () => {
       { metadataParts: [{ text: { content: '582K views' } }, { text: { content: '7 hours ago' } }] },
     ] } } } },
   } };
-  assert.deepEqual(heroInfo(item), { id: 'k', command: { watchEndpoint: { videoId: 'k' } }, title: 'A game', channel: 'SMii7Y', details: '582K views · 7 hours ago', live: false, duration: '28:17' });
+  assert.deepEqual(heroInfo(item), { id: 'k', command: { watchEndpoint: { videoId: 'k' } }, title: 'A game', channel: 'SMii7Y', details: '582K views · 7 hours ago', live: false, duration: '28:17', watched: 0 });
 });
 
 test('grid cells map to the right video', () => {

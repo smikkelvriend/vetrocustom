@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "กลับ"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "ตัวเลือกวิดีโอ"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} เปิดตัวแล้ว แต่ทีวีเครื่องนี้ยังใช้ {{current}} อยู่ แคชของโมดูลอาจอยู่ได้นานถึง 12 ชั่วโมง รีสตาร์ต TizenBrew หรือเพิ่มโมดูลเป็น whoisjayd/TizenTube@v{{latest}} เพื่ออัปเดตทันที",
     "languageRecached": "อัปเดตคำแปล{{name}}แล้ว ({{count}} ข้อความ)",
     "languageRecacheFailed": "ดาวน์โหลด{{name}}ไม่สำเร็จ ตรวจสอบการเชื่อมต่อของคุณ ยังคงใช้สำเนาที่บันทึกไว้",
     "languageEnglish": "มีภาษาอังกฤษในตัวอยู่แล้ว จึงไม่ต้องดาวน์โหลด",

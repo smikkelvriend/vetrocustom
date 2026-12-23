@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|Сохранить в плейлист
 videoMenu.addToQueue|Добавить в очередь
 videoMenu.goToChannel|Перейти на канал
 videoMenu.videoOptions|Параметры видео
-toasts.staleBuild|Вышла версия tube {{latest}}, но этот телевизор всё ещё использует {{current}}. Кэш модуля может храниться до 12 часов. Перезапустите TizenBrew или добавьте модуль как whoisjayd/TizenTube@v{{latest}}, чтобы обновиться сейчас.
 toasts.languageRecached|Переводы для языка «{{name}}» обновлены (строк: {{count}}).
 toasts.languageRecacheFailed|Не удалось скачать язык «{{name}}». Проверьте подключение. Продолжает использоваться сохранённая копия.
 toasts.languageEnglish|Английский встроен, поэтому скачивать ничего не нужно.

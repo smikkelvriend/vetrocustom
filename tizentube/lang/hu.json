@@ -1,5 +1,5 @@
 {
-  "__enHash": "c3e251e",
+  "__enHash": "ff6f3065",
   "common": {
     "back": "Vissza"
   },
@@ -507,7 +507,6 @@
     "videoOptions": "Videó beállításai"
   },
   "toasts": {
-    "staleBuild": "Megjelent a tube {{latest}}, de ez a tévé még a(z) {{current}} verziót futtatja. A modul gyorsítótára akár 12 órán át is megmaradhat. Indítsd újra a TizenBrew-t, vagy add hozzá a modult whoisjayd/TizenTube@v{{latest}} néven az azonnali frissítéshez.",
     "languageRecached": "A(z) {{name}} fordításai frissítve ({{count}} szöveg).",
     "languageRecacheFailed": "A(z) {{name}} letöltése nem sikerült. Ellenőrizd a kapcsolatot. A mentett másolat továbbra is használatban van.",
     "languageEnglish": "Az angol beépített, ezért nincs mit letölteni.",

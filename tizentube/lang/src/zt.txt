@@ -322,7 +322,6 @@ videoMenu.saveToPlaylist|儲存到播放清單
 videoMenu.addToQueue|加入佇列
 videoMenu.goToChannel|前往頻道
 videoMenu.videoOptions|影片選項
-toasts.staleBuild|tube {{latest}} 已發布，但這台電視仍在執行 {{current}}。模組快取最長可保留 12 小時。重新啟動 TizenBrew，或將模組以 whoisjayd/TizenTube@v{{latest}} 重新加入，即可立即更新。
 toasts.languageRecached|{{name}}翻譯已更新（{{count}} 則）。
 toasts.languageRecacheFailed|無法下載{{name}}。請檢查網路連線。仍在使用已儲存的副本。
 toasts.languageEnglish|英文已內建，不需要下載。
