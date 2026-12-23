@@ -498,7 +498,9 @@ function drawChapters() {
   if (!chapterEl || !marksEl) return;
   const id = watchedId();
   const chapters = chaptersOf.get(id) || [];
-  const bar = chapters.length ? document.querySelector('ytlr-progress-bar [idomkey="slider"]') : null;
+  // With the row of videos below opened, YouTube fades the progress bar out while the rest stays: no name and marks then.
+  const progress = chapters.length ? document.querySelector('ytlr-progress-bar') : null;
+  const bar = progress && opacityOf(progress) > 0.5 ? progress.querySelector('[idomkey="slider"]') : null;
   const time = (key) => {
     const node = document.querySelector(`ytlr-progress-bar [idomkey="${key}"]`);
     return node ? secondsOf(node.textContent) : null;
@@ -531,7 +533,9 @@ function drawChapters() {
 // YouTube shows and hides the player bar by fading it; the overlay (Back, clock) follows it.
 function watchTick() {
   const controls = document.querySelector('yt-focus-container[idomkey="controls"]');
-  setClass(CONTROLS, !!controls && opacityOf(controls) > 0.5);
+  // On YouTube's end screen ("Next in 5...") the controls count as shown but have no size: nothing of ours belongs there.
+  const buttons = controls && controls.querySelector('[idomkey="transport-controls"]');
+  setClass(CONTROLS, !!controls && opacityOf(controls) > 0.5 && (!buttons || buttons.offsetWidth > 0));
   if (hasClass(CONTROLS)) drawChapters();
   useChannelKeys('chapters', !!(chaptersOf.get(watchedId()) || []).length);
   const sub = document.querySelector('[idomkey="transport-controls"] ytlr-subscribe-button-renderer');

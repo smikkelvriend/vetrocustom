@@ -403,3 +403,11 @@ test('player icons without fills get a dark ground, and search titles look like 
 test('back from a submenu of the settings, the featured area is there again', () => {
   assert.match(src('features/newDesign.js'), /if \(inPanel && hasClass\(HERO\) && !hasClass\(BELOW\)\) setClass\(HERO_VISIBLE, true\);\s+setClass\(PANEL/);
 });
+
+test('the player layer stays off the end screen, where the controls have no size', () => {
+  assert.match(src('features/newDesign.js'), /opacityOf\(controls\) > 0\.5 && \(!buttons \|\| buttons\.offsetWidth > 0\)/);
+});
+
+test('the chapter name goes away together with the progress bar', () => {
+  assert.match(src('features/newDesign.js'), /const bar = progress && opacityOf\(progress\) > 0\.5 \?/);
+});
