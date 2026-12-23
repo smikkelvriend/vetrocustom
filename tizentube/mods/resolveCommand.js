@@ -5,7 +5,7 @@ import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { playerMenuRows, showChapters, showSleepTimer, setSleepTimer, seekTo } from './ui/playerMenu.js';
 import { insertAfterCurrent } from './utils/queueInsert.js';
-import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
+import { showToast, buttonItem, showModal, QrCodeRenderer, scrollPaneRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updates.js';
 import { startUpdate } from './features/updateDownload.js';
 import { screenOff } from './features/screenOff.js';
@@ -26,6 +26,11 @@ function showShareQr(videoId) {
     const items = [overlayMessageRenderer(t('player.share.qrCodeScanMessage'))];
     items.push(url ? QrCodeRenderer(url) : overlayMessageRenderer(link));
     showModal({ title: t('player.share.title') }, overlayPanelItemListRenderer(items), 'tt-share-modal');
+}
+
+function showBackupCode(code, instructions) {
+    const lines = [t(instructions)].concat(formatCode(code)).map((line) => overlayMessageRenderer(line));
+    showModal({ title: t('settings.options.backup.title') }, scrollPaneRenderer(lines), 'tt-settings-backup-code-modal');
 }
 
 export default function resolveCommand(cmd, _) {
@@ -414,16 +419,27 @@ function customAction(action, parameters) {
             removePin();
             break;
         case 'SHOW_SETTINGS_BACKUP': {
+            // YouTube's list gives every row the same height, so a QR code only fits as the last row and long text not at
+            // all; its text pane fits any text but draws no QR code. Hence two screens: the QR code, then the code itself.
             const code = exportSettings();
-            // Order: QR code, one short instruction, then the code in short lines so nothing is wider than the panel.
-            const lines = [];
             const qrUrl = qrDataUrl(code, { level: 'L', size: targetSize(window.innerWidth, window.innerHeight) });
-            if (qrUrl) lines.push(QrCodeRenderer(qrUrl));
-            lines.push(overlayMessageRenderer(t(qrUrl ? 'settings.options.backup.instructions' : 'settings.options.backup.instructionsNoQr')));
-            for (const line of formatCode(code)) lines.push(overlayMessageRenderer(line));
-            showModal({ title: t('settings.options.backup.title') }, overlayPanelItemListRenderer(lines), 'tt-settings-backup-modal');
+            if (!qrUrl) {
+                showBackupCode(code, 'settings.options.backup.instructionsNoQr');
+                break;
+            }
+            showModal({ title: t('settings.options.backup.title') }, overlayPanelItemListRenderer([
+                buttonItem(
+                    { title: t('settings.options.backup.title'), subtitle: t('settings.options.backup.subtitle') },
+                    { icon: 'SETTINGS', secondaryIcon: 'CHEVRON_RIGHT' },
+                    [{ customAction: { action: 'SHOW_SETTINGS_BACKUP_CODE' } }]
+                ),
+                QrCodeRenderer(qrUrl)
+            ]), 'tt-settings-backup-modal');
             break;
         }
+        case 'SHOW_SETTINGS_BACKUP_CODE':
+            showBackupCode(exportSettings(), 'settings.options.backup.instructions');
+            break;
         case 'SHOW_GUIDE_BUTTONS':
             showGuideSettings('SHOW_GUIDE_BUTTONS', parameters);
             break;

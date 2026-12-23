@@ -701,6 +701,8 @@ function update() {
   }
   const active = document.activeElement;
   const inPanel = !!(active && closest(active, 'YTLR-OVERLAY-PANEL-RENDERER'));
+  // Between two panels (back from a submenu) the focus is nowhere for a moment, which hid the featured area.
+  if (inPanel && hasClass(HERO) && !hasClass(BELOW)) setClass(HERO_VISIBLE, true);
   setClass(PANEL, inPanel && hasClass(HERO_VISIBLE));
   const found = active ? findCell(active) : null;
   const onBar = !found && !!(active && closest(active, 'YTLR-SEARCH-BAR'));

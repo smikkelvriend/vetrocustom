@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { formatCode, GROUP, GROUPS_PER_LINE } from '../utils/backupLayout.js';
@@ -58,4 +59,11 @@ test('a short link gets large cells and a huge payload is refused instead of dra
     assert.equal(qrDataUrl('x'.repeat(2500), { level: 'L', size: 360 }), null);
     assert.equal(qrDataUrl('x'.repeat(2500), { level: 'L', size: 360 }) === null, true);
     assert.ok(MIN_CELL >= 3);
+});
+
+test('a QR code is never put in the text pane, which cannot draw it', () => {
+    const source = readFileSync(new URL('../resolveCommand.js', import.meta.url), 'utf8');
+    assert.match(source, /overlayPanelItemListRenderer\(items\), 'tt-share-modal'/);
+    assert.match(source, /QrCodeRenderer\(qrUrl\)\s+\]\), 'tt-settings-backup-modal'/);
+    assert.match(source, /scrollPaneRenderer\(lines\), 'tt-settings-backup-code-modal'/);
 });

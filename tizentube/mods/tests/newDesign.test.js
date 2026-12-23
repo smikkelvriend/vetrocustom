@@ -399,3 +399,7 @@ test('player icons without fills get a dark ground, and search titles look like 
   const size = (selector) => /font-size: (\d+)px/.exec(css.slice(css.indexOf(selector)))[1];
   assert.equal(size('ytlr-tile-metadata-renderer > div:first-child yt-formatted-string'), size('yt-lockup-metadata-view-model > yt-core-attributed-string:first-child'));
 });
+
+test('back from a submenu of the settings, the featured area is there again', () => {
+  assert.match(src('features/newDesign.js'), /if \(inPanel && hasClass\(HERO\) && !hasClass\(BELOW\)\) setClass\(HERO_VISIBLE, true\);\s+setClass\(PANEL/);
+});
