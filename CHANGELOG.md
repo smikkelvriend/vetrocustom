@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.31 (custom, smikkelvriend/vetrocustom) — 2026-12-29
+
+- **TizenTube 2.9.5: Speed Measurement** (*TizenTube settings → This TV*). Shows the last start in its parts (service, network, YouTube's page, home), and the averages of the last 10 starts, 20 videos and 20 pages (`mods/features/speedLog.js`). Kept on the TV only, nothing is sent. A start in which a key was pressed before home came up does not count, nor does a reload. Pages are not measured on Tizen 3 and older. English and Dutch; other languages show it in English. Tried signed out against the real YouTube in Chromium; a real video and a TV are not tried.
+
 ## 0.7.30 (custom, smikkelvriend/vetrocustom) — 2026-12-29
 
 - **TizenTube 2.9.4**, faster loading. Tried signed out against the real YouTube in Chromium (start, settings, home, search); playback, signed-in use and a TV are not tried.

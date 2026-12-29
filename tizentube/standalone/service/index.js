@@ -130,8 +130,17 @@ app.get('/tizentube/lang/:file', (req, res) => {
     });
 });
 
+// When the app was opened and when this service answered, as the start page saw it, for the speed measurement in the settings.
+// Handed out once: a reload of YouTube's page is not a start.
+let launch = {};
+app.get('/tizentube/launch', (req, res) => {
+    res.json(launch);
+    launch = {};
+});
+
 // Lets the start page wait until YouTube is reachable before it opens it.
 app.get('/tizentube/ready', (req, res) => {
+    if (req.query.launch) launch = { launch: Number(req.query.launch), service: Number(req.query.service) };
     fetch('https://www.youtube.com/tv', { method: 'HEAD', timeout: 4000, headers: { host: 'www.youtube.com' } })
         .then(r => { if (r.body && r.body.resume) r.body.resume(); res.json({ online: true }); })
         .catch(e => res.json({ online: false, error: String(e && (e.code || e.message)) }));

@@ -8,6 +8,7 @@ import "core-js/proposals/object-getownpropertydescriptors";
 
 import "./features/launchRestore.js";
 import "./features/pinLock.js";
+import "./features/speedLog.js";
 import "./domrect-polyfill";
 import "./features/adblock.js";
 import "./features/sponsorblock.js";

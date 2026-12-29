@@ -94,7 +94,7 @@ export const MENUS = [
     {
         id: 'device',
         icon: 'SETTINGS',
-        items: ['tt-sleep-timer', 'backup', 'showWelcomeToast'],
+        items: ['tt-sleep-timer', 'speed', 'backup', 'showWelcomeToast'],
     },
 ];
 

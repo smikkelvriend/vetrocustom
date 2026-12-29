@@ -8,6 +8,8 @@ import { LANGUAGES, nativeName } from '../translations/languages.js';
 import { resolveLanguage, deviceLocale, cacheInfo, APP_VERSION } from '../translations/i18n.js';
 import { orderSettings } from './settingsOrder.js';
 import { MENUS, buildMenus, tag } from './settingsLayout.js';
+import { currentStats } from '../features/speedLog.js';
+import { speedLines } from '../utils/speedStats.js';
 import { ACCENTS, DESIGNS, NIGHT_HOURS, designById } from './designs.js';
 
 const qrcodes = {};
@@ -468,6 +470,18 @@ export default function modernUI(update, parameters) {
                 {
                     name: t('settings.options.misc.options.longPress'),
                     value: 'enableLongPress'
+                },
+                {
+                    id: 'speed',
+                    name: t('speed.title'),
+                    subtitle: t('speed.subtitle'),
+                    icon: 'TIMER',
+                    value: null,
+                    options: {
+                        title: t('speed.title'),
+                        subtitle: t('speed.note'),
+                        content: scrollPaneRenderer(speedLines(currentStats(), t).map((line) => overlayMessageRenderer(line)))
+                    }
                 },
                 tag(
                     'backup',

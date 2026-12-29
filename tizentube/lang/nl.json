@@ -1,5 +1,5 @@
 {
-  "__enHash": "380d5f1d",
+  "__enHash": "2bf34fe9",
   "common": {
     "back": "Terug"
   },
@@ -480,6 +480,20 @@
         "6": "Bedankt. Het werk van de oorspronkelijke auteur wordt vermeld in het scherm Over."
       }
     }
+  },
+  "speed": {
+    "title": "Snelheidsmeting",
+    "subtitle": "Hoe lang starten en laden duren op deze tv",
+    "note": "Gemeten op deze tv en alleen hier bewaard",
+    "none": "Nog niets gemeten. Start TizenTube opnieuw of open een video en kijk daarna hier.",
+    "lastStart": "Laatste start: {{seconds}} s tot het beginscherm",
+    "service": "TizenTube-service klaar: {{seconds}} s",
+    "network": "Netwerk gecontroleerd en YouTube geopend: {{seconds}} s",
+    "script": "Pagina van YouTube geladen: {{seconds}} s",
+    "home": "Beginscherm in beeld: {{seconds}} s",
+    "starts": "Gemiddelde start: {{seconds}} s (laatste {{count}})",
+    "videos": "Een video openen: gemiddeld {{seconds}} s (laatste {{count}})",
+    "pages": "Een pagina laden: gemiddeld {{seconds}} s (laatste {{count}})"
   },
   "captionRules": {
     "title": "Ondertitelregels",

@@ -1,4 +1,4 @@
-Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.13 met eigen app-namen en TizenTubeOld 2.9.4 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.31 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.13 met eigen app-namen en TizenTubeOld 2.9.5 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -8,8 +8,13 @@ Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
 | `arn0-launcher-rename-0.6.13-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
-| `TizenTubeOld-2.9.4-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
+| `TizenTubeOld-2.9.5-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.31
+
+- **TizenTube 2.9.5: snelheidsmeting.** Onder *TizenTube-instellingen → Deze tv → Snelheidsmeting* zie je hoe lang de laatste start duurde en welk deel de meeste tijd kostte. Ook staan er gemiddelden voor starten, een video openen en een pagina laden. De cijfers blijven op je tv.
+- Werk eerst Vetro bij, dan TizenTube, en herstart daarna de tv. **Nog niet op een tv geprobeerd.**
 
 ## Nieuw in 0.7.30
 
