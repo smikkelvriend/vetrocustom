@@ -1,5 +1,6 @@
 import { configRead } from '../config.js';
 import { deArrowCacheLimit, deArrowFetchConcurrencyFor, deArrowWaitMs, getDeviceBudget } from '../utils/deviceBudget.js';
+import { brandedThumbnailTime, brandedTitle } from '../utils/deArrowChoice.js';
 
 // DeArrow (https://dearrow.ajay.app/) titles and thumbnails.
 //
@@ -61,17 +62,15 @@ function videoIdOf(item) {
 }
 
 function applyBranding(item, videoID, data) {
-  // Like the thumbnails below, a title that was voted down (and is not locked) must not be shown.
-  const usableTitles = data.titles?.filter(title => title.locked || title.votes >= 0) || [];
-  if (usableTitles.length > 0) {
-    const mostVoted = usableTitles.reduce((max, title) => max.votes > title.votes ? max : title);
+  const title = brandedTitle(data);
+  if (title) {
     item.tileRenderer ?
-      item.tileRenderer.metadata.tileMetadataRenderer.title.simpleText = mostVoted.title
-      : item.lockupViewModel.metadata.lockupMetadataViewModel.title.content = mostVoted.title;
+      item.tileRenderer.metadata.tileMetadataRenderer.title.simpleText = title
+      : item.lockupViewModel.metadata.lockupMetadataViewModel.title.content = title;
   }
 
   if (configRead('enableDeArrowThumbnails') && isVideo(item)) {
-    const time = thumbnailTime(data);
+    const time = brandedThumbnailTime(data);
     if (time != null) {
       const thumbnails = [
         {
@@ -91,18 +90,6 @@ function isVideo(item) {
   return item.tileRenderer
     ? !item.tileRenderer.contentType || item.tileRenderer.contentType === 'TILE_CONTENT_TYPE_VIDEO'
     : item.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO';
-}
-
-// The video time of the thumbnail to show, or null to keep the original. Like DeArrow's default ("random time"
-// fallback), a video without a usable submitted thumbnail gets the frame at the random time the API picked for it.
-// Videos the API has no record of keep their thumbnail: the thumbnail server has no frame for them yet.
-function thumbnailTime(data) {
-  const best = data.thumbnails?.length > 0
-    ? data.thumbnails.reduce((max, thumbnail) => max.votes > thumbnail.votes ? max : thumbnail)
-    : null;
-  if (best && (best.locked || best.votes >= 0)) return best.original ? null : best.timestamp ?? null;
-  if (data.randomTime != null && data.videoDuration > 0) return data.randomTime * data.videoDuration;
-  return null;
 }
 
 /** Applies DeArrow branding to a tile or lockup, right away when it was prefetched, otherwise once it arrives. */

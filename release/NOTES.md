@@ -19,6 +19,10 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - Koos je een kwaliteit die een video niet heeft, dan kreeg je de hoogste (bijvoorbeeld 4K in plaats van 1080p). Nu krijg je de beste daaronder.
   - *Uit zijbalk verwijderen* werkt nu ook voor kanalen die YouTube er zelf in zet.
   - De knop "Alles afspelen" was onleesbaar (wit op wit) als je erop stond.
+  - *Verder kijken* onthield soms de plek van de ene video bij de volgende.
+  - Een snelheid die je tijdens een video kiest, blijft nu ook na het spoelen staan.
+  - Een slaaptimer die door stand-by was onderbroken, stopte later een andere video.
+  - DeArrow kiest nu de beste titel en laat het teken ">" weg.
   - Tijdens het kijken en opstarten doet TizenTube minder werk op de achtergrond.
 - **Arn0 0.6.14:** is de tv net aan en nog te druk, dan haalt Arn0 de lijst met apps vanzelf opnieuw op.
 - Werk eerst Vetro bij, dan Arn0 en TizenTube, en herstart daarna de tv. **Nog niet op een tv geprobeerd.**

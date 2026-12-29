@@ -10,6 +10,11 @@
 - Fixed: a preferred quality that a video does not have gave the highest there is (4K for a TV set to 1080p). It is now the best one below it.
 - Fixed: *Remove from sidebar* on a channel that YouTube itself puts in the sidebar added it a second time. It is now hidden, and *Add to sidebar* brings it back.
 - Fixed: "Play all" in a large tile was white on white when focused (new design). Grey text over a light channel banner is easier to read.
+- Fixed: *Continue where you left off* could store the position of one video under the next one opened, and could lose the next one's own position. The last seconds before going back to home are now kept too.
+- Fixed: with *Reset speed for each video* on, or a speed remembered per channel, a speed chosen during a video (or with the yellow key) was undone at the next jump in that video. The speed menu opens on the speed that plays.
+- Fixed: a sleep timer interrupted by standby ran on after the next power-on and stopped another video.
+- Fixed: DeArrow titles showed a ">" meant for its formatter, and the last of equally rated titles and thumbnails was used instead of the first, which DeArrow lists as the best.
+- Fixed: the clock stayed away when *Hide while a video plays* was switched off during a video. It is only redrawn when its text changes.
 - Less work during a video: the place of the segments on the bar is only measured while the bar is on screen. The search for YouTube's own JSON objects, which goes through thousands of entries, runs less often after the first ten seconds.
 - **Arn0 0.6.14:** when the TV is too busy to give its list of apps, right after it comes on, Arn0 asks again by itself; a first start kept an empty Home until it was opened again five minutes later. *Refresh app list* no longer says it worked when it did not. The clock is only redrawn when it changes.
 

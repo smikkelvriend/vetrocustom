@@ -4,6 +4,7 @@
 import { configRead, configWrite, configChangeEmitter } from '../config.js';
 import { showToast } from '../ui/ytUI.js';
 import { t } from '../translations/t.js';
+import { isOverdue } from '../utils/playbackFormat.js';
 
 let sleepTimer = null;
 let sleepAt = 0;
@@ -19,6 +20,10 @@ function store(value) {
 }
 
 function finish() {
+    if (isOverdue(sleepAt, Date.now())) {
+        configWrite('sleepTimerMinutes', 0);
+        return;
+    }
     const video = document.querySelector('video');
     if (video) video.pause();
     showToast('TizenTube', t('toasts.sleepTimerDone'));

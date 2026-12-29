@@ -105,8 +105,8 @@ function showSetting(settingType, parameters) {
         const buttons = [];
 
         let idx = 0;
-        const guideItems = guide.items[0].guideSectionRenderer.originalItems
-            || guide.items[0].guideSectionRenderer.items;
+        const section = guide?.items?.find((entry) => entry?.guideSectionRenderer)?.guideSectionRenderer;
+        const guideItems = section?.originalItems || section?.items || [];
         for (const item of guideItems) {
             if (!item.guideEntryRenderer?.formattedTitle) continue;
             const title = item.guideEntryRenderer.formattedTitle.simpleText;
@@ -176,7 +176,7 @@ function showSetting(settingType, parameters) {
             'tt-sidebar-settings',
             parameters === true
         );
-    });
+    }).catch((err) => console.warn('Could not load the menu entries:', err));
 }
 
 export default showSetting;

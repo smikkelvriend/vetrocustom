@@ -12,7 +12,8 @@ import { screenOff } from './features/screenOff.js';
 import { t } from './translations/t.js';
 import { recache, resolveLanguage, deviceLocale } from './translations/i18n.js';
 import { nativeName } from './translations/languages.js';
-import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
+import { pickSpeed } from './utils/channelSpeed.js';
+import { playingVideoId } from './utils/Player.js';
 import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken, setSubscription } from './utils/innerTubeCalls.js';
 import { exportSettings } from './utils/settingsBackup.js';
 import { qrDataUrl, targetSize } from './utils/qr.js';
@@ -312,7 +313,7 @@ function customAction(action, parameters) {
         case 'SET_PLAYER_SPEED':
             const speed = Number(parameters);
             document.querySelector('video').playbackRate = speed;
-            rememberSpeedForCurrentChannel(speed);
+            pickSpeed(playingVideoId(), speed);
             break;
         case 'ENTER_MP':
             enablePip();
