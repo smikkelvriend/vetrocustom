@@ -208,6 +208,23 @@ app.all('*', (req, res) => {
         redirect: 'manual'
     };
 
+    // vetrocustom: after a jump in the video, or Back, the player drops the piece it was loading. Stop its download too: it used
+    // to stay open and unread. Only for video; YouTube's history reports must go through when the page closes.
+    if (isCorsBypass && /\.googlevideo\.com$/.test(String(headers['host']).split(':')[0])) {
+        let stop = null;
+        let state = 'open';
+        res.on('finish', () => { state = 'sent'; });
+        res.on('close', () => {
+            if (state !== 'open') return;
+            state = 'closed';
+            if (stop) stop();
+        });
+        fetchOptions.onStart = (abort) => {
+            stop = abort;
+            if (state === 'closed') abort();
+        };
+    }
+
     const isPage = !isCorsBypass && req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1;
     const doFetch = hasBody ? fetch(targetUrl, fetchOptions)
         : fetchWithRetry(targetUrl, Object.assign({ timeout: isPage ? 15000 : 30000 }, fetchOptions), isPage ? 5 : 3, 1000);
@@ -303,6 +320,8 @@ app.all('*', (req, res) => {
                 });
             } else {
                 if (response.body) {
+                    // Cut off halfway: say so to the player, which then asks again, instead of leaving it waiting.
+                    response.onFail(() => res.destroy());
                     response.body.pipe(res);
                 } else {
                     res.end();

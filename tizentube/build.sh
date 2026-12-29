@@ -11,7 +11,7 @@ rm -rf out dist standalone/service/dist standalone/service/transpiled
 node scripts/sync-version.js                                                    # package.json version -> config.xml
 (cd service && $NPM_CI && npx rollup -c rollup.config.js)                       # DIAL service -> dist/service.js
 (cd mods && $NPM_CI && npm test)                                                # userscript -> dist/userScript.js, then all tests
-(cd standalone/service && $NPM_CI && npm run build)                             # service -> standalone/service/dist/ (+ userscript, lang)
+(cd standalone/service && $NPM_CI && node --test test/*.test.js && npm run build)  # its tests, then service -> standalone/service/dist/ (+ userscript, lang)
 mkdir -p out/app/service/dist/lang
 cp standalone/index.html standalone/icon.png standalone/icon_16b9.png out/app/
 cp standalone/service/dist/index.js standalone/service/dist/userScript.js out/app/service/dist/
