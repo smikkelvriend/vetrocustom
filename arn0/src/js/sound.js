@@ -62,7 +62,7 @@
     function presetOptions() {
         var presets = cfg().presets;
         return Object.keys(presets).map(function (key) {
-            return { key: key, label: presets[key].label || key };
+            return { key: key, label: T(presets[key].label || key) };
         });
     }
 
@@ -215,7 +215,7 @@
         preview: function () { play('move', true); },
         enabled: enabled,
         presetOptions: presetOptions,
-        presetLabel: function () { return selectedPreset().label || 'Custom'; },
+        presetLabel: function () { return T(selectedPreset().label || 'Custom'); },
         actions: function () {
             return [
                 { label: 'Sound: report audio latency', run: report },

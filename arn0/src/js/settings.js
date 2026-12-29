@@ -20,12 +20,12 @@
         { key: 'playstation', label: 'PlayStation' },
         { key: 'xbox', label: 'Xbox' },
         { key: 'switch', label: 'Nintendo Switch' },
-        { key: '', label: 'None' }
+        { key: '', label: T('None') }
     ];
 
     var METHODS = [
-        { key: 'switch+viewer', label: 'TV input', hint: 'Game Mode works' },
-        { key: 'inapp', label: 'Inside the launcher', hint: 'Back returns here' }
+        { key: 'switch+viewer', label: T('TV input'), hint: T('Game Mode works') },
+        { key: 'inapp', label: T('Inside the launcher'), hint: T('Back returns here') }
     ];
 
     // ---------- Generic list pages
@@ -90,7 +90,7 @@
         DevLog.log('Open Samsung Home');
         Apps.launch(SAMSUNG_HOME).catch(function (err) {
             DevLog.log('Samsung Home failed: ' + DevLog.errorText(err));
-            UI.toast('Could not open Samsung Home: ' + DevLog.errorText(err));
+            UI.toast(T('Could not open {0}: {1}', 'Samsung Home', DevLog.errorText(err)));
         }).then(function () { opening = false; });
     }
 
@@ -98,24 +98,24 @@
 
     function wallpaperSummary() {
         var p = Prefs.get().wallpaper;
-        if (p.mode === 'off') return 'Off';
-        if (p.mode === 'rotate') return 'Rotate · ' + Wallpaper.interval(p.interval).label.toLowerCase();
+        if (p.mode === 'off') return T('Off');
+        if (p.mode === 'rotate') return T('Rotate') + ' · ' + Wallpaper.interval(p.interval).label.toLowerCase();
         var w = Wallpaper.find(p.photo);
-        return w ? w.title : 'Photo';
+        return w ? T(w.title) : T('Photo');
     }
 
     function overviewEntries() {
         var a = Prefs.get().appearance;
         var shown = Home.inputs().filter(function (i) { return !i.hidden; }).length;
         return [
-            { label: 'Background', value: wallpaperSummary(), run: function () { UI.show('bg'); } },
-            { label: 'Apps on Home', value: Home.homeItems().length + ' apps', run: function () { UI.show('homeapps'); } },
-            { label: 'Consoles', value: shown + ' on Home', run: function () { UI.show('consoles'); } },
-            { label: 'Appearance', value: Appearance.font(a.font).label + ' · ' + (a.clock === '12h' ? '12-hour' : '24-hour'), run: function () { UI.show('appearance'); } },
-            { label: 'Navigation sound', value: soundSummary(), run: function () { UI.show('sound-settings'); } },
-            { label: 'Screen saver', value: screensaverSummary(), run: function () { UI.show('screensaver-settings'); } },
-            { label: 'Samsung Home', value: 'Smart Hub and TV settings', run: openSamsungHome },
-            { label: 'Advanced', value: 'Refresh, reset, Lab', run: function () { UI.show('advanced'); } }
+            { label: T('Background'), value: wallpaperSummary(), run: function () { UI.show('bg'); } },
+            { label: T('Apps on Home'), value: T('{0} apps', Home.homeItems().length), run: function () { UI.show('homeapps'); } },
+            { label: T('Consoles'), value: T('{0} on Home', shown), run: function () { UI.show('consoles'); } },
+            { label: T('Appearance'), value: Appearance.font(a.font).label + ' · ' + (a.clock === '12h' ? T('12-hour') : T('24-hour')), run: function () { UI.show('appearance'); } },
+            { label: T('Navigation sound'), value: soundSummary(), run: function () { UI.show('sound-settings'); } },
+            { label: T('Screen saver'), value: screensaverSummary(), run: function () { UI.show('screensaver-settings'); } },
+            { label: T('Samsung Home'), value: T('Smart Hub and TV settings'), run: openSamsungHome },
+            { label: T('Advanced'), value: T('Refresh, reset, Lab'), run: function () { UI.show('advanced'); } }
         ];
     }
 
@@ -146,7 +146,7 @@
 
         var modes = $('bg-mode');
         modes.innerHTML = '';
-        [['off', 'Off'], ['photo', 'Photo'], ['rotate', 'Rotate']].forEach(function (m) {
+        [['off', T('Off')], ['photo', T('Photo')], ['rotate', T('Rotate')]].forEach(function (m) {
             modes.appendChild(chip(m[1], p.mode === m[0], { kind: 'mode', key: m[0] }));
         });
 
@@ -164,7 +164,7 @@
             var img = new Image();
             img.src = w.thumb;
             t.appendChild(img);
-            t.appendChild(el('div', 'thumb-title', w.title));
+            t.appendChild(el('div', 'thumb-title', T(w.title)));
             t._item = { kind: 'photo', key: w.key };
             photos.appendChild(t);
         });
@@ -192,11 +192,12 @@
 
     function appearanceBlocks() {
         return [
-            { title: 'Clock', key: 'clock', options: [['24h', '24-hour'], ['12h', '12-hour']] },
-            { title: 'Date', key: 'showDate', options: [[true, 'Show'], [false, 'Hide']] },
-            { title: 'Date language', key: 'locale', options: Appearance.LOCALES.map(function (l) { return [l.key, l.label]; }) },
-            { title: 'Font', key: 'font', options: Appearance.FONTS.map(function (f) { return [f.key, f.label, f.family]; }) },
-            { title: 'App names', key: 'names', options: [['always', 'Always'], ['focused', 'When selected'], ['never', 'Never']] }
+            { title: T('Language'), key: 'language', options: I18n.LANGUAGES.map(function (l) { return [l.key, l.label]; }) },
+            { title: T('Clock'), key: 'clock', options: [['24h', T('24-hour')], ['12h', T('12-hour')]] },
+            { title: T('Date'), key: 'showDate', options: [[true, T('Show')], [false, T('Hide')]] },
+            { title: T('Date language'), key: 'locale', options: Appearance.LOCALES.map(function (l) { return [l.key, l.label]; }) },
+            { title: T('Font'), key: 'font', options: Appearance.FONTS.map(function (f) { return [f.key, f.label, f.family]; }) },
+            { title: T('App names'), key: 'names', options: [['always', T('Always')], ['focused', T('When selected')], ['never', T('Never')]] }
         ];
     }
 
@@ -209,7 +210,7 @@
             block.appendChild(el('h2', '', b.title));
             var chips = el('div', 'chips');
             b.options.forEach(function (o) {
-                var c = chip(o[1], p[b.key] === o[0], { key: b.key, value: o[0] });
+                var c = chip(o[1], (b.key === 'language' ? I18n.language() : p[b.key]) === o[0], { key: b.key, value: o[0] });
                 if (o[2]) c.style.fontFamily = o[2];
                 chips.appendChild(c);
             });
@@ -219,6 +220,13 @@
     }
 
     function activateAppearance(item) {
+        if (item.key === 'language') {
+            // Every screen is built with its texts, so start again in the other language.
+            if (item.value === I18n.language()) return;
+            I18n.choose(item.value);
+            location.reload();
+            return;
+        }
         Prefs.get().appearance[item.key] = item.value;
         Prefs.save();
         Appearance.apply();
@@ -231,7 +239,7 @@
 
     function soundSummary() {
         var p = Prefs.get().sound;
-        return p.enabled ? 'On · ' + Sound.presetLabel() : 'Off';
+        return p.enabled ? T('On') + ' · ' + Sound.presetLabel() : T('Off');
     }
 
     function renderSound() {
@@ -240,15 +248,15 @@
         body.innerHTML = '';
 
         var enabledBlock = el('div', 'setting-block');
-        enabledBlock.appendChild(el('h2', '', 'Sound'));
+        enabledBlock.appendChild(el('h2', '', T('Sound')));
         var enabledChips = el('div', 'chips');
-        enabledChips.appendChild(chip('On', p.enabled, { kind: 'enabled', value: true }));
-        enabledChips.appendChild(chip('Off', !p.enabled, { kind: 'enabled', value: false }));
+        enabledChips.appendChild(chip(T('On'), p.enabled, { kind: 'enabled', value: true }));
+        enabledChips.appendChild(chip(T('Off'), !p.enabled, { kind: 'enabled', value: false }));
         enabledBlock.appendChild(enabledChips);
         body.appendChild(enabledBlock);
 
         var presetBlock = el('div', 'setting-block');
-        presetBlock.appendChild(el('h2', '', 'Style'));
+        presetBlock.appendChild(el('h2', '', T('Style')));
         var presetChips = el('div', 'chips');
         Sound.presetOptions().forEach(function (preset) {
             presetChips.appendChild(chip(preset.label, p.preset === preset.key,
@@ -258,9 +266,9 @@
         body.appendChild(presetBlock);
 
         var previewBlock = el('div', 'setting-block');
-        previewBlock.appendChild(el('h2', '', 'Try it'));
+        previewBlock.appendChild(el('h2', '', T('Try it')));
         var previewChips = el('div', 'chips');
-        previewChips.appendChild(chip('Preview selected sound', false, { kind: 'preview' }));
+        previewChips.appendChild(chip(T('Preview selected sound'), false, { kind: 'preview' }));
         previewBlock.appendChild(previewChips);
         body.appendChild(previewBlock);
     }
@@ -290,7 +298,7 @@
 
     function screensaverSummary() {
         var p = Prefs.get().screensaver;
-        return p.enabled ? 'After ' + Screensaver.delay().label : 'Off';
+        return p.enabled ? T('After {0}', Screensaver.delay().label) : T('Off');
     }
 
     /*
@@ -299,13 +307,13 @@
      */
     function screensaverBlocks() {
         var blocks = [
-            { title: 'Screen saver', key: 'enabled', options: [[true, 'On'], [false, 'Off']] },
-            { title: 'Start after', key: 'delay', options: optionPairs(Screensaver.DELAYS) }
+            { title: T('Screen saver'), key: 'enabled', options: [[true, T('On')], [false, T('Off')]] },
+            { title: T('Start after'), key: 'delay', options: optionPairs(Screensaver.DELAYS) }
         ];
         if (Prefs.get().wallpaper.mode === 'rotate') {
-            blocks.push({ title: 'Change photo every', key: 'photoEvery', options: optionPairs(Screensaver.PHOTO_EVERY) });
+            blocks.push({ title: T('Change photo every'), key: 'photoEvery', options: optionPairs(Screensaver.PHOTO_EVERY) });
         }
-        blocks.push({ title: 'Go dark after', key: 'dark', options: optionPairs(Screensaver.DARK_AFTER) });
+        blocks.push({ title: T('Go dark after'), key: 'dark', options: optionPairs(Screensaver.DARK_AFTER) });
         return blocks;
     }
 
@@ -329,9 +337,9 @@
         });
 
         var tryBlock = el('div', 'setting-block');
-        tryBlock.appendChild(el('h2', '', 'Try it'));
+        tryBlock.appendChild(el('h2', '', T('Try it')));
         var tryChips = el('div', 'chips');
-        tryChips.appendChild(chip('Show it now', false, { kind: 'preview' }));
+        tryChips.appendChild(chip(T('Show it now'), false, { kind: 'preview' }));
         tryBlock.appendChild(tryChips);
         body.appendChild(tryBlock);
     }
@@ -375,8 +383,8 @@
         var other = $('ed-other');
         other.innerHTML = '';
         ed.others.forEach(function (item) { other.appendChild(edRow(item, false)); });
-        $('ed-home-title').textContent = 'On Home · ' + ed.items.length;
-        $('ed-other-title').textContent = 'Add apps · ' + ed.others.length;
+        $('ed-home-title').textContent = T('On Home') + ' · ' + ed.items.length;
+        $('ed-other-title').textContent = T('Add apps') + ' · ' + ed.others.length;
         if (!ed.others.length) ed.col = 0;
     }
 
@@ -447,7 +455,7 @@
                 ed.items.push(added);
                 edSave();
                 edRender();
-                UI.toast('Added ' + added.label + ' to Home');
+                UI.toast(T('Added {0} to Home', added.label));
             }
             edRefresh();
             return true;
@@ -461,7 +469,7 @@
         if (!item) return;
         var options = [
             {
-                label: 'Rename', run: function () {
+                label: T('Rename'), run: function () {
                     rename(item.label, function (name) { edRename(i, name); },
                         { maxLength: Apps.MAX_NAME, allowEmpty: true });
                 }
@@ -469,12 +477,12 @@
         ];
         if (item.customName) {
             options.push({
-                label: 'Original name · ' + item.originalLabel, run: function () { edRename(i, ''); }
+                label: T('Original name') + ' · ' + item.originalLabel, run: function () { edRename(i, ''); }
             });
         }
         UI.menu(item.label, options.concat([
             {
-                label: 'Move', run: function () {
+                label: T('Move'), run: function () {
                     ed.moving = i;
                     ed.snapshot = ed.items.slice();
                     edRender();
@@ -482,9 +490,9 @@
                 }
             },
             {
-                label: 'Remove from Home', run: function () {
+                label: T('Remove from Home'), run: function () {
                     if (ed.items.length <= 1) {
-                        UI.toast('Home needs at least one app');
+                        UI.toast(T('Home needs at least one app'));
                         return;
                     }
                     ed.items.splice(i, 1);
@@ -493,7 +501,7 @@
                     UI.refresh();
                 }
             },
-            { label: 'Cancel' }
+            { label: T('Cancel') }
         ]));
     }
 
@@ -507,7 +515,7 @@
         edSave();
         edRender();
         UI.refresh();
-        UI.toast(name ? 'Renamed to ' + name : 'Back to ' + item.originalLabel);
+        UI.toast(name ? T('Renamed to {0}', name) : T('Back to {0}', item.originalLabel));
     }
 
     function edBack() {
@@ -537,12 +545,12 @@
         var entries = Home.inputs().map(function (input, i) {
             return {
                 label: input.label,
-                value: input.hidden ? 'Hidden' : 'HDMI ' + input.hdmi + ' · ' + methodOf(input).label,
+                value: input.hidden ? T('Hidden') : 'HDMI ' + input.hdmi + ' · ' + methodOf(input).label,
                 mini: Home.miniInputTile(input),
                 run: function () { consoleMenu(i); }
             };
         });
-        entries.push({ label: '+ Add a console', value: '', run: addConsole });
+        entries.push({ label: T('+ Add a console'), value: '', run: addConsole });
         return entries;
     }
 
@@ -560,15 +568,15 @@
         var status = Home.hdmiStatus();
         var options = [
             {
-                label: 'Rename', run: function () {
+                label: T('Rename'), run: function () {
                     rename(c.label, function (name) { editInputs(function (l) { l[i].label = name; }); });
                 }
             },
             {
-                label: 'HDMI port · HDMI ' + c.hdmi, run: function () {
-                    UI.menu('HDMI port', [1, 2, 3, 4].map(function (n) {
+                label: T('HDMI port') + ' · HDMI ' + c.hdmi, run: function () {
+                    UI.menu(T('HDMI port'), [1, 2, 3, 4].map(function (n) {
                         return {
-                            label: 'HDMI ' + n + (status[n] ? ' · connected' : ''),
+                            label: 'HDMI ' + n + (status[n] ? ' · ' + T('connected') : ''),
                             checked: n === c.hdmi,
                             run: function () { editInputs(function (l) { l[i].hdmi = n; }); }
                         };
@@ -576,8 +584,8 @@
                 }
             },
             {
-                label: 'Logo · ' + logoOf(c).label, run: function () {
-                    UI.menu('Logo', LOGOS.map(function (logo) {
+                label: T('Logo') + ' · ' + logoOf(c).label, run: function () {
+                    UI.menu(T('Logo'), LOGOS.map(function (logo) {
                         return {
                             label: logo.label,
                             checked: logo.key === (c.brand || ''),
@@ -587,8 +595,8 @@
                 }
             },
             {
-                label: 'Opens · ' + methodOf(c).label, run: function () {
-                    UI.menu('Opens', METHODS.map(function (m) {
+                label: T('Opens') + ' · ' + methodOf(c).label, run: function () {
+                    UI.menu(T('Opens'), METHODS.map(function (m) {
                         return {
                             label: m.label + ' · ' + m.hint,
                             checked: m.key === methodOf(c).key,
@@ -598,25 +606,25 @@
                 }
             },
             {
-                label: c.hidden ? 'Show on Home' : 'Hide from Home',
+                label: c.hidden ? T('Show on Home') : T('Hide from Home'),
                 run: function () { editInputs(function (l) { l[i].hidden = !c.hidden; }); }
             }
         ];
         if (i > 0) {
-            options.push({ label: 'Move earlier', run: function () { editInputs(function (l) { l.splice(i - 1, 0, l.splice(i, 1)[0]); }); } });
+            options.push({ label: T('Move earlier'), run: function () { editInputs(function (l) { l.splice(i - 1, 0, l.splice(i, 1)[0]); }); } });
         }
         if (i < count - 1) {
-            options.push({ label: 'Move later', run: function () { editInputs(function (l) { l.splice(i + 1, 0, l.splice(i, 1)[0]); }); } });
+            options.push({ label: T('Move later'), run: function () { editInputs(function (l) { l.splice(i + 1, 0, l.splice(i, 1)[0]); }); } });
         }
         options.push({
-            label: 'Remove', run: function () {
-                UI.menu('Remove ' + c.label + '?', [
-                    { label: 'Remove', run: function () { editInputs(function (l) { l.splice(i, 1); }); } },
-                    { label: 'Cancel' }
+            label: T('Remove'), run: function () {
+                UI.menu(T('Remove {0}?', c.label), [
+                    { label: T('Remove'), run: function () { editInputs(function (l) { l.splice(i, 1); }); } },
+                    { label: T('Cancel') }
                 ]);
             }
         });
-        options.push({ label: 'Cancel' });
+        options.push({ label: T('Cancel') });
         UI.menu(c.label, options);
     }
 
@@ -661,34 +669,34 @@
     function advancedEntries() {
         var entries = [
             {
-                label: 'Refresh app list', value: 'After installing or removing apps', run: function () {
-                    UI.toast('Refreshing the app list…');
-                    Home.reloadApps().then(function () { UI.toast('App list refreshed'); });
+                label: T('Refresh app list'), value: T('After installing or removing apps'), run: function () {
+                    UI.toast(T('Refreshing the app list…'));
+                    Home.reloadApps().then(function () { UI.toast(T('App list refreshed')); });
                 }
             }
         ];
         if (window.LAUNCHER_CONFIG.devLogUrl) {
             entries.push({
-                label: 'Export settings', value: 'Sends them to the Mac log', run: function () {
+                label: T('Export settings'), value: T('Sends them to the Mac log'), run: function () {
                     DevLog.log('Settings export', Prefs.get());
-                    UI.toast('Settings sent to the Mac log');
+                    UI.toast(T('Settings sent to the Mac log'));
                 }
             });
         }
         entries.push({
-            label: 'Reset all settings', value: 'Back to the defaults', run: function () {
-                UI.menu('Reset all settings?', [
+            label: T('Reset all settings'), value: T('Back to the defaults'), run: function () {
+                UI.menu(T('Reset all settings?'), [
                     {
-                        label: 'Reset', run: function () {
+                        label: T('Reset'), run: function () {
                             Prefs.reset();
                             location.reload();
                         }
                     },
-                    { label: 'Cancel' }
+                    { label: T('Cancel') }
                 ]);
             }
         });
-        entries.push({ label: 'Lab', value: 'Developer tests', run: function () { UI.show('lab'); } });
+        entries.push({ label: T('Lab'), value: T('Developer tests'), run: function () { UI.show('lab'); } });
         return entries;
     }
 
@@ -696,17 +704,17 @@
 
     function init() {
         registerList('settings', overviewEntries,
-            [['OK', 'Change'], ['◀ ▶', 'Switch column'], ['Back', 'Home']], true);
-        registerList('advanced', advancedEntries, [['OK', 'Run'], ['Back', 'Settings']]);
+            [['OK', T('Change')], ['◀ ▶', T('Switch column')], ['Back', T('Home')]], true);
+        registerList('advanced', advancedEntries, [['OK', T('Run')], ['Back', T('Settings')]]);
         renderConsoles = registerList('consoles', consoleEntries,
-            [['OK', 'Options'], ['Back', 'Settings']]);
+            [['OK', T('Options')], ['Back', T('Settings')]]);
 
         UI.register('bg', {
             el: $('bg-settings'),
             rows: function () { return chipRows($('bg-body')); },
             onShow: renderBackground,
             activate: activateBackground,
-            hints: [['OK', 'Select'], ['Back', 'Settings']]
+            hints: [['OK', T('Select')], ['Back', T('Settings')]]
         });
 
         UI.register('appearance', {
@@ -714,7 +722,7 @@
             rows: function () { return chipRows($('appearance-body')); },
             onShow: renderAppearance,
             activate: activateAppearance,
-            hints: [['OK', 'Select'], ['Back', 'Settings']]
+            hints: [['OK', T('Select')], ['Back', T('Settings')]]
         });
 
         UI.register('sound-settings', {
@@ -722,7 +730,7 @@
             rows: function () { return chipRows($('sound-body')); },
             onShow: renderSound,
             activate: activateSound,
-            hints: [['OK', 'Select / Preview'], ['Back', 'Settings']]
+            hints: [['OK', T('Select / Preview')], ['Back', T('Settings')]]
         });
 
         UI.register('screensaver-settings', {
@@ -730,7 +738,7 @@
             rows: function () { return chipRows($('screensaver-body')); },
             onShow: renderScreensaver,
             activate: activateScreensaver,
-            hints: [['OK', 'Select'], ['Back', 'Settings']]
+            hints: [['OK', T('Select')], ['Back', T('Settings')]]
         });
 
         UI.register('homeapps', {
@@ -749,12 +757,12 @@
             onBack: edBack,
             hints: function () {
                 if (ed.moving >= 0) {
-                    return [['▲ ▼', 'Reorder'], ['OK', 'Drop here'], ['Back', 'Cancel']];
+                    return [['▲ ▼', T('Reorder')], ['OK', T('Drop here')], ['Back', T('Cancel')]];
                 }
                 return [
-                    ['OK', ed.col === 0 ? 'Options' : 'Add to Home'],
-                    ['◀ ▶', 'Switch column'],
-                    ['Back', 'Settings']
+                    ['OK', ed.col === 0 ? T('Options') : T('Add to Home')],
+                    ['◀ ▶', T('Switch column')],
+                    ['Back', T('Settings')]
                 ];
             }
         });
@@ -763,7 +771,7 @@
             el: $('rename'),
             overlay: true,
             focusEl: function () { return $('rename-input'); },
-            hints: [['OK', 'Save'], ['Back', 'Cancel']],
+            hints: [['OK', T('Save')], ['Back', T('Cancel')]],
             onShow: function () {
                 setTimeout(function () {
                     var input = $('rename-input');

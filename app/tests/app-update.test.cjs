@@ -96,6 +96,6 @@ const make = () => new AppUpdater({execute: async c => sh(c), publicKey: pub, wo
     assert.match(rel, /command === 'arn0'/);
     // The version as the workflow reads it from Arn0's own config.xml (its <widget> tag spans lines)
     const {CONFIG_VERSION_RE} = require('../service/app-update.js');
-    assert.equal(CONFIG_VERSION_RE.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'arn0', 'src', 'config.xml'), 'utf8'))[1], '0.6.12');
+    assert.equal(CONFIG_VERSION_RE.exec(fs.readFileSync(path.join(__dirname, '..', '..', 'arn0', 'src', 'config.xml'), 'utf8'))[1], '0.6.13');
     console.log('PASS Arn0 updates: signed bundle, real-shell swap that keeps config.xml and config.local.js, refused downloads, Go back');
 })().catch(e => { console.log('FAIL ' + (e.stack || e)); process.exitCode = 1; });

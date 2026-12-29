@@ -485,6 +485,19 @@ h1, h2 {
     margin-bottom: 14px;
 }
 
+/* Six rows: a little tighter, so the last one stays clear of the remote hints. */
+#appearance-body {
+    top: 190px;
+}
+
+#appearance-body .setting-block {
+    margin-bottom: 20px;
+}
+
+#appearance-body .setting-block h2 {
+    margin-bottom: 10px;
+}
+
 .setting-block h2,
 .ed-col h2 {
     margin-bottom: 22px;

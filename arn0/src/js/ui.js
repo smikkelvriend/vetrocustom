@@ -70,7 +70,7 @@
         }
         list.forEach(function (h) {
             var group = el('div', 'hint');
-            group.appendChild(el('span', 'hint-key', h[0]));
+            group.appendChild(el('span', 'hint-key', T(h[0])));
             group.appendChild(el('span', 'hint-label', h[1]));
             bar.appendChild(group);
         });
@@ -263,7 +263,7 @@
         register('menu', {
             el: $('menu'),
             overlay: true,
-            hints: [['OK', 'Select'], ['Back', 'Close']],
+            hints: [['OK', T('Select')], ['Back', T('Close')]],
             rows: function () { return children($('menu-list')).map(function (li) { return [li]; }); },
             activate: function (o) {
                 show(views.menu.from, { back: true });

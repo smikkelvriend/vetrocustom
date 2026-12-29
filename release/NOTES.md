@@ -1,4 +1,4 @@
-Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.12 met eigen app-namen en TizenTubeOld 2.9.4 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.13 met eigen app-namen en TizenTubeOld 2.9.4 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -7,7 +7,7 @@ Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 | Bestand | Wat |
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
-| `arn0-launcher-rename-0.6.12-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
+| `arn0-launcher-rename-0.6.13-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
 | `TizenTubeOld-2.9.4-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
 
@@ -18,6 +18,7 @@ Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - Het beginscherm wordt sneller klaargezet, en de titels van DeArrow komen sneller binnen.
   - Tijdens het kijken doet TizenTube minder werk op de achtergrond.
 - **Opgelost:** na het spoelen bleef de oude download openstaan. Breekt een download halverwege af, dan blijft de speler niet meer wachten.
+- **Arn0 0.6.13: nu ook in het Nederlands.** Menu's, instellingen, meldingen, datum en weer zijn vertaald. Staat je tv op Nederlands, dan start Arn0 in het Nederlands. Wisselen kan onder *Instellingen → Weergave → Taal*. Het Lab blijft Engels.
 - **Volgorde:** werk eerst Vetro bij, dan TizenTube, en herstart daarna de tv. Zonder herstart blijft de oude TizenTube-service draaien.
 - Een herinstallatie is niet nodig. **Nog niet op een tv geprobeerd.**
 
@@ -218,7 +219,7 @@ Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 1. **Backup van Vetro:** *Settings file → Save settings*.
 2. **Host PC IP:** zet *Host PC IP* (op de tv: Apps → 12345) op het IP van de computer of telefoon met Apps2Samsung, en herstart de tv.
 3. **Vetro installeren:** installeer `vetro-custom-<versie>-unsigned.wgt` met Apps2Samsung, als eigen `.wgt` over de bestaande Vetro heen. Je instellingen blijven bewaard.
-4. **Arn0** (alleen voor het originele Arn0): noteer of exporteer eerst je instellingen, installeer daarna `arn0-launcher-rename-0.6.12-unsigned.wgt` over je bestaande Arn0 heen.
+4. **Arn0** (alleen voor het originele Arn0): noteer of exporteer eerst je instellingen, installeer daarna `arn0-launcher-rename-0.6.13-unsigned.wgt` over je bestaande Arn0 heen.
 5. **Root terugzetten:** open Vetro één keer. Zet daarna *Host PC IP* terug op `127.0.0.1` en herstart de tv.
 
 ## Let op
