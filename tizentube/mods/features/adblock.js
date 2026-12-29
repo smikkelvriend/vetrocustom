@@ -94,7 +94,8 @@ function processInnertube(r) {
     const homeSections = r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content
       ?.sectionListRenderer;
     if (homeSections?.contents) {
-      if (!signinReminderEnabled) {
+      // Without videos (a guest who has not watched anything yet) the reminder is the whole page: it says to search or sign in.
+      if (!signinReminderEnabled && homeSections.contents.some((elm) => elm.shelfRenderer)) {
         homeSections.contents = homeSections.contents.filter((elm) => !elm.feedNudgeRenderer);
       }
 

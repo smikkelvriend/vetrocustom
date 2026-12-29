@@ -19,6 +19,7 @@ Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - TizenTube opent sneller: het startscherm wacht niet meer onnodig op zijn eigen service.
   - Tijdens het kijken doet TizenTube minder werk op de achtergrond.
 - **Opgelost:** na het spoelen bleef de oude download openstaan. Breekt een download halverwege af, dan blijft de speler niet meer wachten.
+- **Opgelost:** zonder in te loggen was het beginscherm van TizenTube leeg. Nu staat er weer dat je kunt zoeken of inloggen.
 - **Arn0 0.6.13: nu ook in het Nederlands.** Menu's, instellingen, meldingen, datum en weer zijn vertaald. Staat je tv op Nederlands, dan start Arn0 in het Nederlands. Wisselen kan onder *Instellingen → Weergave → Taal*. Het Lab blijft Engels.
 - **Volgorde:** werk eerst Vetro bij, dan TizenTube, en herstart daarna de tv. Zonder herstart blijft de oude TizenTube-service draaien.
 - Een herinstallatie is niet nodig. **Nog niet op een tv geprobeerd.**

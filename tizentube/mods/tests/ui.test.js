@@ -202,6 +202,20 @@ test('a command handler that comes after the video element is still patched, and
     assert.equal(app.reloads(), 0, 'a page that went through the filters stays');
 });
 
+test('the sign-in reminder goes from between the videos, but stays when it is all there is', () => {
+    const sections = (contents) => {
+        const context = page();
+        context.text = JSON.stringify({ contents: { tvBrowseRenderer: { content: { tvSurfaceContentRenderer: { content: { sectionListRenderer: { contents } } } } } } });
+        const content = vm.runInContext('JSON.parse(text)', context).contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content;
+        return Array.from(content.sectionListRenderer.contents, (section) => Object.keys(section)[0]);
+    };
+    const nudge = { feedNudgeRenderer: {} };
+    const search = { searchBarRenderer: {} };
+    const videos = { shelfRenderer: { content: { horizontalListRenderer: { items: [{ tileRenderer: { contentId: 'a', contentType: 'TILE_CONTENT_TYPE_VIDEO' } }] } } } };
+    assert.deepEqual(sections([search, nudge]), ['searchBarRenderer', 'feedNudgeRenderer']);
+    assert.deepEqual(sections([search, nudge, videos]), ['searchBarRenderer', 'shelfRenderer']);
+});
+
 // ---- PIN lock ------------------------------------------------------------------------------------------
 const pinHash = (pin, salt = 'abc123') => `${salt}:${sha256(`${salt}:${pin}`)}`;
 const keyEvent = (keyCode, type = 'keydown') => ({ type, keyCode, prevented: 0, stopped: 0, preventDefault() { this.prevented++; }, stopImmediatePropagation() { this.stopped++; } });

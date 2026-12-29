@@ -2,11 +2,12 @@
 
 ## 0.7.30 (custom, smikkelvriend/vetrocustom) — 2026-12-29
 
-- **TizenTube 2.9.4**, faster loading. Its service loads the real YouTube TV page signed out (Node 12); playback, signed-in use and a TV are not tried.
+- **TizenTube 2.9.4**, faster loading. Tried signed out against the real YouTube in Chromium (start, settings, home, search); playback, signed-in use and a TV are not tried.
 - Faster: the TizenTube service keeps its connections to YouTube open. The Node of a TV opened a new TCP and TLS connection for every API call, channel picture and piece of video. In a local test with Node 4 and 12, 60 API calls went from 60 connections to 2 (`utils/httpFetch.js`). A connection idle for over 20 s, as after standby, is not reused; one that YouTube closed first is answered by sending the request once more.
 - Faster: preparing the home page. The copy of each video for its long-press menu shares what never changes (`utils/copyItem.js`): about half the script's own time per page, with the same result.
 - Faster: DeArrow titles are asked for 10 at a time instead of 4 (8 on Tizen 5, 4 on Tizen 4 and older). YouTube's page waits for them, at most 2 s as before.
 - Faster: starting TizenTube. The start page asks for its service every 250 ms instead of every second, and first after half a second instead of two. In a local test YouTube opened 0.2 to 1.5 s sooner when the TV never reports the service as started. TizenTube's own menus and video speed are ready up to 0.75 s sooner.
+- Fixed: signed out, home was an empty page. The sign-in reminder, which TizenTube hides by default, is all a new guest gets there; it now stays when there are no videos.
 - Fixed: when YouTube's command handler came later than the video element, TizenTube's buttons and settings did nothing for that session. It now waits for the handler.
 - Less work four times a second during a video while the player's buttons are hidden.
 - Fixed: after a jump in the video, the service left the dropped download open. A download cut off halfway now fails, so the player can ask again, instead of hanging; a damaged compressed answer no longer ends the service.
