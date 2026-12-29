@@ -18,6 +18,7 @@ import { exportSettings } from './utils/settingsBackup.js';
 import { qrDataUrl, targetSize } from './utils/qr.js';
 import { formatCode } from './utils/backupLayout.js';
 import showGuideSettings from './ui/sidebarModification.js';
+import { toggledChannel } from './utils/guideEntry.js';
 import { blockChannel, hideVideoLocally, channelFromVideoData } from './utils/blocklist.js';
 
 function showShareQr(videoId) {
@@ -213,7 +214,7 @@ export function patchResolveCommand() {
                 } else if (cmd?.watchEndpoint?.videoId) {
                     window.isPipPlaying = false;
                     const ytlrPlayerContainer = document.querySelector('ytlr-player-container');
-                    ytlrPlayerContainer.style.removeProperty('z-index');
+                    if (ytlrPlayerContainer) ytlrPlayerContainer.style.removeProperty('z-index');
                 }
 
                 if (cmd.customAction) return window._yttv[key].instance.resolveCommand(cmd, _);
@@ -252,6 +253,13 @@ export function patchResolveCommand() {
         }
     }
     return patched;
+}
+
+function toggleChannel(channel) {
+    const before = { order: configRead('sidebarContentsOrder'), hidden: configRead('disabledSidebarContents') };
+    const after = toggledChannel(before.order, before.hidden, channel);
+    if (after.hidden !== before.hidden) configWrite('disabledSidebarContents', after.hidden);
+    if (after.order !== before.order) configWrite('sidebarContentsOrder', after.order);
 }
 
 function customAction(action, parameters) {
@@ -457,17 +465,7 @@ function customAction(action, parameters) {
             showGuideSettings(parameters);
             break;
         case 'ADD_OR_REMOVE_CHANNEL_TO_SIDEBAR':
-            const sortedSidebarContents = configRead('sidebarContentsOrder');
-
-            if (sortedSidebarContents.find(item => item.browseId === parameters.browseId)) {
-                sortedSidebarContents.splice(sortedSidebarContents.findIndex(item => item.browseId === parameters.browseId), 1);
-            } else {
-                sortedSidebarContents.push({
-                    browseId: parameters.browseId,
-                    title: parameters.title,
-                });
-            }
-            configWrite('sidebarContentsOrder', sortedSidebarContents);
+            toggleChannel(parameters);
             showToast(t('toasts.sidebarContentsUpdated.title'), t('toasts.sidebarContentsUpdated.subtitle'));
             break;
         case 'SCREEN_OFF':

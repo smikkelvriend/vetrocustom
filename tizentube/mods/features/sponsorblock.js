@@ -2,7 +2,7 @@ import sha256 from '../tiny-sha256.js';
 import { configRead } from '../config.js';
 import { showToast } from '../ui/ytUI.js';
 import { t } from '../translations/t.js';
-import { filterShortSegments } from '../utils/sponsorSegments.js';
+import { filterShortSegments, nextSkip, watchedVideoId } from '../utils/sponsorSegments.js';
 
 // Copied from https://github.com/ajayyy/SponsorBlock/blob/da1a535de784540ee10166a75a3eb8537073838c/src/config.ts#L113-L134
 const barTypes = {
@@ -64,6 +64,8 @@ class SponsorBlockHandler {
   sliderInterval = null;
 
   observer = null;
+  overlayTimeout = null;
+  overlayHidden = false;
   scheduleSkipHandler = null;
   durationChangeHandler = null;
   segments = null;
@@ -71,6 +73,8 @@ class SponsorBlockHandler {
   skippableCategories = [];
   manualSkippableCategories = [];
   skippedCategories = new Map();
+  // Until the first look at the time: the video may have started inside a segment before the segments arrived.
+  firstLook = true;
 
   constructor(videoID) {
     this.videoID = videoID;
@@ -116,16 +120,11 @@ class SponsorBlockHandler {
     this.allSegments = result.segments.filter((s) => Array.isArray(s?.segment) && s.segment.length === 2);
     this.segments = filterShortSegments(this.allSegments, configRead('sponsorBlockMinSegmentSeconds'));
     this.manualSkippableCategories = configRead('sponsorBlockManualSkips');
-    this.skippableCategories = this.getSkippableCategories();
+    // The manual ones get a button in the player instead (features/adblock.js).
+    this.skippableCategories = this.getSkippableCategories().filter((category) => !this.manualSkippableCategories.includes(category));
 
     this.scheduleSkipHandler = () => {
-      const slider = document.querySelector('div[idomkey="slider"]');
-      const sliderRect = slider?.getBoundingClientRect();
-      const isOldUI = !document.querySelector('div[idomkey="Metadata-Section"]');
-      if (isOldUI && sliderRect && this.segmentsoverlay) {
-        this.segmentsoverlay.style.setProperty('top', `${sliderRect.top}px`, 'important');
-      }
-      this.alignOverlay();
+      this.placeOverlay();
       this.scheduleSkip();
     }
     this.durationChangeHandler = () => this.buildOverlay();
@@ -183,7 +182,7 @@ class SponsorBlockHandler {
   }
 
   buildOverlay() {
-    if (!this.active) return;
+    if (!this.active || !this.allSegments || watchedVideoId(location.hash) !== this.videoID) return;
 
     if (this.segmentsoverlay) {
       console.info('Overlay already built');
@@ -197,7 +196,11 @@ class SponsorBlockHandler {
 
     const videoDuration = this.video.duration;
     const slider = document.querySelector('div[idomkey="slider"]');
-    if (!slider) return setTimeout(() => this.buildOverlay(), 100);
+    if (!slider) {
+      clearTimeout(this.overlayTimeout);
+      this.overlayTimeout = setTimeout(() => this.buildOverlay(), 250);
+      return;
+    }
 
     this.segmentsoverlay = document.createElement('div');
 
@@ -214,7 +217,7 @@ class SponsorBlockHandler {
       this.segmentsoverlay.style.setProperty('height', `${sliderRect.height}px`, 'important');
       this.segmentsoverlay.style.setProperty('bottom', `${sliderRect.bottom - sliderRect.top}px`, 'important');      
     }
-    (this.allSegments || this.segments).forEach((segment) => {
+    this.allSegments.forEach((segment) => {
       const [start, end] = segment.segment;
       const barType = barTypes[segment.category] || {
         color: 'blue',
@@ -253,7 +256,9 @@ class SponsorBlockHandler {
         // While seeking, YouTube marks the bar as not focusable too, but then it has the focus and is on screen:
         // that is exactly when the segments are needed.
         const hidden = progressBar.getAttribute('hybridnavfocusable') === 'false' && !progressBar.classList.contains('zylon-focus');
+        this.overlayHidden = hidden;
         this.segmentsoverlay.style.setProperty('display', hidden ? 'none' : 'block', 'important');
+        if (!hidden) this.placeOverlay();
       };
       this.progressObserver = new MutationObserver(syncOverlay);
       this.progressObserver.observe(progressBar, { attributes: true, attributeFilter: ['hybridnavfocusable', 'class'] });
@@ -272,6 +277,16 @@ class SponsorBlockHandler {
         this.alignOverlay();
       }
     }, 500);
+  }
+
+  // Four times a second during a video, and measuring makes the TV lay out the page: only while the bar is on screen.
+  placeOverlay() {
+    if (!this.segmentsoverlay || this.overlayHidden) return;
+    const slider = document.querySelector('div[idomkey="slider"]');
+    if (slider && !document.querySelector('div[idomkey="Metadata-Section"]')) {
+      this.segmentsoverlay.style.setProperty('top', `${slider.getBoundingClientRect().top}px`, 'important');
+    }
+    this.alignOverlay();
   }
 
   // Follow the real bar, wherever the player (or the new design) puts it; 4rem/72rem is only the starting guess.
@@ -293,61 +308,57 @@ class SponsorBlockHandler {
 
     if (!this.active || this.video.paused) return;
 
-    // Sometimes timeupdate event (that calls scheduleSkip) gets fired right before
-    // already scheduled skip routine below. Let's just look back a little bit
-    // and, in worst case, perform a skip at negative interval (immediately)...
-    const nextSegments = this.segments.filter(
-      (seg) =>
-        seg.segment[0] > this.video.currentTime - 0.3 &&
-        seg.segment[1] > this.video.currentTime - 0.3
-    );
-    nextSegments.sort((s1, s2) => s1.segment[0] - s2.segment[0]);
+    // Right after opening, the player can still hold the video before this one; on home it plays previews.
+    if (!this.playerHasThisVideo()) return;
+    const time = this.video.currentTime;
+    const segment = nextSkip(this.segments, this.skippableCategories, time, this.firstLook);
+    this.firstLook = false;
+    if (!segment) return;
 
-    if (!nextSegments.length) return;
-
-    const [segment] = nextSegments;
     const [start, end] = segment.segment;
 
     this.nextSkipTimeout = setTimeout(() => {
       if (this.video.paused) return;
-      if (!this.skippableCategories.includes(segment.category)) return;
 
       const skipName = barTypes[segment.category]?.name || segment.category;
       console.info(this.videoID, 'Skipping', segment);
-      if (!this.manualSkippableCategories.includes(segment.category)) {
-        const wasSkippedBefore = this.skippedCategories.get(segment.UUID)
-        if (wasSkippedBefore) {
-          wasSkippedBefore.count++;
-          wasSkippedBefore.lastSkipped = Date.now();
-          this.skippedCategories.set(segment.UUID, wasSkippedBefore);
+      const wasSkippedBefore = this.skippedCategories.get(segment.UUID)
+      if (wasSkippedBefore) {
+        wasSkippedBefore.count++;
+        wasSkippedBefore.lastSkipped = Date.now();
+        this.skippedCategories.set(segment.UUID, wasSkippedBefore);
 
-          if (wasSkippedBefore.lastSkipped - wasSkippedBefore.firstSkipped < 1000) {
-            if (!wasSkippedBefore.hasShownToast) {
-              if (configRead('enableSponsorBlockToasts')) {
-                showToast('SponsorBlock', t('sponsorblock.toasts.notSkipping', { segment: skipName, count: wasSkippedBefore.count }));
-              }
-              wasSkippedBefore.hasShownToast = true;
-              this.skippedCategories.set(segment.UUID, wasSkippedBefore);
+        if (wasSkippedBefore.lastSkipped - wasSkippedBefore.firstSkipped < 1000) {
+          if (!wasSkippedBefore.hasShownToast) {
+            if (configRead('enableSponsorBlockToasts')) {
+              showToast('SponsorBlock', t('sponsorblock.toasts.notSkipping', { segment: skipName, count: wasSkippedBefore.count }));
             }
-            return;
+            wasSkippedBefore.hasShownToast = true;
+            this.skippedCategories.set(segment.UUID, wasSkippedBefore);
           }
-        } else {
-          this.skippedCategories.set(segment.UUID, {
-            count: 1,
-            firstSkipped: Date.now(),
-            lastSkipped: Date.now(),
-            hasShownToast: false
-          });
+          return;
         }
-        if (configRead('enableSponsorBlockToasts')) {
-          showToast('SponsorBlock', t('sponsorblock.toasts.skipping', { segment: skipName }));
-        }
-        if (this.video.duration - end < 1) {
-          this.video.currentTime = end - 1;
-        } else this.video.currentTime = end;
-        this.scheduleSkip();
+      } else {
+        this.skippedCategories.set(segment.UUID, {
+          count: 1,
+          firstSkipped: Date.now(),
+          lastSkipped: Date.now(),
+          hasShownToast: false
+        });
       }
-    }, (start - this.video.currentTime) * 1000);
+      if (configRead('enableSponsorBlockToasts')) {
+        showToast('SponsorBlock', t('sponsorblock.toasts.skipping', { segment: skipName }));
+      }
+      if (this.video.duration - end < 1) {
+        this.video.currentTime = end - 1;
+      } else this.video.currentTime = end;
+      this.scheduleSkip();
+    }, Math.max(0, (start - time) * 1000 / (this.video.playbackRate || 1)));
+  }
+
+  playerHasThisVideo() {
+    const id = document.querySelector('.html5-video-player')?.getVideoData?.()?.video_id;
+    return !id || id === this.videoID;
   }
 
   destroy() {
@@ -364,6 +375,26 @@ class SponsorBlockHandler {
       clearTimeout(this.attachVideoTimeout);
       this.attachVideoTimeout = null;
     }
+
+    this.removeOverlay();
+
+    if (this.video) {
+      this.video.removeEventListener('play', this.scheduleSkipHandler);
+      this.video.removeEventListener('pause', this.scheduleSkipHandler);
+      this.video.removeEventListener('timeupdate', this.scheduleSkipHandler);
+      this.video.removeEventListener(
+        'durationchange',
+        this.durationChangeHandler
+      );
+    }
+
+    this.skippedCategories.clear();
+  }
+
+  // The page of the video closes. The mini player can play it on, so only what was drawn goes.
+  removeOverlay() {
+    clearTimeout(this.overlayTimeout);
+    this.overlayTimeout = null;
 
     if (this.sliderInterval) {
       clearInterval(this.sliderInterval);
@@ -384,18 +415,6 @@ class SponsorBlockHandler {
       this.segmentsoverlay.remove();
       this.segmentsoverlay = null;
     }
-
-    if (this.video) {
-      this.video.removeEventListener('play', this.scheduleSkipHandler);
-      this.video.removeEventListener('pause', this.scheduleSkipHandler);
-      this.video.removeEventListener('timeupdate', this.scheduleSkipHandler);
-      this.video.removeEventListener(
-        'durationchange',
-        this.durationChangeHandler
-      );
-    }
-
-    this.skippedCategories.clear();
   }
 }
 
@@ -410,39 +429,28 @@ window.sponsorblock = null;
 window.addEventListener(
   'hashchange',
   () => {
-    const newURL = new URL(location.hash.substring(1), location.href);
-    // A hack, but it works, so...
-    const videoID = newURL.search.replace('?v=', '').split('&')[0];
-    const needsReload =
-      videoID &&
-      (!window.sponsorblock || window.sponsorblock.videoID !== videoID);
+    const videoID = watchedVideoId(location.hash);
+    const current = window.sponsorblock;
+    if (current && current.videoID === videoID) return current.buildOverlay();
+    // Another page: nothing to ask the server for. The mini player plays the same video on, with its segments.
+    if (!videoID) return current && current.removeOverlay();
 
-    console.info(
-      'hashchange',
-      videoID,
-      window.sponsorblock,
-      window.sponsorblock ? window.sponsorblock.videoID : null,
-      needsReload
-    );
-
-    if (needsReload) {
-      if (window.sponsorblock) {
-        try {
-          window.sponsorblock.destroy();
-        } catch (err) {
-          console.warn('window.sponsorblock.destroy() failed!', err);
-        }
-        window.sponsorblock = null;
+    if (current) {
+      try {
+        current.destroy();
+      } catch (err) {
+        console.warn('window.sponsorblock.destroy() failed!', err);
       }
+      window.sponsorblock = null;
+    }
 
-      if (configRead('enableSponsorBlock')) {
-        window.sponsorblock = new SponsorBlockHandler(videoID);
-        window.sponsorblock.init().catch((err) => {
-          console.warn('SponsorBlock init failed:', err);
-        });
-      } else {
-        console.info('SponsorBlock disabled, not loading');
-      }
+    if (configRead('enableSponsorBlock')) {
+      window.sponsorblock = new SponsorBlockHandler(videoID);
+      window.sponsorblock.init().catch((err) => {
+        console.warn('SponsorBlock init failed:', err);
+      });
+    } else {
+      console.info('SponsorBlock disabled, not loading');
     }
   },
   false

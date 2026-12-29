@@ -1,4 +1,5 @@
 import { configRead, configChangeEmitter } from "../config.js";
+import { pickQuality } from "../utils/pickQuality.js";
 
 const SELECTORS = {
     PLAYER: '.html5-video-player',
@@ -86,15 +87,7 @@ class PreferredQualityHandler {
     }
 
     #determineQuality(preference) {
-        const availableQualities = this.#player.getAvailableQualityData();
-        if (!availableQualities?.length) return 'highres';
-
-        const getQualityValue = (label) => parseInt(label, 10) || 0;
-        const targetValue = getQualityValue(preference);
-
-        const match = availableQualities.find(q => getQualityValue(q.qualityLabel) === targetValue);
-
-        return match ? match.quality : 'highres';
+        return pickQuality(this.#player.getAvailableQualityData(), preference);
     }
 }
 

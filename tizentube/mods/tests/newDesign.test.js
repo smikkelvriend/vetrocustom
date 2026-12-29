@@ -167,7 +167,7 @@ test('SponsorBlock: every segment is drawn on the bar, the minimum length only l
   const code = src('features/sponsorblock.js');
   assert.match(code, /this\.allSegments = result\.segments/);
   assert.match(code, /this\.segments = filterShortSegments\(this\.allSegments/);
-  assert.match(code, /\(this\.allSegments \|\| this\.segments\)\.forEach/);
+  assert.match(code, /this\.allSegments\.forEach/);
   assert.doesNotMatch(code, /All segments shorter than the minimum length/);
 });
 

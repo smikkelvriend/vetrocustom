@@ -192,7 +192,8 @@ function execute_once_dom_loaded() {
       evt.defaultPrevented
     );
 
-    if (evt.keyCode in keys) {
+    // Once per press (keypress and keyup come here too), and not while a number is typed into the search box.
+    if (evt.keyCode in keys && evt.type === 'keydown' && !evt.repeat && !/^#\/search/.test(window.location.hash)) {
       const percentage = keys[evt.keyCode] * 10;
       const video = document.querySelector('video');
       if (video && isFinite(video.duration)) {

@@ -13,6 +13,7 @@ import { t } from '../translations/t.js';
 import { setCurrentChannelId } from '../utils/channelSpeed.js';
 import { restoreFromQuery } from '../utils/searchRestore.js';
 import { applyNewDesign } from './newDesign.js';
+import { channelInSidebar } from '../utils/guideEntry.js';
 
 // Whether a page of videos has come through here. On some TVs this script starts after YouTube has already loaded home;
 // then that page still has its ads and Shorts, and ui/ui.js loads it once more.
@@ -48,6 +49,12 @@ function isInnertubePayload(r) {
     || r.onResponseReceivedActions || r.entries || r.endscreen || r.playerOverlays
     || r.transportControls || r.paidContentOverlay || r.messages || r.frameworkUpdates
     || (r.title && r.title.runs));
+}
+
+// YouTube asks for the next video's page before the address changes: the segments are then still those of this video.
+function segmentsAreFor(r) {
+  const videoId = r.currentVideoEndpoint?.watchEndpoint?.videoId;
+  return !videoId || videoId === window.sponsorblock.videoID;
 }
 
 const processedPayloads = typeof WeakSet === 'function' ? new WeakSet() : null;
@@ -143,7 +150,7 @@ function processInnertube(r) {
 
     // Patch settings
 
-    if (r?.title?.runs) {
+    if (r?.title?.runs && Array.isArray(r.items)) {
       PatchSettings(r);
     }
 
@@ -244,7 +251,7 @@ function processInnertube(r) {
       } else r.playerOverlays.playerOverlayRenderer.timelyActionRenderers = [];
       if (configRead('sponsorBlockManualSkips').length > 0) {
         const manualSkippedSegments = configRead('sponsorBlockManualSkips');
-        if (window?.sponsorblock?.segments) {
+        if (window?.sponsorblock?.segments && segmentsAreFor(r)) {
           for (const segment of window.sponsorblock.segments) {
             if (manualSkippedSegments.includes(segment.category)) {
               const timelyActionData = timelyAction(
@@ -272,7 +279,7 @@ function processInnertube(r) {
     }
 
     if (r?.transportControls?.transportControlsRenderer?.promotedActions && configRead('enableSponsorBlockHighlight')) {
-      if (window?.sponsorblock?.segments) {
+      if (window?.sponsorblock?.segments && segmentsAreFor(r)) {
         const category = window.sponsorblock.segments.find(seg => seg.category === 'poi_highlight');
         if (category) {
           r.transportControls.transportControlsRenderer.promotedActions.push({
@@ -314,8 +321,7 @@ function processInnertube(r) {
         if (browseId) break;
       }
 
-      const inSidebar = configRead('sidebarContentsOrder')?.some(orderItem =>
-        (typeof orderItem === 'object' ? orderItem.browseId : orderItem) === browseId);
+      const inSidebar = channelInSidebar(configRead('sidebarContentsOrder'), configRead('disabledSidebarContents'), browseId);
 
       r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.header.channelHeaderRenderer.buttons.push({
         buttonRenderer: ButtonRenderer(
@@ -465,7 +471,8 @@ function processShelves(shelves, shouldAddPreviews = true) {
   // Iterate a copy: removing a shelf below would otherwise skip the one after it.
   for (const shelve of shelves.slice()) {
     if (shelve.shelfRenderer) {
-      if (!shelve.shelfRenderer.tvhtml5Style) shelve.shelfRenderer.tvhtml5Style = { effects: {} };
+      if (!shelve.shelfRenderer.tvhtml5Style) shelve.shelfRenderer.tvhtml5Style = {};
+      if (!shelve.shelfRenderer.tvhtml5Style.effects) shelve.shelfRenderer.tvhtml5Style.effects = {};
       if (disableEnlarge) shelve.shelfRenderer.tvhtml5Style.effects.enlarge = false;
       if (shrinkThumbs) shelve.shelfRenderer.tvhtml5Style.effects.shrink = true;
       if (!shelve.shelfRenderer.content?.horizontalListRenderer?.items) continue;
