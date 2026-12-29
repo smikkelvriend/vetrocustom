@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.30 (custom, smikkelvriend/vetrocustom) — 2026-12-29
+
+- **TizenTube 2.9.4**, faster loading. Not tried on a TV or against the real YouTube.
+- Faster: the TizenTube service keeps its connections to YouTube open. The Node of a TV opened a new TCP and TLS connection for every API call, channel picture and piece of video. In a local test with Node 4 and 12, 60 API calls went from 60 connections to 2 (`utils/httpFetch.js`). A connection idle for over 20 s, as after standby, is not reused; one that YouTube closed first is answered by sending the request once more.
+- Faster: preparing the home page. The copy of each video for its long-press menu shares what never changes (`utils/copyItem.js`): about half the script's own time per page, with the same result.
+- Faster: DeArrow titles are asked for 10 at a time instead of 4 (8 on Tizen 5, 4 on Tizen 4 and older). YouTube's page waits for them, at most 2 s as before.
+- Less work four times a second during a video while the player's buttons are hidden.
+- Fixed: after a jump in the video, the service left the dropped download open. A download cut off halfway now fails, so the player can ask again, instead of hanging; a damaged compressed answer no longer ends the service.
+- Release: the release workflow first runs every check of `ci.yml`, which now includes the Arn0 and TizenTube tests. The launcher's allocation test no longer fails on a one-off allocation by the .NET runtime (about 1 run in 40, and the check on 0.7.29).
+
 ## 0.7.29 (custom, smikkelvriend/vetrocustom) — 2026-12-23
 
 - **Official Vetro 0.7.9 merged in** (it bundles the official 0.7.7 and 0.7.8): everything in the sections marked *(official Vetro)* below, on top of this fork's own changes (Open at power-on, Arn0 in front at standby, the grouped dashboard, updates signed and served from this repository, Arn0 updates). This fork keeps its own update key and update source; nothing points at the official Vetro's updates.
