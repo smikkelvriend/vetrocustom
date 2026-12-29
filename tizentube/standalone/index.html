@@ -106,7 +106,8 @@
         }
 
         function waitForNetwork() {
-            fetchJson('http://localhost:8100/tizentube/ready', 8000)
+            // With the times for the speed measurement in the settings.
+            fetchJson('http://localhost:8100/tizentube/ready?launch=' + (performance.timing.navigationStart || startTime) + '&service=' + serviceAt, 8000)
                 .then(function (res) {
                     if (res.online || Date.now() - startTime > NETWORK_WAIT_MS) return openYouTube();
                     setStatus('Waiting for the network...');
@@ -155,11 +156,13 @@
         const serviceWaitMs = 60000;
         const serviceDeadline = Date.now() + serviceWaitMs;
         let serviceReady = false;
+        let serviceAt = 0;
         let relaunches = 0;
 
         function onServiceReady() {
             if (serviceReady) return;
             serviceReady = true;
+            serviceAt = Date.now();
             useInjectorOrProxy();
         }
 

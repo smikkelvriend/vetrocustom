@@ -463,6 +463,20 @@ export default {
             }
         }
     },
+    "speed": {
+        "title": "Speed Measurement",
+        "subtitle": "How long starting and loading take on this TV",
+        "note": "Measured on this TV and kept only here",
+        "none": "Nothing measured yet. Start TizenTube again or open a video, then look here.",
+        "lastStart": "Last start: {{seconds}} s until home",
+        "service": "TizenTube's service ready: {{seconds}} s",
+        "network": "Network checked and YouTube opened: {{seconds}} s",
+        "script": "YouTube's page loaded: {{seconds}} s",
+        "home": "Home on screen: {{seconds}} s",
+        "starts": "Average start: {{seconds}} s (last {{count}})",
+        "videos": "Opening a video: {{seconds}} s on average (last {{count}})",
+        "pages": "Loading a page: {{seconds}} s on average (last {{count}})"
+    },
     "captionRules": {
         "title": "Caption Rules",
         "auto": "Turn On Captions Automatically",

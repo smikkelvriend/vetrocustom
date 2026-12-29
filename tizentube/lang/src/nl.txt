@@ -402,3 +402,15 @@ toasts.settingsRestored.title|Instellingen hersteld
 toasts.settingsRestored.subtitle|{{count}} instellingen toegepast. Start opnieuw op om ze overal te gebruiken.
 toasts.settingsRestoreFailed.title|Herstellen mislukt
 toasts.settingsRestoreFailed.subtitle|Die back-upcode of link kon niet worden gelezen.
+speed.title|Snelheidsmeting
+speed.subtitle|Hoe lang starten en laden duren op deze tv
+speed.note|Gemeten op deze tv en alleen hier bewaard
+speed.none|Nog niets gemeten. Start TizenTube opnieuw of open een video en kijk daarna hier.
+speed.lastStart|Laatste start: {{seconds}} s tot het beginscherm
+speed.service|TizenTube-service klaar: {{seconds}} s
+speed.network|Netwerk gecontroleerd en YouTube geopend: {{seconds}} s
+speed.script|Pagina van YouTube geladen: {{seconds}} s
+speed.home|Beginscherm in beeld: {{seconds}} s
+speed.starts|Gemiddelde start: {{seconds}} s (laatste {{count}})
+speed.videos|Een video openen: gemiddeld {{seconds}} s (laatste {{count}})
+speed.pages|Een pagina laden: gemiddeld {{seconds}} s (laatste {{count}})
