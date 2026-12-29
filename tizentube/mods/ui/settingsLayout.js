@@ -144,3 +144,9 @@ export function buildMenus(pool, describe, menus = MENUS) {
     built[built.length - 1].options.push(...unplaced.map((key) => byKey.get(key)), ...unkeyed);
     return { menus: built.filter((menu) => menu.options.length), unplaced };
 }
+
+// The row a menu with one choice opens on: the choice in use. Other menus open on their first row.
+export function chosenRow(options, read) {
+    if (!Array.isArray(options)) return 0;
+    return Math.max(0, options.filter(Boolean).findIndex((option) => option.key != null && read(option.key) === option.value));
+}

@@ -23,6 +23,7 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - Een snelheid die je tijdens een video kiest, blijft nu ook na het spoelen staan.
   - Een slaaptimer die door stand-by was onderbroken, stopte later een andere video.
   - DeArrow kiest nu de beste titel en laat het teken ">" weg.
+  - De instellingen gaan de eerste keer sneller open, en een keuzelijst begint bij je huidige keuze.
   - Tijdens het kijken en opstarten doet TizenTube minder werk op de achtergrond.
 - **Arn0 0.6.14:** is de tv net aan en nog te druk, dan haalt Arn0 de lijst met apps vanzelf opnieuw op.
 - Werk eerst Vetro bij, dan Arn0 en TizenTube, en herstart daarna de tv. **Nog niet op een tv geprobeerd.**

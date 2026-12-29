@@ -15,6 +15,8 @@
 - Fixed: a sleep timer interrupted by standby ran on after the next power-on and stopped another video.
 - Fixed: DeArrow titles showed a ">" meant for its formatter, and the last of equally rated titles and thumbnails was used instead of the first, which DeArrow lists as the best.
 - Fixed: the clock stayed away when *Hide while a video plays* was switched off during a video. It is only redrawn when its text changes.
+- Faster: the settings open the first time in 32 ms instead of 279 ms (Chromium slowed down six times). The four QR codes under *Links and sponsor* are now drawn when one is opened.
+- A settings menu with one choice (language, quality, sleep timer) opens on the choice in use instead of the first row.
 - Less work during a video: the place of the segments on the bar is only measured while the bar is on screen. The search for YouTube's own JSON objects, which goes through thousands of entries, runs less often after the first ten seconds.
 - **Arn0 0.6.14:** when the TV is too busy to give its list of apps, right after it comes on, Arn0 asks again by itself; a first start kept an empty Home until it was opened again five minutes later. *Refresh app list* no longer says it worked when it did not. The clock is only redrawn when it changes.
 
