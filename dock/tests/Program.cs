@@ -24,6 +24,22 @@ namespace Launcher.Tests
                 Console.WriteLine("  FAIL: " + what + " (expected " + expected + ", got " + actual + ")");
             }
         }
+        /// <summary>
+        /// Bytes that `once` allocates on this thread over `iterations` calls. The .NET runtime itself sometimes allocates once on the thread while it
+        /// swaps in recompiled code (seen as 6192 bytes in about 1 run in 40), so a window that is not clean is measured again, at most twice.
+        /// An allocation in the code under test comes back in every window, so the lowest count still shows it.
+        /// </summary>
+        public static long Allocated(Action once, int iterations)
+        {
+            long least = long.MaxValue;
+            for (int window = 0; window < 3 && least != 0; window++)
+            {
+                long before = GC.GetAllocatedBytesForCurrentThread();
+                for (int i = 0; i < iterations; i++) once();
+                least = Math.Min(least, GC.GetAllocatedBytesForCurrentThread() - before);
+            }
+            return least;
+        }
         public static void Run(string name, Action body)
         {
             Console.WriteLine(name);
@@ -1595,10 +1611,8 @@ namespace Launcher.Tests
                     presses.Clear(); reader.Feed(ev, ev.Length, presses); sink += presses.Count;
                 };
                 for (int i = 0; i < 2000; i++) once();   // warm-up: JIT and first-use costs
-                long before = GC.GetAllocatedBytesForCurrentThread();
-                for (int i = 0; i < 20000; i++) once();
-                long after = GC.GetAllocatedBytesForCurrentThread();
-                T.Eq(after - before, 0L, "bytes allocated over 20000 iterations of 30 frames (sink " + sink + ")");
+                long allocated = T.Allocated(once, 20000);
+                T.Eq(allocated, 0L, "bytes allocated over 20000 iterations of 30 frames (sink " + sink + ")");
             });
 
             T.Run("osd 123: the animator stops at rest and its restart moves exactly as a running one", () =>
@@ -1759,9 +1773,8 @@ namespace Launcher.Tests
                     sink += gate.ShouldRead(5, 20 * sec) ? 1 : 0;
                 };
                 for (int i = 0; i < 2000; i++) once();
-                long before = GC.GetAllocatedBytesForCurrentThread();
-                for (int i = 0; i < 20000; i++) once();
-                T.Eq(GC.GetAllocatedBytesForCurrentThread() - before, 0L, "bytes allocated by the new per-frame helpers (sink " + sink + ")");
+                long allocated = T.Allocated(once, 20000);
+                T.Eq(allocated, 0L, "bytes allocated by the new per-frame helpers (sink " + sink + ")");
             });
 
             T.Run("tasks: app_launcher -S and pkginfo output (as printed by the Q80A)", () =>

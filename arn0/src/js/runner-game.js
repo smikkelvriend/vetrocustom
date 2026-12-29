@@ -109,7 +109,7 @@
             ctx.fillStyle = 'rgba(216,229,204,.14)';
             ctx.fillRect(x, ground + 62 + (i % 3) * 23, 72, 5);
         }
-        text('CAMILLE: THE RUNAWAY BRIDE', 120, 125, 28, 'rgba(255,255,255,.72)', 'left', 700);
+        text(T('CAMILLE: THE RUNAWAY BRIDE'), 120, 125, 28, 'rgba(255,255,255,.72)', 'left', 700);
         text(String(Math.floor(score)).padStart(5, '0'), 1800, 130, 44, '#fff', 'right', 700);
 
         drawCamille(ground - jumpY);
@@ -120,22 +120,22 @@
 
         if (state === 'loading') {
             ctx.fillStyle = 'rgba(5,9,14,.78)'; ctx.fillRect(0, 0, 1920, 1080);
-            text('Getting the game ready…', 960, 520, 42, '#fff', 'center', 700);
+            text(T('Getting the game ready…'), 960, 520, 42, '#fff', 'center', 700);
         } else if (state === 'intro') {
             ctx.fillStyle = 'rgba(5,9,14,.56)'; ctx.fillRect(0, 0, 1920, 1080);
-            text('A ONE-PLAYER WEDDING ESCAPE', 960, 360, 28, '#d9dfd4', 'center', 700);
-            text('Help Camille make her getaway', 960, 450, 58, '#fff', 'center', 700);
-            text('OK / Up: jump     Down: duck', 960, 555, 31, '#d9dfd4', 'center', 500);
-            text('OK  Start', 960, 700, 25, '#fff', 'center', 700);
+            text(T('A ONE-PLAYER WEDDING ESCAPE'), 960, 360, 28, '#d9dfd4', 'center', 700);
+            text(T('Help Camille make her getaway'), 960, 450, 58, '#fff', 'center', 700);
+            text(T('OK / Up: jump     Down: duck'), 960, 555, 31, '#d9dfd4', 'center', 500);
+            text(T('OK  Start'), 960, 700, 25, '#fff', 'center', 700);
         } else if (state === 'error') {
             ctx.fillStyle = 'rgba(5,9,14,.78)'; ctx.fillRect(0, 0, 1920, 1080);
-            text('The game photos could not be loaded.', 960, 470, 42, '#fff', 'center', 700);
-            text('Press Back to return Home.', 960, 540, 27, '#d9dfd4', 'center', 500);
+            text(T('The game photos could not be loaded.'), 960, 470, 42, '#fff', 'center', 700);
+            text(T('Press Back to return Home.'), 960, 540, 27, '#d9dfd4', 'center', 500);
         } else if (state === 'over') {
             ctx.fillStyle = 'rgba(5,9,14,.64)'; ctx.fillRect(0, 0, 1920, 1080);
-            text('Arnaud caught Camille.', 960, 440, 58, '#fff', 'center', 700);
-            text('Distance  ' + Math.floor(score), 960, 525, 32, '#d9dfd4', 'center', 500);
-            text('OK  Try again', 960, 640, 27, '#fff', 'center', 700);
+            text(T('Arnaud caught Camille.'), 960, 440, 58, '#fff', 'center', 700);
+            text(T('Distance') + '  ' + Math.floor(score), 960, 525, 32, '#d9dfd4', 'center', 500);
+            text(T('OK  Try again'), 960, 640, 27, '#fff', 'center', 700);
         }
     }
 
@@ -251,7 +251,7 @@
 
     UI.register('runner-game', {
         el: document.getElementById('runner-game'),
-        hints: [['OK / Up', 'Jump'], ['Down', 'Duck'], ['Back', 'Home']],
+        hints: [['OK / Up', T('Jump')], ['Down', T('Duck')], ['Back', T('Home')]],
         rows: function () { return []; },
         onShow: show,
         onKey: function (key) {

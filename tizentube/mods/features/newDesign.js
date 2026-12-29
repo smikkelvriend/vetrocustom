@@ -466,9 +466,11 @@ function buildPlayerOverlay() {
   tickClock();
 }
 
+// Only ever compared with half visible, and asked four times a second during a video: once below that, further up cannot
+// bring it back, so it stops there.
 function opacityOf(node) {
   let op = 1;
-  for (let n = node; n && n !== document.body && n.nodeType === 1; n = n.parentNode) op *= Number(getComputedStyle(n).opacity);
+  for (let n = node; op > 0.5 && n && n !== document.body && n.nodeType === 1; n = n.parentNode) op *= Number(getComputedStyle(n).opacity);
   return op;
 }
 
@@ -536,8 +538,10 @@ function watchTick() {
   // On YouTube's end screen ("Next in 5...") the controls count as shown but have no size: nothing of ours belongs there.
   const buttons = controls && controls.querySelector('[idomkey="transport-controls"]');
   setClass(CONTROLS, !!controls && opacityOf(controls) > 0.5 && (!buttons || buttons.offsetWidth > 0));
-  if (hasClass(CONTROLS)) drawChapters();
   useChannelKeys('chapters', !!(chaptersOf.get(watchedId()) || []).length);
+  // The rest is about what is in the bar: nothing to do while only the video shows.
+  if (!hasClass(CONTROLS)) return;
+  drawChapters();
   const sub = document.querySelector('[idomkey="transport-controls"] ytlr-subscribe-button-renderer');
   const label = sub ? (sub.textContent || '').trim() : '';
   setClass(UNSUBSCRIBED, !!label && !!unsubscribedLabel && label === unsubscribedLabel);

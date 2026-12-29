@@ -68,6 +68,8 @@
         // tight loop or ending in an error. Right after the TV is switched on the service and the network need a while.
         const startTime = Date.now();
         const NETWORK_WAIT_MS = 60000;
+        // Asking the TV's own service costs next to nothing, so go on soon after it is there.
+        const RETRY_MS = 250;
 
         function setStatus(text) {
             const el = document.getElementById('tt-status');
@@ -138,12 +140,12 @@
                         waitForNetwork();
                     } else {
                         // The service is still attaching the debugger.
-                        setTimeout(useInjectorOrProxy, 1000);
+                        setTimeout(useInjectorOrProxy, RETRY_MS);
                     }
                 })
                 .catch(function () {
                     setStatus('Starting...');
-                    setTimeout(useInjectorOrProxy, 1000);
+                    setTimeout(useInjectorOrProxy, RETRY_MS);
                 });
         }
 
@@ -186,7 +188,7 @@
                             relaunches++;
                             launchService();
                         }
-                        setTimeout(() => waitForService(launchError), 1000);
+                        setTimeout(() => waitForService(launchError), RETRY_MS);
                     } else {
                         setStatus('Could not start the TizenTube service' + (launchError ? ': ' + launchError : '') + '. Close TizenTube and open it again.');
                     }
@@ -196,7 +198,7 @@
         launchService();
 
         // The launch callback may also never fire while the service is starting.
-        setTimeout(() => waitForService(), 2000);
+        setTimeout(() => waitForService(), 500);
     </script>
 </head>
 

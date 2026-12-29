@@ -9,7 +9,7 @@ const interval = setInterval(() => {
         execute_once_dom_loaded_speed();
         clearInterval(interval);
     }
-}, 1000);
+}, 250);
 
 function execute_once_dom_loaded_speed() {
     document.querySelector('video').addEventListener('canplay', () => {

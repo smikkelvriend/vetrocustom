@@ -15,8 +15,8 @@ function findChannelId(obj, depth = 0) {
   if (!obj || typeof obj !== 'object' || depth > 14) return null;
   const browseId = obj.browseEndpoint?.browseId;
   if (typeof browseId === 'string' && browseId.startsWith('UC')) return browseId;
-  for (const value of Object.values(obj)) {
-    const id = findChannelId(value, depth + 1);
+  for (const key in obj) {
+    const id = findChannelId(obj[key], depth + 1);
     if (id) return id;
   }
   return null;

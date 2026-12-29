@@ -68,10 +68,12 @@ export function deArrowCacheLimit() {
     return deArrowCacheLimitFor(getDeviceBudget());
 }
 
+// How many titles are asked for at once. A page of 30 videos waits for all of them (at most deArrowWaitMs), so with 4 at a
+// time that was eight rounds to the server. They share one connection.
 export function deArrowFetchConcurrencyFor(budget) {
-    if (budget === 'lean') return 2;
-    if (budget === 'balanced') return 3;
-    return 4;
+    if (budget === 'lean') return 4;
+    if (budget === 'balanced') return 8;
+    return 10;
 }
 
 // Cobalt on Android TV (Fire TV, Google TV, Sony, TCL) exposes h5vcc and a Cobalt user agent.

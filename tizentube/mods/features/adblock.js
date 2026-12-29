@@ -4,6 +4,7 @@ import { previewLimits } from '../utils/deviceBudget.js';
 import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
+import { copyItem } from '../utils/copyItem.js';
 import { longPressExtras } from '../utils/longPressExtras.js';
 import { removeByType, isHomeHash } from '../utils/contentFilter.js';
 import { getVideoId, getChannelInfo, removeBlocked, parseKeywordCommand, addKeyword, removeKeyword } from '../utils/blocklist.js';
@@ -93,7 +94,8 @@ function processInnertube(r) {
     const homeSections = r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content
       ?.sectionListRenderer;
     if (homeSections?.contents) {
-      if (!signinReminderEnabled) {
+      // Without videos (a guest who has not watched anything yet) the reminder is the whole page: it says to search or sign in.
+      if (!signinReminderEnabled && homeSections.contents.some((elm) => elm.shelfRenderer)) {
         homeSections.contents = homeSections.contents.filter((elm) => !elm.feedNudgeRenderer);
       }
 
@@ -561,7 +563,7 @@ function addLongPress(items) {
     if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
     if (item?.tileRenderer?.onLongPressCommand?.showMenuCommand?.menu?.menuRenderer?.items
       || item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress?.innertubeCommand?.showMenuCommand?.menu?.menuRenderer?.items) {
-      const copiedItem = cloneJSON(item);
+      const copiedItem = copyItem(item);
       const button = MenuServiceItemRenderer(t('videoMenu.addToQueue'), {
         clickTrackingParams: null,
         playlistEditEndpoint: {
@@ -583,7 +585,7 @@ function addLongPress(items) {
       !item.lockupViewModel?.contentImage?.thumbnailViewModel?.image?.sources) continue;
     if (!item?.tileRenderer?.onSelectCommand?.watchEndpoint &&
       !item?.lockupViewModel?.rendererContext?.commandContext?.onTap?.innertubeCommand?.watchEndpoint) continue;
-    const copiedItem = cloneJSON(item);
+    const copiedItem = copyItem(item);
     const subtitleNode = copiedItem?.tileRenderer ? copiedItem.tileRenderer.metadata?.tileMetadataRenderer?.lines?.[0]?.lineRenderer?.items?.[0]?.lineItemRenderer?.text :
       copiedItem.lockupViewModel.metadata?.lockupMetadataViewModel?.metadata?.contentMetadataViewModel?.metadataRows?.[0]?.metadataParts?.[0]?.text?.content
     ;
@@ -650,7 +652,7 @@ function addFeedbackMenuItems(item, menuItems) {
         playlistEditEndpoint: { customAction: { action: 'REMOVE_FROM_HISTORY', parameters: { token: historyToken } } }
       }));
     }
-    for (const extra of longPressExtras({ videoId: getVideoId(item), item: cloneJSON(item), channel })) {
+    for (const extra of longPressExtras({ videoId: getVideoId(item), item: copyItem(item), channel })) {
       menuItems.push(MenuServiceItemRenderer(t(extra.label), {
         clickTrackingParams: null,
         playlistEditEndpoint: { customAction: { action: extra.action, parameters: extra.parameters } }

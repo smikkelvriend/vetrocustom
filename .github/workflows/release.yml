@@ -20,7 +20,13 @@ on:
 permissions:
   contents: write
 jobs:
+  # Everything ci.yml checks, on the commit being released: a release never goes out while one of them fails.
+  checks:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
   release:
+    needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

@@ -140,6 +140,7 @@ src/                  everything that goes into the .wgt
   js/prefs.js         settings saved on the TV
   js/ui.js            screens, focus, keys, toast, pop-up menu
   js/home.js          Home, All apps, Lab
+  js/i18n.js          the Dutch texts (the English text is the key)
   js/settings.js      Settings pages
   js/devlog.js        development log (Lab screen, optional upload to your computer)
   js/render-probe.js  measures what this TV can actually render (Lab screen only)
@@ -170,7 +171,8 @@ Saved on the TV in `localStorage`. They survive restarts and in-place updates, n
   survive Refresh app list and a restart; Reset all settings clears them.
 - **Consoles** — per console: rename (on-screen keyboard), HDMI port, logo, how it opens, hide,
   reorder, remove; plus add a console.
-- **Appearance** — 24/12-hour clock, date shown/hidden, date language (English, Español, Français),
+- **Appearance** — language of the launcher (English or Nederlands; the first start follows the TV), 24/12-hour
+  clock, date shown/hidden, date language (English, Nederlands, Español, Français),
   font, app names (always / when selected / never).
 - **Navigation sound** — turn arrow-key sounds on or off, choose Soft, Warm or Bright, and preview
   the selected tone.

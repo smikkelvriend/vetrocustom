@@ -70,8 +70,8 @@ function getGuide() {
 function findFeedbackToken(obj) {
     if (!obj || typeof obj !== 'object') return null;
     if (typeof obj.feedbackToken === 'string') return obj.feedbackToken;
-    for (const value of Object.values(obj)) {
-        const token = findFeedbackToken(value);
+    for (const key in obj) {
+        const token = findFeedbackToken(obj[key]);
         if (token) return token;
     }
     return null;

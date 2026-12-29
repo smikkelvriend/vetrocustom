@@ -42,6 +42,10 @@
             clear: 'Clear', cloudy: 'Cloudy', fog: 'Fog', drizzle: 'Drizzle',
             rain: 'Rain', showers: 'Showers', snow: 'Snow', storm: 'Thunderstorm'
         },
+        'nl-NL': {
+            clear: 'Helder', cloudy: 'Bewolkt', fog: 'Mist', drizzle: 'Motregen',
+            rain: 'Regen', showers: 'Buien', snow: 'Sneeuw', storm: 'Onweer'
+        },
         'es-ES': {
             clear: 'Despejado', cloudy: 'Nublado', fog: 'Niebla', drizzle: 'Llovizna',
             rain: 'Lluvia', showers: 'Chubascos', snow: 'Nieve', storm: 'Tormenta'
