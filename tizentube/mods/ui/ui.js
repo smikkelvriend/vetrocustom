@@ -18,11 +18,51 @@ import { APP_VERSION } from '../translations/i18n.js';
 const interval = setInterval(() => {
   const videoElement = document.querySelector('video');
   if (videoElement) {
-    execute_once_dom_loaded();
-    patchResolveCommand();
     clearInterval(interval);
+    execute_once_dom_loaded();
+    patchWhenReady();
   }
-}, 1000);
+}, 250);
+
+// YouTube's command handler can come a moment after the video element.
+function patchWhenReady() {
+  if (!patchResolveCommand()) return setTimeout(patchWhenReady, 250);
+  runStartupCommands();
+}
+
+function runStartupCommands() {
+  if (configRead('reloadHomeOnStartup')) {
+    if (configRead('launchToOnStartup')) {
+      try {
+        resolveCommand(JSON.parse(configRead('launchToOnStartup')));
+      } catch (e) {
+        // A corrupt stored command must not abort the rest of the startup.
+        console.warn('Invalid launchToOnStartup, reloading home instead:', e);
+        resolveCommand({
+          signalAction: {
+            signal: 'SOFT_RELOAD_PAGE'
+          }
+        });
+      }
+    } else {
+      // Only when the page on screen missed our filters: loading it again takes seconds and moves the focus back.
+      // The first page gets a second to arrive.
+      setTimeout(() => {
+        if (filtered.page) return;
+        resolveCommand({
+          signalAction: {
+            signal: 'SOFT_RELOAD_PAGE'
+          }
+        });
+      }, 1000);
+    }
+  }
+
+  const commandExecutor = getCommandExecutor();
+  if (commandExecutor) {
+    commandExecutor.executeFunction(new commandExecutor.commandFunction('reloadGuideAction'));
+  }
+}
 
 let keyTimeout = null;
 
@@ -229,34 +269,6 @@ function execute_once_dom_loaded() {
   }
   if (appliedRecommendations.length) {
     setTimeout(() => showToast(t('welcomeMsg.tunedTitle'), t('welcomeMsg.tunedSubtitle')), 6000);
-  }
-
-  if (configRead('reloadHomeOnStartup')) {
-    if (configRead('launchToOnStartup')) {
-      try {
-        resolveCommand(JSON.parse(configRead('launchToOnStartup')));
-      } catch (e) {
-        // A corrupt stored command must not abort the rest of the startup.
-        console.warn('Invalid launchToOnStartup, reloading home instead:', e);
-        resolveCommand({
-          signalAction: {
-            signal: 'SOFT_RELOAD_PAGE'
-          }
-        });
-      }
-    } else if (!filtered.page) {
-      // Only when the page on screen missed our filters: loading it again takes seconds and moves the focus back.
-      resolveCommand({
-        signalAction: {
-          signal: 'SOFT_RELOAD_PAGE'
-        }
-      });
-    }
-  }
-
-  const commandExecutor = getCommandExecutor();
-  if (commandExecutor) {
-    commandExecutor.executeFunction(new commandExecutor.commandFunction('reloadGuideAction'));
   }
 
   // Fix UI issues, again. Love, Googol.

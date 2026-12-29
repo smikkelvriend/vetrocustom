@@ -76,12 +76,15 @@ function isHeldCommand(cmd) {
         || cmd?.customAction?.action === 'REFRESH_HOME';
 }
 
+// Tells whether YouTube's command handler was there to patch.
 export function patchResolveCommand() {
     guardShortsKeys();
+    let patched = false;
     for (const key in window._yttv) {
         if (window._yttv[key] && window._yttv[key].instance && window._yttv[key].instance.resolveCommand) {
 
             const ogResolve = window._yttv[key].instance.resolveCommand;
+            patched = true;
             window._yttv[key].instance.resolveCommand = function (cmd, _) {
                 if (isHeldCommand(cmd) && Date.now() > replayUntil) {
                     pendingHeldCommand = () => ogResolve.call(this, cmd, _);
@@ -248,6 +251,7 @@ export function patchResolveCommand() {
             }
         }
     }
+    return patched;
 }
 
 function customAction(action, parameters) {

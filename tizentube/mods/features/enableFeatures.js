@@ -8,7 +8,7 @@ configChangeEmitter.addEventListener('configChange', (event) => {
 
 
 function enableFeatures() {
-    if (!window._yttv) return setTimeout(enableFeatures, 1000);
+    if (!window._yttv) return setTimeout(enableFeatures, 250);
     const yttvValues = Object.values(window._yttv);
     yttvValues.find(a => a instanceof Map && a.has("ENABLE_PREVIEWS_WITH_SOUND"))?.set("ENABLE_PREVIEWS_WITH_SOUND", configRead('enablePreviews'));
 }

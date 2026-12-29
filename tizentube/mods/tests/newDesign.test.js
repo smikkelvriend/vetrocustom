@@ -388,7 +388,7 @@ test('the featured video is always one that is on the page', () => {
 });
 
 test('home is only loaded a second time at startup when the first one missed the filters', () => {
-  assert.match(src('ui/ui.js'), /\} else if \(!filtered\.page\) \{[^}]*SOFT_RELOAD_PAGE/);
+  assert.match(src('ui/ui.js'), /if \(filtered\.page\) return;\s*resolveCommand\(\{[^}]*SOFT_RELOAD_PAGE/);
   assert.match(src('features/adblock.js'), /applyNewDesign\(r\);\n\s*if \(r\?\.contents\?\.tvBrowseRenderer\) filtered\.page = true;/);
 });
 

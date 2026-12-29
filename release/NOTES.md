@@ -16,6 +16,7 @@ Vetro 0.7.30 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 - **TizenTube 2.9.4: sneller laden.**
   - De verbinding met YouTube blijft open. Eerst maakte de tv voor elke pagina, elke kanaalfoto en elk stukje video een nieuwe verbinding.
   - Het beginscherm wordt sneller klaargezet, en de titels van DeArrow komen sneller binnen.
+  - TizenTube opent sneller: het startscherm wacht niet meer onnodig op zijn eigen service.
   - Tijdens het kijken doet TizenTube minder werk op de achtergrond.
 - **Opgelost:** na het spoelen bleef de oude download openstaan. Breekt een download halverwege af, dan blijft de speler niet meer wachten.
 - **Arn0 0.6.13: nu ook in het Nederlands.** Menu's, instellingen, meldingen, datum en weer zijn vertaald. Staat je tv op Nederlands, dan start Arn0 in het Nederlands. Wisselen kan onder *Instellingen → Weergave → Taal*. Het Lab blijft Engels.

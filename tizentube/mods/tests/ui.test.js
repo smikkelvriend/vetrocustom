@@ -164,6 +164,44 @@ test('held sidebar commands (Shorts, Refresh) wait for OK and are dropped by any
     }
 });
 
+test('a command handler that comes after the video element is still patched, and the first page gets time to arrive', () => {
+    const start = (config = {}) => {
+        const ticks = [];
+        const timers = [];
+        const ran = [];
+        const context = page(config, {
+            setInterval: (fn) => { ticks.push(fn); return 1; },
+            clearInterval() {},
+            setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
+            _yttv: {},
+        });
+        const video = { ...element(), classList: { add() {}, remove() {}, contains: () => false }, paused: false };
+        context.document.querySelector = (selector) => (selector === 'video' ? video : null);
+        const run = (list) => { for (const fn of list) { try { fn(); } catch { /* unrelated timers may need more of the page */ } } };
+        const wait = (ms) => run(timers.splice(0).filter((timer) => timer.ms <= ms).map((timer) => timer.fn));
+        run(ticks);
+        const original = (cmd) => { ran.push(cmd?.signalAction?.signal || cmd); return true; };
+        context._yttv.app = { instance: { resolveCommand: original } };
+        return { context, ran, wait, original, reloads: () => ran.filter((cmd) => cmd === 'SOFT_RELOAD_PAGE').length };
+    };
+
+    let app = start();
+    app.wait(250);
+    assert.notEqual(app.context._yttv.app.instance.resolveCommand, app.original, 'patched once it is there');
+
+    app = start({ reloadHomeOnStartup: true });
+    app.wait(250);
+    assert.equal(app.reloads(), 0, 'not before the first page had its time');
+    app.wait(1000);
+    assert.equal(app.reloads(), 1, 'a page that missed the filters is loaded again');
+
+    app = start({ reloadHomeOnStartup: true });
+    app.wait(250);
+    vm.runInContext(`JSON.parse('{"contents":{"tvBrowseRenderer":{}}}')`, app.context);
+    app.wait(1000);
+    assert.equal(app.reloads(), 0, 'a page that went through the filters stays');
+});
+
 // ---- PIN lock ------------------------------------------------------------------------------------------
 const pinHash = (pin, salt = 'abc123') => `${salt}:${sha256(`${salt}:${pin}`)}`;
 const keyEvent = (keyCode, type = 'keydown') => ({ type, keyCode, prevented: 0, stopped: 0, preventDefault() { this.prevented++; }, stopImmediatePropagation() { this.stopped++; } });

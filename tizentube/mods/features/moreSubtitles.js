@@ -175,17 +175,10 @@ function patchSubtitleMenu() {
             typeof obj.instance.resolveCommand === "function"
     );
 
-    if (
-        !yttvInstance ||
-        yttvInstance.instance.resolveCommand.isPatchedBySubtitleLocalization
-    ) {
-        if (!yttvInstance) {
-            console.error(
-                "TizenTube Subtitle Localization: Could not find resolveCommand instance."
-            );
-        } else {
-            console.log("TizenTube Subtitle Localization: Already patched.");
-        }
+    // The command handler can come a moment after the player.
+    if (!yttvInstance) return setTimeout(patchSubtitleMenu, 250);
+    if (yttvInstance.instance.resolveCommand.isPatchedBySubtitleLocalization) {
+        console.log("TizenTube Subtitle Localization: Already patched.");
         return;
     }
 
@@ -334,7 +327,7 @@ const interval = setInterval(() => {
         patchSubtitleMenu();
         clearInterval(interval);
     }
-}, 1000);
+}, 250);
 
 // Also try to patch when DOM is loaded
 onLoad(patchSubtitleMenu);
