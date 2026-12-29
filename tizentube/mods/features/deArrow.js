@@ -1,5 +1,6 @@
 import { configRead } from '../config.js';
 import { deArrowCacheLimit, deArrowFetchConcurrencyFor, deArrowWaitMs, getDeviceBudget } from '../utils/deviceBudget.js';
+import { brandingStore } from '../utils/brandingStore.js';
 import { brandedThumbnailTime, brandedTitle } from '../utils/deArrowChoice.js';
 
 // DeArrow (https://dearrow.ajay.app/) titles and thumbnails.
@@ -12,31 +13,35 @@ const HELD_URL = /\/youtubei\/v1\/(browse|search|next)\b/;
 const HELD_EVENTS = ['readystatechange', 'load', 'loadend'];
 const CONTENT_ID = /"contentId"\s*:\s*"([A-Za-z0-9_-]{11})"/g;
 
-const branding = new Map();  // videoID -> DeArrow branding response
+const branding = brandingStore(deArrowCacheLimit);
 const inFlight = new Map();  // videoID -> Promise of it
 const fetchQueue = [];
 let activeFetches = 0;
-
-function remember(videoID, data) {
-  if (!data || typeof data !== 'object') return;
-  if (branding.has(videoID)) branding.delete(videoID);
-  branding.set(videoID, data);
-  const limit = deArrowCacheLimit();
-  while (branding.size > limit) branding.delete(branding.keys().next().value);
-}
 
 function pumpFetches() {
   const max = deArrowFetchConcurrencyFor(getDeviceBudget());
   while (activeFetches < max && fetchQueue.length) {
     const job = fetchQueue.shift();
+    const known = branding.get(job.videoID);
+    if (known !== undefined) {
+      inFlight.delete(job.videoID);
+      job.resolve(known);
+      continue;
+    }
     activeFetches++;
     fetch(`https://sponsor.ajay.app/api/branding?videoID=${job.videoID}`)
-      .then(res => res.ok ? res.json() : null)
+      .then(res => {
+        if (!res.ok && res.status !== 404) throw new Error('DeArrow answered ' + res.status);
+        return res.ok ? res.json() : null;
+      })
       .then(data => {
-        remember(job.videoID, data);
+        branding.answered(job.videoID, data);
         return data || null;
       })
-      .catch(() => null)
+      .catch(() => {
+        branding.failed();
+        return null;
+      })
       .then(data => {
         inFlight.delete(job.videoID);
         activeFetches--;
@@ -47,7 +52,8 @@ function pumpFetches() {
 }
 
 function fetchBranding(videoID) {
-  if (branding.has(videoID)) return Promise.resolve(branding.get(videoID));
+  const known = branding.get(videoID);
+  if (known !== undefined) return Promise.resolve(known);
   if (inFlight.has(videoID)) return inFlight.get(videoID);
   const request = new Promise(resolve => {
     fetchQueue.push({ videoID, resolve });
@@ -102,7 +108,8 @@ export function deArrowItem(item) {
       if (data) applyBranding(item, videoID, data);
     } catch { }
   };
-  if (branding.has(videoID)) apply(branding.get(videoID));
+  const known = branding.get(videoID);
+  if (known !== undefined) apply(known);
   else fetchBranding(videoID).then(apply);
 }
 
@@ -117,7 +124,7 @@ function idsFromText(text) {
   let match;
   while (ids.length < cap && (match = CONTENT_ID.exec(sample))) {
     const id = match[1];
-    if (seen.has(id) || branding.has(id)) continue;
+    if (seen.has(id) || branding.get(id) !== undefined) continue;
     seen.add(id);
     ids.push(id);
   }

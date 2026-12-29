@@ -15,6 +15,7 @@
 - Fixed: a sleep timer interrupted by standby ran on after the next power-on and stopped another video.
 - Fixed: DeArrow titles showed a ">" meant for its formatter, and the last of equally rated titles and thumbnails was used instead of the first, which DeArrow lists as the best.
 - Fixed: the clock stayed away when *Hide while a video plays* was switched off during a video. It is only redrawn when its text changes.
+- Faster: opening a page again. A video for which DeArrow has no title was asked for again on every page, and the page waited for it each time; that is now remembered for an hour. In a local test with a server that takes 0.3 s, a search opened again took 0.7 s instead of 1.5 s. When DeArrow's server fails four times in a row, pages do not wait for it for a minute.
 - Faster: the settings open the first time in 32 ms instead of 279 ms (Chromium slowed down six times). The four QR codes under *Links and sponsor* are now drawn when one is opened.
 - A settings menu with one choice (language, quality, sleep timer) opens on the choice in use instead of the first row.
 - Less work during a video: the place of the segments on the bar is only measured while the bar is on screen. The search for YouTube's own JSON objects, which goes through thousands of entries, runs less often after the first ten seconds.
