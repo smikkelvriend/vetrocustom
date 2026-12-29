@@ -2,7 +2,7 @@
 
 This folder is [whoisjayd/TizenTube](https://github.com/whoisjayd/TizenTube) ("tube", the maintained fork of
 [reisxd/TizenTube](https://github.com/reisxd/TizenTube)) at commit `a1d9220` (2.4.1), GPL-3.0, with the changes below.
-Version 2.6.0. It replaces the 2.5.0 build in this folder, which was reisxd/TizenTube `f99945a` with the same two fixes.
+The version is in `package.json`. Since 2.6.0 it replaces the 2.5.0 build in this folder, which was reisxd/TizenTube `f99945a` with the same two fixes.
 
 Left out of the copy: `.github/` (except `FUNDING.yml`, which the fork's brand test reads), the built `dist/` (built by
 `build.sh`) and `signing/` (the fork's Android and Tizen signing keys; Apps2Samsung signs the package for the TV).
@@ -38,6 +38,9 @@ Left out of the copy: `.github/` (except `FUNDING.yml`, which the fork's brand t
    chosen mockups. Since 2.8.0 there are six designs to choose from, with a preview in the settings; since 2.9.0 also an accent colour, Night in the evening and chapters (`mods/ui/designs.js`, `mods/features/newDesign.js`, `mods/ui/newDesignStyle.js`). All decisions and their reasons are in `DESIGN.md`.
 6. **Updates come through Vetro**: the fork's version check (`enableVersionCheck`) is off by default and, when turned on, reads
    this repository (`mods/utils/staleBuild.js`). The app is named TizenTube (`standalone/config.xml`) and keeps TizenTube's icons (`standalone/icon*.png`, from reisxd's 2.1.1 package); its start page credits tube.
+7. **Requests of YouTube's page go to TizenTube's own service** (port 8100, `mods/features/standaloneUserscript.js`). They went to
+   8099, which is Vetro's port, so linking a phone never worked. `/dial/` goes on to the DIAL service on 8095
+   (`standalone/service/utils/target.js`), which tells phones on the network which screen this is.
 
 ## Build
 

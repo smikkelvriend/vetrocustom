@@ -1,9 +1,21 @@
-# Testplan op de tv (deel A en deel B)
+# Testplan op de tv
 
-Niets hiervan is op een tv geprobeerd. Wat al in tests of in de preview is gecontroleerd, staat in `LEESMIJ.md`.
+Bijgewerkt voor Vetro 0.7.32, TizenTube 2.9.6 en Arn0 0.6.14. Je hoeft niet alles te doen: begin met *Eerst dit*. De rest is om op terug te vallen als iets niet werkt.
+
+## Eerst dit (nieuw in 0.7.32)
+
+| # | Stap | Verwacht |
+|---|---|---|
+| N1 | Werk in het dashboard onder *System & maintenance* eerst Vetro bij, dan Arn0 en TizenTube. Herstart de tv. | Elke kaart noemt daarna de nieuwe versie. |
+| N2 | Open TizenTube. Open op je telefoon de YouTube-app, op hetzelfde wifi-netwerk, en tik op het cast-symbool. | TizenTube staat in de lijst; een video die je op de telefoon kiest, start op de tv. |
+| N3 | Staat hij er niet bij: *TizenTube → Instellingen van YouTube → Koppelen met tv-code*, en vul de code in op je telefoon. | De telefoon is gekoppeld en kan een video starten. |
+| N4 | Pauzeer een video twee minuten en speel verder. Spoel daarna een paar keer. | De video gaat gewoon door. |
+| N5 | Zet tijdens een video de wifi van de tv (of de router) een minuut uit en weer aan. | TizenTube komt vanzelf terug, of na één keer opnieuw openen van de video. |
+| N6 | Haal de stroom van de tv, wacht 30 seconden en zet hem aan. Ga na het openen van Arn0 naar Live TV en wacht vijf minuten. | Arn0 komt niet uit zichzelf terug. |
+| N7 | Start TizenTube een paar keer, open wat video's en kijk bij *Instellingen → Deze tv → Snelheidsmeting*. | Je ziet per onderdeel hoe lang het duurde. |
 
 ## Voorbereiding
-1. Vetro: noteer in het dashboard bij *Launcher* welke app als custom launcher in de lijst staat: **"Arn0 Launcher"** (origineel) of **"Arn0+"** (fork).
+1. Vetro: controleer in het dashboard bij *Launcher* dat **"Arn0 Launcher"** als custom launcher gekozen is.
 2. Vetro: *Quick settings → General → Settings file → Save settings* (een backup van je Vetro-keuzes).
 3. Arn0: eerst je instellingen veiligstellen (zie deel B, stap 1). Vetro-update installeren zoals je dat altijd doet.
 4. Houd *Launcher → Open at power-on* in de gaten. Daar staat na elke poging wat Vetro zag ("Opened", "Not opened: an app was already on screen" …).
@@ -19,8 +31,8 @@ Niets hiervan is op een tv geprobeerd. Wat al in tests of in de preview is gecon
 | A4 | Uit/aan met de afstandsbediening (stand-by, minstens 30 s uit). | Arn0 opent één keer na het ontwaken ("Opened after standby"). |
 | A5 | Herhaal A4 drie keer achter elkaar. | Elke keer precies één keer open. Nooit twee keer, nooit een lus. |
 | A6 | Zet vóór het uitzetten een app op het scherm (bijv. TizenTube) en zet de tv uit/aan. Komt de tv terug in die app: | Arn0 opent er toch overheen (op jouw verzoek, sinds 0.7.4). Zie je niets: kijk op de kaart *Open at power-on* wat er staat ("Last wake … seen" en de chip). |
-| A7 | Laatste bron = **HDMI** (console of settopbox), tv uit/aan met de afstandsbediening. | Arn0 opent **niet** ("an HDMI input was on screen"). Dit is bewust: Vetro kan het niet onderscheiden van HDMI-CEC. |
-| A8 | **HDMI-CEC/Anynet+**: zet de tv in stand-by, zet de console of settopbox aan zodat die de tv aanzet. | De tv springt naar die HDMI-ingang; Arn0 opent **niet**. |
+| A7 | Laatste bron = **HDMI** (console of settopbox), tv uit/aan met de afstandsbediening. | Arn0 opent ook over de HDMI-ingang. Zet je *Also over an HDMI input* uit, dan niet ("an HDMI input was on screen"). |
+| A8 | **HDMI-CEC/Anynet+**: zet de tv in stand-by, zet de console of settopbox aan zodat die de tv aanzet. | Met *Also over an HDMI input* aan opent Arn0 over de console heen: Vetro kan niet zien wie de tv aanzette. Wil je dat niet, zet die schakelaar dan uit. |
 | A9 | Screensaver: laat de tv bij het aanzetten in de screensaver lopen (als dat lukt). | Arn0 opent niet over de screensaver. |
 | A10 | Druk tijdens A2/A4 zelf meteen op Home. | Eén Arn0, geen tweede start of geflits van Samsungs Home. |
 | A11 | **Prelaunch:** na A2 en A4, open Arn0 en kijk of de app zijn staat behoudt (focus/scroll) en of er geen dubbele start is (geen twee keer splash). | Eén instantie, naar voren gehaald. |
@@ -60,9 +72,9 @@ Niets hiervan is op een tv geprobeerd. Wat al in tests of in de preview is gecon
 | C6 | Open een oude bladwijzer `http://<tv>:8099/#dns` en `#quick`. | Je komt op *Network & integrations → DNS blocking* en *System & maintenance → Updates and backup*; het adres verandert mee. |
 | C7 | Op de telefoon: menu openen, zoeken, met Tab/pijltjes door de tabs (computer). | Menu en zoeken werken; pijltjes wisselen van tab. |
 
-## Updates via je eigen repo (0.7.4)
+## Updates via je eigen repo
 
 | # | Stap | Verwacht |
 |---|---|---|
-| U1 | Na de installatie van 0.7.4: *System & maintenance → Software update → Check for update*. | "Vetro 0.7.4 is up to date" (of iets vergelijkbaars), geen fout over de sleutel. |
-| U2 | Later, na een nieuwe release (workflow *Release* met tag `custom-0.7.5`): *Check for update* → *Update*. | De update komt binnen, Vetro start opnieuw en bevestigt zichzelf. |
+| U1 | *System & maintenance → Software update → Check for update*, vlak na een update. | De melding dat Vetro up-to-date is, geen fout over de sleutel. |
+| U2 | *Go back* op de kaart van Arn0 of TizenTube. | De vorige versie staat er weer, je instellingen blijven. |

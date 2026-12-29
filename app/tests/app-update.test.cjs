@@ -65,6 +65,22 @@ const make = () => new AppUpdater({execute: async c => sh(c), publicKey: pub, wo
     assert.deepEqual([st.applied.version, st.applied.sha256, st.canGoBack], ['0.6.13', index.sha256, true]);
     assert.equal((await make().check()).newer, false, 'the bundle applied last is not offered again');
 
+    // The app installed again from an older package, over the update: the record of the update and the files kept for Go back no
+    // longer count, and the update is offered again.
+    const updated = read(installed, 'js/home.js');
+    fs.writeFileSync(path.join(installed, 'js/home.js'), 'home from an older package');
+    st = await make().status();
+    assert.deepEqual([st.applied, st.canGoBack, st.packageVersion], [null, false, '0.6.12']);
+    assert.equal((await make().check()).newer, true, 'offered again');
+    await assert.rejects(make().rollback(), /installed again/);
+    assert.equal(read(installed, 'js/home.js'), 'home from an older package', 'nothing was put back over it');
+    fs.writeFileSync(path.join(installed, 'js/home.js'), updated);
+    // A record from before 0.7.32 has no checksum: it counts as before.
+    const record = path.join(work, 'applied.json'), full = fs.readFileSync(record, 'utf8');
+    fs.writeFileSync(record, JSON.stringify({version: '0.6.13', sha256: index.sha256, at: 1}));
+    assert.equal((await make().status()).applied.version, '0.6.13');
+    fs.writeFileSync(record, full);
+
     // A download that does not match the list is refused before anything is written
     published['arn0/arn0-update-0.6.13.json'] = raw.replace('v2', 'v3');
     published['arn0/update-index.json'] = JSON.stringify(Object.assign({}, index, {sha256: 'a'.repeat(64)}));

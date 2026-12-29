@@ -13,7 +13,9 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 
 ## Nieuw in 0.7.32
 
+- **TizenTube 2.9.6: je telefoon koppelen kan nu.** Dat werkte in deze versie nooit. Open de YouTube-app op je telefoon, tik op het cast-symbool en kies TizenTube. Met een nagebootste telefoon werkt het; met een echte telefoon en tv nog niet geprobeerd.
 - **TizenTube 2.9.6: reparaties.**
+  - Valt de wifi weg, dan blijft TizenTube niet meer minutenlang wachten. Na een stroomstoring blijft het proberen in plaats van te stoppen op "Proxy Connection Broken".
   - Sponsorstukken werden soms gemist: als er op hetzelfde moment ook een ander stuk begon, of als de video meteen met reclame begon.
   - Een cijfertoets spoelde tot drie keer per druk, en ook als je een cijfer typte in het zoekvak.
   - Koos je een kwaliteit die een video niet heeft, dan kreeg je de hoogste (bijvoorbeeld 4K in plaats van 1080p). Nu krijg je de beste daaronder.
@@ -26,6 +28,8 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - Een pagina die je al eens opende, gaat sneller open: TizenTube vraagt niet steeds opnieuw om titels die DeArrow niet heeft. Ligt de server van DeArrow eruit, dan wachten pagina's er niet meer op.
   - De instellingen gaan de eerste keer sneller open, en een keuzelijst begint bij je huidige keuze.
   - Tijdens het kijken en opstarten doet TizenTube minder werk op de achtergrond.
+- **Updates van Arn0 en TizenTube:** installeer je een app opnieuw, dan ziet Vetro voortaan welke versie er echt op staat.
+- **Openen bij aanzetten:** na een stroomstoring opent Arn0 niet meer onverwacht een tweede keer.
 - **Arn0 0.6.14:** is de tv net aan en nog te druk, dan haalt Arn0 de lijst met apps vanzelf opnieuw op.
 - Werk eerst Vetro bij, dan Arn0 en TizenTube, en herstart daarna de tv. **Nog niet op een tv geprobeerd.**
 

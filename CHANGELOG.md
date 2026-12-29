@@ -3,6 +3,9 @@
 ## 0.7.32 (custom, smikkelvriend/vetrocustom) — 2026-12-30
 
 - **TizenTube 2.9.6**, repairs. Tried signed out against the real YouTube in Chromium with made-up segments; real playback, signed-in use and a TV are not tried.
+- Fixed: **a phone could not be linked to TizenTube.** Its page sent YouTube's linking requests to port 8099, which is Vetro's, instead of its own service on 8100, and the screen's id, which phones on the network read, went to youtube.com instead of TizenTube's DIAL service. Tried with a simulated phone against the real YouTube: a video sent from it starts. Not tried with a real phone or a TV.
+- Fixed: with the Wi-Fi away, a request of the TizenTube service could wait minutes for an address or a connection, whatever its timeout. It now gives up in time on every Node version tried (4, 10, 12, 22), YouTube's own calls included.
+- Fixed: opening YouTube could end on "Proxy Connection Broken" when something other than the connection was wrong, such as a clock not set yet after a power cut. It now keeps trying, as it did for a missing network.
 - Fixed: SponsorBlock missed a segment when one that is not skipped (a highlight, an intro with its own button) started at the same moment, and one at the very start of a video, because its times arrive just after. At other speeds than 1x the skip now comes at the right moment.
 - Fixed: every page without a video (Subscriptions, a channel, search) sent a pointless request to the SponsorBlock server. A preview on the home page is no longer taken for the last watched video.
 - Fixed: the skip buttons of the previous video could end up in the next one.
@@ -20,6 +23,9 @@
 - A settings menu with one choice (language, quality, sleep timer) opens on the choice in use instead of the first row.
 - Less work during a video: the place of the segments on the bar is only measured while the bar is on screen. The search for YouTube's own JSON objects, which goes through thousands of entries, runs less often after the first ten seconds.
 - **Arn0 0.6.14:** when the TV is too busy to give its list of apps, right after it comes on, Arn0 asks again by itself; a first start kept an empty Home until it was opened again five minutes later. *Refresh app list* no longer says it worked when it did not. The clock is only redrawn when it changes.
+- **Vetro:** the updates of Arn0 and TizenTube notice when the app was installed again from its package. Vetro went on showing the version of the last update, did not offer that update again, and *Go back* would have put old files over the new ones. Counts for updates installed from 0.7.32 on.
+- **Vetro:** a clock that is set in the first minutes after a power cut is no longer taken for a return from standby (*Open at power-on* could open the launcher a second time).
+- The README says what this build adds; the test plan for the TV (`levering/tv-testplan.md`) is up to date and starts with what is new.
 
 ## 0.7.31 (custom, smikkelvriend/vetrocustom) — 2026-12-29
 

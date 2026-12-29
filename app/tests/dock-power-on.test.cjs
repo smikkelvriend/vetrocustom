@@ -418,6 +418,16 @@ function runScript(answers, opts) {
     assert.ok(!/vconftool set|buxton2ctl set|vconf_set/.test(seen.join('\n')), 'never writes a key');
     assert.ok(/vconftool get db\/appfw\/home_appid/.test(seen[0]) && /startup_appid/.test(seen[0]) && /booting_appid_backup/.test(seen[0]), 'reads the three keys');
 
+    // 9b. after a power cut the TV starts with an old clock and sets it once the network is there: no wake, so an app the user left is not
+    // opened again. A real standby in those first minutes still is one.
+    f = fixture();
+    write(f, {enabled: true, openAtPowerOn: true, powerOnBoot: BOOT_A});
+    d = f.make({uptime: () => 90});
+    await d.supervise(true); f.tv.clock += 3 * 365 * 86400000; d.noteWake('gap', 3 * 365 * 86400000); await d.supervise(true);
+    assert.equal(f.tv.opened, 0, 'the clock was set: nothing opens');
+    f.tv.clock += 40000; d.noteWake('gap', 40000); await d.supervise(true);
+    assert.equal(f.tv.opened, 1, 'a standby of 40 s right after the start opens');
+
     // 10. the launcher plugin: the action, and the agent going away starts a wake cycle
     const plMod = require('../service/plugin-launcher.js');
     let agentUp = true, tickFn = null; const calls = [];
