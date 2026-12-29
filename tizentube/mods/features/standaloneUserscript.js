@@ -1,4 +1,4 @@
-function redirectUrl(originalUrl) {
+export function redirectUrl(originalUrl) {
     if (!originalUrl) return originalUrl;
 
     try {
@@ -16,6 +16,8 @@ function redirectUrl(originalUrl) {
             || hostname.endsWith('gstatic.com') || hostname.endsWith('.google.com')
             || hostname.endsWith('.googleapis.com') || hostname.endsWith('googleusercontent.com')
             || hostname.endsWith('.ggpht.com')) {
+            // An address without a scheme gets the page's own, http: these hosts are always asked over https.
+            url.protocol = 'https:';
             return 'http://localhost:8100/cors-bypass/' + url.toString();
         }
     } catch (e) {
