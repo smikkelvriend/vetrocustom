@@ -45,6 +45,7 @@
         // Advanced
         'Refresh app list': 'Lijst met apps vernieuwen', 'After installing or removing apps': 'Na het installeren of verwijderen van apps',
         'Refreshing the app list…': 'De lijst met apps wordt vernieuwd…', 'App list refreshed': 'De lijst met apps is vernieuwd',
+        'The app list could not be refreshed': 'De lijst met apps kon niet worden vernieuwd',
         'Export settings': 'Instellingen exporteren', 'Sends them to the Mac log': 'Naar het logboek op de Mac', 'Settings sent to the Mac log': 'Instellingen naar het logboek op de Mac gestuurd',
         'Reset all settings': 'Alle instellingen resetten', 'Back to the defaults': 'Terug naar de standaard', 'Reset all settings?': 'Alle instellingen resetten?', 'Reset': 'Resetten',
         'Lab': 'Lab', 'Developer tests': 'Tests voor ontwikkelaars', 'Samsung Home': 'Samsung Home',

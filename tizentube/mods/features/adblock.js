@@ -406,19 +406,26 @@ window.JSON.parse = JSON.parse;
 // YouTube may keep its own reference to JSON in window._yttv, and that object can be
 // populated after this script runs (or get its parse restored), which would let ad
 // responses bypass the filter until the app is restarted. Re-apply the patch for a while.
-function patchYttvJson() {
-  for (const key in window._yttv) {
-    const yttvJSON = window._yttv[key]?.JSON;
-    if (yttvJSON && yttvJSON.parse && yttvJSON.parse !== JSON.parse) {
-      yttvJSON.parse = JSON.parse;
+const jsonHolders = []; // the entries of window._yttv that have a JSON object
+function patchYttvJson(all) {
+  if (all) {
+    for (const key in window._yttv) {
+      const entry = window._yttv[key];
+      if (entry && entry.JSON && entry.JSON.parse && jsonHolders.indexOf(entry) === -1) jsonHolders.push(entry);
     }
   }
+  for (const entry of jsonHolders) {
+    if (entry.JSON && entry.JSON.parse && entry.JSON.parse !== JSON.parse) entry.JSON.parse = JSON.parse;
+  }
 }
-patchYttvJson();
+patchYttvJson(true);
 let yttvPatchRuns = 0;
 const yttvPatchTimer = setInterval(() => {
-  patchYttvJson();
-  if (++yttvPatchRuns >= 60) clearInterval(yttvPatchTimer);
+  // Looking through all of its thousands of entries takes a TV several milliseconds: every second while YouTube starts,
+  // then every five, and in between only the ones that were found.
+  yttvPatchRuns++;
+  patchYttvJson(yttvPatchRuns <= 10 || yttvPatchRuns % 5 === 0);
+  if (yttvPatchRuns >= 60) clearInterval(yttvPatchTimer);
 }, 1000);
 
 // fetch().json() uses the native parser and skips JSON.parse. Run the same filter on

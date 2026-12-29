@@ -671,7 +671,9 @@
             {
                 label: T('Refresh app list'), value: T('After installing or removing apps'), run: function () {
                     UI.toast(T('Refreshing the app list…'));
-                    Home.reloadApps().then(function () { UI.toast(T('App list refreshed')); });
+                    Home.reloadApps().then(function (ok) {
+                        UI.toast(T(ok ? 'App list refreshed' : 'The app list could not be refreshed'));
+                    });
                 }
             }
         ];

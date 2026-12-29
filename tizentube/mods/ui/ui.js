@@ -183,15 +183,6 @@ function execute_once_dom_loaded() {
       evt.stopImmediatePropagation();
       return false;
     }
-    // We handle key events ourselves.
-    console.info(
-      'Key event:',
-      evt.type,
-      evt.keyCode,
-      evt.keyCode,
-      evt.defaultPrevented
-    );
-
     // Once per press (keypress and keyup come here too), and not while a number is typed into the search box.
     if (evt.keyCode in keys && evt.type === 'keydown' && !evt.repeat && !/^#\/search/.test(window.location.hash)) {
       const percentage = keys[evt.keyCode] * 10;

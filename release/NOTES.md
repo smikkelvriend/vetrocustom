@@ -1,4 +1,4 @@
-Vetro 0.7.31 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.13 met eigen app-namen en TizenTubeOld 2.9.5 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.14 met eigen app-namen en TizenTubeOld 2.9.6 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -7,9 +7,21 @@ Vetro 0.7.31 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 | Bestand | Wat |
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
-| `arn0-launcher-rename-0.6.13-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
-| `TizenTubeOld-2.9.5-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
+| `arn0-launcher-rename-0.6.14-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
+| `TizenTubeOld-2.9.6-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.32
+
+- **TizenTube 2.9.6: reparaties.**
+  - Sponsorstukken werden soms gemist: als er op hetzelfde moment ook een ander stuk begon, of als de video meteen met reclame begon.
+  - Een cijfertoets spoelde tot drie keer per druk, en ook als je een cijfer typte in het zoekvak.
+  - Koos je een kwaliteit die een video niet heeft, dan kreeg je de hoogste (bijvoorbeeld 4K in plaats van 1080p). Nu krijg je de beste daaronder.
+  - *Uit zijbalk verwijderen* werkt nu ook voor kanalen die YouTube er zelf in zet.
+  - De knop "Alles afspelen" was onleesbaar (wit op wit) als je erop stond.
+  - Tijdens het kijken en opstarten doet TizenTube minder werk op de achtergrond.
+- **Arn0 0.6.14:** is de tv net aan en nog te druk, dan haalt Arn0 de lijst met apps vanzelf opnieuw op.
+- Werk eerst Vetro bij, dan Arn0 en TizenTube, en herstart daarna de tv. **Nog niet op een tv geprobeerd.**
 
 ## Nieuw in 0.7.31
 

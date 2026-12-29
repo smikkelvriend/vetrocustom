@@ -325,12 +325,17 @@
 
     // ---------- Clock, data, lifecycle
 
+    // Asked every ten seconds; writing the same text again would still make the TV lay out and paint it.
+    function setText(node, text) {
+        if (node.textContent !== text) node.textContent = text;
+    }
+
     function updateClock() {
         var d = new Date();
         var t = Appearance.time(d);
-        $('time-main').textContent = t.time;
-        $('time-suffix').textContent = t.suffix;
-        $('date').textContent = Appearance.date(d);
+        setText($('time-main'), t.time);
+        setText($('time-suffix'), t.suffix);
+        setText($('date'), Appearance.date(d));
     }
 
     // The TV takes ~4 s to list its ~450 apps, so Home is drawn from the last list we saw
@@ -385,6 +390,8 @@
         listeners.forEach(function (fn) { fn(); });
     }
 
+    var listTries = 0;
+
     function loadApps() {
         state.lastFetch = Date.now();
         return Apps.getInstalledApps().then(function (apps) {
@@ -393,9 +400,16 @@
             });
             writeCache(list);
             setApps(list);
+            return true;
         }).catch(function (err) {
-            UI.toast(T('Could not list apps: {0}', DevLog.errorText(err)));
             log('App list failed: ' + DevLog.errorText(err));
+            // Right after the TV comes on it can be too busy to answer. Asked again on the next return to Home, and without
+            // any list (a first start) by itself, because Home is empty until then.
+            state.lastFetch = 0;
+            if (state.apps.length) return false;
+            if (listTries++ < 5) setTimeout(loadApps, 5000);
+            else UI.toast(T('Could not list apps: {0}', DevLog.errorText(err)));
+            return false;
         });
     }
 

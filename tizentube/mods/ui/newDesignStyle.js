@@ -110,8 +110,8 @@ html.tt-nd ytlr-tile-renderer.zylon-focus, html.tt-nd yt-lockup-view-model.zylon
 ` : ''}
 
 /* A channel's banner lies right behind white text; on a light banner YouTube leaves that unreadable. Multiply with
-   #666 makes even a white banner dark enough (5.7:1). */
-html.tt-nd ytlr-surface-page[style*="url("] { background-color: #666 !important; background-blend-mode: multiply !important; }
+   #555 makes even a white banner dark enough, also for the grey lines (7.5:1 and 3.2:1). */
+html.tt-nd ytlr-surface-page[style*="url("] { background-color: #555 !important; background-blend-mode: multiply !important; }
 
 /* YouTube takes the focused tile's picture away as soon as it starts loading a preview, which leaves a black tile on a
    slow connection. Here the picture stays until a video really plays. */
@@ -133,6 +133,8 @@ html.tt-nd ytlr-tile-metadata-renderer > div:first-child yt-formatted-string {
   font-size: 26px !important; line-height: 32px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: ${c.text} !important;
   white-space: normal !important; display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
+/* A large tile can hold a button ("Play all"): its text follows the button, which turns light under the focus. */
+html.tt-nd ytlr-tile-metadata-renderer > div:first-child yt-button-container yt-formatted-string { color: inherit !important; }
 html.tt-nd ytlr-tile-metadata-renderer ytlr-line, html.tt-nd ytlr-tile-metadata-renderer ytlr-line * { font-size: 22px !important; line-height: 30px !important; color: ${c.text2} !important; }
 html.tt-nd ytlr-tile-metadata-renderer ytlr-line + ytlr-line, html.tt-nd ytlr-tile-metadata-renderer ytlr-line + ytlr-line * { color: ${c.text3} !important; }
 html.tt-nd ytlr-tile-metadata-renderer ytlr-line yt-icon { width: 22px !important; height: 22px !important; font-size: 22px !important; vertical-align: -4px; }

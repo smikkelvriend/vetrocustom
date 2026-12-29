@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.32 (custom, smikkelvriend/vetrocustom) — 2026-12-30
+
+- **TizenTube 2.9.6**, repairs. Tried signed out against the real YouTube in Chromium with made-up segments; real playback, signed-in use and a TV are not tried.
+- Fixed: SponsorBlock missed a segment when one that is not skipped (a highlight, an intro with its own button) started at the same moment, and one at the very start of a video, because its times arrive just after. At other speeds than 1x the skip now comes at the right moment.
+- Fixed: every page without a video (Subscriptions, a channel, search) sent a pointless request to the SponsorBlock server. A preview on the home page is no longer taken for the last watched video.
+- Fixed: the skip buttons of the previous video could end up in the next one.
+- Fixed: a number key jumped up to three times per press, and also while a number was typed into the search box.
+- Fixed: a preferred quality that a video does not have gave the highest there is (4K for a TV set to 1080p). It is now the best one below it.
+- Fixed: *Remove from sidebar* on a channel that YouTube itself puts in the sidebar added it a second time. It is now hidden, and *Add to sidebar* brings it back.
+- Fixed: "Play all" in a large tile was white on white when focused (new design). Grey text over a light channel banner is easier to read.
+- Less work during a video: the place of the segments on the bar is only measured while the bar is on screen. The search for YouTube's own JSON objects, which goes through thousands of entries, runs less often after the first ten seconds.
+- **Arn0 0.6.14:** when the TV is too busy to give its list of apps, right after it comes on, Arn0 asks again by itself; a first start kept an empty Home until it was opened again five minutes later. *Refresh app list* no longer says it worked when it did not. The clock is only redrawn when it changes.
+
 ## 0.7.31 (custom, smikkelvriend/vetrocustom) — 2026-12-29
 
 - **TizenTube 2.9.5: Speed Measurement** (*TizenTube settings → This TV*). Shows the last start in its parts (service, network, YouTube's page, home), and the averages of the last 10 starts, 20 videos and 20 pages (`mods/features/speedLog.js`). Kept on the TV only, nothing is sent. A start in which a key was pressed before home came up does not count, nor does a reload. Pages are not measured on Tizen 3 and older. English and Dutch; other languages show it in English. Tried signed out against the real YouTube in Chromium; a real video and a TV are not tried.
