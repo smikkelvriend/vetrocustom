@@ -31,6 +31,8 @@
 - **Vetro:** the updates of Arn0 and TizenTube notice when the app was installed again from its package. Vetro went on showing the version of the last update, did not offer that update again, and *Go back* would have put old files over the new ones. Counts for updates installed from 0.7.32 on.
 - **Vetro:** a clock that is set in the first minutes after a power cut is no longer taken for a return from standby (*Open at power-on* could open the launcher a second time).
 - **TizenTube queue**: *Play next* now also plays next while something outside the queue is on, a video queued again after it was watched plays again, and a new queue no longer skips its first video when that one was the last of the old queue.
+- **Arn0's settings are kept by Vetro.** The Home row, names, consoles and look are copied to Vetro after every change. When Arn0 is removed and installed again they come back by themselves; *Settings > Advanced > Restore settings* does it by hand.
+- **Arn0 Home in the dashboard** (*Launcher & Home > Arn0 Home*): order, rename, add and remove the apps and consoles of Arn0's Home on a phone or computer. Arn0 shows it the next time it comes on screen.
 - **Vetro: Update everything** (*System & maintenance*): one button checks Vetro, Arn0 and TizenTube, and one updates what is new. The apps go first and Vetro last, because it restarts; a part that fails does not stop the others. It then offers to restart the TV when TizenTube was updated.
 - The README says what this build adds; the test plan for the TV (`levering/tv-testplan.md`) is up to date and starts with what is new.
 

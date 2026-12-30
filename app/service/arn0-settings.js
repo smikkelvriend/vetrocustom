@@ -1,0 +1,94 @@
+'use strict';
+// Arn0 Launcher's own settings (the apps on its Home row, their names, the consoles, the look), kept by Vetro. Arn0 keeps them in the
+// TV's web storage, which is gone when the app is removed or the TV clears it; the copy here brings them back by itself after a
+// new installation (arn0/src/js/backup.js). The dashboard can also change the Home row and the consoles here, and Arn0
+// takes that over the next time it comes on screen.
+//
+// Only Arn0's own fields are kept, each checked: another app on the TV can call the route too, and Arn0 loads what is in here.
+var fs = require('fs');
+var atomicFile = require('./atomic-file.js');
+
+var FILE = process.env.VETRO_ARN0_SETTINGS || '/opt/usr/home/owner/share/vetro-arn0-settings.json';
+var MAX_BYTES = 64 * 1024, MAX_ROWS = 100;
+var ID_RE = /^[\w.-]{1,120}$/, WORD_RE = /^[\w+-]{1,40}$/, CONTROL_RE = /[\u0000-\u001f\u007f]/g;
+// The simple settings: which fields each group has and what kind of value.
+var GROUPS = {
+    sound: {enabled: 'boolean', preset: 'word'},
+    wallpaper: {mode: 'word', photo: 'word', interval: 'word', lastChange: 'number'},
+    screensaver: {enabled: 'boolean', delay: 'word', photoEvery: 'word', dark: 'word'},
+    appearance: {clock: 'word', showDate: 'boolean', language: 'word', locale: 'word', font: 'word', names: 'word'}
+};
+
+function isObject(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+function text(v, max) { return typeof v === 'string' ? v.replace(CONTROL_RE, '').trim().slice(0, max) : ''; }
+function fits(kind, v) { return kind === 'word' ? typeof v === 'string' && WORD_RE.test(v) : kind === 'number' ? typeof v === 'number' && isFinite(v) : typeof v === kind; }
+
+function homeRow(e) {
+    if (!isObject(e) || typeof e.id !== 'string' || !ID_RE.test(e.id)) return null;
+    var row = {id: e.id};
+    ['label', 'name'].forEach(function (k) { var t = text(e[k], 60); if (t) row[k] = t; });
+    if (fits('word', e.brand)) row.brand = e.brand;
+    return row;
+}
+function inputRow(e) {
+    if (!isObject(e) || typeof e.hdmi !== 'number' || !(e.hdmi >= 1 && e.hdmi <= 8) || e.hdmi % 1) return null;
+    var row = {hdmi: e.hdmi, label: text(e.label, 60) || 'HDMI ' + e.hdmi};
+    if (fits('word', e.brand)) row.brand = e.brand;
+    if (fits('word', e.method)) row.method = e.method;
+    if (typeof e.hidden === 'boolean') row.hidden = e.hidden;
+    return row;
+}
+function rows(list, one) { return list.slice(0, MAX_ROWS).map(one).filter(Boolean); }
+
+// What is left of the settings when everything that is not Arn0's is taken out; null when nothing is.
+function clean(prefs) {
+    if (!isObject(prefs)) return null;
+    var out = {};
+    Object.keys(GROUPS).forEach(function (g) {
+        if (!isObject(prefs[g])) return;
+        Object.keys(GROUPS[g]).forEach(function (k) { if (fits(GROUPS[g][k], prefs[g][k])) (out[g] = out[g] || {})[k] = prefs[g][k]; });
+    });
+    // An empty Home row is no choice (Arn0 always keeps one app); no consoles is.
+    if (Array.isArray(prefs.home)) { var home = rows(prefs.home, homeRow); if (home.length) out.home = home; }
+    if (Array.isArray(prefs.inputs)) out.inputs = rows(prefs.inputs, inputRow);
+    return Object.keys(out).length ? out : null;
+}
+
+function Arn0Settings(options) {
+    options = options || {};
+    this.fs = options.fs || fs;
+    this.file = options.file || FILE;
+    this.now = options.now || Date.now;
+}
+// {saved, at, by, prefs, shown}: `by` is who wrote it last, 'arn0' or 'dashboard'. `shown` is what Arn0 has on Home while the owner
+// never changed it (its built-in rows), so the dashboard has something to start from.
+Arn0Settings.prototype.read = function () {
+    var raw;
+    try { raw = JSON.parse(this.fs.readFileSync(this.file, 'utf8')); } catch (e) { return {ok: true, saved: false}; }
+    var prefs = isObject(raw) ? clean(raw.prefs) : null;
+    if (!prefs) return {ok: true, saved: false};
+    return {ok: true, saved: true, at: typeof raw.at === 'number' ? raw.at : 0, by: raw.by === 'dashboard' ? 'dashboard' : 'arn0', prefs: prefs, shown: clean(raw.shown) || {}};
+};
+Arn0Settings.prototype.write = function (prefs, by, shown) {
+    var kept = clean(prefs), before = this.read();
+    if (!kept) throw Error('No Arn0 settings in the request');
+    // `at` is also how Arn0 tells a change of the dashboard from one it already has: it always moves on, whatever the TV's clock does.
+    var at = Math.max(this.now(), (before.at || 0) + 1);
+    atomicFile.write(this.fs, this.file, JSON.stringify({at: at, by: by, prefs: kept, shown: clean(shown) || before.shown || {}}), {mode: 384});
+    return this.read();
+};
+// The dashboard changes only the Home row and the consoles; the rest stays as Arn0 last sent it.
+Arn0Settings.prototype.edit = function (change) {
+    var cur = this.read();
+    if (!cur.saved) throw Error('Arn0 has not sent its settings yet. Open Arn0 on the TV once.');
+    if (typeof change.at === 'number' && change.at !== cur.at) throw Error('Arn0 changed on the TV in the meantime. Read it again.');
+    var next = JSON.parse(JSON.stringify(cur.prefs));
+    if (Array.isArray(change.home)) {
+        next.home = rows(change.home, homeRow);
+        if (!next.home.length) throw Error('Home needs at least one app');
+    }
+    if (Array.isArray(change.inputs)) next.inputs = rows(change.inputs, inputRow);
+    return this.write(next, 'dashboard');
+};
+
+module.exports = {Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES};

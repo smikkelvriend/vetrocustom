@@ -155,14 +155,16 @@
         return Apps.curated(state.apps, { apps: homeEntries() });
     }
 
+    function entryOf(i) {
+        // label is always the original name; your own name is a separate field, so it can be cleared again.
+        var entry = { id: i.id, label: i.originalLabel || i.label };
+        if (i.customName) entry.name = i.customName;
+        if (i.brand) entry.brand = i.brand.key;
+        return entry;
+    }
+
     function setHomeItems(items) {
-        Prefs.get().home = items.map(function (i) {
-            // label is always the original name; your own name is a separate field, so it can be cleared again.
-            var entry = { id: i.id, label: i.originalLabel || i.label };
-            if (i.customName) entry.name = i.customName;
-            if (i.brand) entry.brand = i.brand.key;
-            return entry;
-        });
+        Prefs.get().home = items.map(entryOf);
         Prefs.save();
         renderHome();
     }
@@ -505,6 +507,14 @@
         setHomeItems: setHomeItems,
         inputs: inputs,
         setInputs: setInputs,
+        // What is on Home now, for the dashboard (backup.js): also while it is still the row of config.js.
+        shown: function () {
+            var items = homeItems();
+            return {
+                home: items.length ? items.map(entryOf) : homeEntries().filter(function (e) { return e.id; }),
+                inputs: inputs()
+            };
+        },
         hdmiStatus: function () { return state.hdmi; },
         // An HDMI input shown inside the launcher: no screen saver over it.
         tvMode: function () { return state.tvMode; },

@@ -1,0 +1,72 @@
+'use strict';
+// Arn0's own settings kept by Vetro (service/arn0-settings.js): what is kept, who may write it, and what the dashboard may change.
+const assert = require('assert').strict, fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-arn0s-'));
+process.env.VETRO_ARN0_SETTINGS = path.join(dir, 'arn0.json');
+process.env.VETRO_AUTH_PATH = path.join(dir, 'auth.json');
+const {Arn0Settings, clean} = require('../service/arn0-settings.js');
+
+// ---- the store
+let clock = 1000;
+const store = new Arn0Settings({file: path.join(dir, 'one.json'), now: () => clock});
+assert.deepEqual(store.read(), {ok: true, saved: false});
+assert.throws(() => store.edit({home: [{id: 'a.b'}]}), /has not sent/);
+const prefs = {sound: {enabled: false, preset: 'warm'}, wallpaper: {mode: 'rotate', interval: '15m'}, screensaver: {enabled: true, delay: '5m', photoEvery: '75s', dark: '1h'},
+    appearance: {clock: '24h', showDate: true, language: 'nl', locale: 'nl-NL', font: 'manrope', names: 'always'},
+    home: [{id: 'xvvl3S1TT1.TizenTubeStandalone', label: 'YouTube', name: 'Tube é', brand: 'youtube'}], inputs: [{hdmi: 2, label: 'PS5', brand: 'playstation', method: 'switch+viewer', hidden: true}]};
+assert.deepEqual(store.write(prefs, 'arn0'), {ok: true, saved: true, at: 1000, by: 'arn0', prefs, shown: {}}, 'everything Arn0 has comes back as it was');
+assert.deepEqual(clean({home: [{id: '<img>', label: 'x'}, 7, {id: 'ok.App', label: ' a\u0000b ', extra: 1}], inputs: [{hdmi: 9}, {hdmi: 1, label: 5}], sound: {enabled: 'yes'}, __proto__: {a: 1}, exec: 'rm'}),
+    {home: [{id: 'ok.App', label: 'ab'}], inputs: [{hdmi: 1, label: 'HDMI 1'}]});
+for (const bad of [null, [], 'x', {}, {home: []}, {exec: 1}]) assert.throws(() => store.write(bad, 'arn0'), /No Arn0 settings/);
+clock = 500;   // the TV's clock went back
+let next = store.edit({at: 1000, home: [{id: 'b.B', label: 'B'}, {id: 'a.A', label: 'A'}], sound: {enabled: true}});
+assert.equal(next.at, 1001); assert.equal(next.by, 'dashboard');
+assert.deepEqual(next.prefs.home.map(r => r.id), ['b.B', 'a.A']);
+assert.equal(next.prefs.sound.enabled, false, 'the dashboard changes the rows only');
+assert.deepEqual(next.prefs.inputs, prefs.inputs);
+assert.throws(() => store.edit({at: 1000, home: [{id: 'c.C'}]}), /in the meantime/);
+assert.throws(() => store.edit({at: 1001, home: []}), /at least one/);
+assert.deepEqual(store.edit({at: 1001, inputs: []}).prefs.inputs, []);
+fs.writeFileSync(path.join(dir, 'one.json'), '{"at":1,"prefs":');
+assert.deepEqual(store.read(), {ok: true, saved: false}, 'a broken file is no copy');
+
+// ---- the routes
+(async () => {
+    const service = require('./service-harness.cjs')(path.resolve(__dirname, '..'));
+    const server = http.createServer(service.router);
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const request = (method, url, body, origin) => new Promise((resolve, reject) => {
+        const data = body ? JSON.stringify(body) : '';
+        const req = http.request({host: '127.0.0.1', port: server.address().port, method, path: url,
+            headers: Object.assign({'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data)}, origin ? {Origin: origin} : {})}, res => {
+            let text = ''; res.on('data', c => { text += c; }); res.on('end', () => { let d = null; try { d = JSON.parse(text); } catch (e) {} resolve({status: res.statusCode, headers: res.headers, d}); });
+        });
+        req.on('error', reject); req.end(data);
+    });
+    try {
+        const pre = await request('OPTIONS', '/arn0-settings', null, 'null');
+        assert.equal(pre.status, 204); assert.equal(pre.headers['access-control-allow-origin'], 'null');
+        assert.equal((await request('GET', '/arn0-settings', null, 'null')).d.saved, false);
+        const put = await request('POST', '/arn0-settings', {prefs, shown: {home: prefs.home}}, 'null');
+        assert.equal(put.status, 200); assert.equal(put.d.by, 'arn0'); assert.deepEqual(put.d.shown, {home: prefs.home});
+        assert.deepEqual((await request('GET', '/arn0-settings', null, 'null')).d.prefs, prefs);
+        assert.equal((await request('POST', '/arn0-settings', {prefs: {}}, 'null')).status, 400);
+        assert.equal((await request('POST', '/arn0-settings', {prefs: {home: [{id: 'a.A', label: 'x'.repeat(70000)}]}}, 'null')).status, 413);
+        assert.equal((await request('POST', '/arn0-settings/edit', {inputs: []}, 'http://127.0.0.1:' + server.address().port)).d.by, 'dashboard');
+        // The gate on a real TV (the harness above has none, so it lets everything through).
+        const auth = require('../service/auth.js');
+        const gate = (method, url, origin, ip) => { let code = 200; const res = {writeHead(c) { code = c; }, end() {}};
+            auth.gate({method, url, socket: {remoteAddress: ip || '127.0.0.1'}, headers: Object.assign({host: '127.0.0.1:8099'}, origin ? {origin} : {})}, res, url, {}); return code; };
+        assert.equal(gate('POST', '/arn0-settings', 'null'), 200, 'Arn0');
+        assert.equal(gate('POST', '/arn0-settings', 'null', '192.168.1.9'), 403, 'only from the TV itself');
+        assert.equal(gate('POST', '/arn0-settings', 'http://evil.example'), 403);
+        assert.equal(gate('POST', '/arn0-settings/edit', 'null'), 403, 'a page on the TV cannot pass for the dashboard');
+        assert.equal(gate('POST', '/arn0-settings/edit', 'http://127.0.0.1:8099'), 200);
+        assert.equal(fs.existsSync(process.env.VETRO_AUTH_PATH + '.tv'), false, 'Arn0 cannot show a code: seeing it does not turn pairing on');
+        auth.setPairingEnabled(true);
+        assert.equal(gate('POST', '/arn0-settings', 'null'), 200, 'with pairing on as well');
+        assert.equal(gate('GET', '/arn0-settings', undefined, '192.168.1.9'), 401);
+        assert.equal(gate('POST', '/arn0-settings/edit', 'null'), 401);
+        console.log('PASS Arn0 settings: kept field by field, changed by Arn0 and the dashboard only, and a dashboard change is recognised');
+    } finally { server.close(); }
+})().catch(e => { console.error(e); process.exit(1); });

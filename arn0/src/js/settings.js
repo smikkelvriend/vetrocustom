@@ -666,6 +666,16 @@
 
     // ---------- Advanced
 
+    function restoreSettings() {
+        Backup.look(function (copy) {
+            if (!copy) return UI.toast(Backup.describe());
+            UI.menu(T('Restore settings?'), [
+                { label: T('Restore'), run: function () { Backup.restore(copy); } },
+                { label: T('Cancel') }
+            ]);
+        });
+    }
+
     function advancedEntries() {
         var entries = [
             {
@@ -685,6 +695,7 @@
                 }
             });
         }
+        entries.push({ label: T('Restore settings'), value: Backup.describe(), run: restoreSettings });
         entries.push({
             label: T('Reset all settings'), value: T('Back to the defaults'), run: function () {
                 UI.menu(T('Reset all settings?'), [

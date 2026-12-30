@@ -1755,7 +1755,7 @@ var server = http.createServer(function (req, res) {
     // Packaged widget documents use an opaque (null) origin, or on some runtimes a non-web scheme. Allow
     // only its probe/status exchange, including the JSON POST preflight. The sign-in gate already decided
     // who may get here.
-    if ((url === '/probe' || url === '/status' || url === '/screen' || url === '/screen/controls' || url === '/screen/control') && req.headers && auth.pageOrigin(req.headers.origin)) {
+    if ((url === '/probe' || url === '/status' || url === '/screen' || url === '/screen/controls' || url === '/screen/control' || url === '/arn0-settings') && req.headers && auth.pageOrigin(req.headers.origin)) {
         res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
         res.setHeader('Vary', 'Origin');
         if (req.method === 'OPTIONS') {
@@ -1798,6 +1798,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/update/apply' || url === '/update/check') return handleUpdate(req, res, url === '/update/apply');
         if (url === '/app-update') return handleAppUpdate(req, res);
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
+        if (url === '/arn0-settings' || url === '/arn0-settings/edit') return handleArn0Settings(req, res, url !== '/arn0-settings');
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
         if (url === '/probe') return handleProbe(req, res);
         if (url === '/screen/control') return handleScreenControl(req, res);
@@ -1830,6 +1831,7 @@ var server = http.createServer(function (req, res) {
     if (url === '/update') return serveJson(res, updater.status());
     if (url === '/app-update') return appUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/tizentube-update') return tizenTubeUpdater.status().then(function (d) { serveJson(res, d); });
+    if (url === '/arn0-settings') return serveJson(res, arn0Settings.read());
     if (url === '/screen/controls') return screenControls().read(auth.tvApp(req) && auth.hostOk(req)).then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/screen') return screenSummary().then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/exec') return handleExecStatus(res);
@@ -1981,6 +1983,14 @@ var tizenTubeUpdater = new (require('./app-update.js').AppUpdater)({publicKey: r
     workDir: process.env.VETRO_TIZENTUBE_UPDATE_DIR || '/opt/usr/home/owner/share/vetro-tizentube-update', appId: 'xvvl3S1TT1.TizenTubeStandalone',
     stopIds: ['xvvl3S1TT1.StandaloneService'], installDirs: ['/opt/usr/apps/xvvl3S1TT1/res/wgt', '/opt/usr/globalapps/xvvl3S1TT1/res/wgt'],
     source: process.env.VETRO_UPDATE_SOURCE || 'https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/', fetchText: require('./screen-controls.js').fetchText});
+// Arn0's own settings: Arn0 sends them (POST /arn0-settings), the dashboard changes its Home row and consoles (/arn0-settings/edit).
+var arn0Module = require('./arn0-settings.js'), arn0Settings = new arn0Module.Arn0Settings();
+function handleArn0Settings(req, res, edit) {
+    readJsonBody(req, res, function (p) {
+        try { serveJson(res, edit ? arn0Settings.edit(p) : arn0Settings.write(p.prefs, 'arn0', p.shown)); }
+        catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+    }, arn0Module.MAX_BYTES);
+}
 function handleAppUpdate(req, res, which) {
     var u = which || appUpdater;
     readJsonBody(req, res, function (p) {

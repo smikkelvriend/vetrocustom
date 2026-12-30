@@ -216,7 +216,10 @@ function refuse(req, res, url, code, body) {
 // changes things (POST /screen/control) is deliberately not here: only the TV itself or a paired browser may use it.
 // What the Vetro app on the TV (opaque Origin) may call without a key: its own routes and the quick controls of the TV page, whose
 // tiles it presses (POST /screen/control) and reads (GET /screen/controls).
-var SELF_OPAQUE_ROUTES = {'/status': true, '/probe': true, '/screen': true, '/auth/pending': true, '/screen/controls': true, '/screen/control': true};
+var SELF_OPAQUE_ROUTES = {'/status': true, '/probe': true, '/screen': true, '/auth/pending': true, '/screen/controls': true, '/screen/control': true,
+    // Arn0 Launcher, also an app on the TV, keeps a copy of its own settings with Vetro (arn0-settings.js) and nothing else. It is not one of
+    // WIDGET_ROUTES: Arn0 cannot show a pairing code, so seeing it must not turn pairing on.
+    '/arn0-settings': true};
 var PAGE_ROUTES = {'/status': true, '/probe': true, '/screen': true, '/screen/controls': true};
 // The Origin a packaged TV page sends: opaque ("null") on the TVs we know. A TV runtime may instead send its own scheme
 // (file:, app:...); 0.3.5 never looked at it, so it is accepted too. A web site's origin is always http(s), and a

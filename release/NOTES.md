@@ -32,6 +32,8 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - Een pagina die je al eens opende, gaat sneller open: TizenTube vraagt niet steeds opnieuw om titels die DeArrow niet heeft. Ligt de server van DeArrow eruit, dan wachten pagina's er niet meer op.
   - De instellingen gaan de eerste keer sneller open, en een keuzelijst begint bij je huidige keuze.
   - Tijdens het kijken en opstarten doet TizenTube minder werk op de achtergrond.
+- **Startscherm van Arn0 indelen op je telefoon.** In het dashboard onder *Launcher & Home → Arn0 Home* zet je apps en consoles in volgorde, geef je ze een naam, en voeg je ze toe of haal je ze weg. Na *Save* laat Arn0 het zien zodra het weer in beeld komt.
+- **Je Arn0-instellingen blijven bewaard.** Vetro houdt een kopie bij. Verwijder je Arn0 en installeer je het opnieuw, dan komen je instellingen vanzelf terug. Met de hand kan ook: *Instellingen → Geavanceerd → Instellingen terugzetten*.
 - **Alles bijwerken met één knop.** In het dashboard onder *System & maintenance* staat nu *Update everything*: *Check all*, dan *Update all*. Arn0 en TizenTube gaan eerst en Vetro als laatste. Daarna kun je er de tv herstarten. Deze knop is er pas als 0.7.32 op je tv staat, dus de eerste keer werk je nog los bij.
 - **Updates van Arn0 en TizenTube:** installeer je een app opnieuw, dan ziet Vetro voortaan welke versie er echt op staat.
 - **Openen bij aanzetten:** na een stroomstoring opent Arn0 niet meer onverwacht een tweede keer.

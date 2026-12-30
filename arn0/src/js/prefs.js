@@ -7,6 +7,7 @@
 
     var KEY = 'arn0.prefs.v1';
     var LEGACY_WALLPAPER_KEY = 'arn0.wallpaper';
+    var RESET_KEY = 'arn0.reset';       // set by Reset all settings: the copy at Vetro must not undo it (backup.js)
 
     function defaults() {
         var cfg = window.LAUNCHER_CONFIG || {};
@@ -74,11 +75,18 @@
         return prefs;
     }
 
+    function stored(key) {
+        try { return localStorage.getItem(key) !== null; } catch (e) { return true; }
+    }
+
+    var firstRun = !stored(KEY) && !stored(LEGACY_WALLPAPER_KEY);
     var prefs = load();
+    var onSave = null;
 
     function save() {
         try {
             localStorage.setItem(KEY, JSON.stringify(prefs));
+            if (onSave) onSave();
             return true;
         } catch (e) {
             DevLog.log('Could not save settings: ' + DevLog.errorText(e));
@@ -90,13 +98,28 @@
         try {
             localStorage.removeItem(KEY);
             localStorage.removeItem(LEGACY_WALLPAPER_KEY);
+            localStorage.setItem(RESET_KEY, '1');
         } catch (e) {
             // Nothing stored, nothing to clear.
         }
         prefs = defaults();
     }
 
+    // Settings from the copy at Vetro (backup.js). load() reads them like saved ones; the page has to load again to show them.
+    function replace(saved) {
+        try {
+            localStorage.setItem(KEY, JSON.stringify(saved));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
     window.Prefs = {
+        firstRun: firstRun,             // nothing was saved on this TV yet when the launcher started
+        RESET_KEY: RESET_KEY,
+        onSave: function (fn) { onSave = fn; },
+        replace: replace,
         get: function () { return prefs; },
         save: save,
         reset: reset

@@ -282,6 +282,16 @@ pre.small-mono{white-space:pre-wrap;overflow-wrap:anywhere;margin:var(--s2) 0 0}
 .quick-group>.quick-callout{margin:var(--s2) 0}
 .quick-group>.quick-callout:last-child{margin-bottom:0}
 .fw-steps{margin:var(--s2) 0 0;padding-left:1.4em;display:grid;gap:var(--s1);color:var(--muted);font-size:var(--fs-s);line-height:1.6;max-width:var(--vetro-prose-measure)}
+.ah-list{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:var(--s2)}
+.ah-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0}
+.ah-row input{flex:1 1 180px;min-width:0;margin:0}
+.ah-hidden input{opacity:.55}
+.ah-tools{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.ah-port{display:inline-flex;align-items:center;gap:var(--s2);margin:0}
+.ah-port select{width:auto;margin:0}
+.ah-second{margin-top:var(--s4)}
+.ah-save{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s5,24px)}
+.ah-save p{margin:0}
 .quick-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4);padding:var(--s4) 0}
 .quick-item+.quick-item{border-top:1px solid var(--border)}
 .quick-group>#quickControl+#quickSdb>.quick-item:first-child{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
@@ -512,6 +522,7 @@ ${tunerPage.css}</style></head><body>
 <div id="factoryTestBanner" class="inline-confirm" role="status" hidden></div><div id="groupTabs" class="tabs" role="tablist" aria-label="Sections" hidden></div><div id="debloatModes" class="segmented" role="group" aria-label="Apps and processes views" hidden><button data-mode="apps" aria-pressed="true">Apps</button><button data-mode="processes" aria-pressed="false">Processes</button><button data-mode="startup" aria-pressed="false">Startup</button></div>
 <section id="q-system" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="updateAllTitle"><h2 class="section-title" id="updateAllTitle">${sectionIcon('update')}Update everything</h2><div id="updateAll"></div></section><div class="panel"><h2 class="section-title">${sectionIcon('update')}Software update</h2><p id="updateVersion" class="notice">Reading…</p><p class="notice">Signed updates from GitHub. Vetro restores the previous version if an update fails to start.</p><p class="notice">If the new version is not there 2 minutes after <em>Updating…</em>, restart the whole TV: hold the remote's power button until it restarts, or unplug it for 30 seconds. Standby is not enough.</p><div class="row"><button id="checkUpdate" disabled>Check for update</button><button id="applyUpdate" class="primary" hidden>Update</button><button id="rollbackUpdate" hidden>Go back to the previous version</button></div><p id="updateStatus" class="notice" role="status" aria-live="polite"></p></div><section class="quick-group" aria-labelledby="arn0UpdateTitle"><h2 class="section-title" id="arn0UpdateTitle">${sectionIcon('update')}Arn0 Launcher update</h2><div id="arn0Update"><p class="section-note">Reading the TV…</p></div></section><section class="quick-group" aria-labelledby="ttUpdateTitle"><h2 class="section-title" id="ttUpdateTitle">${sectionIcon('update')}TizenTube update</h2><div id="tizentubeUpdate"><p class="section-note">Reading the TV…</p></div></section><section class="quick-group general-wide" aria-labelledby="quickBackupTitle"><h2 class="section-title" id="quickBackupTitle">${sectionIcon('storage')}Settings file</h2><div id="quickBackup"></div></section><section class="quick-group" aria-labelledby="quickNoticeTitle"><h2 class="section-title" id="quickNoticeTitle">${sectionIcon('update')}Update notices</h2><p class="notice">This browser checks GitHub for Vetro and Shard updates on opening and every six hours. You install updates manually.</p><label class="switch"><input type="checkbox" role="switch" id="autoUpdateCheck"><span>Look for updates when this page opens</span></label><p id="autoUpdateNote" class="notice" role="status" aria-live="polite"></p></section><section class="quick-group" aria-labelledby="quickDiagTitle"><h2 class="section-title" id="quickDiagTitle">${sectionIcon('update')}Diagnostic report</h2><div class="diag-body"><p class="notice">A JSON file with the TV model, firmware, packages, startup flags, processes and resource use.</p><p class="notice">No passwords, network addresses, device ids, MQTT messages, raw logs or viewing history. App names are in it: review it before sharing.</p><label class="switch"><input type="checkbox" role="switch" id="diagComponents"><span>Include unrecognised components</span></label><p class="notice">Adds their description, permissions and startup details, without paths, addresses or file contents. Up to a minute on a slow TV.</p><p class="notice">For private support only. These three options reset after each download attempt.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyHash"><span>Include firmware key hash</span></label><p class="notice">Reads the firmware key to add a fingerprint that can link reports. The fingerprint is visible in the standard JSON file.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyRaw"><span>Include the raw firmware key</span></label><p class="notice">Adds sensitive key data to a file encrypted on the TV for the developer. Keep this file private.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagFull"><span>Full report</span></label><p class="notice">May include raw logs, serial numbers and network addresses. Typed keys stay masked. The TV encrypts this file for the developer. Firmware key data requires a separate selection above.</p><div class="row"><button id="downloadDiagnostics" class="primary">Download report</button></div><p id="diagnosticStatus" class="notice" role="status" aria-live="polite">Nothing is uploaded.</p></div></section><section class="quick-group" aria-labelledby="quickPairingTitle"><h2 class="section-title" id="quickPairingTitle">${sectionIcon('access')}Pairing</h2><div id="quickPairing"></div></section></section>
 <section id="q-system-advanced" class="stack" hidden><p class="quick-callout">Changes here are hard to undo or stop Vetro from working. Each one asks before it changes anything.</p><section class="quick-group general-wide" aria-labelledby="quickControlTitle"><h2 class="section-title" id="quickControlTitle">${sectionIcon('firmware')}Samsung updates</h2><div id="quickControl"><p class="section-note">Reading the TV…</p></div><div id="quickReboot"></div></section><section class="quick-group general-wide" aria-labelledby="quickRestoreTitle"><h2 class="section-title" id="quickRestoreTitle">${sectionIcon('restore')}Restore the TV</h2><div id="quickRestore"></div></section><section class="quick-group general-wide" aria-labelledby="quickRemoveTitle"><h2 class="section-title" id="quickRemoveTitle">${sectionIcon('remove')}Remove Vetro</h2><div id="quickRemove"></div></section></section>
+<section id="q-arn0" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="arn0HomeTitle"><h2 class="section-title" id="arn0HomeTitle">${sectionIcon('home')}Home screen of Arn0 Launcher</h2><div id="arn0Home"></div></section></section>
 <section id="q-network" class="stack" hidden><section class="quick-group" aria-labelledby="quickSdbTitle"><h2 class="section-title" id="quickSdbTitle">${sectionIcon('access')}SDB access</h2><div id="quickSdb"></div></section></section>
 <section id="q-tracking" class="stack" hidden><section class="quick-group" aria-labelledby="quickTrackingTitle"><h2 class="section-title" id="quickTrackingTitle">${sectionIcon('privacy')}Advertising and tracking</h2><div id="quickTracking"></div></section></section>
 <section id="q-voice" class="stack" hidden><section class="quick-group" aria-labelledby="quickVoiceTitle"><h2 class="section-title" id="quickVoiceTitle">${sectionIcon('voice')}Voice assistants</h2><p class="quick-callout">Disabling one also turns off the remote’s microphone button and voice control.</p><div id="quickVoice"></div></section></section>
@@ -796,7 +807,7 @@ var categories={user:'User apps',media:'Media',ads:'Advertising / viewing recogn
 var origins={installed:'Installed',preinstalled:'Preinstalled',system:'System',unknown:'Unknown'};
 var areaLabels=${JSON.stringify(require('./app-catalog.js').AREAS)},roleLabels=${JSON.stringify(Object.assign({},require('./app-catalog.js').ROLES,{unused:''}))},roleFilter='all';
 var processesByApp=new Map(),processData=null,processAt=0,sampleFetching=false,sampleFailedAt=0;var inventoryNeedsRefresh=false;var currentPanel='vetroui',liveUntil=0,liveData=null,histCpu=[],histRam=[],monitorBusy=false,bootData=null,bootMode='apps';
-var titles={vetroui:['Vetro UI','The launcher, live TV and on-screen displays that Vetro draws on the TV.'],plugins:['Vetro Shards','Plugins written by other people. They run on your TV with Vetro’s own access.'],'q-tracking':['Tracking',''],'q-voice':['Voice assistants',''],'q-performance':['Background services',''],'q-apps':['Disable and keep removed',''],'q-uninstall':['Uninstall',''],'q-network':['Advanced',''],'q-system':['Updates and backup',''],'q-system-advanced':['Advanced',''],actions:['Session history','Changes made in this session.'],mqtt:['Home Assistant','The TV in Home Assistant, through an MQTT broker.'],tvsettings:['Settings and controls','Picture, sound, network and privacy values, device information and remote keys.'],dns:['DNS blocking','Blocks domains without changing DNS servers.'],dashboard:['Resource monitor','Resource usage. Live updates run for 2 minutes.'],processes:['Processes','Refreshed every 10 seconds during live updates.'],apps:['Apps and processes','Apps, running processes and what starts with the TV.'],startup:['Startup','Startup flags and system services.'],remote:['Remapper','Make a remote button open an app or press another key.']};
+var titles={vetroui:['Vetro UI','The launcher, live TV and on-screen displays that Vetro draws on the TV.'],plugins:['Vetro Shards','Plugins written by other people. They run on your TV with Vetro’s own access.'],'q-tracking':['Tracking',''],'q-voice':['Voice assistants',''],'q-performance':['Background services',''],'q-apps':['Disable and keep removed',''],'q-uninstall':['Uninstall',''],'q-network':['Advanced',''],'q-arn0':['Arn0 Home',''],'q-system':['Updates and backup',''],'q-system-advanced':['Advanced',''],actions:['Session history','Changes made in this session.'],mqtt:['Home Assistant','The TV in Home Assistant, through an MQTT broker.'],tvsettings:['Settings and controls','Picture, sound, network and privacy values, device information and remote keys.'],dns:['DNS blocking','Blocks domains without changing DNS servers.'],dashboard:['Resource monitor','Resource usage. Live updates run for 2 minutes.'],processes:['Processes','Refreshed every 10 seconds during live updates.'],apps:['Apps and processes','Apps, running processes and what starts with the TV.'],startup:['Startup','Startup flags and system services.'],remote:['Remapper','Make a remote button open an app or press another key.']};
 var numberFormats=[];
 function number(n,d){
  if(n==null||!isFinite(n))return '—';
@@ -1577,7 +1588,7 @@ function restartTv(){
 // of a good answer. Refresh buttons and the switches read again at once; force (after Restore) forgets every answer.
 var QUICK_FRESH_MS=30000,quickReadAt={},quickReading={};
 var QUICK_TAB_READS=QUICK_READS;
-var QUICK_READERS={factory:loadFactoryTest,leftovers:loadLeftovers,wins:loadWins,dns:loadQuickDns,hbbtv:loadQuickHbbtv,uninstall:loadUninstall,keep:loadKeep,pairing:loadPairingMode,sdb:loadSdbAccess,reboot:renderReboot,perf:loadPerf,arn0:loadArn0Update,tizentube:loadTizenTubeUpdate};
+var QUICK_READERS={factory:loadFactoryTest,leftovers:loadLeftovers,wins:loadWins,dns:loadQuickDns,hbbtv:loadQuickHbbtv,uninstall:loadUninstall,keep:loadKeep,pairing:loadPairingMode,sdb:loadSdbAccess,reboot:renderReboot,perf:loadPerf,arn0:loadArn0Update,tizentube:loadTizenTubeUpdate,arn0home:loadArn0Home};
 function quickRead(k){
  if(quickReading[k]||quickReadAt[k]&&Date.now()-quickReadAt[k]<QUICK_FRESH_MS)return;
  quickReading[k]=true;Promise.resolve(QUICK_READERS[k]()).catch(function(){}).then(function(){quickReading[k]=false});
@@ -1786,7 +1797,69 @@ function allAction(a){
   return applyVetroUpdate().then(function(){if(updateBusy)return;allSet('vetro','failed','Not updated: see Software update below');try{sessionStorage.removeItem(ALL_KEY)}catch(e){}});
  }).then(renderUpdateAll);
 }
+// ---- Arn0's Home row and consoles (service/arn0-settings.js): Arn0 sends them to Vetro, the changes made here reach Arn0 the next time it
+// comes on screen. Nothing is sent before Save.
+var ahData=null,ahError=null,ahEdit=null,ahDirty=false,ahBusy=false,ahMsg='',ahAdd=false;
+var AH_APP_NAME=18,AH_INPUT_NAME=28;
+function ahTake(d){ahData=d;ahError=null;ahDirty=false;ahEdit=d.saved?{home:JSON.parse(JSON.stringify(d.prefs.home||d.shown.home||[])),inputs:JSON.parse(JSON.stringify(d.prefs.inputs||d.shown.inputs||[]))}:null}
+function loadArn0Home(){if(ahDirty)return Promise.resolve();return api('/arn0-settings').then(function(d){if(!ahDirty)ahTake(d)}).catch(function(e){ahError=e.message}).finally(renderArn0Home)}
+function ahName(list,r){return list==='home'?r.name||r.label||r.id:r.label}
+function ahRow(list,r,i,n){
+ var name=ahName(list,r),b=function(act,label,text,off){return '<button data-ah="'+act+'" data-ah-list="'+list+'" data-ah-i="'+i+'" aria-label="'+esc(label+' '+name)+'" title="'+esc(label)+'"'+(off||ahBusy?' disabled':'')+'>'+text+'</button>'};
+ var extra=list==='inputs'?'<label class="ah-port">HDMI <select data-ah-port="'+i+'"'+(ahBusy?' disabled':'')+'>'+[1,2,3,4].concat(r.hdmi>4?[r.hdmi]:[]).map(function(p){return '<option value="'+p+'"'+(p===r.hdmi?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label>'+b('hide',r.hidden?'Show':'Hide',r.hidden?'Show':'Hide'):'';
+ return '<li class="ah-row'+(r.hidden?' ah-hidden':'')+'"><input type="text" value="'+esc(name)+'" maxlength="'+(list==='home'?AH_APP_NAME:AH_INPUT_NAME)+'" data-ah-name="'+i+'" data-ah-list="'+list+'" aria-label="Name of '+esc(name)+'"'+(ahBusy?' disabled':'')+'><span class="ah-tools">'+extra+b('up','Move earlier','↑',i===0)+b('down','Move later','↓',i===n-1)+b('remove','Remove','✕',list==='home'&&n<2)+'</span></li>';
+}
+function ahAddable(){var on={};ahEdit.home.forEach(function(r){on[r.id]=true});return (inventory||[]).filter(function(a){return a.show!==false&&!on[a.appId]&&a.appId!=='Arn0Lnchr0.Launcher'}).map(function(a){return {id:a.appId,name:a.name||a.appId}}).sort(function(a,b){return a.name.localeCompare(b.name)})}
+function renderArn0Home(){
+ var box=$('arn0Home');if(!box)return;
+ if(!ahEdit){paint(box,'<div class="quick-item"><div><p>'+(ahError?esc(ahError):!ahData?'Reading…':'Arn0 has not sent its settings yet. Open Arn0 Launcher on the TV once, then choose Read again. It needs Arn0 0.6.14 or newer.')+'</p><div class="quick-actions"><button data-ah="reload">Read again</button></div></div></div>');return}
+ var rows=function(list){return '<ul class="ah-list">'+ahEdit[list].map(function(r,i){return ahRow(list,r,i,ahEdit[list].length)}).join('')+'</ul>'};
+ var add='';
+ if(ahAdd){var can=ahAddable();add=can.length?'<div class="row"><select id="ahApp" aria-label="App to add">'+can.map(function(a){return '<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>'}).join('')+'</select><button class="primary" data-ah="add-app">Add</button><button data-ah="add-cancel">Cancel</button></div>':'<p class="notice">'+(inventory.length?'Every app is on Home already.':'The app list is still being read.')+' <button data-ah="add-cancel">Close</button></p>'}
+ var waiting=ahData.by==='dashboard'&&!ahDirty;
+ paint(box,'<div class="quick-item"><div><h3>Apps on Home</h3><p>The order is the order on the TV. An empty name goes back to the app’s own.</p></div></div>'+rows('home')+(add||'<div class="quick-actions"><button data-ah="add"'+(ahBusy?' disabled':'')+'>Add an app</button></div>')
+  +'<div class="quick-item ah-second"><div><h3>Consoles</h3><p>The HDMI tiles under the apps.</p></div></div>'+(ahEdit.inputs.length?rows('inputs'):'<p class="notice">No consoles.</p>')+'<div class="quick-actions"><button data-ah="add-input"'+(ahBusy?' disabled':'')+'>Add a console</button></div>'
+  +'<div class="ah-save"><button class="primary" data-ah="save"'+(ahDirty&&!ahBusy?'':' disabled')+'>'+(ahBusy?'Saving…':'Save')+'</button><button data-ah="reload"'+(ahBusy?' disabled':'')+'>'+(ahDirty?'Discard changes':'Read again')+'</button><p class="section-note" role="status">'+esc(ahMsg||(waiting?'Saved. Arn0 shows it the next time it comes on screen.':''))+'</p></div>');
+}
+function ahChanged(){ahDirty=true;ahMsg='Not saved yet.';renderArn0Home()}
+function ahAction(b){
+ var a=b.dataset.ah,list=b.dataset.ahList,i=Number(b.dataset.ahI),rows=ahEdit&&ahEdit[list];
+ if(ahBusy)return;
+ if(a==='reload'){ahDirty=false;ahMsg='';ahAdd=false;return loadArn0Home()}
+ if(!ahEdit)return;
+ if(a==='add'){ahAdd=true;renderArn0Home();if(!inventory.length)loadApps().finally(renderArn0Home);var s=$('ahApp');if(s&&s.focus)s.focus();return}
+ if(a==='add-cancel'){ahAdd=false;renderArn0Home();return}
+ if(a==='add-app'){var pick=$('ahApp'),app=pick&&ahAddable().filter(function(x){return x.id===pick.value})[0];ahAdd=false;if(!app){renderArn0Home();return}ahEdit.home.push({id:app.id,label:app.name});return ahChanged()}
+ if(a==='add-input'){var used=ahEdit.inputs.map(function(r){return r.hdmi}),port=[1,2,3,4].filter(function(p){return used.indexOf(p)<0})[0]||1;ahEdit.inputs.push({hdmi:port,label:'HDMI '+port});return ahChanged()}
+ if(a==='save')return ahSave();
+ if(!rows||!rows[i])return;
+ if(a==='hide'){rows[i].hidden=!rows[i].hidden}
+ else if(a==='remove'){if(list==='home'&&rows.length<2)return;rows.splice(i,1)}
+ else if(a==='up'||a==='down'){var to=i+(a==='up'?-1:1);if(to<0||to>=rows.length)return;rows.splice(to,0,rows.splice(i,1)[0]);ahChanged();var f=document.querySelector('[data-ah="'+a+'"][data-ah-list="'+list+'"][data-ah-i="'+to+'"]');if(f&&!f.disabled&&f.focus)f.focus();return}
+ else return;
+ ahChanged();
+}
+// While typing, nothing is drawn again: that would take away the field, or the Save button in the middle of the press that leaves the field.
+function ahTyped(){
+ ahDirty=true;ahMsg='Not saved yet.';
+ var box=$('arn0Home'),save=box&&box.querySelector('[data-ah="save"]'),back=box&&box.querySelector('.ah-save [data-ah="reload"]'),note=box&&box.querySelector('.ah-save p');
+ if(box)box.vetroHtml=null;if(save)save.disabled=false;if(back)back.textContent='Discard changes';if(note)note.textContent=ahMsg;
+}
+function ahInput(n){
+ if(!ahEdit||ahBusy)return;
+ if(n.dataset.ahPort!=null){var p=ahEdit.inputs[Number(n.dataset.ahPort)];if(p){p.hdmi=Number(n.value);ahTyped()}return}
+ var list=n.dataset.ahList,r=ahEdit[list]&&ahEdit[list][Number(n.dataset.ahName)],v=String(n.value||'').trim();if(!r)return;
+ if(list==='home'){if(!v||v===r.label)delete r.name;else r.name=v}else if(v)r.label=v;
+ ahTyped();
+}
+function ahSave(){
+ ahBusy=true;ahMsg='';renderArn0Home();
+ return runUiOperation('arn0home','Change Arn0’s Home row','Launcher',null,function(mark){return api('/arn0-settings/edit',{at:ahData.at,home:ahEdit.home,inputs:ahEdit.inputs}).then(function(d){
+  ahTake(d);var message='Saved. Arn0 shows it the next time it comes on screen.';ahMsg=message;mark(message,'Saved on the TV');return {resultLabel:'Saved on the TV',message:message};
+ },function(e){ahMsg=e.message;throw e})}).finally(function(){ahBusy=false;renderArn0Home()});
+}
 var quickClick=function(e){
+ var h0=e.target.closest&&e.target.closest('[data-ah]');if(h0&&h0.dataset&&h0.dataset.ah!=null)return ahAction(h0);
  var u0=e.target.closest&&e.target.closest('[data-all]');if(u0&&u0.dataset&&u0.dataset.all!=null)return allAction(u0.dataset.all);
  var a0=e.target.closest&&e.target.closest('[data-arn0]');if(a0&&a0.dataset&&a0.dataset.arn0!=null)return arn0Action(a0.dataset.arn0);
  var t0=e.target.closest&&e.target.closest('[data-tt]');if(t0&&t0.dataset&&t0.dataset.tt!=null)return ttAction(t0.dataset.tt);
@@ -2923,6 +2996,7 @@ $('plugins').onclick=function(e){var t=e.target,ds=t.dataset||{};
  if(e.target.dataset&&e.target.dataset.pluginResume!=null){if(pluginBusy)return;pluginBusy=true;renderPlugins();api('/plugins/resume',{}).then(function(){pluginBusy=false;return loadPlugins(true)}).catch(function(err){pluginBusy=false;pluginError=err.message;renderPlugins()})}};
 setInterval(function(){var a=document.activeElement;if(currentPanel==='plugins'&&!document.hidden&&!pluginBusy&&!(a&&a.dataset&&a.dataset.pluginFile!=null))loadPlugins()},5000);
 // The Quick settings cards sit in the q-* sections and the Remapper's key pop-ups card: one change and one click handler for all of them.
+if($('q-arn0')){$('q-arn0').onclick=quickClick;$('q-arn0').oninput=function(e){var n=e.target;if(n&&n.dataset&&(n.dataset.ahName!=null||n.dataset.ahPort!=null))ahInput(n)}}
 ['q-tracking','q-voice','q-performance','q-apps','q-uninstall','q-network','q-system','q-system-advanced','quickRemote'].forEach(function(id){var n=$(id);if(n){n.onchange=quickChange;n.onclick=quickClick}});
 $('dock').onchange=function(e){var x=e.target;if(!x.dataset)return;
  if(x.dataset.uiTasks!=null)return uiChange(e);

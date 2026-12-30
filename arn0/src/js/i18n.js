@@ -48,6 +48,9 @@
         'The app list could not be refreshed': 'De lijst met apps kon niet worden vernieuwd',
         'Export settings': 'Instellingen exporteren', 'Sends them to the Mac log': 'Naar het logboek op de Mac', 'Settings sent to the Mac log': 'Instellingen naar het logboek op de Mac gestuurd',
         'Reset all settings': 'Alle instellingen resetten', 'Back to the defaults': 'Terug naar de standaard', 'Reset all settings?': 'Alle instellingen resetten?', 'Reset': 'Resetten',
+        'Restore settings': 'Instellingen terugzetten', 'Restore settings?': 'Instellingen terugzetten?', 'Restore': 'Terugzetten',
+        'Copy at Vetro from {0}': 'Kopie bij Vetro van {0}', 'Vetro has no copy yet': 'Vetro heeft nog geen kopie', 'Vetro does not answer': 'Vetro antwoordt niet',
+        'Your settings are back': 'Je instellingen zijn terug', 'Changed from the dashboard': 'Aangepast via het dashboard',
         'Lab': 'Lab', 'Developer tests': 'Tests voor ontwikkelaars', 'Samsung Home': 'Samsung Home',
         // Hidden game
         'CAMILLE: THE RUNAWAY BRIDE': 'CAMILLE: DE BRUID OP DE VLUCHT', 'Getting the game ready…': 'Het spel wordt klaargezet…', 'A ONE-PLAYER WEDDING ESCAPE': 'EEN BRUILOFTSVLUCHT VOOR ÉÉN SPELER',
