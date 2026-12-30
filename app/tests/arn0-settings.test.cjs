@@ -69,7 +69,7 @@ assert.throws(() => photos.add(jpg(200), jpg(200)), /room for/);
 // ---- the TV's sleep timer and picture mode, with a TV that keeps them
 const tvTest = (async () => {
     const {TvChoices, parseTv} = require('../service/app-settings.js');
-    let index = 0, left = 0, mode = 65538, stuck = false; const sent = [];
+    let index = 0, left = 0, mode = 65538, stuck = false, old = false; const sent = [];
     let apps = ['Arn0Lnchr0.Launcher', 'vetrotvapp.app', 'xvvl3S1TT1.TizenTubeStandalone', 'org.tizen.netflix-app', 'org.tizen.menu', 'com.samsung.tv.csfs', '3201907018807', 'org.tizen.netflix-app'];
     const offered = [65536, 65537, 65538, 655360];
     const tv = new TvChoices(cmd => {
@@ -78,13 +78,17 @@ const tvTest = (async () => {
         if ((m = /savetime (\d) && .*time_t (\d+)$/.exec(cmd))) { if (!stuck) { index = +m[1]; left = +m[2]; } return Promise.resolve({stdout: ''}); }
         if ((m = /SetPictureMode ii (\d+) 1$/.exec(cmd))) { if (!stuck) mode = +m[1]; return Promise.resolve({stdout: 'i 0\n'}); }
         if ((m = /^A=(\S+); .*\$L -t \$A; sleep 2; /.exec(cmd))) { if (!stuck) apps = apps.filter(a => a !== m[1]); return Promise.resolve({stdout: ''}); }
-        const ids = [...cmd.matchAll(/CheckPictureModeByMode i (\d+)/g)].map(x => +x[1]);
+        const single = [...cmd.matchAll(/CheckPictureModeByMode i (\d+)/g)].map(x => +x[1]);
+        if (single.length) return Promise.resolve({stdout: single.map(i => i === 65541 ? 'x' : 'i ' + (offered.includes(i) ? 1 : 0)).join('\n') + '\n'});
+        const ids = /array:int32:([\d,]+) int32:22 /.exec(cmd)[1].split(',').map(Number);
         return Promise.resolve({stdout: `memory/menu/system/time/sleeptimer/savetime, value = ${index} (Int32)\ndb/menu/system/time/sleeptimer/time_t, value = ${left} (String)\n__PICTURE__\nii ${mode} 0\n__MODES__\n` +
-            ids.map(i => i === 65541 ? 'x' : 'i ' + (offered.includes(i) ? 1 : 0)).join('\n') + '\n__APPS__\n\t applications status\n' + apps.map((a, i) => `\t ${a} (${i + 100})`).join('\n') + '\n'});
+            (old ? '   array [\n      int32 1\n   ]\n   int32 -1' : '   array [\n' + ids.map(i => '      int32 ' + (offered.includes(i) ? 1 : 0)).join('\n') + '\n   ]\n   int32 0') + '\n__APPS__\n\t applications status\n' + apps.map((a, i) => `\t ${a} (${i + 100})`).join('\n') + '\n'});
     });
     let now = await tv.read();
     assert.deepEqual(now.sleep, {minutes: 0, left: 0});
     assert.deepEqual(now.picture.map(m => m.name + (m.on ? '*' : '')), ['Dynamic', 'Standard', 'Movie*', 'Filmmaker Mode']);
+    assert.equal(sent.length, 1, 'one command');
+    old = true; assert.deepEqual(await tv.read(), now, 'a TV that does not take the list is asked per mode'); old = false;
     now = await tv.set({sleep: 60}); assert.deepEqual(now.sleep, {minutes: 60, left: 60});
     now = await tv.set({picture: 655360}); assert.equal(now.picture.find(m => m.on).name, 'Filmmaker Mode');
     now = await tv.set({sleep: 0}); assert.deepEqual(now.sleep, {minutes: 0, left: 0});

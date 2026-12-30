@@ -223,17 +223,25 @@ var PICTURE_MODES = [[65536, 'Dynamic'], [393224, 'Dynamic'], [65541, 'Entertain
 var SAMSUNG_HOME_PICTURE = 327705;      // set by Samsung's Home while it is on screen; any other mode may be chosen then
 var AVOC = 'org.tizen.tv.avoc /org/tizen/tv/avoc org.tizen.tv.avoc.AvOutputControl ', AVOC_READ = 'busctl --timeout=3 call ' + AVOC;
 var TV_READ = 'vconftool get ' + SLEEP_INDEX + '; vconftool get ' + SLEEP_LEFT + '; echo __PICTURE__; ' + AVOC_READ + 'GetPictureMode i 1 || echo x; echo __MODES__; ' +
-    PICTURE_MODES.map(function (m) { return AVOC_READ + 'CheckPictureModeByMode i ' + m[0] + ' || echo x'; }).join('; ') +
-    '; echo __APPS__; /usr/bin/app_launcher -S; true';
+    'dbus-send --system --reply-timeout=3000 --print-reply=literal --dest=org.tizen.tv.avoc /org/tizen/tv/avoc org.tizen.tv.avoc.AvOutputControl.CheckPictureModeByGroup array:int32:' +
+    PICTURE_MODES.map(function (m) { return m[0]; }).join(',') + ' int32:' + PICTURE_MODES.length + ' 2>/dev/null; echo __APPS__; /usr/bin/app_launcher -S; true';
 // Apps from the store and the few that come with the TV: what may be closed. Nothing of the TV itself, Vetro (this service) or Arn0.
 var CLOSABLE_RE = /^(?:(?!vetrotvapp\.|Arn0Lnchr0\.)[A-Za-z0-9]{10}\.[A-Za-z0-9_-]{1,60}|\d{9,13}|org\.tizen\.(?:netflix-app|primevideo|browser|apple\.apple-music)|com\.samsung\.tv\.(?:aria-video|cobalt-yt))$/;
 
-function parseTv(out) {
+// Asked one by one (a second or more) on a TV that does not take the list above: older ones answer -1 when they do not know a mode in it.
+var MODES_READ = PICTURE_MODES.map(function (m) { return AVOC_READ + 'CheckPictureModeByMode i ' + m[0] + ' || echo x'; }).join('; ') + '; true';
+// What dbus-send printed as the lines busctl gives, or null: "array [", an "int32 n" per mode, "]", then "int32 0" for all well.
+function groupLines(text) {
+    var m = /array \[([^\]]*)\]\s*int32 0\s*$/.exec(text || ''), n = m ? m[1].match(/int32 -?\d+/g) || [] : [];
+    return n.length === PICTURE_MODES.length ? n.map(function (l) { return 'i ' + l.slice(6); }) : null;
+}
+
+function parseTv(out, checked) {
     var parts = String(out || '').replace(/\r/g, '').split(/__(?:PICTURE|MODES|APPS)__\n/);
     var number = function (key) { var m = new RegExp('^' + key + ', value = (-?\\d+) \\(', 'm').exec(parts[0]); return m ? +m[1] : null; };
     var minutes = SLEEP_MINUTES[number(SLEEP_INDEX)], left = number(SLEEP_LEFT);
     var now = /^ii (\d+) 0\s*$/.exec(parts[1] || ''), current = now ? +now[1] : null, seen = {}, modes = [];
-    var lines = (parts[2] || '').split('\n').filter(function (l) { return l.trim(); });
+    var lines = groupLines(parts[2]) || String(checked || '').split('\n').filter(function (l) { return l.trim(); });
     if (current !== null) PICTURE_MODES.forEach(function (m, i) {
         if (!/^i 1\s*$/.test(lines[i] || '')) return;
         if (!seen[m[1]]) modes.push(seen[m[1]] = {id: m[0], name: m[1], on: false});
@@ -245,7 +253,14 @@ function parseTv(out) {
         running: (parts[3] || '').split('\n').map(function (l) { var m = /^\s*(\S+) \(\d+\)\s*$/.exec(l); return m ? m[1] : ''; }).filter(function (id, i, all) { return CLOSABLE_RE.test(id) && all.indexOf(id) === i; })};
 }
 function TvChoices(execute) { this.execute = execute; }
-TvChoices.prototype.read = function () { return this.execute(TV_READ, 60000).then(function (r) { return parseTv(r && r.stdout); }); };
+TvChoices.prototype.read = function () {
+    var self = this;
+    return this.execute(TV_READ, 60000).then(function (r) {
+        var out = String(r && r.stdout || '').replace(/\r/g, '');
+        if (groupLines(out.split(/__(?:MODES|APPS)__\n/)[1]) || !/__PICTURE__\nii \d+ 0\s/.test(out)) return parseTv(out);
+        return self.execute(MODES_READ, 60000).then(function (c) { return parseTv(out, String(c && c.stdout || '').replace(/\r/g, '')); });
+    });
+};
 // {sleep: minutes}, {picture: id} or {close: app id}: one of what read() offers. Answers with what the TV says afterwards.
 TvChoices.prototype.set = function (p) {
     var self = this, index = SLEEP_MINUTES.indexOf(p && p.sleep);
