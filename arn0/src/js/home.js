@@ -338,6 +338,21 @@
         setText($('time-main'), t.time);
         setText($('time-suffix'), t.suffix);
         setText($('date'), Appearance.date(d));
+        if (!document.hidden && UI.isVisible('home')) Weather.refresh();    // asks once an hour at most
+        renderWeather();
+    }
+
+    var weatherShown = '';
+
+    function renderWeather() {
+        var w = Prefs.get().weather.home ? Weather.current() : null;
+        var text = w ? w.temp + '  ' + w.name : '';
+        if (text === weatherShown) return;
+        weatherShown = text;
+        $('home-weather').classList.toggle('hidden', !w);
+        if (!w) return;
+        $('home-wx-icon').innerHTML = w.icon;
+        $('home-wx-text').textContent = text;
     }
 
     // The TV takes ~4 s to list its ~450 apps, so Home is drawn from the last list we saw
@@ -476,6 +491,7 @@
         });
         Appearance.apply();
         updateClock();
+        Weather.onUpdate(renderWeather);
         setInterval(updateClock, 10000);
         renderLab();
         var cached = readCache();
@@ -521,6 +537,7 @@
         refreshInputStatus: refreshInputStatus,
         renderLab: renderLab,
         updateClock: updateClock,
+        renderWeather: renderWeather,
         reloadApps: loadApps,
         miniTile: miniTile,
         miniInputTile: miniInputTile,

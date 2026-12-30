@@ -125,8 +125,15 @@ h1, h2 {
     letter-spacing: 0;
 }
 
-#date {
+.under-clock {
+    display: flex;
+    align-items: center;
     margin-top: 14px;
+    white-space: nowrap;
+}
+
+#date {
+    margin-right: 36px;
     font-size: 34px;
     font-weight: 500;
     color: var(--muted);
@@ -134,6 +141,24 @@ h1, h2 {
 
 /* Appearance options */
 .no-date #date { display: none; }
+
+#home-weather {
+    display: flex;
+    align-items: center;
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+#home-weather.hidden { display: none; }
+
+#home-wx-icon { display: flex; margin-right: 14px; }
+
+#home-wx-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
 .names-never .app .label,
 .names-focused .app .label { visibility: hidden; }
 .names-focused .app.focused .label { visibility: visible; }

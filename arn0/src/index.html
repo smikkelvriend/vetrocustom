@@ -13,7 +13,10 @@
         <section id="home" class="view">
             <header class="clock">
                 <div id="time"><span id="time-main"></span><span id="time-suffix"></span></div>
-                <div id="date"></div>
+                <div class="under-clock">
+                    <div id="date"></div>
+                    <div id="home-weather" class="hidden"><span id="home-wx-icon"></span><span id="home-wx-text"></span></div>
+                </div>
             </header>
             <div id="gear" class="gear">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -75,6 +78,11 @@
         <section id="sound-settings" class="view page hidden">
             <header class="page-head"><h1>Navigation sound</h1></header>
             <div id="sound-body" class="settings-body compact"></div>
+        </section>
+
+        <section id="weather" class="view page hidden">
+            <header class="page-head"><h1>Weather</h1></header>
+            <ul class="settings-list"></ul>
         </section>
 
         <section id="advanced" class="view page hidden">
@@ -140,7 +148,7 @@
 
         <div id="rename" class="view overlay hidden">
             <div class="menu-box">
-                <div class="dialog-title">Name</div>
+                <div id="rename-title" class="dialog-title">Name</div>
                 <input id="rename-input" type="text" maxlength="28" autocomplete="off" spellcheck="false">
             </div>
         </div>

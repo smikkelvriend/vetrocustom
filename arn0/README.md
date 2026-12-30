@@ -198,7 +198,8 @@ After a few minutes with no input on Home it shows the wallpapers full screen wi
 weather and the photo's name in the corners. Any button closes it, and that press does nothing else. It never
 appears over a console input, another screen or the hidden game.
 
-The weather is off until you put coordinates in `config.local.js` (see **What you can change**). It comes from
+The weather is off until you choose a place in **Settings → Weather**, by name; Open-Meteo looks it up. It then also
+shows next to the date on Home, which you can switch off there. Coordinates in `config.local.js` work too. It comes from
 [Open-Meteo](https://open-meteo.com/), which needs no API key, and there is deliberately no
 Settings page for it: the TV does not move, and coordinates are not something you type with a
 remote. The reading is cached in `localStorage` so the screen saver opens with real numbers even

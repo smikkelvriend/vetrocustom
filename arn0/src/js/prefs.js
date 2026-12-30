@@ -37,6 +37,13 @@
                 font: 'manrope',        // see Appearance.FONTS
                 names: 'always'         // app names under tiles: 'always' | 'focused' | 'never'
             },
+            weather: {
+                place: null,            // name of the place chosen in Settings; null = config.js weather
+                latitude: null,
+                longitude: null,
+                unit: cfg.weather && cfg.weather.unit || 'celsius',
+                home: true              // also next to the date on Home
+            },
             home: null,                 // [{ id, label, brand }] once edited; null = config.js apps
             inputs: null                // [{ hdmi, label, brand, method, hidden }] once edited; null = config.js
         };
@@ -58,6 +65,7 @@
                 merge(prefs.wallpaper, saved.wallpaper);
                 merge(prefs.screensaver, saved.screensaver);
                 merge(prefs.appearance, saved.appearance);
+                merge(prefs.weather, saved.weather);
                 if (Array.isArray(saved.home) && saved.home.length) prefs.home = saved.home;
                 if (Array.isArray(saved.inputs)) prefs.inputs = saved.inputs;
             } else {

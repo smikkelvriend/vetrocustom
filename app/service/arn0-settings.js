@@ -16,12 +16,13 @@ var GROUPS = {
     sound: {enabled: 'boolean', preset: 'word'},
     wallpaper: {mode: 'word', photo: 'word', interval: 'word', lastChange: 'number'},
     screensaver: {enabled: 'boolean', delay: 'word', photoEvery: 'word', dark: 'word'},
-    appearance: {clock: 'word', showDate: 'boolean', language: 'word', locale: 'word', font: 'word', names: 'word'}
+    appearance: {clock: 'word', showDate: 'boolean', language: 'word', locale: 'word', font: 'word', names: 'word'},
+    weather: {place: 'name', latitude: 'number', longitude: 'number', unit: 'word', home: 'boolean'}
 };
 
 function isObject(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
 function text(v, max) { return typeof v === 'string' ? v.replace(CONTROL_RE, '').trim().slice(0, max) : ''; }
-function fits(kind, v) { return kind === 'word' ? typeof v === 'string' && WORD_RE.test(v) : kind === 'number' ? typeof v === 'number' && isFinite(v) : typeof v === kind; }
+function fits(kind, v) { return kind === 'word' ? typeof v === 'string' && WORD_RE.test(v) : kind === 'name' ? typeof v === 'string' && !!v && text(v, 80) === v : kind === 'number' ? typeof v === 'number' && isFinite(v) : typeof v === kind; }
 
 function homeRow(e) {
     if (!isObject(e) || typeof e.id !== 'string' || !ID_RE.test(e.id)) return null;

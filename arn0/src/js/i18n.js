@@ -38,6 +38,9 @@
         'Add apps': 'Apps toevoegen', 'On Home': 'Op Home', 'Added {0} to Home': '{0} staat nu op Home', 'Rename': 'Naam wijzigen', 'Original name': 'Oorspronkelijke naam',
         'Move': 'Verplaatsen', 'Remove from Home': 'Van Home halen', 'Home needs at least one app': 'Er moet minstens één app op Home staan',
         'Renamed to {0}': 'Heet nu {0}', 'Back to {0}': 'Heet weer {0}', 'Name': 'Naam',
+        // Weather
+        'Weather': 'Weer', 'Place': 'Plaats', 'Not chosen': 'Niet gekozen', 'Looking for {0}…': '{0} wordt gezocht…', '{0} was not found': '{0} is niet gevonden',
+        'The weather service does not answer': 'De weerdienst antwoordt niet', 'Which place?': 'Welke plaats?', 'Temperature': 'Temperatuur', 'Remove place': 'Plaats verwijderen', 'Set in config.js': 'Ingesteld in config.js',
         // Consoles
         'None': 'Geen', 'TV input': 'Tv-ingang', 'Game Mode works': 'spelmodus werkt', 'Inside the launcher': 'In de launcher', 'Back returns here': 'Terug brengt je hier',
         'Hidden': 'Verborgen', '+ Add a console': '+ Console toevoegen', 'HDMI port': 'HDMI-poort', 'connected': 'aangesloten', 'Logo': 'Logo', 'Opens': 'Opent via',

@@ -13,6 +13,7 @@ assert.deepEqual(store.read(), {ok: true, saved: false});
 assert.throws(() => store.edit({home: [{id: 'a.b'}]}), /has not sent/);
 const prefs = {sound: {enabled: false, preset: 'warm'}, wallpaper: {mode: 'rotate', interval: '15m'}, screensaver: {enabled: true, delay: '5m', photoEvery: '75s', dark: '1h'},
     appearance: {clock: '24h', showDate: true, language: 'nl', locale: 'nl-NL', font: 'manrope', names: 'always'},
+    weather: {place: "'s-Hertogenbosch", latitude: 51.7, longitude: 5.3, unit: 'celsius', home: true},
     home: [{id: 'xvvl3S1TT1.TizenTubeStandalone', label: 'YouTube', name: 'Tube é', brand: 'youtube'}], inputs: [{hdmi: 2, label: 'PS5', brand: 'playstation', method: 'switch+viewer', hidden: true}]};
 assert.deepEqual(store.write(prefs, 'arn0'), {ok: true, saved: true, at: 1000, by: 'arn0', prefs, shown: {}}, 'everything Arn0 has comes back as it was');
 assert.deepEqual(clean({home: [{id: '<img>', label: 'x'}, 7, {id: 'ok.App', label: ' a\u0000b ', extra: 1}], inputs: [{hdmi: 9}, {hdmi: 1, label: 5}], sound: {enabled: 'yes'}, __proto__: {a: 1}, exec: 'rm'}),

@@ -9,6 +9,7 @@ Bijgewerkt voor Vetro 0.7.32, TizenTube 2.9.6 en Arn0 0.6.14. Je hoeft niet alle
 | N1 | Werk in het dashboard onder *System & maintenance* eerst Vetro bij, dan Arn0 en TizenTube. Herstart de tv. | Elke kaart noemt daarna de nieuwe versie. |
 | N1b | Kies daarna boven aan dezelfde pagina *Update everything → Check all*. | Alle drie de onderdelen staan op *Up to date*. |
 | N1c | Open Arn0 één keer. Verander daarna in het dashboard bij *Launcher & Home → Arn0 Home* de volgorde, kies *Save* en open een app en dan Arn0 weer. | Arn0 laat de nieuwe volgorde zien en meldt *Aangepast via het dashboard*. |
+| N1d | Kies in Arn0 *Instellingen → Weer → Plaats*, typ je woonplaats en kies hem uit de lijst. | Op het startscherm staat de temperatuur naast de datum. |
 | N2 | Open TizenTube. Open op je telefoon de YouTube-app, op hetzelfde wifi-netwerk, en tik op het cast-symbool. | TizenTube staat in de lijst; een video die je op de telefoon kiest, start op de tv. |
 | N3 | Staat hij er niet bij: *TizenTube → Instellingen van YouTube → Koppelen met tv-code*, en vul de code in op je telefoon. | De telefoon is gekoppeld en kan een video starten. |
 | N4 | Pauzeer een video twee minuten en speel verder. Spoel daarna een paar keer. | De video gaat gewoon door. |
