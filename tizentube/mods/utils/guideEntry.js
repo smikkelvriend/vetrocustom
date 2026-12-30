@@ -37,3 +37,17 @@ export function toggledChannel(order, hidden, { browseId, title }) {
     hidden: hidden.includes(browseId) ? hidden.filter((id) => id !== browseId) : hidden,
   };
 }
+
+// The order after one step up or down in the sorting list. The stored order is shared by all profiles, so it also holds
+// entries this list does not show: those are passed, or a press would seem to do nothing.
+export function movedInOrder(order, browseId, direction, shown) {
+  const from = order.findIndex((entry) => idOf(entry) === browseId);
+  if (from === -1) return order;
+  const step = direction === 'up' ? -1 : 1;
+  let to = from + step;
+  while (to >= 0 && to < order.length && Array.isArray(shown) && !shown.includes(idOf(order[to]))) to += step;
+  if (to < 0 || to >= order.length) return order;
+  const moved = order.slice();
+  moved.splice(to, 0, moved.splice(from, 1)[0]);
+  return moved;
+}

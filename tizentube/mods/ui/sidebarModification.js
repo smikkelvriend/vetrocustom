@@ -2,35 +2,15 @@ import { getGuide } from '../utils/innerTubeCalls.js';
 import { configRead, configWrite } from '../config.js';
 import { buttonItem, overlayPanelItemListRenderer, showModal } from './ytUI.js';
 import { t } from '../translations/t.js';
-import { guideEntryKey } from '../utils/guideEntry.js';
+import { guideEntryKey, movedInOrder } from '../utils/guideEntry.js';
 
 function showSetting(settingType, parameters) {
     if (settingType === 'MOVE_GUIDE_BUTTON') {
         const order = configRead('sidebarContentsOrder');
 
         const browseId = guideEntryKey(parameters.item.guideEntryRenderer);
-        const index = order.findIndex(item => {
-            if (typeof item === 'object' && item !== null) {
-                return item.browseId === browseId;
-            } else {
-                return item === browseId;
-            }
-        });
-
-        if (index === -1) {
-            return showSetting('', true);
-        }
-
-        if (parameters.direction === 'up' && index > 0) {
-            const temp = order[index - 1];
-            order[index - 1] = order[index];
-            order[index] = temp;
-        } else if (parameters.direction === 'down' && index < order.length - 1) {
-            const temp = order[index + 1];
-            order[index + 1] = order[index];
-            order[index] = temp;
-        }
-        configWrite('sidebarContentsOrder', order);
+        const moved = movedInOrder(order, browseId, parameters.direction, parameters.shown);
+        if (moved !== order) configWrite('sidebarContentsOrder', moved);
 
         return showSetting('', true);
     } else if (settingType === 'SHOW_GUIDE_BUTTONS') {
@@ -53,7 +33,8 @@ function showSetting(settingType, parameters) {
                             parameters: {
                                 settingType,
                                 direction: 'up',
-                                item: parameters.item
+                                item: parameters.item,
+                                shown: parameters.shown
                             }
                         }
                     },
@@ -82,7 +63,8 @@ function showSetting(settingType, parameters) {
                             parameters: {
                                 settingType,
                                 direction: 'down',
-                                item: parameters.item
+                                item: parameters.item,
+                                shown: parameters.shown
                             }
                         }
                     },
@@ -107,6 +89,7 @@ function showSetting(settingType, parameters) {
         let idx = 0;
         const section = guide?.items?.find((entry) => entry?.guideSectionRenderer)?.guideSectionRenderer;
         const guideItems = section?.originalItems || section?.items || [];
+        const shown = guideItems.map((item) => guideEntryKey(item.guideEntryRenderer)).filter(Boolean);
         for (const item of guideItems) {
             if (!item.guideEntryRenderer?.formattedTitle) continue;
             const title = item.guideEntryRenderer.formattedTitle.simpleText;
@@ -146,6 +129,7 @@ function showSetting(settingType, parameters) {
                                     action: 'SHOW_GUIDE_BUTTONS',
                                     parameters: {
                                         settingType,
+                                        shown,
                                         idx,
                                         item
                                     }
