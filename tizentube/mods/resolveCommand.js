@@ -4,7 +4,7 @@ import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { playerMenuRows, showChapters, showSleepTimer, setSleepTimer, seekTo } from './ui/playerMenu.js';
-import { addLast, insertAfterCurrent, removeQueued } from './utils/queueInsert.js';
+import { addLast, forgetWatched, insertAfterCurrent, removeQueued } from './utils/queueInsert.js';
 import { saveQueue } from './utils/queueStore.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, scrollPaneRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updates.js';
@@ -326,13 +326,14 @@ function customAction(action, parameters) {
             showToast('TizenTube', parameters);
             break;
         case 'ADD_TO_QUEUE':
-            window.queuedVideos.videos = addLast(window.queuedVideos.videos, parameters, window.queuedVideos.lastVideoId);
+            forgetIfWatched(parameters);
+            window.queuedVideos.videos = addLast(window.queuedVideos.videos, parameters, playingVideoId(), window.queuedVideos.lastVideoId);
             saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.videoAddedToQueue'));
             break;
         case 'PLAY_NEXT': {
-            const current = document.querySelector('.html5-video-player')?.getVideoData?.()?.video_id;
-            window.queuedVideos.videos = insertAfterCurrent(window.queuedVideos.videos, current, parameters);
+            forgetIfWatched(parameters);
+            window.queuedVideos.videos = insertAfterCurrent(window.queuedVideos.videos, playingVideoId(), parameters, window.queuedVideos.lastVideoId);
             saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.playNextAdded'));
             break;
@@ -369,6 +370,7 @@ function customAction(action, parameters) {
         }
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
+            window.queuedVideos.lastVideoId = null; // or a new queue with that video in it would start after it
             saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.videoQueueCleared'));
             break;
@@ -543,4 +545,10 @@ function extractText(text) {
     if (text.content) return text.content;
     if (Array.isArray(text.runs)) return text.runs.map((run) => run?.text ?? '').join('');
     return String(text);
+}
+
+function forgetIfWatched(item) {
+    const left = forgetWatched(window.queuedVideos.videos, item, playingVideoId(), window.queuedVideos.lastVideoId);
+    window.queuedVideos.videos = left.videos;
+    window.queuedVideos.lastVideoId = left.lastId;
 }
