@@ -277,5 +277,36 @@ TvChoices.prototype.set = function (p) {
     });
 };
 
-module.exports = {TvChoices: TvChoices, parseTv: parseTv, speed: speed, recent: recent, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
+// --- Check this TV: tries the parts of this fork that only a TV can show to work, and says what came back ---
+// tests: [{name, run() -> text, or a Promise of it; throws when the part does not work}]. Each has its own time limit; one that fails or
+// hangs does not stop the others. Reads only.
+function selfCheck(tests, ms) {
+    ms = ms || 30000;
+    return Promise.all(tests.map(function (t) {
+        var started = Date.now(), timer;
+        var limit = new Promise(function (resolve, reject) { timer = setTimeout(function () { reject(Error('No answer after ' + Math.round(ms / 1000) + ' s')); }, ms); });
+        var row = function (ok) { return function (r) {
+            clearTimeout(timer);
+            return {name: t.name, ok: ok, text: text(String(ok ? r : r && r.message || r).replace(/\s+/g, ' '), 300) || '', ms: Date.now() - started};
+        }; };
+        return Promise.race([Promise.resolve().then(t.run), limit]).then(row(true), row(false));
+    }));
+}
+function ago(at) {
+    var min = Math.max(0, Math.round((Date.now() - at) / 60000));
+    return min < 120 ? min + ' min ago' : min < 2880 ? Math.round(min / 60) + ' h ago' : Math.round(min / 1440) + ' days ago';
+}
+function describeTv(tv) {
+    if (!tv.sleep) throw Error('The sleep timer could not be read');
+    var on = tv.picture.filter(function (m) { return m.on; })[0];
+    return 'sleep timer ' + (tv.sleep.minutes || 'off') + ', ' + tv.picture.length + ' picture modes' + (on ? ' (now ' + on.name + ')' : '') + ', ' + tv.running.length + ' apps open';
+}
+function describeSpeed(r) {
+    var s = r.value, mean = function (l) { return (l.reduce(function (a, b) { return a + b; }, 0) / l.length / 1000).toFixed(1) + ' s'; };
+    if (!s) throw Error('Nothing measured yet: start TizenTube 2.9.6 or newer once');
+    return ago(r.at) + (s.starts.length ? ', start ' + mean(s.starts.map(function (x) { return x.total; })) + ' (' + s.starts.length + ')' : '') +
+        (s.videos.length ? ', video ' + mean(s.videos) + ' (' + s.videos.length + ')' : '') + (s.pages.length ? ', page ' + mean(s.pages) + ' (' + s.pages.length + ')' : '');
+}
+
+module.exports = {selfCheck: selfCheck, ago: ago, describeTv: describeTv, describeSpeed: describeSpeed, TvChoices: TvChoices, parseTv: parseTv, speed: speed, recent: recent, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
     TizenTubeSettings: TizenTubeSettings, validCode: validCode, MAX_CODE_BYTES: MAX_CODE + 1024};

@@ -100,6 +100,11 @@ const tvTest = (async () => {
     stuck = true; await assert.rejects(tv.set({sleep: 30}), /did not keep/); await assert.rejects(tv.set({picture: 65536}), /did not keep/); await assert.rejects(tv.set({close: '3201907018807'}), /did not keep/);
     mode = 65547; assert.deepEqual((await tv.read()).picture, [], 'game mode: nothing to choose');
     mode = 327705; assert.equal((await tv.read()).picture.length, 4, 'the picture of Samsung’s Home: any mode, none ticked');
+    const {selfCheck, describeTv, describeSpeed} = require('../service/app-settings.js');
+    const rows = await selfCheck([{name: 'a', run: () => 'fine\n now'}, {name: 'b', run: () => Promise.reject(Error('no'))}, {name: 'c', run() { throw Error('worse'); }}, {name: 'd', run: () => new Promise(() => {})}], 50);
+    assert.deepEqual(rows.map(r => [r.name, r.ok, r.text]), [['a', true, 'fine now'], ['b', false, 'no'], ['c', false, 'worse'], ['d', false, 'No answer after 0 s']]);
+    assert.throws(() => describeTv(parseTv('')), /sleep timer/); assert.throws(() => describeSpeed({at: 0, value: null}), /Nothing measured/);
+    assert.match(describeSpeed({at: Date.now() - 6e5, value: {starts: [{total: 9000}, {total: 11000}], videos: [2500], pages: []}}), /^10 min ago, start 10\.0 s \(2\), video 2\.5 s \(1\)$/);
     assert.deepEqual(parseTv(''), {ok: true, sleep: null, sleepChoices: [0, 30, 60, 120, 180], picture: [], running: []});
 })();
 
@@ -129,6 +134,10 @@ const tvTest = (async () => {
         assert.equal((await request('POST', '/arn0-settings/edit', {inputs: []}, 'http://127.0.0.1:' + server.address().port)).d.by, 'dashboard');
         const loaded = await request('POST', '/arn0-settings/load', {prefs: {sound: {enabled: true}, exec: 1}});
         assert.equal(loaded.d.by, 'dashboard'); assert.deepEqual(loaded.d.prefs, {sound: {enabled: true}}, 'a loaded file replaces everything');
+        const check = await request('GET', '/self-check');
+        assert.equal(check.status, 200); assert.equal(check.d.rows.length, 11);
+        assert.equal(check.d.rows.find(r => r.name === 'Settings from Arn0').ok, true);
+        assert.ok(check.d.rows.every(r => typeof r.ok === 'boolean' && r.text), 'every part says something');
         const added = await request('POST', '/arn0-photos', {action: 'add', photo: jpg(1400 * 1024), thumb: jpg(500)});
         assert.equal(added.status, 200); assert.equal(added.d.photos.length, 1);
         assert.deepEqual((await request('GET', '/arn0-settings', null, 'null')).d.photos, added.d.photos, 'Arn0 hears of it with its settings');

@@ -151,6 +151,7 @@ var SETTINGS = [
     s('network', 'home-assistant', 'Home Assistant (MQTT)', '#mqttEnabled', 'mqtt broker home assistant rules'),
     s('network', 'connection', 'Network connection', null, 'ip address mac wifi ethernet gateway dns server'),
     s('network', 'advanced', 'Allow SDB from the local network', 'sdb-access', 'sdb apps2samsung tizen studio developer', {advanced: true}),
+    s('system', 'general', 'Check this TV', 'self-check', 'check test works problem self test report arn0 tizentube'),
     s('system', 'general', 'Update everything', 'update-all', 'update all vetro arn0 tizentube at once'),
     s('system', 'general', 'Software update', '#checkUpdate', 'update version rollback previous'),
     s('system', 'general', 'Update notices', '#autoUpdateCheck', 'check for updates github'),

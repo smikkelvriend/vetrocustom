@@ -1841,6 +1841,7 @@ var server = http.createServer(function (req, res) {
     if (url === '/tizentube-update') return tizenTubeUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/arn0-settings') return serveJson(res, Object.assign(arn0Settings.read(), {photos: arn0Photos.list(), recent: arn0Module.recent.read().value || []}));
     if (url === '/arn0-tv') return serveArn0Tv(res, arn0Tv.read());
+    if (url === '/self-check') return serveArn0Tv(res, runSelfCheck());
     if (url === '/arn0-photos') return serveJson(res, {ok: true, photos: arn0Photos.list(), max: arn0Module.PHOTO_MAX});
     if (url.indexOf('/arn0-photos/') === 0) return serveArn0Photo(res, url.slice(13));
     if (url === '/updates') return serveJson(res, updateAll.status());
@@ -2023,6 +2024,31 @@ function serveArn0Photo(res, name) {
     if (!data) return serveJson(res, {error: 'No such photo'}, 404);
     res.writeHead(200, {'content-type': 'image/jpeg', 'cache-control': 'private, max-age=31536000', 'content-length': data.length, 'x-content-type-options': 'nosniff'});
     res.end(data);
+}
+// The dashboard's "Check this TV" (System & maintenance).
+function runSelfCheck() {
+    var m = arn0Module, installed = function (updater) { return function () {
+        return updater.status().then(function (s) {
+            if (s.installed !== true) throw new Error(s.installed === false ? 'Not installed' : 'The TV could not be asked');
+            return 'package ' + s.packageVersion + (s.applied ? ', updated to ' + s.applied.version : ', no update applied');
+        });
+    }; };
+    var copy = function (store, app) { return function () { var c = store.read(); if (!c.saved) throw new Error('Nothing received yet: open ' + app + ' once'); return 'received ' + m.ago(c.at) + (c.by ? ', from ' + c.by : ''); }; };
+    return m.selfCheck([
+        {name: 'Root access', run: function () { if (!platform.status().agent.connected) throw new Error('Not connected'); return 'connected'; }},
+        {name: 'Vetro', run: function () { return buildInfo.version + ', Node ' + process.version + ', running for ' + Math.round(process.uptime() / 60) + ' min'; }},
+        {name: 'Home key', run: function () { var s = dock.readState(); return (s.customApp ? 'opens ' + s.customApp : s.enabled ? 'opens the Vetro launcher' : 'opens Samsung Home') + ', open at power-on ' + (s.openAtPowerOn ? 'on' : 'off'); }},
+        {name: 'Arn0 Launcher', run: installed(appUpdater)},
+        {name: 'Settings from Arn0', run: copy(arn0Settings, 'Arn0')},
+        {name: 'Menu on the gear of Arn0', run: function () { return arn0Tv.read().then(m.describeTv); }},
+        {name: 'TizenTube', run: installed(tizenTubeUpdater)},
+        {name: 'TizenTube’s service', run: function () {
+            return require('./device-info.js').httpGet('http://127.0.0.1:8100/tizentube/getState', 3000).then(function (t) { return 'answers, version ' + (JSON.parse(t).serviceVersion || 'before 2.9.4'); }, function () { throw new Error('Does not answer: it only runs once TizenTube was opened'); });
+        }},
+        {name: 'Settings from TizenTube', run: copy(tizenTubeSettings, 'TizenTube')},
+        {name: 'Speed of TizenTube', run: function () { return m.describeSpeed(m.speed.read()); }},
+        {name: 'Update address', run: function () { return require('./screen-controls.js').fetchText(updater.status().source, 'update-index.json', 65536).then(function (t) { return 'reachable, newest Vetro is ' + JSON.parse(t).version; }); }}
+    ]).then(function (rows) { return {ok: true, rows: rows}; });
 }
 // All three at once, for Arn0's Settings (UpdateAll in app-update.js). Arn0 is closed when its files are replaced: it is opened again if it was on
 // screen, not over another app opened meanwhile. A TV that cannot say what is on screen: opened, as the update was asked for there.
