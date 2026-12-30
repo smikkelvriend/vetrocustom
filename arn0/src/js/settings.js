@@ -158,6 +158,13 @@
         });
         $('bg-interval-block').classList.toggle('hidden', p.mode !== 'rotate');
 
+        var source = $('bg-source');
+        source.innerHTML = '';
+        [['all', T('All')], ['own', T('Only your own')]].forEach(function (s) {
+            source.appendChild(chip(s[1], p.source === s[0], { kind: 'source', key: s[0] }));
+        });
+        $('bg-source-block').classList.toggle('hidden', p.mode !== 'rotate' || !Wallpaper.own().length);
+
         var photos = $('bg-photos');
         photos.innerHTML = '';
         Wallpaper.list().forEach(function (w) {
@@ -180,6 +187,9 @@
         } else if (item.kind === 'interval') {
             p.interval = item.key;
             p.lastChange = Date.now();
+        } else if (item.kind === 'source') {
+            p.source = item.key;
+            if (item.key === 'own' && !Wallpaper.find(p.photo).own) Wallpaper.next();
         } else if (item.kind === 'photo') {
             p.photo = item.key;
         }

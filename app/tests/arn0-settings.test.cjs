@@ -3,8 +3,9 @@
 const assert = require('assert').strict, fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-arn0s-'));
 process.env.VETRO_ARN0_SETTINGS = path.join(dir, 'arn0.json');
+process.env.VETRO_ARN0_PHOTOS = path.join(dir, 'photos');
 process.env.VETRO_AUTH_PATH = path.join(dir, 'auth.json');
-const {Arn0Settings, clean} = require('../service/app-settings.js');
+const {Arn0Settings, Arn0Photos, PHOTO_MAX, clean} = require('../service/app-settings.js');
 
 // ---- the store
 let clock = 1000;
@@ -31,6 +32,26 @@ assert.deepEqual(store.edit({at: 1001, inputs: []}).prefs.inputs, []);
 fs.writeFileSync(path.join(dir, 'one.json'), '{"at":1,"prefs":');
 assert.deepEqual(store.read(), {ok: true, saved: false}, 'a broken file is no copy');
 
+// ---- the owner's photos
+const jpg = (n, first) => { const b = Buffer.alloc(n, 7); b[0] = first === undefined ? 0xff : first; b[1] = 0xd8; b[2] = 0xff; return b.toString('base64'); };
+let t = 1700000000000;
+const photos = new Arn0Photos({dir: path.join(dir, 'own'), now: () => t++});
+assert.deepEqual(photos.list(), []);
+const first = photos.add(jpg(5000), jpg(500)), second = photos.add(jpg(6000), jpg(600));
+assert.deepEqual(photos.list(), [first, second], 'oldest first');
+assert.equal(photos.file(first + '.jpg').length, 5000); assert.equal(photos.file(second + '-s.jpg').length, 600);
+for (const bad of ['../arn0.json', first, first + '.jpg/..', 'x.jpg', '%2e%2e/' + first + '.jpg']) assert.equal(photos.file(bad), null, bad);
+for (const bad of ['../own', '', null, first + '.jpg']) assert.throws(() => photos.remove(bad), /Unknown photo/);
+assert.throws(() => photos.add(jpg(5000, 0x89), jpg(500)), /not a JPEG/);
+assert.throws(() => photos.add(jpg(1600 * 1024), jpg(500)), /too large/);
+assert.throws(() => photos.add('<svg>', jpg(500)), /not readable/);
+assert.throws(() => photos.add(jpg(5000)), /not readable/);
+fs.writeFileSync(path.join(dir, 'own', 'half12345678.jpg'), 'x');
+assert.equal(photos.list().length, 2, 'a photo without its small one is not shown');
+photos.remove(first); assert.deepEqual(photos.list(), [second]); photos.remove(first);
+while (photos.list().length < PHOTO_MAX) photos.add(jpg(200), jpg(200));
+assert.throws(() => photos.add(jpg(200), jpg(200)), /room for/);
+
 // ---- the routes
 (async () => {
     const service = require('./service-harness.cjs')(path.resolve(__dirname, '..'));
@@ -56,6 +77,14 @@ assert.deepEqual(store.read(), {ok: true, saved: false}, 'a broken file is no co
         assert.equal((await request('POST', '/arn0-settings/edit', {inputs: []}, 'http://127.0.0.1:' + server.address().port)).d.by, 'dashboard');
         const loaded = await request('POST', '/arn0-settings/load', {prefs: {sound: {enabled: true}, exec: 1}});
         assert.equal(loaded.d.by, 'dashboard'); assert.deepEqual(loaded.d.prefs, {sound: {enabled: true}}, 'a loaded file replaces everything');
+        const added = await request('POST', '/arn0-photos', {action: 'add', photo: jpg(1400 * 1024), thumb: jpg(500)});
+        assert.equal(added.status, 200); assert.equal(added.d.photos.length, 1);
+        assert.deepEqual((await request('GET', '/arn0-settings', null, 'null')).d.photos, added.d.photos, 'Arn0 hears of it with its settings');
+        const shown = await request('GET', '/arn0-photos/' + added.d.photos[0] + '.jpg');
+        assert.equal(shown.headers['content-type'], 'image/jpeg'); assert.equal(shown.headers['content-length'], String(1400 * 1024));
+        assert.equal((await request('GET', '/arn0-photos/..%2farn0.json')).status, 404);
+        assert.equal((await request('POST', '/arn0-photos', {action: 'x'})).status, 400);
+        assert.deepEqual((await request('POST', '/arn0-photos', {action: 'remove', id: added.d.photos[0]})).d.photos, []);
         // The gate on a real TV (the harness above has none, so it lets everything through).
         const auth = require('../service/auth.js');
         const gate = (method, url, origin, ip) => { let code = 200; const res = {writeHead(c) { code = c; }, end() {}};
@@ -65,11 +94,15 @@ assert.deepEqual(store.read(), {ok: true, saved: false}, 'a broken file is no co
         assert.equal(gate('POST', '/arn0-settings', 'http://evil.example'), 403);
         assert.equal(gate('POST', '/arn0-settings/edit', 'null'), 403, 'a page on the TV cannot pass for the dashboard');
         assert.equal(gate('POST', '/arn0-settings/edit', 'http://127.0.0.1:8099'), 200);
+        assert.equal(gate('GET', '/arn0-photos/abcdefgh1.jpg'), 200, 'a picture in Arn0 is asked for without an origin');
+        assert.equal(gate('POST', '/arn0-photos', 'null'), 403);
         assert.equal(fs.existsSync(process.env.VETRO_AUTH_PATH + '.tv'), false, 'Arn0 cannot show a code: seeing it does not turn pairing on');
         auth.setPairingEnabled(true);
         assert.equal(gate('POST', '/arn0-settings', 'null'), 200, 'with pairing on as well');
         assert.equal(gate('GET', '/arn0-settings', undefined, '192.168.1.9'), 401);
         assert.equal(gate('POST', '/arn0-settings/edit', 'null'), 401);
+        assert.equal(gate('GET', '/arn0-photos/abcdefgh1.jpg', undefined, '192.168.1.9'), 401);
+        assert.equal(gate('GET', '/arn0-photos/abcdefgh1.jpg'), 200);
         console.log('PASS Arn0 settings: kept field by field, changed by Arn0 and the dashboard only, and a dashboard change is recognised');
     } finally { server.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

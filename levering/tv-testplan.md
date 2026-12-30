@@ -12,6 +12,7 @@ Bijgewerkt voor Vetro 0.7.32, TizenTube 2.9.6 en Arn0 0.6.14. Je hoeft niet alle
 | N1d | Kies in Arn0 *Instellingen → Weer → Plaats*, typ je woonplaats en kies hem uit de lijst. | Op het startscherm staat de temperatuur naast de datum. |
 | N1e | Verander iets in de instellingen van TizenTube, wacht tien seconden, verwijder TizenTube en installeer het opnieuw. | Bij de eerste start herlaadt TizenTube één keer en meldt dat je instellingen terug zijn. |
 | N1f | Kies in Arn0 *Instellingen → Geavanceerd → Updates*. | Er staat *Alles is bijgewerkt*, of een lijst met wat er klaarstaat. |
+| N1g | Open op je telefoon in het Vetro-dashboard *Launcher & Home → Arn0 Home* en kies bij *Your own photos* een paar foto's, ook een staande. Open daarna Arn0 en ga naar *Instellingen → Achtergrond → Foto*. | Je foto's staan vooraan. Een staande foto is helemaal te zien, met een wazige rand. Bij *Afwisselen* kun je *Alleen eigen foto's* kiezen, en de screensaver volgt dat. |
 | N2 | Open TizenTube. Open op je telefoon de YouTube-app, op hetzelfde wifi-netwerk, en tik op het cast-symbool. | TizenTube staat in de lijst; een video die je op de telefoon kiest, start op de tv. |
 | N3 | Staat hij er niet bij: *TizenTube → Instellingen van YouTube → Koppelen met tv-code*, en vul de code in op je telefoon. | De telefoon is gekoppeld en kan een video starten. |
 | N4 | Pauzeer een video twee minuten en speel verder. Spoel daarna een paar keer. | De video gaat gewoon door. |

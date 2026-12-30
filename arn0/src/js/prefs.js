@@ -20,6 +20,7 @@
             wallpaper: {
                 mode: theme.wallpaper ? 'photo' : 'off',   // 'off' | 'photo' | 'rotate'
                 photo: theme.wallpaper || 'forest',
+                source: 'all',          // what Rotate goes through: 'all' | 'own' (the photos added in Vetro's dashboard)
                 interval: '15m',        // see Wallpaper.INTERVALS
                 lastChange: 0
             },

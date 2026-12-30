@@ -1800,6 +1800,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/app-update') return handleAppUpdate(req, res);
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
         if (url === '/updates') return handleUpdates(req, res);
+        if (url === '/arn0-photos') return handleArn0Photos(req, res);
         if (url === '/tizentube-settings' || url === '/tizentube-settings/load') return handleTizenTubeSettings(req, res, url !== '/tizentube-settings');
         if (url === '/arn0-settings' || url === '/arn0-settings/edit' || url === '/arn0-settings/load') return handleArn0Settings(req, res, url.slice('/arn0-settings/'.length));
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
@@ -1834,7 +1835,9 @@ var server = http.createServer(function (req, res) {
     if (url === '/update') return serveJson(res, updater.status());
     if (url === '/app-update') return appUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/tizentube-update') return tizenTubeUpdater.status().then(function (d) { serveJson(res, d); });
-    if (url === '/arn0-settings') return serveJson(res, arn0Settings.read());
+    if (url === '/arn0-settings') return serveJson(res, Object.assign(arn0Settings.read(), {photos: arn0Photos.list()}));
+    if (url === '/arn0-photos') return serveJson(res, {ok: true, photos: arn0Photos.list(), max: arn0Module.PHOTO_MAX});
+    if (url.indexOf('/arn0-photos/') === 0) return serveArn0Photo(res, url.slice(13));
     if (url === '/updates') return serveJson(res, updateAll.status());
     if (url === '/tizentube-settings') return serveJson(res, tizenTubeSettings.read());
     if (url === '/screen/controls') return screenControls().read(auth.tvApp(req) && auth.hostOk(req)).then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
@@ -1995,6 +1998,24 @@ function handleArn0Settings(req, res, action) {
         try { serveJson(res, action === 'edit' ? arn0Settings.edit(p) : action === 'load' ? arn0Settings.load(p.prefs) : arn0Settings.write(p.prefs, 'arn0', p.shown)); }
         catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
     }, arn0Module.MAX_BYTES);
+}
+// The owner's photos: added and removed in the dashboard, shown by Arn0 (GET /arn0-photos/<id>.jpg, or <id>-s.jpg for the small one).
+var arn0Photos = new arn0Module.Arn0Photos();
+function handleArn0Photos(req, res) {
+    readJsonBody(req, res, function (p) {
+        try {
+            if (p.action === 'add') arn0Photos.add(p.photo, p.thumb);
+            else if (p.action === 'remove') arn0Photos.remove(p.id);
+            else throw new Error('Invalid action');
+            serveJson(res, {ok: true, photos: arn0Photos.list(), max: arn0Module.PHOTO_MAX});
+        } catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+    }, arn0Module.PHOTO_BODY_BYTES);
+}
+function serveArn0Photo(res, name) {
+    var data = arn0Photos.file(name);
+    if (!data) return serveJson(res, {error: 'No such photo'}, 404);
+    res.writeHead(200, {'content-type': 'image/jpeg', 'cache-control': 'private, max-age=31536000', 'content-length': data.length, 'x-content-type-options': 'nosniff'});
+    res.end(data);
 }
 // All three at once, for Arn0's Settings (UpdateAll in app-update.js). Arn0 is closed when its files are replaced: it is opened again if it was on
 // screen, not over another app opened meanwhile. A TV that cannot say what is on screen: opened, as the update was asked for there.

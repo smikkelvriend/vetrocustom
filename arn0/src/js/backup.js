@@ -64,6 +64,7 @@
     }
 
     function note(answer) {
+        if (answer && Array.isArray(answer.photos)) Wallpaper.setOwn(answer.photos);
         state = answer ? (answer.saved ? 'saved' : 'none') : 'away';
         if (answer && answer.saved) {
             savedAt = answer.at;

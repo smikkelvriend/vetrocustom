@@ -292,6 +292,10 @@ pre.small-mono{white-space:pre-wrap;overflow-wrap:anywhere;margin:var(--s2) 0 0}
 .ah-second{margin-top:var(--s4)}
 .ah-save{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s5,24px)}
 .ah-save p{margin:0}
+.ah-photos{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s2)}
+.ah-photos li{position:relative;margin:0}
+.ah-photos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+.ah-photos button{position:absolute;top:4px;right:4px}
 .quick-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4);padding:var(--s4) 0}
 .quick-item+.quick-item{border-top:1px solid var(--border)}
 .quick-group>#quickControl+#quickSdb>.quick-item:first-child{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
@@ -522,7 +526,7 @@ ${tunerPage.css}</style></head><body>
 <div id="factoryTestBanner" class="inline-confirm" role="status" hidden></div><div id="groupTabs" class="tabs" role="tablist" aria-label="Sections" hidden></div><div id="debloatModes" class="segmented" role="group" aria-label="Apps and processes views" hidden><button data-mode="apps" aria-pressed="true">Apps</button><button data-mode="processes" aria-pressed="false">Processes</button><button data-mode="startup" aria-pressed="false">Startup</button></div>
 <section id="q-system" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="updateAllTitle"><h2 class="section-title" id="updateAllTitle">${sectionIcon('update')}Update everything</h2><div id="updateAll"></div></section><div class="panel"><h2 class="section-title">${sectionIcon('update')}Software update</h2><p id="updateVersion" class="notice">Reading…</p><p class="notice">Signed updates from GitHub. Vetro restores the previous version if an update fails to start.</p><p class="notice">If the new version is not there 2 minutes after <em>Updating…</em>, restart the whole TV: hold the remote's power button until it restarts, or unplug it for 30 seconds. Standby is not enough.</p><div class="row"><button id="checkUpdate" disabled>Check for update</button><button id="applyUpdate" class="primary" hidden>Update</button><button id="rollbackUpdate" hidden>Go back to the previous version</button></div><p id="updateStatus" class="notice" role="status" aria-live="polite"></p></div><section class="quick-group" aria-labelledby="arn0UpdateTitle"><h2 class="section-title" id="arn0UpdateTitle">${sectionIcon('update')}Arn0 Launcher update</h2><div id="arn0Update"><p class="section-note">Reading the TV…</p></div></section><section class="quick-group" aria-labelledby="ttUpdateTitle"><h2 class="section-title" id="ttUpdateTitle">${sectionIcon('update')}TizenTube update</h2><div id="tizentubeUpdate"><p class="section-note">Reading the TV…</p></div></section><section class="quick-group general-wide" aria-labelledby="quickBackupTitle"><h2 class="section-title" id="quickBackupTitle">${sectionIcon('storage')}Settings file</h2><div id="quickBackup"></div></section><section class="quick-group" aria-labelledby="quickNoticeTitle"><h2 class="section-title" id="quickNoticeTitle">${sectionIcon('update')}Update notices</h2><p class="notice">This browser checks GitHub for Vetro and Shard updates on opening and every six hours. You install updates manually.</p><label class="switch"><input type="checkbox" role="switch" id="autoUpdateCheck"><span>Look for updates when this page opens</span></label><p id="autoUpdateNote" class="notice" role="status" aria-live="polite"></p></section><section class="quick-group" aria-labelledby="quickDiagTitle"><h2 class="section-title" id="quickDiagTitle">${sectionIcon('update')}Diagnostic report</h2><div class="diag-body"><p class="notice">A JSON file with the TV model, firmware, packages, startup flags, processes and resource use.</p><p class="notice">No passwords, network addresses, device ids, MQTT messages, raw logs or viewing history. App names are in it: review it before sharing.</p><label class="switch"><input type="checkbox" role="switch" id="diagComponents"><span>Include unrecognised components</span></label><p class="notice">Adds their description, permissions and startup details, without paths, addresses or file contents. Up to a minute on a slow TV.</p><p class="notice">For private support only. These three options reset after each download attempt.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyHash"><span>Include firmware key hash</span></label><p class="notice">Reads the firmware key to add a fingerprint that can link reports. The fingerprint is visible in the standard JSON file.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyRaw"><span>Include the raw firmware key</span></label><p class="notice">Adds sensitive key data to a file encrypted on the TV for the developer. Keep this file private.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagFull"><span>Full report</span></label><p class="notice">May include raw logs, serial numbers and network addresses. Typed keys stay masked. The TV encrypts this file for the developer. Firmware key data requires a separate selection above.</p><div class="row"><button id="downloadDiagnostics" class="primary">Download report</button></div><p id="diagnosticStatus" class="notice" role="status" aria-live="polite">Nothing is uploaded.</p></div></section><section class="quick-group" aria-labelledby="quickPairingTitle"><h2 class="section-title" id="quickPairingTitle">${sectionIcon('access')}Pairing</h2><div id="quickPairing"></div></section></section>
 <section id="q-system-advanced" class="stack" hidden><p class="quick-callout">Changes here are hard to undo or stop Vetro from working. Each one asks before it changes anything.</p><section class="quick-group general-wide" aria-labelledby="quickControlTitle"><h2 class="section-title" id="quickControlTitle">${sectionIcon('firmware')}Samsung updates</h2><div id="quickControl"><p class="section-note">Reading the TV…</p></div><div id="quickReboot"></div></section><section class="quick-group general-wide" aria-labelledby="quickRestoreTitle"><h2 class="section-title" id="quickRestoreTitle">${sectionIcon('restore')}Restore the TV</h2><div id="quickRestore"></div></section><section class="quick-group general-wide" aria-labelledby="quickRemoveTitle"><h2 class="section-title" id="quickRemoveTitle">${sectionIcon('remove')}Remove Vetro</h2><div id="quickRemove"></div></section></section>
-<section id="q-arn0" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="arn0HomeTitle"><h2 class="section-title" id="arn0HomeTitle">${sectionIcon('home')}Home screen of Arn0 Launcher</h2><div id="arn0Home"></div></section></section>
+<section id="q-arn0" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="arn0HomeTitle"><h2 class="section-title" id="arn0HomeTitle">${sectionIcon('home')}Home screen of Arn0 Launcher</h2><div id="arn0Home"></div></section><section class="quick-group general-wide" aria-labelledby="arn0PhotosTitle"><h2 class="section-title" id="arn0PhotosTitle">${sectionIcon('home')}Your own photos</h2><div id="arn0Photos"></div></section></section>
 <section id="q-network" class="stack" hidden><section class="quick-group" aria-labelledby="quickSdbTitle"><h2 class="section-title" id="quickSdbTitle">${sectionIcon('access')}SDB access</h2><div id="quickSdb"></div></section></section>
 <section id="q-tracking" class="stack" hidden><section class="quick-group" aria-labelledby="quickTrackingTitle"><h2 class="section-title" id="quickTrackingTitle">${sectionIcon('privacy')}Advertising and tracking</h2><div id="quickTracking"></div></section></section>
 <section id="q-voice" class="stack" hidden><section class="quick-group" aria-labelledby="quickVoiceTitle"><h2 class="section-title" id="quickVoiceTitle">${sectionIcon('voice')}Voice assistants</h2><p class="quick-callout">Disabling one also turns off the remote’s microphone button and voice control.</p><div id="quickVoice"></div></section></section>
@@ -1588,7 +1592,7 @@ function restartTv(){
 // of a good answer. Refresh buttons and the switches read again at once; force (after Restore) forgets every answer.
 var QUICK_FRESH_MS=30000,quickReadAt={},quickReading={};
 var QUICK_TAB_READS=QUICK_READS;
-var QUICK_READERS={factory:loadFactoryTest,leftovers:loadLeftovers,wins:loadWins,dns:loadQuickDns,hbbtv:loadQuickHbbtv,uninstall:loadUninstall,keep:loadKeep,pairing:loadPairingMode,sdb:loadSdbAccess,reboot:renderReboot,perf:loadPerf,arn0:loadArn0Update,tizentube:loadTizenTubeUpdate,arn0home:loadArn0Home};
+var QUICK_READERS={factory:loadFactoryTest,leftovers:loadLeftovers,wins:loadWins,dns:loadQuickDns,hbbtv:loadQuickHbbtv,uninstall:loadUninstall,keep:loadKeep,pairing:loadPairingMode,sdb:loadSdbAccess,reboot:renderReboot,perf:loadPerf,arn0:loadArn0Update,tizentube:loadTizenTubeUpdate,arn0home:loadArn0Home,arn0photos:loadArn0Photos};
 function quickRead(k){
  if(quickReading[k]||quickReadAt[k]&&Date.now()-quickReadAt[k]<QUICK_FRESH_MS)return;
  quickReading[k]=true;Promise.resolve(QUICK_READERS[k]()).catch(function(){}).then(function(){quickReading[k]=false});
@@ -1858,7 +1862,54 @@ function ahSave(){
   ahTake(d);var message='Saved. Arn0 shows it the next time it comes on screen.';ahMsg=message;mark(message,'Saved on the TV');return {resultLabel:'Saved on the TV',message:message};
  },function(e){ahMsg=e.message;throw e})}).finally(function(){ahBusy=false;renderArn0Home()});
 }
+// The owner's photos for Arn0's background and screen saver. This browser makes them the size of the TV screen first: a phone's photo is
+// many times larger than the TV can show, and the TV has little memory.
+var apData=null,apError=null,apBusy='',apMsg='',apAsk=null,AP_BYTES=1500*1024;
+function loadArn0Photos(){return api('/arn0-photos').then(function(d){apData=d;apError=null}).catch(function(e){apError=e.message}).finally(renderArn0Photos)}
+function renderArn0Photos(){
+ var box=$('arn0Photos');if(!box)return;
+ if(!apData){paint(box,'<p class="notice">'+esc(apError||'Reading…')+(apError?' <button data-ap="reload">Read again</button>':'')+'</p>');return}
+ var full=apData.photos.length>=apData.max,off=apBusy?' disabled':'';
+ paint(box,'<div class="quick-item"><div><p>For the background and the screen saver of Arn0. Choose them on the TV under Settings, Background. The photos stay on the TV.</p></div></div>'
+  +(apData.photos.length?'<ul class="ah-photos">'+apData.photos.map(function(id,i){return '<li><img src="/arn0-photos/'+esc(id)+'-s.jpg" alt="Photo '+(i+1)+'" loading="lazy">'+(apAsk===id?'<button data-ap="remove" data-ap-id="'+esc(id)+'"'+off+'>Remove?</button>':'<button data-ap="ask" data-ap-id="'+esc(id)+'" aria-label="Remove photo '+(i+1)+'" title="Remove"'+off+'>×</button>')+'</li>'}).join('')+'</ul>':'<p class="notice">No photos yet.</p>')
+  +'<div class="quick-actions"><label class="file-pick file-button"><input type="file" accept="image/jpeg,image/png,image/webp" multiple data-ap-file'+(apBusy||full?' disabled':'')+'><span>Add photos</span></label></div><p class="section-note" role="status">'+esc(apBusy||apMsg||(full?'There is room for '+apData.max+' photos. Remove one to add another.':apData.photos.length+' of '+apData.max))+'</p>');
+}
+function apCanvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.imageSmoothingQuality='high';return {c:c,x:x}}
+function apDraw(x,from,w,h,W,H,k){x.drawImage(from,(W-w*k)/2,(H-h*k)/2,w*k,h*k)}
+// Fills the screen. A photo that would lose more than a third of itself (an upright one) is shown whole, on a blurred copy of itself.
+function apFit(img){
+ var W=1920,H=1080,w=img.naturalWidth,h=img.naturalHeight,cover=Math.max(W/w,H/h),whole=Math.min(W/w,H/h),t=apCanvas(W,H);
+ if(whole/cover>=0.66)apDraw(t.x,img,w,h,W,H,cover);
+ else{var s=apCanvas(32,18);apDraw(s.x,img,w,h,32,18,Math.max(32/w,18/h));t.x.drawImage(s.c,0,0,W,H);t.x.fillStyle='rgba(0,0,0,.35)';t.x.fillRect(0,0,W,H);apDraw(t.x,img,w,h,W,H,whole)}
+ return t.c;
+}
+function apJpeg(c,max){var q=[0.86,0.75,0.6,0.45];for(var i=0;i<q.length;i++){var u=c.toDataURL('image/jpeg',q[i]),b=u.slice(u.indexOf(',')+1);if(b.length*3/4<=max)return b}throw Error('This photo is too large')}
+function apRead(file){return new Promise(function(ok,no){
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){try{var c=apFit(img),s=apCanvas(384,216);s.x.drawImage(c,0,0,384,216);ok({action:'add',photo:apJpeg(c,AP_BYTES),thumb:apJpeg(s.c,120*1024)})}catch(e){no(e)}URL.revokeObjectURL(url)};
+ img.onerror=function(){URL.revokeObjectURL(url);no(Error('This browser cannot open it'))};
+ img.src=url;
+})}
+function apAdd(files){
+ files=Array.prototype.slice.call(files||[]);if(!files.length||apBusy||!apData)return;
+ var room=apData.max-apData.photos.length,over=files.length-room,done=0,bad=[];files=files.slice(0,room);apMsg='';apAsk=null;
+ return files.reduce(function(before,f,i){return before.then(function(){
+  apBusy='Sending photo '+(i+1)+' of '+files.length+'…';renderArn0Photos();
+  return apRead(f).then(function(p){return api('/arn0-photos',p)}).then(function(d){apData=d;done++},function(e){bad.push(f.name+': '+e.message)});
+ })},Promise.resolve()).then(function(){
+  apBusy='';apMsg=(done?done+(done===1?' photo':' photos')+' added. Arn0 has '+(done===1?'it':'them')+' the next time it comes on screen.':'')+(bad.length?' Not added: '+bad.join('; ')+'.':'')+(over>0?' No room for '+over+' more.':'');renderArn0Photos();
+ });
+}
+function apAction(b){
+ var a=b.dataset.ap,id=b.dataset.apId;if(apBusy)return;
+ if(a==='reload')return loadArn0Photos();
+ if(a==='ask'){apAsk=id;renderArn0Photos();var r=document.querySelector('[data-ap="remove"]');if(r&&r.focus)r.focus();return}
+ if(a!=='remove')return;
+ apAsk=null;apBusy='Removing…';renderArn0Photos();
+ return api('/arn0-photos',{action:'remove',id:id}).then(function(d){apData=d;apMsg='Removed.'},function(e){apMsg=e.message}).then(function(){apBusy='';renderArn0Photos()});
+}
 var quickClick=function(e){
+ var p0=e.target.closest&&e.target.closest('[data-ap]');if(p0&&p0.dataset&&p0.dataset.ap!=null)return apAction(p0);
  var h0=e.target.closest&&e.target.closest('[data-ah]');if(h0&&h0.dataset&&h0.dataset.ah!=null)return ahAction(h0);
  var u0=e.target.closest&&e.target.closest('[data-all]');if(u0&&u0.dataset&&u0.dataset.all!=null)return allAction(u0.dataset.all);
  var a0=e.target.closest&&e.target.closest('[data-arn0]');if(a0&&a0.dataset&&a0.dataset.arn0!=null)return arn0Action(a0.dataset.arn0);
@@ -2996,7 +3047,7 @@ $('plugins').onclick=function(e){var t=e.target,ds=t.dataset||{};
  if(e.target.dataset&&e.target.dataset.pluginResume!=null){if(pluginBusy)return;pluginBusy=true;renderPlugins();api('/plugins/resume',{}).then(function(){pluginBusy=false;return loadPlugins(true)}).catch(function(err){pluginBusy=false;pluginError=err.message;renderPlugins()})}};
 setInterval(function(){var a=document.activeElement;if(currentPanel==='plugins'&&!document.hidden&&!pluginBusy&&!(a&&a.dataset&&a.dataset.pluginFile!=null))loadPlugins()},5000);
 // The Quick settings cards sit in the q-* sections and the Remapper's key pop-ups card: one change and one click handler for all of them.
-if($('q-arn0')){$('q-arn0').onclick=quickClick;$('q-arn0').oninput=function(e){var n=e.target;if(n&&n.dataset&&(n.dataset.ahName!=null||n.dataset.ahPort!=null))ahInput(n)}}
+if($('q-arn0')){$('q-arn0').onclick=quickClick;$('q-arn0').onchange=function(e){var n=e.target;if(n&&n.dataset&&n.dataset.apFile!=null){var fs=Array.prototype.slice.call(n.files||[]);n.value='';apAdd(fs)}};$('q-arn0').oninput=function(e){var n=e.target;if(n&&n.dataset&&(n.dataset.ahName!=null||n.dataset.ahPort!=null))ahInput(n)}}
 ['q-tracking','q-voice','q-performance','q-apps','q-uninstall','q-network','q-system','q-system-advanced','quickRemote'].forEach(function(id){var n=$(id);if(n){n.onchange=quickChange;n.onclick=quickClick}});
 $('dock').onchange=function(e){var x=e.target;if(!x.dataset)return;
  if(x.dataset.uiTasks!=null)return uiChange(e);

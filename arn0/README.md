@@ -45,7 +45,8 @@ wallpaper. Most of it is also editable from the launcher's own Settings once it 
 the TV's copy wins (`config.js` only supplies the defaults).
 
 Beyond config: tile colours and brand marks in [`src/js/brands.js`](src/js/brands.js), the whole
-look in [`src/css/style.css`](src/css/style.css), and your own photos as wallpapers.
+look in [`src/css/style.css`](src/css/style.css), and the built-in wallpapers.
+Your own photos need no build: add them in Vetro's dashboard (*Launcher & Home > Arn0 Home*).
 
 Anything specific to your own TV — weather coordinates, a devlog address — belongs in
 `src/js/config.local.js` instead. That file is gitignored and merged over `config.js` one level

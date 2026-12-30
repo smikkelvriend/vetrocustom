@@ -13,10 +13,39 @@
 
     var token = 0;
 
-    function list() { return window.WALLPAPERS || []; }
+    // The owner's own photos, added in Vetro's dashboard and kept by Vetro on this TV. The ids are remembered, so Home can ask for
+    // the right photo at once at the next start.
+    var OWN_URL = 'http://127.0.0.1:8099/arn0-photos/';
+    var OWN_KEY = 'arn0.photos.v1';
+    var own = [];
+
+    function readOwn(ids) {
+        own = (Array.isArray(ids) ? ids : []).filter(function (id) { return /^[a-z0-9]{8,24}$/.test(id); }).map(function (id, i) {
+            return { key: 'own-' + id, title: T('Own photo {0}', i + 1), file: OWN_URL + id + '.jpg', thumb: OWN_URL + id + '-s.jpg', own: true };
+        });
+    }
+
+    try {
+        readOwn(JSON.parse(localStorage.getItem(OWN_KEY)));
+    } catch (e) {
+        own = [];
+    }
+
+    function setOwn(ids) {
+        var before = own.map(function (w) { return w.key; }).join();
+        readOwn(ids);
+        if (own.map(function (w) { return w.key; }).join() === before) return;
+        localStorage.setItem(OWN_KEY, JSON.stringify(own.map(function (w) { return w.key.slice(4); })));
+        apply();
+    }
+
+    function list() { return own.concat(window.WALLPAPERS || []); }
+
+    // What Rotate goes through.
+    function cycle() { return Prefs.get().wallpaper.source === 'own' && own.length ? own : list(); }
 
     function find(key) {
-        return list().find(function (w) { return w.key === key; }) || list()[0] || null;
+        return list().find(function (w) { return w.key === key; }) || (window.WALLPAPERS || [])[0] || null;
     }
 
     function interval(key) {
@@ -28,7 +57,7 @@
 
     // The next image is decoded before it replaces the current one, so the screen never flashes empty.
     // No wallpaper falls back to the stylesheet's plain gradient (img/bg.jpg).
-    function display(w) {
+    function display(w, tries) {
         var t = ++token;
         if (!w) {
             bg().style.backgroundImage = '';
@@ -38,7 +67,11 @@
         img.onload = function () {
             if (t === token) bg().style.backgroundImage = 'url("' + w.file + '")';
         };
-        img.onerror = function () { DevLog.log('Wallpaper failed to load: ' + w.file); };
+        img.onerror = function () {
+            DevLog.log('Wallpaper failed to load: ' + w.file);
+            // At power-on Arn0 can be up before Vetro, which has the owner's photos.
+            if (w.own && (tries || 0) < 12) setTimeout(function () { if (t === token) display(w, (tries || 0) + 1); }, 5000);
+        };
         img.src = w.file;
     }
 
@@ -49,7 +82,7 @@
 
     function next() {
         var p = Prefs.get().wallpaper;
-        var l = list();
+        var l = cycle();
         if (!l.length) return null;
         var i = l.findIndex(function (w) { return w.key === p.photo; });
         p.photo = l[(i + 1) % l.length].key;
@@ -87,6 +120,9 @@
     window.Wallpaper = {
         INTERVALS: INTERVALS,
         list: list,
+        cycle: cycle,
+        own: function () { return own; },
+        setOwn: setOwn,
         find: find,
         interval: interval,
         apply: apply,

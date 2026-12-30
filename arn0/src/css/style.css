@@ -578,7 +578,15 @@ h1, h2 {
     row-gap: 26px;
 }
 
+.thumbs-viewport {
+    height: 500px;
+    margin: -14px;
+    padding: 14px;
+    overflow: hidden;
+}
+
 .thumb img {
+    object-fit: cover;
     display: block;
     width: 256px;
     height: 144px;

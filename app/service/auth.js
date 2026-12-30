@@ -217,7 +217,7 @@ function refuse(req, res, url, code, body) {
 // What the Vetro app on the TV (opaque Origin) may call without a key: its own routes and the quick controls of the TV page, whose
 // tiles it presses (POST /screen/control) and reads (GET /screen/controls).
 var SELF_OPAQUE_ROUTES = {'/status': true, '/probe': true, '/screen': true, '/auth/pending': true, '/screen/controls': true, '/screen/control': true,
-    // Arn0 Launcher, also an app on the TV, keeps a copy of its own settings with Vetro (app-settings.js) and nothing else. It is not one of
+    // Arn0 Launcher, also an app on the TV, keeps a copy of its own settings with Vetro (app-settings.js); the answer also names the owner's photos. It is not one of
     // WIDGET_ROUTES: Arn0 cannot show a pairing code, so seeing it must not turn pairing on.
     // /updates (UpdateAll in app-update.js) is like the update of /screen/control: it can only install what is signed with the update key.
     '/arn0-settings': true, '/updates': true};

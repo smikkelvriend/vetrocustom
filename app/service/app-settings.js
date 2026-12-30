@@ -15,7 +15,7 @@ var ID_RE = /^[\w.-]{1,120}$/, WORD_RE = /^[\w+-]{1,40}$/, CONTROL_RE = /[\u0000
 // The simple settings: which fields each group has and what kind of value.
 var GROUPS = {
     sound: {enabled: 'boolean', preset: 'word'},
-    wallpaper: {mode: 'word', photo: 'word', interval: 'word', lastChange: 'number'},
+    wallpaper: {mode: 'word', photo: 'word', source: 'word', interval: 'word', lastChange: 'number'},
     screensaver: {enabled: 'boolean', delay: 'word', photoEvery: 'word', dark: 'word'},
     appearance: {clock: 'word', showDate: 'boolean', language: 'word', locale: 'word', font: 'word', names: 'word'},
     weather: {place: 'name', latitude: 'number', longitude: 'number', unit: 'word', home: 'boolean'},
@@ -125,5 +125,54 @@ TizenTubeSettings.prototype.write = function (code, by) {
     return {ok: true, saved: true, at: at};
 };
 
-module.exports = {Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
+// --- The owner's own photos for Arn0's wallpaper and screen saver ---
+// The dashboard makes them the size of the screen before sending (dashboard.js), each with a small one for Arn0's Settings. The folder's
+// name starts with vetro-, so "Remove saved data" (restore.js) takes it along.
+var PHOTO_DIR = process.env.VETRO_ARN0_PHOTOS || '/opt/usr/home/owner/share/vetro-arn0-photos';
+var PHOTO_MAX = 24, PHOTO_BYTES = 1536 * 1024, THUMB_BYTES = 128 * 1024;
+var PHOTO_FILE_RE = /^([a-z0-9]{8,24})(-s)?\.jpg$/, PHOTO_ID_RE = /^[a-z0-9]{8,24}$/, BASE64_RE = /^[A-Za-z0-9+\/]+={0,2}$/;
+
+function jpeg(text, max) {
+    if (typeof text !== 'string' || text.length > max * 4 / 3 + 4 || !BASE64_RE.test(text)) throw Error('This photo is too large or not readable');
+    var b = Buffer.from(text, 'base64');
+    if (b.length < 100 || b[0] !== 0xff || b[1] !== 0xd8 || b[2] !== 0xff) throw Error('This is not a JPEG photo');
+    return b;
+}
+function Arn0Photos(options) {
+    options = options || {};
+    this.fs = options.fs || fs;
+    this.dir = options.dir || PHOTO_DIR;
+    this.now = options.now || Date.now;
+}
+// The ids, oldest first: an id starts with the time it was added.
+Arn0Photos.prototype.list = function () {
+    var names;
+    try { names = this.fs.readdirSync(this.dir); } catch (e) { return []; }
+    return names.filter(function (n) { var m = PHOTO_FILE_RE.exec(n); return m && !m[2] && names.indexOf(m[1] + '-s.jpg') >= 0; }).map(function (n) { return n.slice(0, -4); }).sort();
+};
+Arn0Photos.prototype.add = function (photo, thumb) {
+    var big = jpeg(photo, PHOTO_BYTES), small = jpeg(thumb, THUMB_BYTES);
+    if (this.list().length >= PHOTO_MAX) throw Error('There is room for ' + PHOTO_MAX + ' photos. Remove one first.');
+    try { this.fs.mkdirSync(this.dir, 448); } catch (e) { if (e.code !== 'EEXIST') throw e; }
+    var id = ('000000000' + this.now().toString(36)).slice(-9) + require('crypto').randomBytes(4).toString('hex');
+    var base = this.dir + '/' + id;
+    try {
+        this.fs.writeFileSync(base + '-s.jpg', small, {mode: 384});
+        this.fs.writeFileSync(base + '.jpg.tmp', big, {mode: 384});
+        this.fs.renameSync(base + '.jpg.tmp', base + '.jpg');   // listed only when it is whole
+    } catch (e) { this.remove(id); throw e; }
+    return id;
+};
+Arn0Photos.prototype.remove = function (id) {
+    if (typeof id !== 'string' || !PHOTO_ID_RE.test(id)) throw Error('Unknown photo');
+    var self = this;
+    ['.jpg', '-s.jpg', '.jpg.tmp'].forEach(function (end) { try { self.fs.unlinkSync(self.dir + '/' + id + end); } catch (e) { if (e.code !== 'ENOENT') throw e; } });
+};
+// The file of /arn0-photos/<name>, or null.
+Arn0Photos.prototype.file = function (name) {
+    if (!PHOTO_FILE_RE.test(name)) return null;
+    try { return this.fs.readFileSync(this.dir + '/' + name); } catch (e) { return null; }
+};
+
+module.exports = {Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
     TizenTubeSettings: TizenTubeSettings, validCode: validCode, MAX_CODE_BYTES: MAX_CODE + 1024};
