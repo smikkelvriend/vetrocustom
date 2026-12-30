@@ -57,6 +57,8 @@
     var NUDGES = [[0, 0], [7, -5], [-6, 6], [4, 8]];
     var FADE_MS = 2000;             // crossfade, also set as the default in the stylesheet
     var POLL_MS = 1000;
+    var JUMP_MS = 30 * 1000;    // a poll this late: the clock was set (after a power cut) or JavaScript was paused
+    var lastPoll = Date.now();
 
     var open = false;
     var returnTo = 'home';
@@ -233,6 +235,9 @@
         clockPos = (clockPos + 1) % CLOCK_POSITIONS;
         setClockPos(clockPos);
         nextClockMoveAt = Date.now() + CLOCK_MOVE_MS;
+        // The screen saver can be up for hours: ask again when the hour is up, and hide a reading that got too old.
+        renderWeather();
+        if (window.Weather) Weather.refresh();
     }
 
     // Hidden outright when there is no usable reading: see the note on staleness in weather.js.
@@ -364,6 +369,14 @@
             onBack: function () { close(); return true; }
         });
         setInterval(function () {
+            var now = Date.now();
+            var jump = now - lastPoll;
+            lastPoll = now;
+            // That time did not pass in front of the screen: it is not idle time, and not time the screen saver was up.
+            if (jump > JUMP_MS || jump < 0) {
+                lastInput = now;
+                openedAt += jump;
+            }
             if (open) {
                 tick();
                 return;
