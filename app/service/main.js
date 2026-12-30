@@ -1801,6 +1801,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
         if (url === '/updates') return handleUpdates(req, res);
         if (url === '/arn0-photos') return handleArn0Photos(req, res);
+        if (url === '/tizentube-play') return readJsonBody(req, res, function (p) { serveArn0Tv(res, playLink(p.link)); });
         if (url === '/arn0-tv') return readJsonBody(req, res, function (p) { serveArn0Tv(res, arn0Tv.set(p)); });
         if (url === '/tizentube-speed' || url === '/tizentube-recent') return readJsonBody(req, res, function (p) {
             try { serveJson(res, url === '/tizentube-speed' ? arn0Module.speed.write(p.speed) : arn0Module.recent.write(p.recent)); } catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
@@ -2024,6 +2025,26 @@ function serveArn0Photo(res, name) {
     if (!data) return serveJson(res, {error: 'No such photo'}, 404);
     res.writeHead(200, {'content-type': 'image/jpeg', 'cache-control': 'private, max-age=31536000', 'content-length': data.length, 'x-content-type-options': 'nosniff'});
     res.end(data);
+}
+// A YouTube link from the dashboard, opened in TizenTube.
+function playLink(link) {
+    var id = arn0Module.videoIdOf(link);
+    if (!id) return Promise.reject(new Error('This is not a link to a YouTube video'));
+    return tizenTubeUpdater.status().then(function (s) {
+        if (s.installed === false) throw new Error('TizenTube is not installed on this TV');
+        return arn0Module.playOnTv(id, tizenTubeUpdater.appId, agentExecute, offerVideo, function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); });
+    });
+}
+function offerVideo(id) {
+    return new Promise(function (resolve) {
+        var req = http.request({host: '127.0.0.1', port: 8100, method: 'POST', path: '/tizentube/open?v=' + id, headers: {'content-length': 0}}, function (r) {
+            r.resume();
+            resolve(r.statusCode === 200 ? 'ok' : 'old');
+        });
+        req.setTimeout(3000, function () { req.abort(); });
+        req.on('error', function () { resolve('away'); });
+        req.end();
+    });
 }
 // The dashboard's "Check this TV" (System & maintenance).
 function runSelfCheck() {

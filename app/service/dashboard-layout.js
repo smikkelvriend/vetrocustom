@@ -30,7 +30,8 @@ var GROUPS = [
         {id: 'background', label: 'Background services', panel: 'q-performance', quick: true}]},
     {id: 'remote', label: 'Remote', desc: 'Shortcuts on the remote, the key interception and Samsung’s key pop-ups.', icon: 'remote', parts: [
         {id: 'remapper', label: 'Remapper', panel: 'remote'},
-        {id: 'keys', label: 'Send keys', panel: 'tvsettings', settings: 'keys'}]},
+        {id: 'keys', label: 'Send keys', panel: 'tvsettings', settings: 'keys'},
+        {id: 'youtube', label: 'YouTube link', panel: 'q-youtube', quick: true}]},
     {id: 'apps', label: 'Apps', desc: 'Every app on the TV: switch off, remove, keep removed.', icon: 'apps', parts: [
         {id: 'list', label: 'Apps and processes', panel: 'apps'},
         {id: 'manage', label: 'Disable and keep removed', panel: 'q-apps', quick: true},
@@ -55,7 +56,7 @@ var SETTINGS_VIEWS = {'picture-sound': ['picture', 'audio', 'advanced'], inputs:
 
 // What each Quick settings panel reads from the TV when it is shown (the readers of the dashboard's QUICK_READERS).
 var QUICK_READS = {'q-tracking': ['wins', 'dns', 'hbbtv'], 'q-voice': [], 'q-performance': ['leftovers', 'wins', 'perf'], 'q-apps': ['wins', 'keep'],
-    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-arn0': ['arn0home', 'arn0photos'], 'q-system': ['pairing', 'arn0', 'tizentube', 'speed'], 'q-system-advanced': ['wins'], remote: ['wins']};
+    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-arn0': ['arn0home', 'arn0photos'], 'q-youtube': [], 'q-system': ['pairing', 'arn0', 'tizentube', 'speed'], 'q-system-advanced': ['wins'], remote: ['wins']};
 
 // Old addresses (the side menu's tabs, their sub-tabs and the names the page used internally) and where they lead now.
 var REDIRECTS = {
@@ -135,6 +136,7 @@ var SETTINGS = [
     s('remote', 'remapper', 'Remote interception', '#filter', 'interception keys'),
     s('remote', 'remapper', 'Hide remote key guides', 'keyguides', 'guide pop-up picture remote experimental'),
     s('remote', 'keys', 'Send keys', null, 'remote buttons arrows ok back'),
+    s('remote', 'youtube', 'Open a YouTube link on the TV', '#playLink', 'youtube link url send play video phone cast tizentube'),
     s('apps', 'list', 'Apps and processes', null, 'disable uninstall stop start at boot auto restart processes startup flags'),
     s('apps', 'manage', 'Netflix', 'app-netflix'), s('apps', 'manage', 'Prime Video', 'app-primevideo', 'amazon'),
     s('apps', 'manage', 'YouTube', 'app-youtube'), s('apps', 'manage', 'Apple TV', 'app-appletv'),

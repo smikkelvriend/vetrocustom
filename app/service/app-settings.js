@@ -308,5 +308,28 @@ function describeSpeed(r) {
         (s.videos.length ? ', video ' + mean(s.videos) + ' (' + s.videos.length + ')' : '') + (s.pages.length ? ', page ' + mean(s.pages) + ' (' + s.pages.length + ')' : '');
 }
 
-module.exports = {selfCheck: selfCheck, ago: ago, describeTv: describeTv, describeSpeed: describeSpeed, TvChoices: TvChoices, parseTv: parseTv, speed: speed, recent: recent, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
+// --- A YouTube link opened on the TV, sent from the dashboard ---
+var LINK_RE = /^(?:https?:\/\/)?(?:(?:www\.|m\.|music\.)?youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/i;
+// A phone's Share gives the title and the link together: any word of it may be the link. A bare id counts only on its own.
+function videoIdOf(link) {
+    var words = String(link || '').slice(0, 2000).trim().split(/\s+/), found = null;
+    words.forEach(function (w) { var m = LINK_RE.exec(w); if (m && !found) found = m[1]; });
+    return found || (words.length === 1 && VIDEO_RE.test(words[0]) ? words[0] : null);
+}
+// TizenTube gets the video twice: as the argument it is started with, and through its own service for when it is open already
+// (it asks there: tizentube/mods/utils/wantedVideo.js). It opens it once. offer() hands it to that service: Promise of 'ok',
+// 'away' (not running yet) or 'old' (a version that does not know this).
+function playOnTv(id, appId, execute, offer, wait) {
+    if (!VIDEO_RE.test(id)) return Promise.reject(Error('This is not a link to a YouTube video'));
+    var hand = function (left) {
+        return offer(id).then(function (r) { return r === 'away' && left ? wait(1000).then(function () { return hand(left - 1); }) : r; });
+    };
+    return execute('/usr/bin/app_launcher -s ' + appId + ' module \'{"args":"v=' + id + '"}\'', 15000).then(function (r) {
+        if (!r || r.timed_out || r.exit_code) throw Error('TizenTube could not be opened');
+        hand(25);
+        return {ok: true, id: id};
+    });
+}
+
+module.exports = {videoIdOf: videoIdOf, playOnTv: playOnTv, selfCheck: selfCheck, ago: ago, describeTv: describeTv, describeSpeed: describeSpeed, TvChoices: TvChoices, parseTv: parseTv, speed: speed, recent: recent, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
     TizenTubeSettings: TizenTubeSettings, validCode: validCode, MAX_CODE_BYTES: MAX_CODE + 1024};

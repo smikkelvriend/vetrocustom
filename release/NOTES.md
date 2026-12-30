@@ -18,6 +18,7 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 - **Arn0 0.6.14: OK vasthouden.** Houd OK ingedrukt op een app om die te verplaatsen, een andere naam te geven of van Home te halen. Bij *Alle apps* zet je er een app mee op Home.
 - **Slaaptimer, beeldmodus en apps afsluiten in Arn0.** Houd OK ingedrukt op het tandwiel.
 - **Zelftest in het dashboard.** Onder *System & maintenance* laat *Check this TV* per onderdeel zien of het op jouw tv werkt, met een tekst die je kunt doorsturen. De test verandert niets.
+- **YouTube-link vanaf je telefoon.** Plak een link in het dashboard onder *Remote → YouTube link* en de video opent in TizenTube.
 - **Originele taal in TizenTube.** Een nieuwe instelling laat nagesynchroniseerde video's met de originele stem beginnen. Staat standaard uit.
 - **Verder kijken vanuit Arn0.** Houd OK ingedrukt op TizenTube en je ziet je laatste drie onafgekeken video's. Zet daarvoor in TizenTube *Video's hervatten waar ik gebleven was* aan.
 - **TizenTube 2.9.6: betere wachtrij.** De wachtrij blijft 12 uur bewaard als je TizenTube sluit of de tv uitzet. Houd OK ingedrukt op een video in de wachtrij om hem eruit te halen.

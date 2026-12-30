@@ -105,6 +105,17 @@ const tvTest = (async () => {
     assert.deepEqual(rows.map(r => [r.name, r.ok, r.text]), [['a', true, 'fine now'], ['b', false, 'no'], ['c', false, 'worse'], ['d', false, 'No answer after 0 s']]);
     assert.throws(() => describeTv(parseTv('')), /sleep timer/); assert.throws(() => describeSpeed({at: 0, value: null}), /Nothing measured/);
     assert.match(describeSpeed({at: Date.now() - 6e5, value: {starts: [{total: 9000}, {total: 11000}], videos: [2500], pages: []}}), /^10 min ago, start 10\.0 s \(2\), video 2\.5 s \(1\)$/);
+    const {videoIdOf, playOnTv} = require('../service/app-settings.js');
+    for (const link of ['https://youtu.be/dQw4w9WgXcQ?si=abc', 'https://www.youtube.com/watch?app=desktop&v=dQw4w9WgXcQ&t=3s', 'm.youtube.com/shorts/dQw4w9WgXcQ', 'A title: more https://youtube.com/live/dQw4w9WgXcQ?x=1', ' dQw4w9WgXcQ '])
+        assert.equal(videoIdOf(link), 'dQw4w9WgXcQ', link);
+    for (const link of ['', null, 'https://example.com/watch?v=dQw4w9WgXcQ', 'https://youtube.com.evil.com/watch?v=dQw4w9WgXcQ', 'https://youtu.be/dQw4w9WgXcQQ', "dQw4w9WgXc'", 'https://www.youtube.com/@channel', 'some words here'])
+        assert.equal(videoIdOf(link), null, String(link));
+    const ran = [], offers = ['away', 'away', 'ok', 'never'];
+    await playOnTv('dQw4w9WgXcQ', 'a.B', c => { ran.push(c); return Promise.resolve({exit_code: 0}); }, () => Promise.resolve(offers.shift()), () => Promise.resolve());
+    await new Promise(r => setTimeout(r, 20));
+    assert.deepEqual([ran, offers], [[`/usr/bin/app_launcher -s a.B module '{"args":"v=dQw4w9WgXcQ"}'`], ['never']], 'handed over until its service is there');
+    await assert.rejects(playOnTv("x'; reboot", 'a.B', () => assert.fail('must not run')), /not a link/);
+    await assert.rejects(playOnTv('dQw4w9WgXcQ', 'a.B', () => Promise.resolve({exit_code: 1}), () => assert.fail('not opened')), /could not be opened/);
     assert.deepEqual(parseTv(''), {ok: true, sleep: null, sleepChoices: [0, 30, 60, 120, 180], picture: [], running: []});
 })();
 

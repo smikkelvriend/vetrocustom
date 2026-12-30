@@ -5,6 +5,7 @@ import resolveCommand from '../resolveCommand.js';
 import { hasPin } from '../utils/pin.js';
 import { onPlayer } from '../utils/Player.js';
 import { recentVideos, withTitle } from '../utils/recentVideos.js';
+import { watchForVideo } from '../utils/wantedVideo.js';
 
 const KEY = 'tizentube-titles';
 let sent = null;
@@ -33,11 +34,10 @@ function tell() {
   else fetch('/tizentube/recent', { method: 'POST', body: text }).catch(() => { sent = null; });
 }
 
-function openWanted(isStart) {
-  fetch('/tizentube/open').then((r) => r.json()).then(({ v }) => {
-    // At a start the video is already in the address.
-    if (v && !isStart) resolveCommand({ watchEndpoint: { videoId: v } });
-  }).catch(() => { /* an older service still runs after an update */ });
+function openVideo(videoId) {
+  if (!Object.keys(window._yttv || {}).some((key) => window._yttv[key]?.instance?.resolveCommand)) return false;
+  resolveCommand({ watchEndpoint: { videoId } });
+  return true;
 }
 
 if (typeof document !== 'undefined' && location.hostname === 'localhost') {
@@ -52,8 +52,14 @@ if (typeof document !== 'undefined' && location.hostname === 'localhost') {
   }));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) tell();
-    else openWanted(false);
+    else look();
   });
-  openWanted(true);
+  const look = watchForVideo({
+    ask: () => fetch('/tizentube/open').then((r) => r.json()).then(({ v }) => v),
+    open: openVideo,
+    address: () => location.href,
+    hidden: () => document.hidden,
+    later: setTimeout.bind(window),
+  });
   soon();
 }
