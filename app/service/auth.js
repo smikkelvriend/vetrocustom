@@ -220,8 +220,9 @@ var SELF_OPAQUE_ROUTES = {'/status': true, '/probe': true, '/screen': true, '/au
     // Arn0 Launcher, also an app on the TV, keeps a copy of its own settings with Vetro (app-settings.js); the answer also names the owner's photos and
     // the videos TizenTube was not finished with (only when its resume setting is on). It is not one of
     // WIDGET_ROUTES: Arn0 cannot show a pairing code, so seeing it must not turn pairing on.
+    // /arn0-tv sets the sleep timer and the picture mode, nothing else.
     // /updates (UpdateAll in app-update.js) is like the update of /screen/control: it can only install what is signed with the update key.
-    '/arn0-settings': true, '/updates': true};
+    '/arn0-settings': true, '/arn0-tv': true, '/updates': true};
 var PAGE_ROUTES = {'/status': true, '/probe': true, '/screen': true, '/screen/controls': true};
 // The Origin a packaged TV page sends: opaque ("null") on the TVs we know. A TV runtime may instead send its own scheme
 // (file:, app:...); 0.3.5 never looked at it, so it is accepted too. A web site's origin is always http(s), and a

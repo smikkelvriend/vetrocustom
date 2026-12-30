@@ -66,8 +66,38 @@ assert.throws(() => photos.add(jpg(200), jpg(200)), /room for/);
     assert.throws(() => recent.write('{}', file2), /Nothing usable/);
 }
 
+// ---- the TV's sleep timer and picture mode, with a TV that keeps them
+const tvTest = (async () => {
+    const {TvChoices, parseTv} = require('../service/app-settings.js');
+    let index = 0, left = 0, mode = 65538, stuck = false; const sent = [];
+    const offered = [65536, 65537, 65538, 655360];
+    const tv = new TvChoices(cmd => {
+        sent.push(cmd);
+        let m;
+        if ((m = /savetime (\d) && .*time_t (\d+)$/.exec(cmd))) { if (!stuck) { index = +m[1]; left = +m[2]; } return Promise.resolve({stdout: ''}); }
+        if ((m = /SetPictureMode ii (\d+) 1$/.exec(cmd))) { if (!stuck) mode = +m[1]; return Promise.resolve({stdout: 'i 0\n'}); }
+        const ids = [...cmd.matchAll(/CheckPictureModeByMode i (\d+)/g)].map(x => +x[1]);
+        return Promise.resolve({stdout: `memory/menu/system/time/sleeptimer/savetime, value = ${index} (Int32)\ndb/menu/system/time/sleeptimer/time_t, value = ${left} (String)\n__PICTURE__\nii ${mode} 0\n__MODES__\n` +
+            ids.map(i => i === 65541 ? 'x' : 'i ' + (offered.includes(i) ? 1 : 0)).join('\n') + '\n'});
+    });
+    let now = await tv.read();
+    assert.deepEqual(now.sleep, {minutes: 0, left: 0});
+    assert.deepEqual(now.picture.map(m => m.name + (m.on ? '*' : '')), ['Dynamic', 'Standard', 'Movie*', 'Filmmaker Mode']);
+    now = await tv.set({sleep: 60}); assert.deepEqual(now.sleep, {minutes: 60, left: 60});
+    now = await tv.set({picture: 655360}); assert.equal(now.picture.find(m => m.on).name, 'Filmmaker Mode');
+    now = await tv.set({sleep: 0}); assert.deepEqual(now.sleep, {minutes: 0, left: 0});
+    const before = sent.length;
+    for (const bad of [{sleep: 45}, {sleep: '60; reboot'}, {picture: 65541}, {picture: '65536'}, {}, null]) await assert.rejects(tv.set(bad), /does not offer/);
+    assert.ok(sent.slice(before).every(c => !/ set |SetPicture/.test(c)), 'nothing else reaches the TV');
+    stuck = true; await assert.rejects(tv.set({sleep: 30}), /did not keep/); await assert.rejects(tv.set({picture: 65536}), /did not keep/);
+    mode = 65547; assert.deepEqual((await tv.read()).picture, [], 'game mode: nothing to choose');
+    mode = 327705; assert.equal((await tv.read()).picture.length, 4, 'the picture of Samsung’s Home: any mode, none ticked');
+    assert.deepEqual(parseTv(''), {ok: true, sleep: null, sleepChoices: [0, 30, 60, 120, 180], picture: []});
+})();
+
 // ---- the routes
 (async () => {
+    await tvTest;
     const service = require('./service-harness.cjs')(path.resolve(__dirname, '..'));
     const server = http.createServer(service.router);
     await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -104,6 +134,7 @@ assert.throws(() => photos.add(jpg(200), jpg(200)), /room for/);
         const gate = (method, url, origin, ip) => { let code = 200; const res = {writeHead(c) { code = c; }, end() {}};
             auth.gate({method, url, socket: {remoteAddress: ip || '127.0.0.1'}, headers: Object.assign({host: '127.0.0.1:8099'}, origin ? {origin} : {})}, res, url, {}); return code; };
         assert.equal(gate('POST', '/arn0-settings', 'null'), 200, 'Arn0');
+        assert.equal(gate('POST', '/arn0-tv', 'null'), 200); assert.equal(gate('POST', '/arn0-tv', 'null', '192.168.1.9'), 403); assert.equal(gate('POST', '/arn0-tv', 'http://evil.example'), 403);
         assert.equal(gate('POST', '/arn0-settings', 'null', '192.168.1.9'), 403, 'only from the TV itself');
         assert.equal(gate('POST', '/arn0-settings', 'http://evil.example'), 403);
         assert.equal(gate('POST', '/arn0-settings/edit', 'null'), 403, 'a page on the TV cannot pass for the dashboard');

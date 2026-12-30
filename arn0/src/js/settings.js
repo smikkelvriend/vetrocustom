@@ -115,6 +115,7 @@
             { label: T('Navigation sound'), value: soundSummary(), run: function () { UI.show('sound-settings'); } },
             { label: T('Screen saver'), value: screensaverSummary(), run: function () { UI.show('screensaver-settings'); } },
             { label: T('Weather'), value: Weather.place() || T('Off'), run: function () { UI.show('weather'); } },
+            { label: T('Sleep timer'), value: T('And picture mode'), run: TvMenu.open },
             { label: T('Samsung Home'), value: T('Smart Hub and TV settings'), run: openSamsungHome },
             { label: T('Advanced'), value: T('Refresh, reset, Lab'), run: function () { UI.show('advanced'); } }
         ];

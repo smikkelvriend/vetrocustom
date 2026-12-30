@@ -23,6 +23,13 @@
         'On': 'Aan', 'Off': 'Uit', 'Show': 'Tonen', 'Hide': 'Verbergen', 'Always': 'Altijd', 'Never': 'Nooit', 'Try it': 'Proberen', 'Remove': 'Verwijderen',
         'Background': 'Achtergrond', 'Apps on Home': 'Apps op Home', '{0} on Home': '{0} op Home', 'Appearance': 'Weergave', 'Navigation sound': 'Navigatiegeluid',
         'Screen saver': 'Schermbeveiliging', 'Smart Hub and TV settings': 'Smart Hub en tv-instellingen', 'Advanced': 'Geavanceerd', 'Refresh, reset, Lab': 'Vernieuwen, resetten, Lab',
+        // Sleep timer and picture mode of the TV
+        'And picture mode': 'En beeldmodus', 'Sleep timer': 'Slaaptimer', 'Picture mode': 'Beeldmodus',
+        '{0} min': '{0} min', 'TV off in {0} min': 'Tv uit over {0} min', 'Sleep timer off': 'Slaaptimer uit', 'Not available': 'Niet beschikbaar',
+        'Not available on this TV now': 'Nu niet beschikbaar op deze tv', 'Asking the TV…': 'Tv uitlezen…', 'The TV could not be asked': 'De tv is niet uit te lezen',
+        'The TV did not accept this': 'De tv heeft dit niet overgenomen',
+        'Dynamic': 'Dynamisch', 'Entertain': 'Entertainment', 'Standard': 'Standaard', 'Eco': 'Eco', 'Natural': 'Natuurlijk', 'Movie': 'Film', 'Calibrated Night': 'Gekalibreerd nacht',
+        'Calibrated Day': 'Gekalibreerd dag', 'Adaptive Picture': 'Adaptief beeld', 'Filmmaker Mode': 'Filmmaker Mode',
         // Background
         'Wallpaper': 'Achtergrond', 'Change every': 'Wisselen', 'Photo': 'Foto', 'Rotate': 'Afwisselen',
         'Each time Home opens': 'Elke keer dat Home opent', '1 hour': '1 uur', '2 hours': '2 uur', 'Daily': 'Dagelijks',

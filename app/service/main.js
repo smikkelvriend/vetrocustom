@@ -1756,7 +1756,7 @@ var server = http.createServer(function (req, res) {
     // Packaged widget documents use an opaque (null) origin, or on some runtimes a non-web scheme. Allow
     // only its probe/status exchange, including the JSON POST preflight. The sign-in gate already decided
     // who may get here.
-    if ((url === '/probe' || url === '/status' || url === '/screen' || url === '/screen/controls' || url === '/screen/control' || url === '/arn0-settings' || url === '/updates') && req.headers && auth.pageOrigin(req.headers.origin)) {
+    if ((url === '/probe' || url === '/status' || url === '/screen' || url === '/screen/controls' || url === '/screen/control' || url === '/arn0-settings' || url === '/arn0-tv' || url === '/updates') && req.headers && auth.pageOrigin(req.headers.origin)) {
         res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
         res.setHeader('Vary', 'Origin');
         if (req.method === 'OPTIONS') {
@@ -1801,6 +1801,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
         if (url === '/updates') return handleUpdates(req, res);
         if (url === '/arn0-photos') return handleArn0Photos(req, res);
+        if (url === '/arn0-tv') return readJsonBody(req, res, function (p) { serveArn0Tv(res, arn0Tv.set(p)); });
         if (url === '/tizentube-speed' || url === '/tizentube-recent') return readJsonBody(req, res, function (p) {
             try { serveJson(res, url === '/tizentube-speed' ? arn0Module.speed.write(p.speed) : arn0Module.recent.write(p.recent)); } catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
         });
@@ -1839,6 +1840,7 @@ var server = http.createServer(function (req, res) {
     if (url === '/app-update') return appUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/tizentube-update') return tizenTubeUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/arn0-settings') return serveJson(res, Object.assign(arn0Settings.read(), {photos: arn0Photos.list(), recent: arn0Module.recent.read().value || []}));
+    if (url === '/arn0-tv') return serveArn0Tv(res, arn0Tv.read());
     if (url === '/arn0-photos') return serveJson(res, {ok: true, photos: arn0Photos.list(), max: arn0Module.PHOTO_MAX});
     if (url.indexOf('/arn0-photos/') === 0) return serveArn0Photo(res, url.slice(13));
     if (url === '/updates') return serveJson(res, updateAll.status());
@@ -2004,7 +2006,8 @@ function handleArn0Settings(req, res, action) {
     }, arn0Module.MAX_BYTES);
 }
 // The owner's photos: added and removed in the dashboard, shown by Arn0 (GET /arn0-photos/<id>.jpg, or <id>-s.jpg for the small one).
-var arn0Photos = new arn0Module.Arn0Photos();
+var arn0Photos = new arn0Module.Arn0Photos(), arn0Tv = new arn0Module.TvChoices(agentExecute);
+function serveArn0Tv(res, answer) { answer.then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 503); }); }
 function handleArn0Photos(req, res) {
     readJsonBody(req, res, function (p) {
         try {

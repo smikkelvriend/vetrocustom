@@ -264,6 +264,10 @@
     }
 
     function homeHold(item) {
+        if (item.kind === 'settings') {
+            TvMenu.open();
+            return true;
+        }
         if (item.kind === 'input') {
             UI.menu(item.label, [
                 { label: T('Open'), run: function () { openInput(item); } },

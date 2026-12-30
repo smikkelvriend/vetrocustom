@@ -213,5 +213,48 @@ Arn0Photos.prototype.file = function (name) {
     try { return this.fs.readFileSync(this.dir + '/' + name); } catch (e) { return null; }
 };
 
-module.exports = {speed: speed, recent: recent, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
+// --- The TV's own sleep timer and picture mode, for Arn0 ---
+// The same reads and writes as the cards of Vetro's launcher, which Arn0 replaces (dock/src/Core/TvSettingsCards.cs says where they come from).
+var SLEEP_INDEX = 'memory/menu/system/time/sleeptimer/savetime', SLEEP_LEFT = 'db/menu/system/time/sleeptimer/time_t', SLEEP_MINUTES = [0, 30, 60, 120, 180];
+var PICTURE_MODES = [[65536, 'Dynamic'], [393224, 'Dynamic'], [65541, 'Entertain'], [65537, 'Standard'], [393216, 'Standard'], [458753, 'Standard'], [458756, 'Standard'],
+    [65552, 'Eco'], [393227, 'Eco'], [458775, 'Eco'], [458776, 'Eco'], [65542, 'Natural'], [65538, 'Movie'], [393217, 'Movie'], [65539, 'Calibrated Night'],
+    [65540, 'Calibrated Day'], [393218, 'Calibrated Night'], [393219, 'Calibrated Day'], [589824, 'Adaptive Picture'], [589825, 'Adaptive Picture'],
+    [655360, 'Filmmaker Mode'], [655361, 'Filmmaker Mode']];
+var SAMSUNG_HOME_PICTURE = 327705;      // set by Samsung's Home while it is on screen; any other mode may be chosen then
+var AVOC = 'org.tizen.tv.avoc /org/tizen/tv/avoc org.tizen.tv.avoc.AvOutputControl ', AVOC_READ = 'busctl --timeout=3 call ' + AVOC;
+var TV_READ = 'vconftool get ' + SLEEP_INDEX + '; vconftool get ' + SLEEP_LEFT + '; echo __PICTURE__; ' + AVOC_READ + 'GetPictureMode i 1 || echo x; echo __MODES__; ' +
+    PICTURE_MODES.map(function (m) { return AVOC_READ + 'CheckPictureModeByMode i ' + m[0] + ' || echo x'; }).join('; ') + '; true';
+
+function parseTv(out) {
+    var parts = String(out || '').replace(/\r/g, '').split(/__(?:PICTURE|MODES)__\n/);
+    var number = function (key) { var m = new RegExp('^' + key + ', value = (-?\\d+) \\(', 'm').exec(parts[0]); return m ? +m[1] : null; };
+    var minutes = SLEEP_MINUTES[number(SLEEP_INDEX)], left = number(SLEEP_LEFT);
+    var now = /^ii (\d+) 0\s*$/.exec(parts[1] || ''), current = now ? +now[1] : null, seen = {}, modes = [];
+    var lines = (parts[2] || '').split('\n').filter(function (l) { return l.trim(); });
+    if (current !== null) PICTURE_MODES.forEach(function (m, i) {
+        if (!/^i 1\s*$/.test(lines[i] || '')) return;
+        if (!seen[m[1]]) modes.push(seen[m[1]] = {id: m[0], name: m[1], on: false});
+        if (m[0] === current) seen[m[1]].on = true;
+    });
+    // Game mode and the like: the TV's own menu wants that turned off first.
+    var free = current === SAMSUNG_HOME_PICTURE || modes.some(function (m) { return m.on; });
+    return {ok: true, sleep: minutes === undefined ? null : {minutes: minutes, left: minutes && left > 0 ? left : 0}, sleepChoices: SLEEP_MINUTES, picture: free ? modes : []};
+}
+function TvChoices(execute) { this.execute = execute; }
+TvChoices.prototype.read = function () { return this.execute(TV_READ, 60000).then(function (r) { return parseTv(r && r.stdout); }); };
+// {sleep: minutes} or {picture: id}: one of what read() offers. Answers with what the TV says afterwards.
+TvChoices.prototype.set = function (p) {
+    var self = this, index = SLEEP_MINUTES.indexOf(p && p.sleep);
+    return this.read().then(function (tv) {
+        if (index >= 0 && tv.sleep) return 'vconftool set -f -t int ' + SLEEP_INDEX + ' ' + index + ' && vconftool set -f -t string ' + SLEEP_LEFT + ' ' + SLEEP_MINUTES[index];
+        if (p && tv.picture.some(function (m) { return m.id === p.picture; })) return 'busctl call ' + AVOC + 'SetPictureMode ii ' + p.picture + ' 1';
+        throw Error('The TV does not offer this now');
+    }).then(function (command) { return self.execute(command, 30000); }).then(function () { return self.read(); }).then(function (tv) {
+        var done = index >= 0 ? tv.sleep && tv.sleep.minutes === p.sleep : tv.picture.some(function (m) { return m.on && m.id === p.picture; });
+        if (!done) throw Error('The TV did not keep the change');
+        return tv;
+    });
+};
+
+module.exports = {TvChoices: TvChoices, parseTv: parseTv, speed: speed, recent: recent, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
     TizenTubeSettings: TizenTubeSettings, validCode: validCode, MAX_CODE_BYTES: MAX_CODE + 1024};
