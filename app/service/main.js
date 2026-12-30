@@ -661,7 +661,7 @@ function handleUpdate(req, res, apply) {
 function readBody(req, cb, maxBytes) {
     maxBytes = maxBytes || 65536;
     var chunks = [], size = 0, finished = false;
-    var timer = setTimeout(function () { fail('request body timeout', 408); }, 10000);
+    var timer = setTimeout(function () { fail('request body timeout', 408); }, maxBytes > 1048576 ? 60000 : 10000);   // a photo over weak Wi-Fi takes a while
     function finish(body, err) {
         if (finished) return;
         finished = true;
