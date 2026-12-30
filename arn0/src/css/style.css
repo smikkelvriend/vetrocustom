@@ -125,8 +125,15 @@ h1, h2 {
     letter-spacing: 0;
 }
 
-#date {
+.under-clock {
+    display: flex;
+    align-items: center;
     margin-top: 14px;
+    white-space: nowrap;
+}
+
+#date {
+    margin-right: 36px;
     font-size: 34px;
     font-weight: 500;
     color: var(--muted);
@@ -134,6 +141,24 @@ h1, h2 {
 
 /* Appearance options */
 .no-date #date { display: none; }
+
+#home-weather {
+    display: flex;
+    align-items: center;
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+#home-weather.hidden { display: none; }
+
+#home-wx-icon { display: flex; margin-right: 14px; }
+
+#home-wx-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
 .names-never .app .label,
 .names-focused .app .label { visibility: hidden; }
 .names-focused .app.focused .label { visibility: visible; }
@@ -201,6 +226,10 @@ h1, h2 {
 .input.focused .tile {
     transform: scale(1.07);
     box-shadow: 0 0 0 5px var(--ring);
+}
+
+#apps-row .app.moving .tile {
+    box-shadow: 0 0 0 7px #3e8eff;
 }
 
 .app.focused .label {
@@ -347,6 +376,17 @@ h1, h2 {
     left: 16px;
     width: 44px;
     height: 44px;
+}
+
+.gear.news::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #7db4ff;
 }
 
 .gear.focused {
@@ -542,7 +582,15 @@ h1, h2 {
     row-gap: 26px;
 }
 
+.thumbs-viewport {
+    height: 500px;
+    margin: -14px;
+    padding: 14px;
+    overflow: hidden;
+}
+
 .thumb img {
+    object-fit: cover;
     display: block;
     width: 256px;
     height: 144px;
@@ -684,6 +732,22 @@ h1, h2 {
     border-radius: 12px;
     font-size: 30px;
     color: var(--muted);
+}
+
+#menu-list li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-note {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    opacity: 0.7;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 #menu-list li.focused {

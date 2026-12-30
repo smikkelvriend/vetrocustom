@@ -79,7 +79,9 @@
         function getArgs() {
             try {
                 const data = tizen.application.getCurrentApplication().getRequestedAppControl().appControl.data;
-                return JSON.parse(data[0].value[0]).args;
+                // By name when it has one: opened by Vetro, the TV may put data of its own in front of it.
+                const sent = data.filter(function (d) { return d.key === 'module'; })[0] || data[0];
+                return JSON.parse(sent.value[0]).args;
             } catch (e) {
                 return undefined;
             }

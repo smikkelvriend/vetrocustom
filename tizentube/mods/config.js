@@ -95,6 +95,7 @@ export const defaultConfig = {
   videoPreferredCodec: 'any',
   preferredAudioCodec: 'any',
   preferredAudioQuality: 'auto',
+  originalAudio: false,
   maxVideoResolution: 'auto',
   formatPriority: 'codec',
   preferHighFrameRate: false,
@@ -140,8 +141,11 @@ if (!localConfig || typeof localConfig !== 'object' || Array.isArray(localConfig
 // Keys the first-run preset changed on this TV, so the welcome message can say so.
 export const appliedRecommendations = [];
 
+// This TV has no settings of TizenTube yet: a new installation (utils/settingsCopy.js looks for a copy at Vetro then).
+export const isNewInstall = window.localStorage[CONFIG_KEY] === undefined;
+
 // Only a brand-new install has no stored settings at all; anyone who has used the app keeps their own.
-if (window.localStorage[CONFIG_KEY] === undefined) {
+if (isNewInstall) {
   try {
     const recommended = recommendedForNewInstall(getDeviceBudget());
     for (const key of Object.keys(recommended)) {
@@ -167,6 +171,11 @@ export function configRead(key) {
   }
 
   return localConfig[key];
+}
+
+// False: never asked for or changed, so it has its default value.
+export function configHas(key) {
+  return localConfig[key] !== undefined;
 }
 
 export function configWrite(key, value) {

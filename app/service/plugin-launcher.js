@@ -52,8 +52,8 @@ function slugOf(rawUrl) {
     try { return decodeURIComponent(m[1].replace(PLUS_RE, ' ')); } catch (e) { return undefined; }
 }
 
-var TICK_MS = 2000;
-var SUSPEND_MS = 15000;      // ticks this far apart: the process was frozen (the TV suspended in standby)          // how often the supervision looks at the root agent
+var TICK_MS = 2000;          // how often the supervision looks at the root agent
+var SUSPEND_MS = 15000;      // ticks this far apart: the process was frozen (the TV suspended in standby)
 var ROUND_TICKS = 5;         // every 5th tick (10 s) the launcher is checked even if nothing changed
 // Once it has been seen running a few rounds in a row nothing changes for hours, so the check slows down: 10 s, then 30 s, then
 // 60 s, never longer, so a crash is still noticed within a minute. Back to 10 s at once after anything that changes it: an
@@ -116,7 +116,7 @@ function definition(dock, options) {
                 // sees the clock jump. That is a wake however short the TV was off (the supervision's own gap needs 2 minutes and the
                 // root agent, which comes back only after the wake). Seen on the owner's TV, 2026-12-05: only "a pause of the service" was seen.
                 var nowAt = clock();
-                if (lastTickAt !== null && nowAt - lastTickAt > SUSPEND_MS && typeof dock.noteWake === 'function') dock.noteWake('gap');
+                if (lastTickAt !== null && nowAt - lastTickAt > SUSPEND_MS && typeof dock.noteWake === 'function') dock.noteWake('gap', nowAt - lastTickAt);
                 lastTickAt = nowAt;
                 var up = !!vetro.agentConnected(), edge = up && !agentWas;
                 if (edge) {

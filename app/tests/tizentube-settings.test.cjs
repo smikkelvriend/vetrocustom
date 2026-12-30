@@ -1,0 +1,24 @@
+'use strict';
+// TizenTube's settings kept by Vetro (service/app-settings.js): only a backup code is kept, and web pages cannot reach it.
+const assert = require('assert').strict, fs = require('fs'), os = require('os'), path = require('path');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-tts-'));
+process.env.VETRO_AUTH_PATH = path.join(dir, 'auth.json');
+const {TizenTubeSettings, MAX_CODE_BYTES: MAX_BYTES} = require('../service/app-settings.js');
+const file = path.join(dir, 'tt.json'), store = new TizenTubeSettings({file, now: () => 7});
+assert.deepEqual(store.read(), {ok: true, saved: false});
+assert.deepEqual(store.write('tt1.eyJhIjoxfQ', 'tizentube'), {ok: true, saved: true, at: 7});
+assert.deepEqual(store.read(), {ok: true, saved: true, at: 7, by: 'tizentube', code: 'tt1.eyJhIjoxfQ'});
+assert.equal(store.write('tt1.eyJhIjoxfQ', 'dashboard').at, 8, 'at always moves on, whatever the clock does');
+assert.equal(store.read().by, 'dashboard');
+assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+for (const bad of [undefined, 5, '', 'tt1.', 'tt2.abc', 'tt1.<script>', 'tt1.' + 'a'.repeat(MAX_BYTES)]) assert.throws(() => store.write(bad), /No TizenTube settings/);
+assert.equal(store.read().code, 'tt1.eyJhIjoxfQ', 'a refused write leaves the copy alone');
+fs.writeFileSync(file, '{"code":');
+assert.deepEqual(store.read(), {ok: true, saved: false});
+const auth = require('../service/auth.js');
+const gate = (method, origin) => { let code = 200; const res = {writeHead(c) { code = c; }, end() {}};
+    auth.gate({method, url: '/tizentube-settings', socket: {remoteAddress: '127.0.0.1'}, headers: Object.assign({host: '127.0.0.1:8099'}, origin ? {origin} : {})}, res, '/tizentube-settings', {}); return code; };
+assert.equal(gate('POST'), 200, "TizenTube's service on this TV");
+assert.notEqual(gate('POST', 'null'), 200);
+assert.notEqual(gate('POST', 'http://localhost:8100'), 200);
+console.log('PASS TizenTube settings: a backup code only, private file, no web page reaches them');

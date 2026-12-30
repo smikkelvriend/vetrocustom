@@ -10,7 +10,10 @@ const cobaltSetup = require('./utils/cobaltSetup.js');
 const startServer = require('./utils/cobaltProxyServer.js');
 const URL = require('url');
 const path = require('path');
+const targetOf = require('./utils/target.js');
 const injector = require('./utils/injector.js');
+const settingsCopy = require('./utils/settingsCopy.js');
+const openVideo = require('./utils/openVideo.js');
 const userScriptSource = require('./utils/userScriptSource.js');
 const fs = require('fs');
 
@@ -146,6 +149,12 @@ app.get('/tizentube/ready', (req, res) => {
         .catch(e => res.json({ online: false, error: String(e && (e.code || e.message)) }));
 });
 
+app.all('/tizentube/settings-copy', settingsCopy(`http://localhost:${PORT}`));
+app.all('/tizentube/speed', settingsCopy(`http://localhost:${PORT}`, null, '/tizentube-speed', 'speed'));
+
+app.all('/tizentube/recent', settingsCopy(`http://localhost:${PORT}`, null, '/tizentube-recent', 'recent'));
+app.all('/tizentube/open', openVideo(`http://localhost:${PORT}`));
+
 app.get('/tizentube/debugger', (req, res) => {
     const args = req.originalUrl.split('?')[1] || '';
     // Answer right away; the client doesn't wait for the debugger (a hanging request leaks a socket per launch).
@@ -163,15 +172,9 @@ app.get('/tizentube/debugger', (req, res) => {
 });
 
 app.all('*', (req, res) => {
-    const isCorsBypass = req.path.indexOf('/cors-bypass/') === 0;
-
-    let targetUrl;
-    if (isCorsBypass) {
-        const rawTarget = req.url.substring('/cors-bypass/'.length);
-        targetUrl = rawTarget.indexOf('http') === 0 ? rawTarget : `https://${rawTarget}`;
-    } else {
-        targetUrl = `https://www.youtube.com${req.url}`;
-    }
+    const target = targetOf(req.url);
+    const targetUrl = target.url;
+    const isCorsBypass = target.kind === 'bypass';
 
     const headers = {};
     for (const key in req.headers) {
@@ -234,8 +237,8 @@ app.all('*', (req, res) => {
         };
     }
 
-    const isPage = !isCorsBypass && req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1;
-    const doFetch = hasBody ? fetch(targetUrl, fetchOptions)
+    const isPage = target.kind === 'youtube' && req.url.indexOf('/tv') === 0 && req.url.indexOf('/tv_config') === -1;
+    const doFetch = hasBody ? fetch(targetUrl, Object.assign({ timeout: 30000 }, fetchOptions))
         : fetchWithRetry(targetUrl, Object.assign({ timeout: isPage ? 15000 : 30000 }, fetchOptions), isPage ? 5 : 3, 1000);
     doFetch
         .then((response) => {
@@ -341,7 +344,7 @@ app.all('*', (req, res) => {
             console.error(`Proxy Error for [${targetUrl}]: ${error}`);
             console.error(error.stack)
             if (!res.headersSent) {
-                if (isPage && isNetworkError(error)) {
+                if (isPage) { // whatever went wrong: with a clock that is not set yet after a power cut, for one, every certificate is refused
                     res.status(503).setHeader('Content-Type', 'text/html; charset=utf-8');
                     res.send(waitingPage(error.code || error.message));
                 } else {

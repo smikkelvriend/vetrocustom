@@ -1,5 +1,5 @@
 {
-  "__enHash": "2bf34fe9",
+  "__enHash": "8b5c06ca",
   "common": {
     "back": "Terug"
   },
@@ -308,6 +308,7 @@
           "hideWatchedVideos": "Bekeken video's verbergen",
           "longPressExtras": "Meer opties bij lang indrukken",
           "hideShortsOnHome": "Shorts alleen op de startpagina verbergen",
+          "originalAudio": "Nagesynchroniseerde video's in de originele taal starten",
           "resumeLocally": "Video's hervatten waar ik gebleven was (op deze tv)",
           "speedCycleKey": "Gele knop wisselt de afspeelsnelheid",
           "seekButtons": {
@@ -595,6 +596,7 @@
     "removeFromWatchLater": "Verwijderen uit Later bekijken",
     "saveToPlaylist": "Opslaan in afspeellijst",
     "addToQueue": "Aan wachtrij toevoegen",
+    "removeFromQueue": "Uit wachtrij halen",
     "goToChannel": "Naar kanaal",
     "videoOptions": "Video-opties"
   },
@@ -604,6 +606,7 @@
     "languageRecacheFailed": "Kon {{name}} niet downloaden. Controleer je verbinding. De opgeslagen kopie blijft in gebruik.",
     "languageEnglish": "Engels is ingebouwd, dus er valt niets te downloaden.",
     "videoAddedToQueue": "Video aan wachtrij toegevoegd.",
+    "videoRemovedFromQueue": "Video uit wachtrij gehaald.",
     "videoHidden": "Video verborgen. Hij verdwijnt nadat de pagina is vernieuwd.",
     "channelNotRecommended": "Het kanaal wordt niet meer aanbevolen.",
     "hiddenVideosCleared": "Verborgen video's gewist. Ze verschijnen weer nadat de pagina is vernieuwd.",

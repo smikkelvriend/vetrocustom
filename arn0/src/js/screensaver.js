@@ -57,6 +57,8 @@
     var NUDGES = [[0, 0], [7, -5], [-6, 6], [4, 8]];
     var FADE_MS = 2000;             // crossfade, also set as the default in the stylesheet
     var POLL_MS = 1000;
+    var JUMP_MS = 30 * 1000;    // a poll this late: the clock was set (after a power cut) or JavaScript was paused
+    var lastPoll = Date.now();
 
     var open = false;
     var returnTo = 'home';
@@ -89,7 +91,7 @@
     // ---------- Photos
 
     function rotating() {
-        return Prefs.get().wallpaper.mode === 'rotate' && Wallpaper.list().length > 1;
+        return Prefs.get().wallpaper.mode === 'rotate' && Wallpaper.cycle().length > 1;
     }
 
     /*
@@ -100,7 +102,7 @@
     function photoAt(i) {
         var p = Prefs.get().wallpaper;
         if (p.mode === 'off') return null;
-        var list = Wallpaper.list();
+        var list = Wallpaper.cycle();
         if (!list.length) return null;
         if (p.mode !== 'rotate') return Wallpaper.find(p.photo);
         return list[((i % list.length) + list.length) % list.length];
@@ -109,7 +111,7 @@
     // Continue from whatever is already on Home, so opening the screen saver is not a jump cut.
     function startIndex() {
         var key = Prefs.get().wallpaper.photo;
-        var i = Wallpaper.list().findIndex(function (w) { return w.key === key; });
+        var i = Wallpaper.cycle().findIndex(function (w) { return w.key === key; });
         return i < 0 ? 0 : i;
     }
 
@@ -210,8 +212,9 @@
     }
 
     function caption(w) {
-        $('ss-title').textContent = w ? T(w.title) : '';
-        $('ss-caption').classList.toggle('hidden', !w);
+        // "Own photo 3" says nothing the owner does not see.
+        $('ss-title').textContent = w && !w.own ? T(w.title) : '';
+        $('ss-caption').classList.toggle('hidden', !w || !!w.own);
     }
 
     // A few pixels on each photo change, so even the text that stays put does not stay put.
@@ -233,6 +236,9 @@
         clockPos = (clockPos + 1) % CLOCK_POSITIONS;
         setClockPos(clockPos);
         nextClockMoveAt = Date.now() + CLOCK_MOVE_MS;
+        // The screen saver can be up for hours: ask again when the hour is up, and hide a reading that got too old.
+        renderWeather();
+        if (window.Weather) Weather.refresh();
     }
 
     // Hidden outright when there is no usable reading: see the note on staleness in weather.js.
@@ -364,6 +370,14 @@
             onBack: function () { close(); return true; }
         });
         setInterval(function () {
+            var now = Date.now();
+            var jump = now - lastPoll;
+            lastPoll = now;
+            // That time did not pass in front of the screen: it is not idle time, and not time the screen saver was up.
+            if (jump > JUMP_MS || jump < 0) {
+                lastInput = now;
+                openedAt += jump;
+            }
             if (open) {
                 tick();
                 return;

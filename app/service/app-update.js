@@ -15,6 +15,8 @@
 // - The files replaced are saved first; "Go back" puts them back and removes the files the update added. A copy that fails half way
 //   puts back what it had replaced at once.
 // - The app is closed after an update (app_launcher -k), so its next start loads the new files.
+// - The app can be installed again with its package, over an update. applied.json then speaks of files that are no longer there: it
+//   carries a checksum of the page and the scripts the update wrote (fingerprint), and status() leaves out a record that does not match.
 // Not yet tried on a TV: whether the TV's web runtime runs swapped files of an app is known only for Vetro's own (UPDATING.md).
 var fs = require('fs');
 var path = require('path');
@@ -121,6 +123,15 @@ function AppUpdater(opts) {
     this.lastCheck = null;
     if (!APP_ID_RE.test(this.appId || '') || !this.stopIds.every(function (x) { return APP_ID_RE.test(x); }) || !SAFE_RE.test(this.workDir || '') || !this.installDirs.length || !this.installDirs.every(function (d) { return SAFE_RE.test(d); })) throw fail('Unsafe app update settings');
 }
+// The files the fingerprint covers: the page and every script, what differs between two versions. Not the pictures (megabytes).
+function printed(names) { return names.filter(function (n) { return /\.(?:html|js)$/.test(n); }).sort(); }
+// applied.json, unless what is installed now is not what it says (`out`: the output of status(), null when it could not be read).
+AppUpdater.prototype.applied = function (out) {
+    var a = readJson(this._file('applied.json'));
+    if (!a || !a.fingerprint || !out) return a;   // written before 0.7.32, or the TV did not answer: as it was
+    var m = /^fingerprint=([0-9a-f]{64})$/m.exec(out);
+    return m && m[1] !== a.fingerprint ? null : a;
+};
 // Shell lines that set I to the app's installed folder, or stop with exit 2 when none of the places holds it.
 AppUpdater.prototype.findLines = function (orElse) {
     var id = this.appId;
@@ -134,12 +145,16 @@ AppUpdater.prototype.status = function () {
     var self = this;
     var line = this.findLines('echo installed=0; exit 0;') + '; echo installed=1; ' +
         'tr "\\n" " " < "$I/config.xml" | sed -n \'s/.*<widget[^>]*version="\\([0-9.]*\\)".*/version=\\1/p\' | head -n 1';   // the <widget> tag spans lines
+    var last = readJson(this._file('applied.json')), files = last && last.fingerprint && Array.isArray(last.printed) ? last.printed.filter(function (n) { return okPath(n, self.spec); }) : [];
+    if (files.length) line += '; echo; echo "fingerprint=$(cd "$I" && cat ' + files.map(sq).join(' ') + ' 2>/dev/null | sha256sum | cut -d" " -f1)"';
     return Promise.resolve(typeof this.execute === 'function' ? this.execute(line, 8000) : null).then(function (r) {
         var out = r && !r.exit_code && !r.timed_out ? String(r.stdout || '') : null;
         var version = out && /^version=(\d{1,4}\.\d{1,4}\.\d{1,4})$/m.exec(out);
-        var backup = readJson(self._file('backup.json'));
+        var backup = readJson(self._file('backup.json')), applied = self.applied(out);
+        self.lastApplied = applied;
+        if (!applied && last) backup = null;   // the files kept for "Go back" are older than what is installed now
         return {app: self.spec.folder, name: self.spec.name, appId: self.appId, installed: out === null ? null : /^installed=1$/m.test(out), packageVersion: version ? version[1] : null,
-            applied: readJson(self._file('applied.json')), canGoBack: !!(backup && backup.files), busy: self.busy,
+            applied: applied, canGoBack: !!(backup && backup.files), busy: self.busy,
             configured: !!(self.source && self.publicKey), available: self.lastCheck};
     }, function () {
         return {app: self.spec.folder, name: self.spec.name, appId: self.appId, installed: null, packageVersion: null, applied: readJson(self._file('applied.json')), canGoBack: false, busy: self.busy,
@@ -166,9 +181,8 @@ AppUpdater.prototype.check = function () {
         try { ix = JSON.parse(text); } catch (e) { throw fail('The update list is not valid'); }
         if (!ix || !VERSION_RE.test(ix.version) || !SHA256_RE.test(ix.sha256) || !fileRe.test(ix.file) || !(ix.size > 0 && ix.size <= MAX_BYTES * 2)) throw fail('The update list is not valid');
         self._lastIndex = ix;
-        var applied = readJson(self._file('applied.json'));
-        if (applied) return applied.sha256 !== ix.sha256;
         return self.status().then(function (st) {
+            if (st && st.applied) return st.applied.sha256 !== ix.sha256;
             var order = compareVersions(ix.version, st && st.packageVersion);
             return order === null || order > 0;
         });
@@ -197,8 +211,9 @@ AppUpdater.prototype.apply = function () {
         names.forEach(function (n) { mkdirp(path.dirname(path.join(staging, n))); fs.writeFileSync(path.join(staging, n), parsed.files[n]); });
         var hashes = {};
         names.forEach(function (n) { hashes[n] = sha256(parsed.files[n]); });
-        var previous = readJson(self._file('applied.json'));
-        fs.writeFileSync(self._file('applied.json.next'), JSON.stringify({version: parsed.manifest.version, sha256: ix.sha256, at: Date.now()}));
+        var previous = self.lastApplied || null, prints = printed(names), sum = crypto.createHash('sha256');
+        prints.forEach(function (n) { sum.update(parsed.files[n]); });
+        fs.writeFileSync(self._file('applied.json.next'), JSON.stringify({version: parsed.manifest.version, sha256: ix.sha256, at: Date.now(), fingerprint: sum.digest('hex'), printed: prints}));
         fs.writeFileSync(self._file('previous.json.next'), JSON.stringify(previous || null));
         return self.execute(self.applyScript(names, hashes), 120000);
     }).then(function (r) {
@@ -265,11 +280,74 @@ AppUpdater.prototype.rollback = function () {
         this.stopLines(),
         'exit 0'
     ].join('\n') + '\n';
-    return Promise.resolve(this.execute(script, 120000)).then(function (r) {
+    return this.status().then(function (st) {
+        if (st.installed && !st.canGoBack) throw fail('The app was installed again since the last update: there is nothing to go back to', 'no-backup');
+        return self.execute(script, 120000);
+    }).then(function (r) {
         if (!r || r.exit_code !== 0 || r.timed_out) throw fail('The previous files could not be put back' + (r && r.stderr ? ': ' + String(r.stderr).trim().slice(0, 200) : ''));
         self.lastCheck = null;
         return {ok: true, note: self.spec.name + ' is back to the files it had before the update'};
     }).then(function (res) { self.busy = false; return res; }, function (e) { self.busy = false; throw e; });
 };
 
-module.exports = {AppUpdater: AppUpdater, verifyBundle: verifyBundle, buildBundle: buildBundle, okPath: okPath, FORMAT: FORMAT, SPECS: SPECS, CONFIG_VERSION_RE: CONFIG_VERSION_RE};
+// --- All three at once ---
+// Checks and updates Vetro, Arn0 and TizenTube in one go for Arn0's own Settings (arn0/src/js/updates.js), with the remote. The dashboard
+// does the same from the browser (Update everything); here the service runs it, because Arn0 is closed when its own files are replaced.
+// Nothing new is trusted: each part is the updater that already exists, which only takes bundles signed with the update key.
+// Nothing is asked of GitHub until someone asks for a check.
+var KEEP_MS = 10 * 60000;   // a check this recent is answered again without asking GitHub
+
+// parts, in the order they are updated (Vetro last: it restarts this service):
+//   {id, name, check() -> Promise of {state: 'newer'|'same'|'none', version}, apply() -> Promise}
+function UpdateAll(options) {
+    this.parts = options.parts;
+    this.version = options.version || null;   // the Vetro that runs now: after its own update, how Arn0 knows that it stayed
+    this.now = options.now || Date.now;
+    this.rows = [];
+    this.checkedAt = 0;
+    this.running = false;
+    this.pending = null;
+}
+UpdateAll.prototype.status = function () {
+    return {ok: true, version: this.version, running: this.running, checkedAt: this.checkedAt, parts: this.rows.map(function (r) { return Object.assign({}, r); })};
+};
+function message(e) { return String(e && e.message || e).slice(0, 200); }
+UpdateAll.prototype.check = function (fresh) {
+    var self = this;
+    if (this.running) return Promise.resolve(this.status());
+    if (this.pending) return this.pending;
+    var age = this.now() - this.checkedAt;
+    if (!fresh && this.checkedAt && age >= 0 && age < KEEP_MS) return Promise.resolve(this.status());
+    this.pending = Promise.all(this.parts.map(function (p) {
+        return Promise.resolve().then(p.check).then(function (r) { return {id: p.id, name: p.name, state: r.state, version: r.version || null}; },
+            function (e) { return {id: p.id, name: p.name, state: 'failed', version: null, error: message(e)}; });
+    })).then(function (rows) {
+        self.rows = rows; self.pending = null;
+        self.checkedAt = rows.some(function (r) { return r.state === 'failed'; }) ? 0 : self.now();
+        return self.status();
+    });
+    return this.pending;
+};
+// Starts the updates that the last check found and answers at once; status() says how far it is.
+UpdateAll.prototype.apply = function () {
+    var self = this;
+    if (this.running) return Promise.resolve(this.status());
+    this.running = true;
+    var ready = (this.pending || Promise.resolve()).then(function () {
+        if (!self.rows.some(function (r) { return r.state === 'newer'; })) throw new Error('There is no update to install');
+    });
+    return ready.then(function () {
+        self.done = self.parts.reduce(function (before, p) {
+            return before.then(function () {
+                var row = self.rows.filter(function (r) { return r.id === p.id; })[0];
+                if (!row || row.state !== 'newer') return;
+                row.state = 'busy';
+                return Promise.resolve().then(p.apply).then(function () { row.state = 'updated'; },
+                    function (e) { row.state = 'failed'; row.error = message(e); });
+            });
+        }, Promise.resolve()).then(function () { self.running = false; self.checkedAt = 0; });
+        return self.status();
+    }, function (e) { self.running = false; throw e; });
+};
+
+module.exports = {UpdateAll: UpdateAll, AppUpdater: AppUpdater, verifyBundle: verifyBundle, buildBundle: buildBundle, okPath: okPath, FORMAT: FORMAT, SPECS: SPECS, CONFIG_VERSION_RE: CONFIG_VERSION_RE};

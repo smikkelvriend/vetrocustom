@@ -1,5 +1,7 @@
 import { configRead } from '../config.js';
 import { deArrowCacheLimit, deArrowFetchConcurrencyFor, deArrowWaitMs, getDeviceBudget } from '../utils/deviceBudget.js';
+import { brandingStore } from '../utils/brandingStore.js';
+import { brandedThumbnailTime, brandedTitle } from '../utils/deArrowChoice.js';
 
 // DeArrow (https://dearrow.ajay.app/) titles and thumbnails.
 //
@@ -11,31 +13,35 @@ const HELD_URL = /\/youtubei\/v1\/(browse|search|next)\b/;
 const HELD_EVENTS = ['readystatechange', 'load', 'loadend'];
 const CONTENT_ID = /"contentId"\s*:\s*"([A-Za-z0-9_-]{11})"/g;
 
-const branding = new Map();  // videoID -> DeArrow branding response
+const branding = brandingStore(deArrowCacheLimit);
 const inFlight = new Map();  // videoID -> Promise of it
 const fetchQueue = [];
 let activeFetches = 0;
-
-function remember(videoID, data) {
-  if (!data || typeof data !== 'object') return;
-  if (branding.has(videoID)) branding.delete(videoID);
-  branding.set(videoID, data);
-  const limit = deArrowCacheLimit();
-  while (branding.size > limit) branding.delete(branding.keys().next().value);
-}
 
 function pumpFetches() {
   const max = deArrowFetchConcurrencyFor(getDeviceBudget());
   while (activeFetches < max && fetchQueue.length) {
     const job = fetchQueue.shift();
+    const known = branding.get(job.videoID);
+    if (known !== undefined) {
+      inFlight.delete(job.videoID);
+      job.resolve(known);
+      continue;
+    }
     activeFetches++;
     fetch(`https://sponsor.ajay.app/api/branding?videoID=${job.videoID}`)
-      .then(res => res.ok ? res.json() : null)
+      .then(res => {
+        if (!res.ok && res.status !== 404) throw new Error('DeArrow answered ' + res.status);
+        return res.ok ? res.json() : null;
+      })
       .then(data => {
-        remember(job.videoID, data);
+        branding.answered(job.videoID, data);
         return data || null;
       })
-      .catch(() => null)
+      .catch(() => {
+        branding.failed();
+        return null;
+      })
       .then(data => {
         inFlight.delete(job.videoID);
         activeFetches--;
@@ -46,7 +52,8 @@ function pumpFetches() {
 }
 
 function fetchBranding(videoID) {
-  if (branding.has(videoID)) return Promise.resolve(branding.get(videoID));
+  const known = branding.get(videoID);
+  if (known !== undefined) return Promise.resolve(known);
   if (inFlight.has(videoID)) return inFlight.get(videoID);
   const request = new Promise(resolve => {
     fetchQueue.push({ videoID, resolve });
@@ -61,17 +68,15 @@ function videoIdOf(item) {
 }
 
 function applyBranding(item, videoID, data) {
-  // Like the thumbnails below, a title that was voted down (and is not locked) must not be shown.
-  const usableTitles = data.titles?.filter(title => title.locked || title.votes >= 0) || [];
-  if (usableTitles.length > 0) {
-    const mostVoted = usableTitles.reduce((max, title) => max.votes > title.votes ? max : title);
+  const title = brandedTitle(data);
+  if (title) {
     item.tileRenderer ?
-      item.tileRenderer.metadata.tileMetadataRenderer.title.simpleText = mostVoted.title
-      : item.lockupViewModel.metadata.lockupMetadataViewModel.title.content = mostVoted.title;
+      item.tileRenderer.metadata.tileMetadataRenderer.title.simpleText = title
+      : item.lockupViewModel.metadata.lockupMetadataViewModel.title.content = title;
   }
 
   if (configRead('enableDeArrowThumbnails') && isVideo(item)) {
-    const time = thumbnailTime(data);
+    const time = brandedThumbnailTime(data);
     if (time != null) {
       const thumbnails = [
         {
@@ -93,18 +98,6 @@ function isVideo(item) {
     : item.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO';
 }
 
-// The video time of the thumbnail to show, or null to keep the original. Like DeArrow's default ("random time"
-// fallback), a video without a usable submitted thumbnail gets the frame at the random time the API picked for it.
-// Videos the API has no record of keep their thumbnail: the thumbnail server has no frame for them yet.
-function thumbnailTime(data) {
-  const best = data.thumbnails?.length > 0
-    ? data.thumbnails.reduce((max, thumbnail) => max.votes > thumbnail.votes ? max : thumbnail)
-    : null;
-  if (best && (best.locked || best.votes >= 0)) return best.original ? null : best.timestamp ?? null;
-  if (data.randomTime != null && data.videoDuration > 0) return data.randomTime * data.videoDuration;
-  return null;
-}
-
 /** Applies DeArrow branding to a tile or lockup, right away when it was prefetched, otherwise once it arrives. */
 export function deArrowItem(item) {
   if (!configRead('enableDeArrow')) return;
@@ -115,7 +108,8 @@ export function deArrowItem(item) {
       if (data) applyBranding(item, videoID, data);
     } catch { }
   };
-  if (branding.has(videoID)) apply(branding.get(videoID));
+  const known = branding.get(videoID);
+  if (known !== undefined) apply(known);
   else fetchBranding(videoID).then(apply);
 }
 
@@ -130,7 +124,7 @@ function idsFromText(text) {
   let match;
   while (ids.length < cap && (match = CONTENT_ID.exec(sample))) {
     const id = match[1];
-    if (seen.has(id) || branding.has(id)) continue;
+    if (seen.has(id) || branding.get(id) !== undefined) continue;
     seen.add(id);
     ids.push(id);
   }

@@ -1,5 +1,5 @@
 // Measures on this TV how long starting, opening a video and loading a page take, for "Speed measurement" in the settings.
-// Kept in this TV's storage only; nothing is sent anywhere.
+// Kept on this TV only: in this app's storage, and at Vetro on the same TV, so its dashboard can show the numbers.
 import { addTo, readStats, startTimes } from '../utils/speedStats.js';
 import { videoIdFromLocation } from '../utils/playbackFormat.js';
 
@@ -16,7 +16,18 @@ export function currentStats() {
 
 function record(kind, value) {
     if (!value) return;
-    try { localStorage[KEY] = JSON.stringify(addTo(currentStats(), kind, value)); } catch { /* storage full: no measurement */ }
+    try { localStorage[KEY] = JSON.stringify(addTo(currentStats(), kind, value)); } catch { return; /* storage full: no measurement */ }
+    tellSoon();
+}
+
+// A moment later, so that several measurements go in one message and none while something is loading.
+let telling = null;
+function tellSoon() {
+    if (location.hostname !== 'localhost' || telling) return;
+    telling = setTimeout(() => {
+        telling = null;
+        fetch('/tizentube/speed', { method: 'POST', body: JSON.stringify(currentStats()) }).catch(() => { /* no Vetro: the next one takes these along */ });
+    }, 10000);
 }
 
 function measureStart() {

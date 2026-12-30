@@ -23,6 +23,14 @@
         'On': 'Aan', 'Off': 'Uit', 'Show': 'Tonen', 'Hide': 'Verbergen', 'Always': 'Altijd', 'Never': 'Nooit', 'Try it': 'Proberen', 'Remove': 'Verwijderen',
         'Background': 'Achtergrond', 'Apps on Home': 'Apps op Home', '{0} on Home': '{0} op Home', 'Appearance': 'Weergave', 'Navigation sound': 'Navigatiegeluid',
         'Screen saver': 'Schermbeveiliging', 'Smart Hub and TV settings': 'Smart Hub en tv-instellingen', 'Advanced': 'Geavanceerd', 'Refresh, reset, Lab': 'Vernieuwen, resetten, Lab',
+        // Sleep timer and picture mode of the TV
+        'And picture mode': 'En beeldmodus', 'Sleep timer': 'Slaaptimer', 'Picture mode': 'Beeldmodus',
+        '{0} min': '{0} min', 'TV off in {0} min': 'Tv uit over {0} min', 'Sleep timer off': 'Slaaptimer uit', 'Not available': 'Niet beschikbaar',
+        'Close apps': 'Apps afsluiten', 'Close which app?': 'Welke app afsluiten?', 'Closing {0}…': '{0} afsluiten…', '{0} is closed': '{0} is afgesloten',
+        'Not available on this TV now': 'Nu niet beschikbaar op deze tv', 'Asking the TV…': 'Tv uitlezen…', 'The TV could not be asked': 'De tv is niet uit te lezen',
+        'The TV did not accept this': 'De tv heeft dit niet overgenomen',
+        'Dynamic': 'Dynamisch', 'Entertain': 'Entertainment', 'Standard': 'Standaard', 'Eco': 'Eco', 'Natural': 'Natuurlijk', 'Movie': 'Film', 'Calibrated Night': 'Gekalibreerd nacht',
+        'Calibrated Day': 'Gekalibreerd dag', 'Adaptive Picture': 'Adaptief beeld', 'Filmmaker Mode': 'Filmmaker Mode',
         // Background
         'Wallpaper': 'Achtergrond', 'Change every': 'Wisselen', 'Photo': 'Foto', 'Rotate': 'Afwisselen',
         'Each time Home opens': 'Elke keer dat Home opent', '1 hour': '1 uur', '2 hours': '2 uur', 'Daily': 'Dagelijks',
@@ -38,6 +46,19 @@
         'Add apps': 'Apps toevoegen', 'On Home': 'Op Home', 'Added {0} to Home': '{0} staat nu op Home', 'Rename': 'Naam wijzigen', 'Original name': 'Oorspronkelijke naam',
         'Move': 'Verplaatsen', 'Remove from Home': 'Van Home halen', 'Home needs at least one app': 'Er moet minstens één app op Home staan',
         'Renamed to {0}': 'Heet nu {0}', 'Back to {0}': 'Heet weer {0}', 'Name': 'Naam',
+        // Weather
+        'Weather': 'Weer', 'Place': 'Plaats', 'Not chosen': 'Niet gekozen', 'Looking for {0}…': '{0} wordt gezocht…', '{0} was not found': '{0} is niet gevonden',
+        'The weather service does not answer': 'De weerdienst antwoordt niet', 'Which place?': 'Welke plaats?', 'Temperature': 'Temperatuur', 'Remove place': 'Plaats verwijderen', 'Set in config.js': 'Ingesteld in config.js',
+        'Own photo {0}': 'Eigen foto {0}', 'Photos': 'Foto’s', 'All': 'Alle', 'Only your own': 'Alleen eigen foto’s',
+        'Hold OK': 'OK vasthouden', '{0} is no longer on Home': '{0} staat niet meer op Home', 'Change consoles': 'Consoles wijzigen',
+        '{0} min left': 'nog {0} min',
+        // Updates
+        'Updates': 'Updates', 'Vetro, Arn0 and TizenTube': 'Vetro, Arn0 en TizenTube', 'Tell me about updates': 'Melding bij updates', 'On, looks once a day': 'Aan, kijkt één keer per dag',
+        'Looking for updates…': 'Zoeken naar updates…', 'Could not check: {0}': 'Controleren lukte niet: {0}', 'Everything is up to date': 'Alles is bijgewerkt', 'Update: {0}': 'Bijwerken: {0}',
+        'Update now': 'Nu bijwerken', 'Updating…': 'Bezig met bijwerken…', 'Updating {0}…': '{0} wordt bijgewerkt…', 'Updating… Arn0 may close and open again': 'Bezig met bijwerken… Arn0 kan even sluiten en weer openen',
+        'Not updated: {0}': 'Niet bijgewerkt: {0}', 'Vetro is still {0}': 'Vetro is nog steeds {0}',
+        'The update did not work: {0}': 'Het bijwerken lukte niet: {0}', 'Updated. Restart the TV when it suits you': 'Bijgewerkt. Herstart de tv wanneer het uitkomt',
+        'Update ready: {0}. See Settings, Advanced': 'Update klaar: {0}. Zie Instellingen, Geavanceerd', 'Ready: {0}': 'Klaar: {0}',
         // Consoles
         'None': 'Geen', 'TV input': 'Tv-ingang', 'Game Mode works': 'spelmodus werkt', 'Inside the launcher': 'In de launcher', 'Back returns here': 'Terug brengt je hier',
         'Hidden': 'Verborgen', '+ Add a console': '+ Console toevoegen', 'HDMI port': 'HDMI-poort', 'connected': 'aangesloten', 'Logo': 'Logo', 'Opens': 'Opent via',
@@ -45,8 +66,12 @@
         // Advanced
         'Refresh app list': 'Lijst met apps vernieuwen', 'After installing or removing apps': 'Na het installeren of verwijderen van apps',
         'Refreshing the app list…': 'De lijst met apps wordt vernieuwd…', 'App list refreshed': 'De lijst met apps is vernieuwd',
+        'The app list could not be refreshed': 'De lijst met apps kon niet worden vernieuwd',
         'Export settings': 'Instellingen exporteren', 'Sends them to the Mac log': 'Naar het logboek op de Mac', 'Settings sent to the Mac log': 'Instellingen naar het logboek op de Mac gestuurd',
         'Reset all settings': 'Alle instellingen resetten', 'Back to the defaults': 'Terug naar de standaard', 'Reset all settings?': 'Alle instellingen resetten?', 'Reset': 'Resetten',
+        'Restore settings': 'Instellingen terugzetten', 'Restore settings?': 'Instellingen terugzetten?', 'Restore': 'Terugzetten',
+        'Copy at Vetro from {0}': 'Kopie bij Vetro van {0}', 'Vetro has no copy yet': 'Vetro heeft nog geen kopie', 'Vetro does not answer': 'Vetro antwoordt niet',
+        'Your settings are back': 'Je instellingen zijn terug', 'Changed from the dashboard': 'Aangepast via het dashboard',
         'Lab': 'Lab', 'Developer tests': 'Tests voor ontwikkelaars', 'Samsung Home': 'Samsung Home',
         // Hidden game
         'CAMILLE: THE RUNAWAY BRIDE': 'CAMILLE: DE BRUID OP DE VLUCHT', 'Getting the game ready…': 'Het spel wordt klaargezet…', 'A ONE-PLAYER WEDDING ESCAPE': 'EEN BRUILOFTSVLUCHT VOOR ÉÉN SPELER',

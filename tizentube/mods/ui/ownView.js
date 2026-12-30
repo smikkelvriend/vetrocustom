@@ -85,10 +85,16 @@ function put(e, text) {
   if (e.textContent !== text) e.textContent = text;
 }
 
+// Asked at every step through the list, and slow to write on older TVs: kept until the day or the language changes.
+let written = { key: '', text: '' };
+
 export function dateLine() {
   try {
     const lang = t('newDesign.picker.locale');
-    return new Date().toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' });
+    const now = new Date();
+    const key = `${lang} ${now.toDateString()}`;
+    if (written.key !== key) written = { key, text: now.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' }) };
+    return written.text;
   } catch (e) {
     return '';
   }

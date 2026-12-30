@@ -19,6 +19,7 @@ export const MENUS = [
             'tt-preferred-video-codec',
             'tt-preferred-audio-codec',
             'tt-preferred-audio-quality',
+            'originalAudio',
             'autoFrameRate',
             'tt-auto-frame-rate-pause-duration',
         ],
@@ -143,4 +144,10 @@ export function buildMenus(pool, describe, menus = MENUS) {
     const unplaced = [...byKey.keys()].filter((key) => !used.has(key));
     built[built.length - 1].options.push(...unplaced.map((key) => byKey.get(key)), ...unkeyed);
     return { menus: built.filter((menu) => menu.options.length), unplaced };
+}
+
+// The row a menu with one choice opens on: the choice in use. Other menus open on their first row.
+export function chosenRow(options, read) {
+    if (!Array.isArray(options)) return 0;
+    return Math.max(0, options.filter(Boolean).findIndex((option) => option.key != null && read(option.key) === option.value));
 }

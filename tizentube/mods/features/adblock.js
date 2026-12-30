@@ -13,6 +13,7 @@ import { t } from '../translations/t.js';
 import { setCurrentChannelId } from '../utils/channelSpeed.js';
 import { restoreFromQuery } from '../utils/searchRestore.js';
 import { applyNewDesign } from './newDesign.js';
+import { channelInSidebar } from '../utils/guideEntry.js';
 
 // Whether a page of videos has come through here. On some TVs this script starts after YouTube has already loaded home;
 // then that page still has its ads and Shorts, and ui/ui.js loads it once more.
@@ -48,6 +49,12 @@ function isInnertubePayload(r) {
     || r.onResponseReceivedActions || r.entries || r.endscreen || r.playerOverlays
     || r.transportControls || r.paidContentOverlay || r.messages || r.frameworkUpdates
     || (r.title && r.title.runs));
+}
+
+// YouTube asks for the next video's page before the address changes: the segments are then still those of this video.
+function segmentsAreFor(r) {
+  const videoId = r.currentVideoEndpoint?.watchEndpoint?.videoId;
+  return !videoId || videoId === window.sponsorblock.videoID;
 }
 
 const processedPayloads = typeof WeakSet === 'function' ? new WeakSet() : null;
@@ -86,7 +93,8 @@ function processInnertube(r) {
         audioQuality: configRead('preferredAudioQuality'),
         maxResolution: configRead('maxVideoResolution'),
         preferHighFrameRate: configRead('preferHighFrameRate'),
-        priority: configRead('formatPriority')
+        priority: configRead('formatPriority'),
+        originalAudio: configRead('originalAudio')
       });
     }
 
@@ -143,7 +151,7 @@ function processInnertube(r) {
 
     // Patch settings
 
-    if (r?.title?.runs) {
+    if (r?.title?.runs && Array.isArray(r.items)) {
       PatchSettings(r);
     }
 
@@ -216,7 +224,7 @@ function processInnertube(r) {
       }
       processShelves(watchNext.contents, false);
       if (window.queuedVideos.videos.length > 0) {
-        const queuedVideosClone = window.queuedVideos.videos.slice();
+        const queuedVideosClone = queueTiles(window.queuedVideos.videos);
         queuedVideosClone.unshift(TileRenderer(
           t('player.queue.clear'),
           {
@@ -244,7 +252,7 @@ function processInnertube(r) {
       } else r.playerOverlays.playerOverlayRenderer.timelyActionRenderers = [];
       if (configRead('sponsorBlockManualSkips').length > 0) {
         const manualSkippedSegments = configRead('sponsorBlockManualSkips');
-        if (window?.sponsorblock?.segments) {
+        if (window?.sponsorblock?.segments && segmentsAreFor(r)) {
           for (const segment of window.sponsorblock.segments) {
             if (manualSkippedSegments.includes(segment.category)) {
               const timelyActionData = timelyAction(
@@ -272,7 +280,7 @@ function processInnertube(r) {
     }
 
     if (r?.transportControls?.transportControlsRenderer?.promotedActions && configRead('enableSponsorBlockHighlight')) {
-      if (window?.sponsorblock?.segments) {
+      if (window?.sponsorblock?.segments && segmentsAreFor(r)) {
         const category = window.sponsorblock.segments.find(seg => seg.category === 'poi_highlight');
         if (category) {
           r.transportControls.transportControlsRenderer.promotedActions.push({
@@ -314,8 +322,7 @@ function processInnertube(r) {
         if (browseId) break;
       }
 
-      const inSidebar = configRead('sidebarContentsOrder')?.some(orderItem =>
-        (typeof orderItem === 'object' ? orderItem.browseId : orderItem) === browseId);
+      const inSidebar = channelInSidebar(configRead('sidebarContentsOrder'), configRead('disabledSidebarContents'), browseId);
 
       r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.header.channelHeaderRenderer.buttons.push({
         buttonRenderer: ButtonRenderer(
@@ -400,19 +407,26 @@ window.JSON.parse = JSON.parse;
 // YouTube may keep its own reference to JSON in window._yttv, and that object can be
 // populated after this script runs (or get its parse restored), which would let ad
 // responses bypass the filter until the app is restarted. Re-apply the patch for a while.
-function patchYttvJson() {
-  for (const key in window._yttv) {
-    const yttvJSON = window._yttv[key]?.JSON;
-    if (yttvJSON && yttvJSON.parse && yttvJSON.parse !== JSON.parse) {
-      yttvJSON.parse = JSON.parse;
+const jsonHolders = []; // the entries of window._yttv that have a JSON object
+function patchYttvJson(all) {
+  if (all) {
+    for (const key in window._yttv) {
+      const entry = window._yttv[key];
+      if (entry && entry.JSON && entry.JSON.parse && jsonHolders.indexOf(entry) === -1) jsonHolders.push(entry);
     }
   }
+  for (const entry of jsonHolders) {
+    if (entry.JSON && entry.JSON.parse && entry.JSON.parse !== JSON.parse) entry.JSON.parse = JSON.parse;
+  }
 }
-patchYttvJson();
+patchYttvJson(true);
 let yttvPatchRuns = 0;
 const yttvPatchTimer = setInterval(() => {
-  patchYttvJson();
-  if (++yttvPatchRuns >= 60) clearInterval(yttvPatchTimer);
+  // Looking through all of its thousands of entries takes a TV several milliseconds: every second while YouTube starts,
+  // then every five, and in between only the ones that were found.
+  yttvPatchRuns++;
+  patchYttvJson(yttvPatchRuns <= 10 || yttvPatchRuns % 5 === 0);
+  if (yttvPatchRuns >= 60) clearInterval(yttvPatchTimer);
 }, 1000);
 
 // fetch().json() uses the native parser and skips JSON.parse. Run the same filter on
@@ -465,7 +479,8 @@ function processShelves(shelves, shouldAddPreviews = true) {
   // Iterate a copy: removing a shelf below would otherwise skip the one after it.
   for (const shelve of shelves.slice()) {
     if (shelve.shelfRenderer) {
-      if (!shelve.shelfRenderer.tvhtml5Style) shelve.shelfRenderer.tvhtml5Style = { effects: {} };
+      if (!shelve.shelfRenderer.tvhtml5Style) shelve.shelfRenderer.tvhtml5Style = {};
+      if (!shelve.shelfRenderer.tvhtml5Style.effects) shelve.shelfRenderer.tvhtml5Style.effects = {};
       if (disableEnlarge) shelve.shelfRenderer.tvhtml5Style.effects.enlarge = false;
       if (shrinkThumbs) shelve.shelfRenderer.tvhtml5Style.effects.shrink = true;
       if (!shelve.shelfRenderer.content?.horizontalListRenderer?.items) continue;
@@ -560,7 +575,7 @@ function hqify(items) {
 function addLongPress(items) {
   for (const item of items) {
     if (!item?.tileRenderer && !item?.lockupViewModel) continue;
-    if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
+    if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && !/^LOCKUP_CONTENT_TYPE_(VIDEO|SHORT)$/.test(item?.lockupViewModel?.contentType ?? '')) continue;
     if (item?.tileRenderer?.onLongPressCommand?.showMenuCommand?.menu?.menuRenderer?.items
       || item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress?.innertubeCommand?.showMenuCommand?.menu?.menuRenderer?.items) {
       const copiedItem = copyItem(item);
@@ -605,6 +620,24 @@ function addLongPress(items) {
       innertubeCommand: data
     };
   }
+}
+
+// The queue as shown under the player: its long-press menu takes a video out instead of adding it again.
+function queueTiles(videos) {
+  const tiles = videos.map((video) => copyItem(video));
+  addLongPress(tiles);
+  for (const tile of tiles) {
+    const command = originalLongPress(tile);
+    for (const entry of (command?.innertubeCommand ?? command)?.showMenuCommand?.menu?.menuRenderer?.items ?? []) {
+      const service = entry?.menuServiceItemRenderer;
+      if (service?.serviceEndpoint?.playlistEditEndpoint?.customAction?.action !== 'ADD_TO_QUEUE') continue;
+      entry.menuServiceItemRenderer = MenuServiceItemRenderer(t('videoMenu.removeFromQueue'), {
+        clickTrackingParams: null,
+        playlistEditEndpoint: { customAction: { action: 'REMOVE_FROM_QUEUE', parameters: { videoId: getVideoId(tile) } } }
+      }).menuServiceItemRenderer;
+    }
+  }
+  return tiles;
 }
 
 // YouTube moved the "Not interested" and "Don't recommend channel" items out of the

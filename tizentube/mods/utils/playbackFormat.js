@@ -24,3 +24,9 @@ export function videoIdFromLocation(hash, search) {
     const match = /[?&]v=([^&#\s]+)/.exec(source);
     return match ? decodeURIComponent(match[1]) : '';
 }
+
+// Standby stops the clock of a running timer: the rest of it would run out after the next power-on, in another video.
+const LATE_MS = 60000;
+export function isOverdue(at, now) {
+    return now - at > LATE_MS;
+}

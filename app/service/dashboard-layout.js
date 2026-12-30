@@ -15,7 +15,8 @@
 var GROUPS = [
     {id: 'launcher-home', label: 'Launcher & Home', desc: 'What the Home key opens, and what the TV shows when it comes on.', icon: 'home', parts: [
         {id: 'launcher', label: 'Launcher', panel: 'vetroui', ui: 'launcher'},
-        {id: 'overview', label: 'Overview', panel: 'vetroui', ui: 'overview'}]},
+        {id: 'overview', label: 'Overview', panel: 'vetroui', ui: 'overview'},
+        {id: 'arn0', label: 'Arn0 Home', panel: 'q-arn0', quick: true}]},
     {id: 'picture-sound', label: 'Picture & sound', desc: 'Live TV, the displays Vetro draws on the TV, and the TV’s own picture and sound.', icon: 'picture', parts: [
         {id: 'tuner', label: 'Live TV', panel: 'vetroui', ui: 'tuner'},
         {id: 'osd', label: 'On-screen displays', panel: 'vetroui', ui: 'osd'},
@@ -29,7 +30,8 @@ var GROUPS = [
         {id: 'background', label: 'Background services', panel: 'q-performance', quick: true}]},
     {id: 'remote', label: 'Remote', desc: 'Shortcuts on the remote, the key interception and Samsung’s key pop-ups.', icon: 'remote', parts: [
         {id: 'remapper', label: 'Remapper', panel: 'remote'},
-        {id: 'keys', label: 'Send keys', panel: 'tvsettings', settings: 'keys'}]},
+        {id: 'keys', label: 'Send keys', panel: 'tvsettings', settings: 'keys'},
+        {id: 'youtube', label: 'YouTube link', panel: 'q-youtube', quick: true}]},
     {id: 'apps', label: 'Apps', desc: 'Every app on the TV: switch off, remove, keep removed.', icon: 'apps', parts: [
         {id: 'list', label: 'Apps and processes', panel: 'apps'},
         {id: 'manage', label: 'Disable and keep removed', panel: 'q-apps', quick: true},
@@ -54,7 +56,7 @@ var SETTINGS_VIEWS = {'picture-sound': ['picture', 'audio', 'advanced'], inputs:
 
 // What each Quick settings panel reads from the TV when it is shown (the readers of the dashboard's QUICK_READERS).
 var QUICK_READS = {'q-tracking': ['wins', 'dns', 'hbbtv'], 'q-voice': [], 'q-performance': ['leftovers', 'wins', 'perf'], 'q-apps': ['wins', 'keep'],
-    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-system': ['pairing', 'arn0', 'tizentube'], 'q-system-advanced': ['wins'], remote: ['wins']};
+    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-arn0': ['arn0home', 'arn0photos'], 'q-youtube': [], 'q-system': ['pairing', 'arn0', 'tizentube', 'speed'], 'q-system-advanced': ['wins'], remote: ['wins']};
 
 // Old addresses (the side menu's tabs, their sub-tabs and the names the page used internally) and where they lead now.
 var REDIRECTS = {
@@ -98,6 +100,7 @@ var SETTINGS = [
     s('launcher-home', 'launcher', 'Fix TizenTube', 'fix-tizentube', 'youtube icon', {dock: 'settings'}),
     s('launcher-home', 'launcher', 'Launcher troubleshooting', 'launcher-tools', 'rebuild app list log refresh', {dock: 'settings'}),
     s('launcher-home', 'launcher', 'Samsung Home', 'samsung-home', 'disable csfs smart hub advanced', {dock: 'settings', advanced: true}),
+    s('launcher-home', 'arn0', 'Apps on Arn0’s Home', '#arn0Home', 'arn0 home row order rename apps consoles hdmi names'),
     s('picture-sound', 'tuner', 'Vetro TV Tuner', 'tuner', 'live tv channels guide epg banner'),
     s('picture-sound', 'osd', 'Volume bar', 'volume-pill', 'volume position edge pill'),
     s('picture-sound', 'osd', 'Receiver volume', 'receiver-volume', 'hdmi arc earc receiver volume level experimental'),
@@ -133,6 +136,7 @@ var SETTINGS = [
     s('remote', 'remapper', 'Remote interception', '#filter', 'interception keys'),
     s('remote', 'remapper', 'Hide remote key guides', 'keyguides', 'guide pop-up picture remote experimental'),
     s('remote', 'keys', 'Send keys', null, 'remote buttons arrows ok back'),
+    s('remote', 'youtube', 'Open a YouTube link on the TV', '#playLink', 'youtube link url send play video phone cast tizentube'),
     s('apps', 'list', 'Apps and processes', null, 'disable uninstall stop start at boot auto restart processes startup flags'),
     s('apps', 'manage', 'Netflix', 'app-netflix'), s('apps', 'manage', 'Prime Video', 'app-primevideo', 'amazon'),
     s('apps', 'manage', 'YouTube', 'app-youtube'), s('apps', 'manage', 'Apple TV', 'app-appletv'),
@@ -149,6 +153,8 @@ var SETTINGS = [
     s('network', 'home-assistant', 'Home Assistant (MQTT)', '#mqttEnabled', 'mqtt broker home assistant rules'),
     s('network', 'connection', 'Network connection', null, 'ip address mac wifi ethernet gateway dns server'),
     s('network', 'advanced', 'Allow SDB from the local network', 'sdb-access', 'sdb apps2samsung tizen studio developer', {advanced: true}),
+    s('system', 'general', 'Check this TV', 'self-check', 'check test works problem self test report arn0 tizentube'),
+    s('system', 'general', 'Update everything', 'update-all', 'update all vetro arn0 tizentube at once'),
     s('system', 'general', 'Software update', '#checkUpdate', 'update version rollback previous'),
     s('system', 'general', 'Update notices', '#autoUpdateCheck', 'check for updates github'),
     s('system', 'general', 'Arn0 Launcher update', 'arn0-update', 'arn0 launcher update github custom launcher'),

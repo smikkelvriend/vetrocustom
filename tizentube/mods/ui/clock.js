@@ -54,7 +54,7 @@ function toggleClock(value) {
                 if (ytlrWatchDefault && ytlrWatchDefault.getAttribute('hybridnavfocusable') === 'true')
                     actualClock.style.display = 'none';
                 else actualClock.style.display = 'block';
-            }
+            } else actualClock.style.display = 'block';
 
             let hours = now.getHours();
             if (is12HourFormat) {
@@ -64,7 +64,9 @@ function toggleClock(value) {
             hours = hours.toString().padStart(2, '0');
             const minutes = now.getMinutes().toString().padStart(2, '0');
             const seconds = now.getSeconds().toString().padStart(2, '0');
-            actualClock.textContent = `${hours}:${minutes}${secondsEnabled ? `:${seconds}` : ''}${is12HourFormat ? (now.getHours() >= 12 ? ' PM' : ' AM') : ''}`;
+            const text = `${hours}:${minutes}${secondsEnabled ? `:${seconds}` : ''}${is12HourFormat ? (now.getHours() >= 12 ? ' PM' : ' AM') : ''}`;
+            // Only when it changed: every write makes the TV lay out the page again.
+            if (actualClock.textContent !== text) actualClock.textContent = text;
             // Nudge the clock a few pixels each minute so a static clock does not burn an OLED.
             if (configRead('clockBurnInShift')) {
                 const step = Math.floor(now.getTime() / 60000) % 5;

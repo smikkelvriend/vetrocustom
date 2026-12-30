@@ -33,3 +33,12 @@ export function getComprehensiveLanguageList() {
         return fallback;
     }
 }
+
+// First of the recommended languages. The titles are in the language of the TV, so they are told apart by their order:
+// "Recommended languages" comes before "Other languages", and is left out when there are none.
+export function userLanguagePlace(items) {
+    const titles = [];
+    items.forEach((item, index) => { if (item.overlayMessageRenderer) titles.push(index); });
+    if (!titles.length) return 0;
+    return titles.length > 1 ? titles[0] + 1 : titles[0];
+}

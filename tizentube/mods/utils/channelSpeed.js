@@ -21,6 +21,19 @@ export function getSpeedForCurrentChannel() {
   return typeof saved === 'number' && saved > 0 ? saved : globalSpeed;
 }
 
+// The speed the viewer picked for the video that is playing. The player reports "can play" again after every jump and every
+// pause to load, and by then a pick must not make way for the speed a new video starts with.
+let picked = null;
+
+export function pickSpeed(videoId, speed) {
+  picked = videoId && speed > 0 ? { videoId, speed } : null;
+  rememberSpeedForCurrentChannel(speed);
+}
+
+export function speedFor(videoId) {
+  return picked && picked.videoId === videoId ? picked.speed : getSpeedForCurrentChannel();
+}
+
 export function rememberSpeedForCurrentChannel(speed) {
   if (!configRead('rememberSpeedPerChannel')) return;
   const channelId = getCurrentChannelId();

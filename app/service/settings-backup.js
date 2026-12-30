@@ -10,6 +10,7 @@
 //   still applies. A step that needs root is listed as blocked while the root agent is not connected; nothing waits.
 // - Loading switches off what the file has off; it never switches a Quick settings group back on.
 var volumeArgs = require('./dock.js').Dock.volumeArgs;
+var arn0Clean = require('./app-settings.js').clean, tizenTubeCode = require('./app-settings.js').validCode;
 var FORMAT = 'vetro-settings', SCHEMA = 1, MAX_BYTES = 256 * 1024;
 var WIN_IDS = ['firmware', 'quickboot', 'multiscreen', 'ambient', 'telemetry', 'airplay', 'remotesupport', 'delivery', 'wifipresence'];
 // Launcher switches, in the order they are applied (before the launcher itself is switched on, which then starts with them).
@@ -17,9 +18,9 @@ var DOCK_SWITCHES = ['fixTizenTube', 'closeIdleHome', 'volumePill', 'receiverVol
 var DOCK_ROOT = {useSourceImages: true, connectedSourcesOnly: true, hideTvSource: true};     // these read the TV's sources even with the launcher off
 var EDGES = ['left', 'right', 'top', 'bottom', 'hidden'], STORES = ['tvstore', 'samsung'], CLOCKS = ['off', '12', '24'];
 var ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,120}$/, CARD_RE = /^(?:tasks|audio|picture|sleep|shard:[A-Za-z0-9._-]{1,64})$/;
-var SECTIONS = ['launcher', 'tuner', 'remapper', 'essentials', 'performance', 'keepRemoved', 'quickSettings', 'dns', 'mqtt', 'shards'];
+var SECTIONS = ['launcher', 'tuner', 'remapper', 'essentials', 'performance', 'keepRemoved', 'quickSettings', 'dns', 'mqtt', 'shards', 'arn0', 'tizentube'];
 var LABELS = {launcher: 'Launcher', tuner: 'Vetro TV Tuner', remapper: 'Remapper', essentials: 'Essential settings', performance: 'Extra performance mode',
-    keepRemoved: 'Keep removed apps removed', quickSettings: 'Quick settings', dns: 'DNS blocking', mqtt: 'MQTT', shards: 'Shards'};
+    keepRemoved: 'Keep removed apps removed', quickSettings: 'Quick settings', dns: 'DNS blocking', mqtt: 'MQTT', shards: 'Shards', arn0: 'Arn0 Launcher', tizentube: 'TizenTube'};
 var WIN_LABELS = {firmware: 'Block firmware and software updates', quickboot: 'Quick boot', multiscreen: 'Disable Multi View autostart', ambient: 'Stop Ambient',
     telemetry: 'Stop viewing-data collection', airplay: 'Disable AirPlay', remotesupport: 'Disable Samsung remote support', delivery: 'Disable background app delivery',
     wifipresence: 'Disable Wi-Fi presence'};
@@ -75,6 +76,10 @@ function build(src) {
     if (src.shards) s.shards = {developer: bool(src.shards.developer), list: (src.shards.list || []).filter(function (p) { return p && !p.bundled && ID_RE.test(p.id || ''); })
         .map(function (p) { return {id: p.id, name: str(p.name, 80) || p.id, version: str(p.version, 40), enabled: p.enabled === true}; })};
     else notRead.shards = 'unreadable';
+    // The copies of the two apps' own settings, when they sent one (app-settings.js). A long list of hidden
+    // videos could make the file too large to load again: that copy then stays out, and the file says so.
+    if (src.arn0) s.arn0 = {prefs: src.arn0};
+    if (src.tizentube) { if (src.tizentube.length <= MAX_BYTES / 2) s.tizentube = {code: src.tizentube}; else notRead.tizentube = 'too-large'; }
     return {format: FORMAT, schemaVersion: SCHEMA, appVersion: src.appVersion || null, savedAt: src.now || null, sections: s, notRead: notRead};
 }
 
@@ -111,6 +116,8 @@ function parse(file) {
     take('dns', function (v) { return obj(v) && isBool(v.enabled) && Array.isArray(v.domains) && v.domains.length <= 500; });
     take('mqtt', function (v) { return obj(v) && (v.enabled === undefined || isBool(v.enabled)); });
     take('shards', function (v) { return obj(v) && Array.isArray(v.list) && v.list.length <= 100 && v.list.every(function (p) { return obj(p) && typeof p.id === 'string' && ID_RE.test(p.id); }); });
+    take('arn0', function (v) { return obj(v) && !!arn0Clean(v.prefs); });
+    take('tizentube', function (v) { return obj(v) && tizenTubeCode(v.code); });
     return {appVersion: typeof file.appVersion === 'string' ? file.appVersion.slice(0, 40) : null, savedAt: typeof file.savedAt === 'string' ? file.savedAt.slice(0, 40) : null,
         sections: out, dropped: dropped, notRead: obj(file.notRead) ? Object.keys(file.notRead).filter(function (k) { return SECTIONS.indexOf(k) >= 0; }) : []};
 }
@@ -236,6 +243,9 @@ function plan(want, cur) {
         if (keep && !same(keep, now.keepOpen)) step('performance', 'Apps Extra performance mode keeps open', '/performance', {keepOpen: keep}, false);
         if (!perfOff && f.on !== now.on) step('performance', LABELS.performance + (f.on ? ' on' : ' off'), '/performance', {on: f.on}, f.on);
     });
+    // Not through section(): without a copy on this TV (the app was never opened, or is not installed yet) there is still something to put there.
+    if (w.arn0) { if (c.arn0 && same(arn0Clean(w.arn0.prefs), c.arn0.prefs)) same_.push('arn0'); else step('arn0', 'Settings of Arn0, taken over when it is opened', '/arn0-settings/load', {prefs: w.arn0.prefs}, false); }
+    if (w.tizentube) { if (c.tizentube && w.tizentube.code === c.tizentube.code) same_.push('tizentube'); else step('tizentube', 'Settings of TizenTube, taken over when it is opened', '/tizentube-settings/load', {code: w.tizentube.code}, false); }
     if (perfOff) same_ = same_.filter(function (n) { return n !== 'performance'; });
     return {steps: steps, blocked: blocked, skipped: skipped, same: same_, dropped: want.dropped || [], notRead: want.notRead || [], root: !!cur.root,
         appVersion: want.appVersion, savedAt: want.savedAt, labels: LABELS};

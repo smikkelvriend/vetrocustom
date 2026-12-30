@@ -1,4 +1,4 @@
-function redirectUrl(originalUrl) {
+export function redirectUrl(originalUrl) {
     if (!originalUrl) return originalUrl;
 
     try {
@@ -8,7 +8,7 @@ function redirectUrl(originalUrl) {
 
         if (hostname === 'youtube.com' || hostname === 'www.youtube.com') {
             url.protocol = 'http:';
-            url.host = 'localhost:8099';
+            url.host = 'localhost:8100';
             return url.toString();
         }
 
@@ -16,7 +16,9 @@ function redirectUrl(originalUrl) {
             || hostname.endsWith('gstatic.com') || hostname.endsWith('.google.com')
             || hostname.endsWith('.googleapis.com') || hostname.endsWith('googleusercontent.com')
             || hostname.endsWith('.ggpht.com')) {
-            return 'http://localhost:8099/cors-bypass/' + url.toString();
+            // An address without a scheme gets the page's own, http: these hosts are always asked over https.
+            url.protocol = 'https:';
+            return 'http://localhost:8100/cors-bypass/' + url.toString();
         }
     } catch (e) {
         console.error('Failed to parse URL during interception:', e);

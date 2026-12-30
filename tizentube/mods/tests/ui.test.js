@@ -160,7 +160,8 @@ test('held sidebar commands (Shorts, Refresh) wait for OK and are dropped by any
         context.dispatch('keydown', { keyCode: 13 });
         flush();
         assert.equal(ran.length, 1, 'OK runs it once');
-        assert.equal(ran[0], command);
+        // YouTube's own handler fails on a command of TizenTube, so what reaches it is the reload itself.
+        assert.deepEqual(JSON.parse(JSON.stringify(ran[0])), command === refresh ? { signalAction: { signal: 'RELOAD_PAGE' } } : shorts);
     }
 });
 
@@ -461,4 +462,57 @@ test('captions: music Topic channels and short videos can be skipped', () => {
     const unknown = captionPlayer({ ...ccConfig, captionSkipShorts: true }, [{ languageCode: 'hu' }]);
     unknown.fire('onStateChange');
     assert.equal(unknown.set.length, 1, 'unknown duration is not treated as short');
+});
+
+test('an evening with the queue: play next, watching something else, queued again, cleared and filled again', () => {
+    const ticks = [];
+    const timers = [];
+    const opened = [];
+    const listeners = [];
+    let id = '';
+    let state = {};
+    const player = { ...element(), addEventListener: (type, fn) => { if (type === 'onStateChange') listeners.push(fn); },
+        getVideoData: () => ({ video_id: id }), getPlayerStateObject: () => state };
+    const context = page({}, {
+        setInterval: (fn) => { ticks.push(fn); return 1; },
+        clearInterval() {},
+        setTimeout: (fn) => { timers.push(fn); return timers.length; },
+        _yttv: { app: { instance: { resolveCommand: (cmd) => { if (cmd.watchEndpoint) opened.push(cmd.watchEndpoint.videoId); return true; } } } },
+    });
+    const run = () => { for (const fn of timers.splice(0)) { try { fn(); } catch { /* timers that need more of the page */ } } };
+    context.document.querySelector = (s) => (s === 'video' ? { ...element(), classList: { add() {}, remove() {}, contains: () => false } } : s === '.html5-video-player' ? player : null);
+    for (const tick of ticks) { try { tick(); } catch { /* the same */ } }
+    run();
+    context.location.hash = '#/watch?v=x';
+    const change = (next) => { state = next; for (const fn of listeners) { try { fn(player); } catch { /* the same */ } } };
+    const play = (video) => { id = video; change({ isPlaying: true }); };
+    const end = () => { opened.length = 0; change({ isEnded: true }); run(); return opened[0]; };
+    const act = (action, video) => context._yttv.app.instance.resolveCommand({ customAction: { action,
+        parameters: video && { tileRenderer: { contentId: video, onSelectCommand: { watchEndpoint: { videoId: video } } } } } });
+
+    play('x');
+    act('ADD_TO_QUEUE', 'a'); act('ADD_TO_QUEUE', 'b'); act('ADD_TO_QUEUE', 'c');
+    assert.equal(end(), 'a');
+    play('a');
+    play('y'); // something else in between
+    act('PLAY_NEXT', 'n');
+    assert.equal(end(), 'n', 'play next plays next, also after a video that is not in the queue');
+    play('n');
+    assert.equal(end(), 'b');
+    play('b');
+    play('y');
+    act('ADD_TO_QUEUE', 'b');
+    assert.equal(end(), 'c');
+    play('c');
+    assert.equal(end(), 'b', 'queued again after it was watched');
+    play('b');
+    act('CLEAR_QUEUE');
+    play('y');
+    act('ADD_TO_QUEUE', 'b'); act('ADD_TO_QUEUE', 'a');
+    assert.equal(end(), 'b', 'a new queue starts at its first video');
+    play('b');
+    assert.equal(end(), 'a');
+    play('a');
+    assert.equal(end(), undefined);
+    assert.equal(context.queuedVideos.videos.length, 0, 'finished');
 });

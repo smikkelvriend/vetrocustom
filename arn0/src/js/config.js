@@ -49,8 +49,7 @@ window.LAUNCHER_CONFIG = {
      * plenty, and is also about as precise as you want a public request to be). Leave them null
      * and the widget never appears.
      *
-     * There is no Settings page for this on purpose — the TV does not move, and coordinates are
-     * not something you type with a remote.
+     * A place chosen by name in Settings → Weather wins over these.
      */
     weather: {
         latitude: null,

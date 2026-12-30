@@ -1,4 +1,4 @@
-Vetro 0.7.31 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.13 met eigen app-namen en TizenTubeOld 2.9.5 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
+Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launcher 0.6.14 met eigen app-namen en TizenTubeOld 2.9.6 (de bijgehouden versie van whoisjayd, met reparaties). De pakketten zijn **niet ondertekend**: installeer ze met Apps2Samsung als eigen `.wgt`, dan ondertekent Apps2Samsung ze voor jouw tv.
 
 **Nog niet op een tv geprobeerd.** Alles is getest met de testsuites en in de browser-preview. Volg het testplan in `levering/tv-testplan.md`.
 
@@ -7,9 +7,51 @@ Vetro 0.7.31 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 | Bestand | Wat |
 |---|---|
 | `vetro-custom-<versie>-unsigned.wgt` | Vetro, het volledige pakket met root-integratie, door de release-workflow gebouwd uit deze repo na alle tests |
-| `arn0-launcher-rename-0.6.13-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
-| `TizenTubeOld-2.9.5-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
+| `arn0-launcher-rename-0.6.14-unsigned.wgt` | Arn0 Launcher, uit de map `arn0/` van deze repo (origineel `b35c292` met Rename en Original name) |
+| `TizenTubeOld-2.9.6-unsigned.wgt` | TizenTube voor oudere Tizen-tv's, uit de map `tizentube/` van deze repo (whoisjayd/TizenTube `a1d9220`, de bijgehouden versie van TizenTube, GPL-3.0, met reparaties) |
 | `SHA256SUMS` | Controlesommen |
+
+## Nieuw in 0.7.32
+
+- **TizenTube 2.9.6: je telefoon koppelen kan nu.** Dat werkte in deze versie nooit. Open de YouTube-app op je telefoon, tik op het cast-symbool en kies TizenTube. Met een nagebootste telefoon werkt het; met een echte telefoon en tv nog niet geprobeerd.
+- **Arn0 0.6.14: je eigen foto's als achtergrond en screensaver.** Voeg ze vanaf je telefoon toe in het Vetro-dashboard onder *Launcher & Home → Arn0 Home*, en kies ze op de tv bij *Instellingen → Achtergrond*. Je foto's blijven op je tv.
+- **Arn0 0.6.14: OK vasthouden.** Houd OK ingedrukt op een app om die te verplaatsen, een andere naam te geven of van Home te halen. Bij *Alle apps* zet je er een app mee op Home.
+- **Slaaptimer, beeldmodus en apps afsluiten in Arn0.** Houd OK ingedrukt op het tandwiel.
+- **Zelftest in het dashboard.** Onder *System & maintenance* laat *Check this TV* per onderdeel zien of het op jouw tv werkt, met een tekst die je kunt doorsturen. De test verandert niets.
+- **YouTube-link vanaf je telefoon.** Plak een link in het dashboard onder *Remote → YouTube link* en de video opent in TizenTube.
+- **Originele taal in TizenTube.** Een nieuwe instelling laat nagesynchroniseerde video's met de originele stem beginnen. Staat standaard uit.
+- **Verder kijken vanuit Arn0.** Houd OK ingedrukt op TizenTube en je ziet je laatste drie onafgekeken video's. Zet daarvoor in TizenTube *Video's hervatten waar ik gebleven was* aan.
+- **TizenTube 2.9.6: betere wachtrij.** De wachtrij blijft 12 uur bewaard als je TizenTube sluit of de tv uitzet. Houd OK ingedrukt op een video in de wachtrij om hem eruit te halen.
+- **TizenTube 2.9.6: reparaties.**
+  - Valt de wifi weg, dan blijft TizenTube niet meer minutenlang wachten. Na een stroomstoring blijft het proberen in plaats van te stoppen op "Proxy Connection Broken".
+  - Sponsorstukken werden soms gemist: als er op hetzelfde moment ook een ander stuk begon, of als de video meteen met reclame begon.
+  - Een cijfertoets spoelde tot drie keer per druk, en ook als je een cijfer typte in het zoekvak.
+  - Koos je een kwaliteit die een video niet heeft, dan kreeg je de hoogste (bijvoorbeeld 4K in plaats van 1080p). Nu krijg je de beste daaronder.
+  - *Uit zijbalk verwijderen* werkt nu ook voor kanalen die YouTube er zelf in zet.
+  - De knop "Alles afspelen" was onleesbaar (wit op wit) als je erop stond.
+  - *Verder kijken* onthield soms de plek van de ene video bij de volgende.
+  - Een snelheid die je tijdens een video kiest, blijft nu ook na het spoelen staan.
+  - Een slaaptimer die door stand-by was onderbroken, stopte later een andere video.
+  - Zette je een video twee keer in de wachtrij, dan bleef de wachtrij eindeloos rondgaan.
+  - Geblokkeerde kanalen en verborgen video's kwamen toch terug als Shorts in de zoekresultaten.
+  - *Vernieuwen* in de zijbalk deed niets.
+  - Een back-up van je instellingen zette de startpagina en de stijl van de ondertitels niet terug.
+  - DeArrow kiest nu de beste titel en laat het teken ">" weg.
+  - Een pagina die je al eens opende, gaat sneller open: TizenTube vraagt niet steeds opnieuw om titels die DeArrow niet heeft. Ligt de server van DeArrow eruit, dan wachten pagina's er niet meer op.
+  - De instellingen gaan de eerste keer sneller open, en een keuzelijst begint bij je huidige keuze.
+  - Tijdens het kijken en opstarten doet TizenTube minder werk op de achtergrond.
+- **Startscherm van Arn0 indelen op je telefoon.** In het dashboard onder *Launcher & Home → Arn0 Home* zet je apps en consoles in volgorde, geef je ze een naam, en voeg je ze toe of haal je ze weg. Na *Save* laat Arn0 het zien zodra het weer in beeld komt.
+- **Eén back-up van alles.** *Export settings file* in het dashboard bewaart nu ook de instellingen van Arn0 en TizenTube. Handig vóór een fabrieksreset of voor een andere tv.
+- **Je TizenTube-instellingen blijven ook bewaard.** Verwijder je TizenTube en installeer je het opnieuw, dan komen ze vanzelf terug. De pincode moet je opnieuw instellen.
+- **Je Arn0-instellingen blijven bewaard.** Vetro houdt een kopie bij. Verwijder je Arn0 en installeer je het opnieuw, dan komen je instellingen vanzelf terug. Met de hand kan ook: *Instellingen → Geavanceerd → Instellingen terugzetten*.
+- **Bijwerken met de afstandsbediening.** In Arn0 bij *Instellingen → Geavanceerd → Updates* zoek en installeer je updates van Vetro, Arn0 en TizenTube. Zet *Melding bij updates* aan en je ziet een stip op het tandwiel als er iets klaarstaat. Dit werkt vanaf de eerstvolgende update na deze.
+- **Het weer op je startscherm.** Kies in Arn0 bij *Instellingen → Weer* je plaats. De temperatuur staat dan naast de datum en op de screensaver. Zonder plaats vraagt Arn0 niets op.
+- **Alles bijwerken met één knop.** In het dashboard onder *System & maintenance* staat nu *Update everything*: *Check all*, dan *Update all*. Arn0 en TizenTube gaan eerst en Vetro als laatste. Daarna kun je er de tv herstarten. Deze knop is er pas als 0.7.32 op je tv staat, dus de eerste keer werk je nog los bij.
+- **Updates van Arn0 en TizenTube:** installeer je een app opnieuw, dan ziet Vetro voortaan welke versie er echt op staat.
+- **Openen bij aanzetten:** na een stroomstoring opent Arn0 niet meer onverwacht een tweede keer.
+- **Arn0 0.6.14:** het geluidje bij het navigeren hield de geluidsuitgang van de tv altijd open, ook terwijl je iets anders keek. Nu gaat die dicht zodra je Arn0 verlaat.
+- **Arn0 0.6.14:** is de tv net aan en nog te druk, dan haalt Arn0 de lijst met apps vanzelf opnieuw op. Het weer op de screensaver wordt nu elk uur bijgewerkt, en de screensaver springt na een stroomstoring niet meer meteen aan.
+- Werk eerst Vetro bij, dan Arn0 en TizenTube, en herstart daarna de tv. **Nog niet op een tv geprobeerd.**
 
 ## Nieuw in 0.7.31
 

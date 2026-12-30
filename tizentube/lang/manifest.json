@@ -1,6 +1,6 @@
 {
-  "version": "2.9.5",
-  "enHash": "2bf34fe9",
+  "version": "2.9.6",
+  "enHash": "8b5c06ca",
   "languages": [
     {
       "code": "ar",
@@ -116,7 +116,7 @@
     },
     {
       "code": "nl",
-      "strings": 416
+      "strings": 419
     },
     {
       "code": "pl",

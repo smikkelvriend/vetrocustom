@@ -377,7 +377,8 @@ function settingsSource() {
         rules: remapStore.rules, wins: safe(function () { return wins.load(); }), keyGuides: safe(function () { return keyGuides.chosen(); }),
         perf: safe(function () { return perfMode.load(); }), keepRemoved: safe(function () { return keepRemoved.state().enabled; }),
         mqtt: safe(function () { var m = require('./mqtt-bridge.js'); return m.publicConfig(m.readConfig()); }),
-        shards: safe(function () { return {developer: plugins._readState().developer === true, list: plugins.list()}; })};
+        shards: safe(function () { return {developer: plugins._readState().developer === true, list: plugins.list()}; }),
+        arn0: safe(function () { return arn0Settings.read().prefs; }), tizentube: safe(function () { return tizenTubeSettings.read().code; })};
 }
 function settingsNow(forPlan) {
     var src = settingsSource(), root = src.root;
@@ -660,7 +661,7 @@ function handleUpdate(req, res, apply) {
 function readBody(req, cb, maxBytes) {
     maxBytes = maxBytes || 65536;
     var chunks = [], size = 0, finished = false;
-    var timer = setTimeout(function () { fail('request body timeout', 408); }, 10000);
+    var timer = setTimeout(function () { fail('request body timeout', 408); }, maxBytes > 1048576 ? 60000 : 10000);   // a photo over weak Wi-Fi takes a while
     function finish(body, err) {
         if (finished) return;
         finished = true;
@@ -1755,7 +1756,7 @@ var server = http.createServer(function (req, res) {
     // Packaged widget documents use an opaque (null) origin, or on some runtimes a non-web scheme. Allow
     // only its probe/status exchange, including the JSON POST preflight. The sign-in gate already decided
     // who may get here.
-    if ((url === '/probe' || url === '/status' || url === '/screen' || url === '/screen/controls' || url === '/screen/control') && req.headers && auth.pageOrigin(req.headers.origin)) {
+    if ((url === '/probe' || url === '/status' || url === '/screen' || url === '/screen/controls' || url === '/screen/control' || url === '/arn0-settings' || url === '/arn0-tv' || url === '/updates') && req.headers && auth.pageOrigin(req.headers.origin)) {
         res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
         res.setHeader('Vary', 'Origin');
         if (req.method === 'OPTIONS') {
@@ -1798,6 +1799,15 @@ var server = http.createServer(function (req, res) {
         if (url === '/update/apply' || url === '/update/check') return handleUpdate(req, res, url === '/update/apply');
         if (url === '/app-update') return handleAppUpdate(req, res);
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
+        if (url === '/updates') return handleUpdates(req, res);
+        if (url === '/arn0-photos') return handleArn0Photos(req, res);
+        if (url === '/tizentube-play') return readJsonBody(req, res, function (p) { serveArn0Tv(res, playLink(p.link)); });
+        if (url === '/arn0-tv') return readJsonBody(req, res, function (p) { serveArn0Tv(res, arn0Tv.set(p)); });
+        if (url === '/tizentube-speed' || url === '/tizentube-recent') return readJsonBody(req, res, function (p) {
+            try { serveJson(res, url === '/tizentube-speed' ? arn0Module.speed.write(p.speed) : arn0Module.recent.write(p.recent)); } catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+        });
+        if (url === '/tizentube-settings' || url === '/tizentube-settings/load') return handleTizenTubeSettings(req, res, url !== '/tizentube-settings');
+        if (url === '/arn0-settings' || url === '/arn0-settings/edit' || url === '/arn0-settings/load') return handleArn0Settings(req, res, url.slice('/arn0-settings/'.length));
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
         if (url === '/probe') return handleProbe(req, res);
         if (url === '/screen/control') return handleScreenControl(req, res);
@@ -1830,6 +1840,14 @@ var server = http.createServer(function (req, res) {
     if (url === '/update') return serveJson(res, updater.status());
     if (url === '/app-update') return appUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/tizentube-update') return tizenTubeUpdater.status().then(function (d) { serveJson(res, d); });
+    if (url === '/arn0-settings') return serveJson(res, Object.assign(arn0Settings.read(), {photos: arn0Photos.list(), recent: arn0Module.recent.read().value || []}));
+    if (url === '/arn0-tv') return serveArn0Tv(res, arn0Tv.read());
+    if (url === '/self-check') return serveArn0Tv(res, runSelfCheck());
+    if (url === '/arn0-photos') return serveJson(res, {ok: true, photos: arn0Photos.list(), max: arn0Module.PHOTO_MAX});
+    if (url.indexOf('/arn0-photos/') === 0) return serveArn0Photo(res, url.slice(13));
+    if (url === '/updates') return serveJson(res, updateAll.status());
+    if (url === '/tizentube-settings') return serveJson(res, tizenTubeSettings.read());
+    if (url === '/tizentube-speed') { var speed = arn0Module.speed.read(); return serveJson(res, {ok: true, at: speed.at, speed: speed.value}); }
     if (url === '/screen/controls') return screenControls().read(auth.tvApp(req) && auth.hostOk(req)).then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/screen') return screenSummary().then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/exec') return handleExecStatus(res);
@@ -1981,6 +1999,120 @@ var tizenTubeUpdater = new (require('./app-update.js').AppUpdater)({publicKey: r
     workDir: process.env.VETRO_TIZENTUBE_UPDATE_DIR || '/opt/usr/home/owner/share/vetro-tizentube-update', appId: 'xvvl3S1TT1.TizenTubeStandalone',
     stopIds: ['xvvl3S1TT1.StandaloneService'], installDirs: ['/opt/usr/apps/xvvl3S1TT1/res/wgt', '/opt/usr/globalapps/xvvl3S1TT1/res/wgt'],
     source: process.env.VETRO_UPDATE_SOURCE || 'https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/', fetchText: require('./screen-controls.js').fetchText});
+// Arn0's own settings: Arn0 sends them (POST /arn0-settings), the dashboard changes its Home row and consoles (/arn0-settings/edit).
+var arn0Module = require('./app-settings.js'), arn0Settings = new arn0Module.Arn0Settings();
+function handleArn0Settings(req, res, action) {
+    readJsonBody(req, res, function (p) {
+        try { serveJson(res, action === 'edit' ? arn0Settings.edit(p) : action === 'load' ? arn0Settings.load(p.prefs) : arn0Settings.write(p.prefs, 'arn0', p.shown)); }
+        catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+    }, arn0Module.MAX_BYTES);
+}
+// The owner's photos: added and removed in the dashboard, shown by Arn0 (GET /arn0-photos/<id>.jpg, or <id>-s.jpg for the small one).
+var arn0Photos = new arn0Module.Arn0Photos(), arn0Tv = new arn0Module.TvChoices(agentExecute);
+function serveArn0Tv(res, answer) { answer.then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 503); }); }
+function handleArn0Photos(req, res) {
+    readJsonBody(req, res, function (p) {
+        try {
+            if (p.action === 'add') arn0Photos.add(p.photo, p.thumb);
+            else if (p.action === 'remove') arn0Photos.remove(p.id);
+            else throw new Error('Invalid action');
+            serveJson(res, {ok: true, photos: arn0Photos.list(), max: arn0Module.PHOTO_MAX});
+        } catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+    }, arn0Module.PHOTO_BODY_BYTES);
+}
+function serveArn0Photo(res, name) {
+    var data = arn0Photos.file(name);
+    if (!data) return serveJson(res, {error: 'No such photo'}, 404);
+    res.writeHead(200, {'content-type': 'image/jpeg', 'cache-control': 'private, max-age=31536000', 'content-length': data.length, 'x-content-type-options': 'nosniff'});
+    res.end(data);
+}
+// A YouTube link from the dashboard, opened in TizenTube.
+function playLink(link) {
+    var id = arn0Module.videoIdOf(link);
+    if (!id) return Promise.reject(new Error('This is not a link to a YouTube video'));
+    return tizenTubeUpdater.status().then(function (s) {
+        if (s.installed === false) throw new Error('TizenTube is not installed on this TV');
+        return arn0Module.playOnTv(id, tizenTubeUpdater.appId, agentExecute, offerVideo, function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); });
+    });
+}
+function offerVideo(id) {
+    return new Promise(function (resolve) {
+        var req = http.request({host: '127.0.0.1', port: 8100, method: 'POST', path: '/tizentube/open?v=' + id, headers: {'content-length': 0}}, function (r) {
+            r.resume();
+            resolve(r.statusCode === 200 ? 'ok' : 'old');
+        });
+        req.setTimeout(3000, function () { req.abort(); });
+        req.on('error', function () { resolve('away'); });
+        req.end();
+    });
+}
+// The dashboard's "Check this TV" (System & maintenance).
+function runSelfCheck() {
+    var m = arn0Module, installed = function (updater) { return function () {
+        return updater.status().then(function (s) {
+            if (s.installed !== true) throw new Error(s.installed === false ? 'Not installed' : 'The TV could not be asked');
+            return 'package ' + s.packageVersion + (s.applied ? ', updated to ' + s.applied.version : ', no update applied');
+        });
+    }; };
+    var copy = function (store, app) { return function () { var c = store.read(); if (!c.saved) throw new Error('Nothing received yet: open ' + app + ' once'); return 'received ' + m.ago(c.at) + (c.by ? ', from ' + c.by : ''); }; };
+    return m.selfCheck([
+        {name: 'Root access', run: function () { if (!platform.status().agent.connected) throw new Error('Not connected'); return 'connected'; }},
+        {name: 'Vetro', run: function () { return buildInfo.version + ', Node ' + process.version + ', running for ' + Math.round(process.uptime() / 60) + ' min'; }},
+        {name: 'Pairing code', run: function () { return auth.pairingMode().enabled ? 'on' : 'off: every device on your network can use this dashboard and change the TV'; }},
+        {name: 'Home key', run: function () { var s = dock.readState(); return (s.customApp ? 'opens ' + s.customApp : s.enabled ? 'opens the Vetro launcher' : 'opens Samsung Home') + ', open at power-on ' + (s.openAtPowerOn ? 'on' : 'off'); }},
+        {name: 'Arn0 Launcher', run: installed(appUpdater)},
+        {name: 'Settings from Arn0', run: copy(arn0Settings, 'Arn0')},
+        {name: 'Menu on the gear of Arn0', run: function () { return arn0Tv.read().then(m.describeTv); }},
+        {name: 'TizenTube', run: installed(tizenTubeUpdater)},
+        {name: 'TizenTube’s service', run: function () {
+            return require('./device-info.js').httpGet('http://127.0.0.1:8100/tizentube/getState', 3000).then(function (t) { return 'answers, version ' + (JSON.parse(t).serviceVersion || 'before 2.9.4'); }, function () { throw new Error('Does not answer: it only runs once TizenTube was opened'); });
+        }},
+        {name: 'Settings from TizenTube', run: copy(tizenTubeSettings, 'TizenTube')},
+        {name: 'Speed of TizenTube', run: function () { return m.describeSpeed(m.speed.read()); }},
+        {name: 'Update address', run: function () { return require('./screen-controls.js').fetchText(updater.status().source, 'update-index.json', 65536).then(function (t) { return 'reachable, newest Vetro is ' + JSON.parse(t).version; }); }}
+    ]).then(function (rows) { return {ok: true, rows: rows}; });
+}
+// All three at once, for Arn0's Settings (UpdateAll in app-update.js). Arn0 is closed when its files are replaced: it is opened again if it was on
+// screen, not over another app opened meanwhile. A TV that cannot say what is on screen: opened, as the update was asked for there.
+var updateAll = new (require('./app-update.js').UpdateAll)({version: buildInfo.version, parts: [
+    appPart('tizentube', tizenTubeUpdater), appPart('arn0', appUpdater, function () {
+        var front = presence.read().then(function (d) { return !d.foreground || d.foreground.appId === appUpdater.appId; }, function () { return true; });
+        return front.then(function (open) {
+            return appUpdater.apply().then(function () { return open ? runActions([{type: 'launch', appId: appUpdater.appId}]).catch(function () {}) : null; });
+        });
+    }),
+    {id: 'vetro', name: 'Vetro', check: function () {
+        return screenControls().act({id: 'update', step: 'check'}).then(function (d) {
+            if (d.phase === 'reinstall') throw new Error('Vetro ' + d.version + ' has to be installed with Apps2Samsung');
+            if (d.phase === 'noroot') throw new Error('Needs root access, which is not connected');
+            return {state: d.phase === 'found' ? 'newer' : 'same', version: d.version};
+        });
+    }, apply: function () { return screenControls().act({id: 'update', step: 'apply'}); }}]});
+function appPart(id, updater, apply) {
+    return {id: id, name: updater.spec.name, check: function () {
+        return updater.check().then(function (c) {
+            return updater.status().then(function (st) {
+                if (st.installed === false) return {state: 'none'};
+                if (st.installed !== true) throw new Error('The TV could not be asked: is root access connected?');
+                return {state: c.newer ? 'newer' : 'same', version: c.version};
+            });
+        });
+    }, apply: apply || function () { return updater.apply(); }};
+}
+function handleUpdates(req, res) {
+    readJsonBody(req, res, function (p) {
+        var task = p.action === 'check' ? updateAll.check(p.fresh === true) : p.action === 'apply' ? updateAll.apply() : Promise.reject(new Error('Invalid action'));
+        task.then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 400); });
+    });
+}
+// TizenTube's settings, sent by its own service on this TV.
+var tizenTubeSettings = new arn0Module.TizenTubeSettings();
+function handleTizenTubeSettings(req, res, load) {
+    readJsonBody(req, res, function (p) {
+        try { serveJson(res, tizenTubeSettings.write(p.code, load ? 'dashboard' : 'tizentube')); }
+        catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+    }, arn0Module.MAX_CODE_BYTES);
+}
 function handleAppUpdate(req, res, which) {
     var u = which || appUpdater;
     readJsonBody(req, res, function (p) {

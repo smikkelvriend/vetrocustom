@@ -1883,7 +1883,11 @@ Dock.prototype.notePowerState = function (m) {
     if ((v === 1 || v === 2) && this.standbySeen) { this.standbySeen = false; this.noteWake('screen'); }
 };
 // how: 'screen' when the power state went from standby to on (notePowerState), 'gap' when the supervision itself missed WAKE_GAP_MS (the TV was suspended); otherwise the agent came back (plugin-launcher.js).
-Dock.prototype.noteWake = function (how) {
+// gapMs: how far the clock jumped, for 'gap'. A TV that lost its power starts with a clock that is days to years behind and sets it
+// once it has the network: that jump, in the first minutes after the start, is not a wake (it reopened the launcher the user had left).
+var CLOCK_SET_MS = 86400000;
+Dock.prototype.noteWake = function (how, gapMs) {
+    if (how === 'gap' && gapMs > CLOCK_SET_MS && this.uptime() < BOOT_WINDOW_S) { this.powerEvent('the clock was set'); return; }
     var now = this.now();
     this.wakeHomePending = true;
     this.wakeSeenAt = now;
@@ -2208,7 +2212,7 @@ Dock.prototype.superviseRound = function (agentConnected) {
     if ((!state.enabled && !custom) || this.busy || !agentConnected || this.now() < this.nextTry) return Promise.resolve(null);
     if (!this.installed()) return Promise.resolve(null);
     var supNow = this.now();
-    if (this.lastSuperviseAt !== null && supNow - this.lastSuperviseAt >= WAKE_GAP_MS) this.noteWake('gap');
+    if (this.lastSuperviseAt !== null && supNow - this.lastSuperviseAt >= WAKE_GAP_MS) this.noteWake('gap', supNow - this.lastSuperviseAt);
     this.lastSuperviseAt = supNow;
     this.busy = true;
     if (this.agentSeenAt === null) { this.agentSeenAt = supNow; this.mark('agentSeen'); }

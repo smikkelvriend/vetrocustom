@@ -4,7 +4,8 @@ import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { playerMenuRows, showChapters, showSleepTimer, setSleepTimer, seekTo } from './ui/playerMenu.js';
-import { insertAfterCurrent } from './utils/queueInsert.js';
+import { addLast, forgetWatched, insertAfterCurrent, removeQueued } from './utils/queueInsert.js';
+import { saveQueue } from './utils/queueStore.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, scrollPaneRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updates.js';
 import { startUpdate } from './features/updateDownload.js';
@@ -12,12 +13,14 @@ import { screenOff } from './features/screenOff.js';
 import { t } from './translations/t.js';
 import { recache, resolveLanguage, deviceLocale } from './translations/i18n.js';
 import { nativeName } from './translations/languages.js';
-import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
+import { pickSpeed } from './utils/channelSpeed.js';
+import { playingVideoId } from './utils/Player.js';
 import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken, setSubscription } from './utils/innerTubeCalls.js';
 import { exportSettings } from './utils/settingsBackup.js';
 import { qrDataUrl, targetSize } from './utils/qr.js';
 import { formatCode } from './utils/backupLayout.js';
 import showGuideSettings from './ui/sidebarModification.js';
+import { toggledChannel } from './utils/guideEntry.js';
 import { blockChannel, hideVideoLocally, channelFromVideoData } from './utils/blocklist.js';
 
 function showShareQr(videoId) {
@@ -87,7 +90,10 @@ export function patchResolveCommand() {
             patched = true;
             window._yttv[key].instance.resolveCommand = function (cmd, _) {
                 if (isHeldCommand(cmd) && Date.now() > replayUntil) {
-                    pendingHeldCommand = () => ogResolve.call(this, cmd, _);
+                    // YouTube's own handler does not know the commands of TizenTube: it fails on them.
+                    pendingHeldCommand = () => (cmd.customAction
+                        ? customAction(cmd.customAction.action, cmd.customAction.parameters)
+                        : ogResolve.call(this, cmd, _));
                     return true;
                 }
                 if (!cmd) return ogResolve.call(this, cmd, _);
@@ -213,7 +219,7 @@ export function patchResolveCommand() {
                 } else if (cmd?.watchEndpoint?.videoId) {
                     window.isPipPlaying = false;
                     const ytlrPlayerContainer = document.querySelector('ytlr-player-container');
-                    ytlrPlayerContainer.style.removeProperty('z-index');
+                    if (ytlrPlayerContainer) ytlrPlayerContainer.style.removeProperty('z-index');
                 }
 
                 if (cmd.customAction) return window._yttv[key].instance.resolveCommand(cmd, _);
@@ -252,6 +258,13 @@ export function patchResolveCommand() {
         }
     }
     return patched;
+}
+
+function toggleChannel(channel) {
+    const before = { order: configRead('sidebarContentsOrder'), hidden: configRead('disabledSidebarContents') };
+    const after = toggledChannel(before.order, before.hidden, channel);
+    if (after.hidden !== before.hidden) configWrite('disabledSidebarContents', after.hidden);
+    if (after.order !== before.order) configWrite('sidebarContentsOrder', after.order);
 }
 
 function customAction(action, parameters) {
@@ -304,7 +317,7 @@ function customAction(action, parameters) {
         case 'SET_PLAYER_SPEED':
             const speed = Number(parameters);
             document.querySelector('video').playbackRate = speed;
-            rememberSpeedForCurrentChannel(speed);
+            pickSpeed(playingVideoId(), speed);
             break;
         case 'ENTER_MP':
             enablePip();
@@ -316,12 +329,15 @@ function customAction(action, parameters) {
             showToast('TizenTube', parameters);
             break;
         case 'ADD_TO_QUEUE':
-            window.queuedVideos.videos.push(parameters);
+            forgetIfWatched(parameters);
+            window.queuedVideos.videos = addLast(window.queuedVideos.videos, parameters, playingVideoId(), window.queuedVideos.lastVideoId);
+            saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.videoAddedToQueue'));
             break;
         case 'PLAY_NEXT': {
-            const current = document.querySelector('.html5-video-player')?.getVideoData?.()?.video_id;
-            window.queuedVideos.videos = insertAfterCurrent(window.queuedVideos.videos, current, parameters);
+            forgetIfWatched(parameters);
+            window.queuedVideos.videos = insertAfterCurrent(window.queuedVideos.videos, playingVideoId(), parameters, window.queuedVideos.lastVideoId);
+            saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.playNextAdded'));
             break;
         }
@@ -347,8 +363,18 @@ function customAction(action, parameters) {
         case 'SHARE_VIDEO':
             showShareQr(parameters.videoId);
             break;
+        case 'REMOVE_FROM_QUEUE': {
+            const left = removeQueued(window.queuedVideos.videos, parameters.videoId, window.queuedVideos.lastVideoId);
+            window.queuedVideos.videos = left.videos;
+            window.queuedVideos.lastVideoId = left.lastId;
+            saveQueue(window.queuedVideos);
+            showToast('TizenTube', t('toasts.videoRemovedFromQueue'));
+            break;
+        }
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
+            window.queuedVideos.lastVideoId = null; // or a new queue with that video in it would start after it
+            saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.videoQueueCleared'));
             break;
         case 'CHECK_FOR_UPDATES':
@@ -457,17 +483,7 @@ function customAction(action, parameters) {
             showGuideSettings(parameters);
             break;
         case 'ADD_OR_REMOVE_CHANNEL_TO_SIDEBAR':
-            const sortedSidebarContents = configRead('sidebarContentsOrder');
-
-            if (sortedSidebarContents.find(item => item.browseId === parameters.browseId)) {
-                sortedSidebarContents.splice(sortedSidebarContents.findIndex(item => item.browseId === parameters.browseId), 1);
-            } else {
-                sortedSidebarContents.push({
-                    browseId: parameters.browseId,
-                    title: parameters.title,
-                });
-            }
-            configWrite('sidebarContentsOrder', sortedSidebarContents);
+            toggleChannel(parameters);
             showToast(t('toasts.sidebarContentsUpdated.title'), t('toasts.sidebarContentsUpdated.subtitle'));
             break;
         case 'SCREEN_OFF':
@@ -532,4 +548,10 @@ function extractText(text) {
     if (text.content) return text.content;
     if (Array.isArray(text.runs)) return text.runs.map((run) => run?.text ?? '').join('');
     return String(text);
+}
+
+function forgetIfWatched(item) {
+    const left = forgetWatched(window.queuedVideos.videos, item, playingVideoId(), window.queuedVideos.lastVideoId);
+    window.queuedVideos.videos = left.videos;
+    window.queuedVideos.lastVideoId = left.lastId;
 }

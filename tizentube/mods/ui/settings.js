@@ -7,7 +7,7 @@ import resolveCommand from '../resolveCommand.js';
 import { LANGUAGES, nativeName } from '../translations/languages.js';
 import { resolveLanguage, deviceLocale, cacheInfo, APP_VERSION } from '../translations/i18n.js';
 import { orderSettings } from './settingsOrder.js';
-import { MENUS, buildMenus, tag } from './settingsLayout.js';
+import { MENUS, buildMenus, tag, chosenRow } from './settingsLayout.js';
 import { currentStats } from '../features/speedLog.js';
 import { speedLines } from '../utils/speedStats.js';
 import { ACCENTS, DESIGNS, NIGHT_HOURS, designById } from './designs.js';
@@ -168,9 +168,6 @@ export default function modernUI(update, parameters) {
                     link: 'https://github.com/reisxd/TizenTube',
                 }
             ].map((option) => {
-                if (!qrcodes[option.name]) {
-                    qrcodes[option.name] = qrDataUrl(option.link, { level: 'M', size: targetSize(window.innerWidth, window.innerHeight) });
-                }
                 return {
                     name: option.name,
                     icon: 'OPEN_IN_NEW',
@@ -178,10 +175,16 @@ export default function modernUI(update, parameters) {
                     options: {
                         title: option.name,
                         subtitle: option.link,
-                        content: overlayPanelItemListRenderer([
-                            overlayMessageRenderer(t('settings.options.socialMedia.qrCodeScanMessage', { name: option.name })),
-                            qrcodes[option.name] ? QrCodeRenderer(qrcodes[option.name]) : overlayMessageRenderer(option.link)
-                        ])
+                        // Drawn when it is opened: the four codes together held up the first opening of the settings.
+                        get content() {
+                            if (!qrcodes[option.name]) {
+                                qrcodes[option.name] = qrDataUrl(option.link, { level: 'M', size: targetSize(window.innerWidth, window.innerHeight) });
+                            }
+                            return overlayPanelItemListRenderer([
+                                overlayMessageRenderer(t('settings.options.socialMedia.qrCodeScanMessage', { name: option.name })),
+                                qrcodes[option.name] ? QrCodeRenderer(qrcodes[option.name]) : overlayMessageRenderer(option.link)
+                            ]);
+                        }
                     }
                 }
             })
@@ -837,6 +840,11 @@ export default function modernUI(update, parameters) {
                     value: 'hideShortsOnHome'
                 },
                 {
+                    name: t('settings.options.uiSettings.options.originalAudio'),
+                    icon: 'VIDEO_QUALITY',
+                    value: 'originalAudio'
+                },
+                {
                     name: t('settings.options.uiSettings.options.resumeLocally'),
                     icon: 'PLAY_CIRCLE',
                     value: 'resumeLocally'
@@ -1174,7 +1182,7 @@ export default function modernUI(update, parameters) {
                                 action: 'OPTIONS_SHOW',
                                 parameters: {
                                     options: setting.options,
-                                    selectedIndex: setting.selectedIndex || 0,
+                                    selectedIndex: setting.selectedIndex || chosenRow(setting.options, configRead),
                                     update: setting.options?.title ? 'customUI' : false,
                                     menuId: setting.menuId,
                                     arrayToEdit: setting.arrayToEdit,
@@ -1320,7 +1328,7 @@ export function optionShow(parameters, update) {
                         action: 'OPTIONS_SHOW',
                         parameters: {
                             options: option.options,
-                            selectedIndex: 0,
+                            selectedIndex: chosenRow(option.options, configRead),
                             update: option.options?.title ? 'customUI' : false,
                             menuId: option.menuId,
                             arrayToEdit: option.arrayToEdit,

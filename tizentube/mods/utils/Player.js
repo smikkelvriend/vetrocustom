@@ -29,6 +29,11 @@ function pollForPlayer() {
 
 pollForPlayer();
 
+/** The id of the video the player has, '' when it has none. */
+export function playingVideoId() {
+    return document.querySelector(SELECTORS.PLAYER)?.getVideoData?.()?.video_id || '';
+}
+
 /**
  * Calls back with the player element as soon as it exists.
  *

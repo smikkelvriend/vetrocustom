@@ -35,13 +35,25 @@
         return { time: pad(d.getHours()) + ':' + pad(d.getMinutes()), suffix: '' };
     }
 
+    // Written out here: the TV's own formatter took most of the time Arn0 needed to draw its first screen, for one line of text.
+    var DAYS = {
+        'en-GB': 'Sunday Monday Tuesday Wednesday Thursday Friday Saturday',
+        'nl-NL': 'Zondag Maandag Dinsdag Woensdag Donderdag Vrijdag Zaterdag',
+        'es-ES': 'Domingo Lunes Martes Miércoles Jueves Viernes Sábado',
+        'fr-FR': 'Dimanche Lundi Mardi Mercredi Jeudi Vendredi Samedi'
+    };
+    var MONTHS = {
+        'en-GB': 'January February March April May June July August September October November December',
+        'nl-NL': 'januari februari maart april mei juni juli augustus september oktober november december',
+        'es-ES': 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre',
+        'fr-FR': 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'
+    };
+
     function date(d) {
-        try {
-            var text = d.toLocaleDateString(prefs().locale, { weekday: 'long', day: 'numeric', month: 'long' });
-            return text.charAt(0).toUpperCase() + text.slice(1);
-        } catch (e) {
-            return d.toDateString();
-        }
+        var locale = DAYS[prefs().locale] ? prefs().locale : 'en-GB';
+        var spanish = locale === 'es-ES';
+        return DAYS[locale].split(' ')[d.getDay()] + (spanish ? ', ' : ' ') + d.getDate() + (spanish ? ' de ' : ' ') +
+            MONTHS[locale].split(' ')[d.getMonth()];
     }
 
     function apply() {

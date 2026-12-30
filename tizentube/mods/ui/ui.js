@@ -6,6 +6,7 @@ import { applyRuntimeBudget, isBackKey, isSelectKey } from '../utils/deviceBudge
 import updateStyle from './theme.js';
 import { showToast } from './ytUI.js';
 import modernUI, { showDesigns } from './settings.js';
+import { settingsCameBack } from '../features/settingsCopy.js';
 import { screenOnKey } from '../features/screenOff.js';
 import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
@@ -183,16 +184,8 @@ function execute_once_dom_loaded() {
       evt.stopImmediatePropagation();
       return false;
     }
-    // We handle key events ourselves.
-    console.info(
-      'Key event:',
-      evt.type,
-      evt.keyCode,
-      evt.keyCode,
-      evt.defaultPrevented
-    );
-
-    if (evt.keyCode in keys) {
+    // Once per press (keypress and keyup come here too), and not while a number is typed into the search box.
+    if (evt.keyCode in keys && evt.type === 'keydown' && !evt.repeat && !/^#\/search/.test(window.location.hash)) {
       const percentage = keys[evt.keyCode] * 10;
       const video = document.querySelector('video');
       if (video && isFinite(video.duration)) {
@@ -262,6 +255,10 @@ function execute_once_dom_loaded() {
   document.addEventListener('keydown', eventHandler, true);
   document.addEventListener('keypress', eventHandler, true);
   document.addEventListener('keyup', eventHandler, true);
+  const cameBack = settingsCameBack();
+  if (cameBack) {
+    setTimeout(() => showToast(t('toasts.settingsRestored.title'), t('toasts.settingsRestored.subtitle', { count: cameBack })), 6000);
+  }
   if (configRead('showWelcomeToast')) {
     setTimeout(() => {
       showToast(t('welcomeMsg.title'), t('welcomeMsg.subtitle', { version: APP_VERSION }));

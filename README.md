@@ -13,6 +13,14 @@
   <a href="https://discord.gg/Pe9BmthUar">Discord</a>
 </p>
 
+> [!NOTE]
+> **This is a custom build**, [smikkelvriend/vetrocustom](https://github.com/smikkelvriend/vetrocustom), based on the official [Vetro](https://github.com/andrearicci93/vetro). It adds:
+> - **[Arn0 Launcher](arn0/README.md)** as the home screen, in Dutch or English, with your own app names, opened when the TV comes on (*Launcher → Open at power-on*).
+> - **[TizenTube](tizentube/CUSTOM.md)** with repairs, faster loading and its own designs.
+> - A dashboard in groups with a search field, and updates of all three from this repository (*System & maintenance*).
+>
+> Downloads are under [Releases](https://github.com/smikkelvriend/vetrocustom/releases), with notes in Dutch. What changed is in the [changelog](CHANGELOG.md); how the official versions are followed is in [UPSTREAM.md](UPSTREAM.md). The rest of this page is the official Vetro guide: its links to downloads and issues go to the official project.
+
 Vetro runs on the TV. Open its dashboard on a phone or computer on the same network. On supported models, you can see installed apps and download diagnostics without root access. The launcher, privacy switches and remapper require root.
 
 **Check [your TV model and firmware](#compatibility) first.** Owners have reported success on some TVs running Tizen 6 through 10, not every TV with those versions.

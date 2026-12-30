@@ -5,7 +5,7 @@ import { t } from '../translations/t.js';
 import { configRead } from "../config.js";
 import { onLoad } from "../utils/onLoad.js";
 import languages from "../translations/languageNames.js";
-import { getComprehensiveLanguageList } from "../utils/captionLanguages.js";
+import { getComprehensiveLanguageList, userLanguagePlace } from "../utils/captionLanguages.js";
 
 // Infer the most likely language for a given ISO 3166-1 alpha-2 country code using Intl.Locale.
 // Returns { code, name } or null if unknown.
@@ -19,6 +19,12 @@ function getCountryLanguage(countryCode) {
             const code = zhRegionMap[region];
             const name = languages.language.standard.long[code] || code;
             return { code, name };
+        }
+
+        // TVs up to 2020 (Tizen 5.5, Chromium 69) lack it: then the language of YouTube itself.
+        if (typeof Intl.Locale !== "function" || !Intl.Locale.prototype.maximize) {
+            const own = String((window.yt && window.yt.config_ && window.yt.config_.HL) || "").split("-")[0];
+            return own ? { code: own, name: languages.language.standard.long[own] || own } : null;
         }
 
         const base = new Intl.Locale("und", { region });
@@ -227,45 +233,10 @@ function patchSubtitleMenu() {
                             userLanguage.name
                         );
 
-                        // Find the "Recommended languages" section and insert after it
-                        const recommendedIndex = items.findIndex(
-                            (item) =>
-                                item.overlayMessageRenderer?.subtitle
-                                    ?.simpleText === "Recommended languages"
-                        );
-
-                        if (recommendedIndex > -1) {
-                            // Insert user's language as the first recommendation
-                            items.splice(
-                                recommendedIndex + 1,
-                                0,
-                                userLanguageOption
-                            );
-                            // Update existing languages set
-                            existingLanguages.add(userLanguage.code);
-                            existingLanguages.add(userLanguage.name);
-                        } else {
-                            // Find "Other languages" section and insert before it
-                            const otherLanguagesIndex = items.findIndex(
-                                (item) =>
-                                    item.overlayMessageRenderer?.subtitle
-                                        ?.simpleText === "Other languages"
-                            );
-
-                            if (otherLanguagesIndex > -1) {
-                                items.splice(
-                                    otherLanguagesIndex,
-                                    0,
-                                    userLanguageOption
-                                );
-                            } else {
-                                // As a fallback, add it at the beginning
-                                items.unshift(userLanguageOption);
-                            }
-                            // Update existing languages set
-                            existingLanguages.add(userLanguage.code);
-                            existingLanguages.add(userLanguage.name);
-                        }
+                        items.splice(userLanguagePlace(items), 0, userLanguageOption);
+                        // Update existing languages set
+                        existingLanguages.add(userLanguage.code);
+                        existingLanguages.add(userLanguage.name);
                     } else {
                         console.log(
                             `%c[TizenTube Subtitle Localization] User's language ${userLanguage.name} already exists in menu`,

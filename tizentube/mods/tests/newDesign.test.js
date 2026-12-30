@@ -167,7 +167,7 @@ test('SponsorBlock: every segment is drawn on the bar, the minimum length only l
   const code = src('features/sponsorblock.js');
   assert.match(code, /this\.allSegments = result\.segments/);
   assert.match(code, /this\.segments = filterShortSegments\(this\.allSegments/);
-  assert.match(code, /\(this\.allSegments \|\| this\.segments\)\.forEach/);
+  assert.match(code, /this\.allSegments\.forEach/);
   assert.doesNotMatch(code, /All segments shorter than the minimum length/);
 });
 
@@ -265,7 +265,7 @@ test('the still picture stays until the preview really plays, and a leftover pla
 });
 
 test('white text on a channel banner is readable, and the chosen video survives a visit to another page', () => {
-  assert.match(newDesignCss(DESIGNS[0]), /ytlr-surface-page\[style\*="url\("\] \{ background-color: #666 !important; background-blend-mode: multiply/);
+  assert.match(newDesignCss(DESIGNS[0]), /ytlr-surface-page\[style\*="url\("\] \{ background-color: #555 !important; background-blend-mode: multiply/);
   const code = src('features/ownScreen.js');
   assert.match(code, /if \(!visible \|\| leaving\) return;/);
   assert.match(code, /if \(!show\) \{\s+stop\(\);\s+comeBack = true;/);
@@ -410,4 +410,8 @@ test('the player layer stays off the end screen, where the controls have no size
 
 test('the chapter name goes away together with the progress bar', () => {
   assert.match(src('features/newDesign.js'), /const bar = progress && opacityOf\(progress\) > 0\.5 \?/);
+});
+
+test('a button inside a tile ("Play all") keeps YouTube\'s own text colour, dark on the light focus fill', () => {
+  for (const design of DESIGNS) assert.match(newDesignCss(design), /ytlr-tile-metadata-renderer > div:first-child yt-button-container yt-formatted-string \{ color: inherit !important; \}/);
 });

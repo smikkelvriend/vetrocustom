@@ -45,6 +45,26 @@
         }), 8000, 'Launch');
     }
 
+    var TIZENTUBE = 'xvvl3S1TT1.TizenTubeStandalone';
+
+    // Opens TizenTube with a video. Closed, it takes the video from the arguments (as when a phone sends one); still open in the
+    // background, it only comes back on screen and asks its own service which video it was opened for.
+    function launchVideo(videoId) {
+        try {
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'http://localhost:8100/tizentube/open?v=' + encodeURIComponent(videoId));
+            xhr.timeout = 2000;
+            xhr.send();
+        } catch (e) {
+            // Its service is not running, so neither is TizenTube.
+        }
+        return withTimeout(new Promise(function (resolve, reject) {
+            tizen.application.launchAppControl(new tizen.ApplicationControl('http://tizen.org/appcontrol/operation/view', null, null, null, [
+                new tizen.ApplicationControlData('module', [JSON.stringify({ args: 'v=' + videoId })])
+            ]), TIZENTUBE, resolve, reject);
+        }), 8000, 'Launch');
+    }
+
     function isConsumer(app) {
         if (PRELOADED.indexOf(app.id) >= 0) return true;
         if (!app.show || INTERNAL.indexOf(app.id) >= 0) return false;
@@ -109,6 +129,13 @@
         return chars.slice(0, MAX_NAME).join('').trim();
     }
 
+    // The item under another name; no name (or the original one) goes back to the original.
+    function renamed(item, value) {
+        var name = cleanName(value);
+        if (name === item.originalLabel) name = '';
+        return Object.assign({}, item, { label: name || item.originalLabel, customName: name || null });
+    }
+
     function toItem(app, entry) {
         var original = entry.label || shortName(app.name);
         var custom = cleanName(entry.name);
@@ -139,8 +166,11 @@
         allSorted: allSorted,
         describe: describe,
         cleanName: cleanName,
+        renamed: renamed,
         MAX_NAME: MAX_NAME,
         launch: launch,
+        launchVideo: launchVideo,
+        TIZENTUBE: TIZENTUBE,
         withTimeout: withTimeout
     };
 })();

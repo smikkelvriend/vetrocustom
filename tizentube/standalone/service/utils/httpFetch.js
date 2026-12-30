@@ -63,7 +63,7 @@ function failures(response, stream) {
     let failed = null;
     function fail(err) {
         if (failed) return;
-        failed = err || new Error('The connection was closed halfway the response');
+        failed = err || Object.assign(new Error('The connection was closed halfway the response'), { code: 'ECONNRESET' });
         listeners.splice(0).forEach(function (listener) { listener(failed); });
     }
     response.on('aborted', function () { fail(); });
@@ -128,7 +128,7 @@ function fetch(target, options) {
     if (!isStream) return send(parsed, opts, body, keepAliveAgent);
     // A small body (YouTube's API calls) is read first, so it can be sent again when a kept connection turns out to be closed.
     const length = Number((opts.headers || {})['content-length']);
-    if (!(length >= 0 && length <= MAX_BUFFERED_BODY)) return send(parsed, opts, body, freshAgent);
+    if (!(length >= 0 && length <= MAX_BUFFERED_BODY)) return send(parsed, Object.assign({}, opts, { timeout: 0 }), body, freshAgent); // an upload may take long
     return readBody(body).then(function (data) { return send(parsed, opts, data, keepAliveAgent); });
 }
 
@@ -139,6 +139,8 @@ function send(parsed, opts, body, agent) {
         let answered = false;
         let givenUp = false;
         let reused = false;
+        let waiting = null; // the response, once it is there
+        let timer = null;
         const request = transport.request(
             {
                 protocol: parsed.protocol,
@@ -152,11 +154,14 @@ function send(parsed, opts, body, agent) {
             },
             function (response) {
                 answered = true;
+                waiting = response;
+                clearTimeout(timer);
                 resolve(wrap(response, decode(response)));
             }
         );
         request.on('socket', function (socket) { reused = socket.ttIdleSince !== undefined; });
         request.on('error', function (err) {
+            clearTimeout(timer);
             // YouTube closed the kept connection just as it was used again: nothing was answered, so ask once more on a new one.
             if (reused && !answered && !givenUp && (err.code === 'ECONNRESET' || err.code === 'EPIPE')) {
                 return send(parsed, opts, body, freshAgent).then(resolve, reject);
@@ -167,12 +172,18 @@ function send(parsed, opts, body, agent) {
             const err = new Error(message);
             err.code = code;
             givenUp = true;
+            clearTimeout(timer);
             request.abort();
             reject(err);
         }
         // vetrocustom: optional timeout (ms), so a request right after the TV comes on cannot hang forever.
         if (opts.timeout > 0) {
-            request.setTimeout(opts.timeout, function () { giveUp('Request timed out after ' + opts.timeout + ' ms', 'ETIMEDOUT'); });
+            const expired = function () { giveUp('Request timed out after ' + opts.timeout + ' ms', 'ETIMEDOUT'); };
+            // Until the answer comes this service keeps the time itself: request.setTimeout only starts counting once there is a
+            // connection, so with the Wi-Fi away a request waited minutes for the address or the connection.
+            timer = setTimeout(expired, opts.timeout);
+            // After that: when nothing arrives any more, but not while the reader has paused the download.
+            request.setTimeout(opts.timeout, function () { if (waiting && !waiting.isPaused()) expired(); });
         }
         // vetrocustom: gives the caller a way to stop a download nobody waits for any more.
         if (opts.onStart) opts.onStart(function () { giveUp('Request stopped', 'ESTOPPED'); });

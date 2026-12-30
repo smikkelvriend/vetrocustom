@@ -114,6 +114,8 @@
             { label: T('Appearance'), value: Appearance.font(a.font).label + ' · ' + (a.clock === '12h' ? T('12-hour') : T('24-hour')), run: function () { UI.show('appearance'); } },
             { label: T('Navigation sound'), value: soundSummary(), run: function () { UI.show('sound-settings'); } },
             { label: T('Screen saver'), value: screensaverSummary(), run: function () { UI.show('screensaver-settings'); } },
+            { label: T('Weather'), value: Weather.place() || T('Off'), run: function () { UI.show('weather'); } },
+            { label: T('Sleep timer'), value: T('And picture mode'), run: TvMenu.open },
             { label: T('Samsung Home'), value: T('Smart Hub and TV settings'), run: openSamsungHome },
             { label: T('Advanced'), value: T('Refresh, reset, Lab'), run: function () { UI.show('advanced'); } }
         ];
@@ -157,6 +159,13 @@
         });
         $('bg-interval-block').classList.toggle('hidden', p.mode !== 'rotate');
 
+        var source = $('bg-source');
+        source.innerHTML = '';
+        [['all', T('All')], ['own', T('Only your own')]].forEach(function (s) {
+            source.appendChild(chip(s[1], p.source === s[0], { kind: 'source', key: s[0] }));
+        });
+        $('bg-source-block').classList.toggle('hidden', p.mode !== 'rotate' || !Wallpaper.own().length);
+
         var photos = $('bg-photos');
         photos.innerHTML = '';
         Wallpaper.list().forEach(function (w) {
@@ -179,6 +188,9 @@
         } else if (item.kind === 'interval') {
             p.interval = item.key;
             p.lastChange = Date.now();
+        } else if (item.kind === 'source') {
+            p.source = item.key;
+            if (item.key === 'own' && !Wallpaper.find(p.photo).own) Wallpaper.next();
         } else if (item.kind === 'photo') {
             p.photo = item.key;
         }
@@ -511,7 +523,7 @@
         if (!item) return;
         var name = Apps.cleanName(value);
         if (name === item.originalLabel) name = '';
-        ed.items[i] = Object.assign({}, item, { label: name || item.originalLabel, customName: name || null });
+        ed.items[i] = Apps.renamed(item, name);
         edSave();
         edRender();
         UI.refresh();
@@ -648,6 +660,7 @@
         opts = opts || {};
         renameDone = done;
         renameAllowEmpty = !!opts.allowEmpty;
+        $('rename-title').textContent = opts.title || T('Name');
         var input = $('rename-input');
         input.maxLength = opts.maxLength || RENAME_MAX;
         input.value = current;
@@ -664,17 +677,97 @@
         if (save && done && (value || renameAllowEmpty)) done(value);
     }
 
+    // ---------- Weather
+
+    var renderWeather = null;
+
+    function weatherChanged() {
+        renderWeather();
+        Home.renderWeather();
+        UI.refresh();
+    }
+
+    function askPlace() {
+        rename('', function (text) {
+            UI.toast(T('Looking for {0}…', text));
+            Weather.search(text, function (places, failed) {
+                if (!UI.isVisible('weather')) return;       // went elsewhere in the meantime
+                if (!places.length) return UI.toast(failed ? T('The weather service does not answer') : T('{0} was not found', text));
+                UI.menu(T('Which place?'), places.map(function (p) {
+                    return {
+                        label: p.name + (p.detail ? ' · ' + p.detail : ''), run: function () {
+                            Weather.setPlace(p);
+                            weatherChanged();
+                        }
+                    };
+                }).concat([{ label: T('Cancel') }]));
+            });
+        }, { title: T('Place'), maxLength: 40 });
+    }
+
+    function weatherEntries() {
+        var p = Prefs.get().weather;
+        var entries = [{ label: T('Place'), value: Weather.place() || T('Not chosen'), run: askPlace }];
+        if (!Weather.configured()) return entries;
+        entries.push({
+            label: T('On Home'), value: p.home ? T('On') : T('Off'), run: function () {
+                p.home = !p.home;
+                Prefs.save();
+                weatherChanged();
+            }
+        });
+        entries.push({
+            label: T('Temperature'), value: p.unit === 'fahrenheit' ? '°F' : '°C', run: function () {
+                Weather.setUnit(p.unit === 'fahrenheit' ? 'celsius' : 'fahrenheit');
+                weatherChanged();
+            }
+        });
+        if (p.place) {
+            entries.push({
+                label: T('Remove place'), value: p.place, run: function () {
+                    Weather.setPlace(null);
+                    weatherChanged();
+                }
+            });
+        }
+        return entries;
+    }
+
     // ---------- Advanced
+
+    function restoreSettings() {
+        Backup.look(function (copy) {
+            if (!copy) return UI.toast(Backup.describe());
+            UI.menu(T('Restore settings?'), [
+                { label: T('Restore'), run: function () { Backup.restore(copy); } },
+                { label: T('Cancel') }
+            ]);
+        });
+    }
+
+    var renderAdvanced = null;
 
     function advancedEntries() {
         var entries = [
             {
                 label: T('Refresh app list'), value: T('After installing or removing apps'), run: function () {
                     UI.toast(T('Refreshing the app list…'));
-                    Home.reloadApps().then(function () { UI.toast(T('App list refreshed')); });
+                    Home.reloadApps().then(function (ok) {
+                        UI.toast(T(ok ? 'App list refreshed' : 'The app list could not be refreshed'));
+                    });
                 }
             }
         ];
+        entries.push({ label: T('Updates'), value: Updates.describe(), run: Updates.look });
+        entries.push({
+            label: T('Tell me about updates'), value: Prefs.get().updates.notify ? T('On, looks once a day') : T('Off'), run: function () {
+                Prefs.get().updates.notify = !Prefs.get().updates.notify;
+                Prefs.save();
+                renderAdvanced();
+                UI.refresh();
+                Updates.daily();
+            }
+        });
         if (window.LAUNCHER_CONFIG.devLogUrl) {
             entries.push({
                 label: T('Export settings'), value: T('Sends them to the Mac log'), run: function () {
@@ -683,6 +776,7 @@
                 }
             });
         }
+        entries.push({ label: T('Restore settings'), value: Backup.describe(), run: restoreSettings });
         entries.push({
             label: T('Reset all settings'), value: T('Back to the defaults'), run: function () {
                 UI.menu(T('Reset all settings?'), [
@@ -705,7 +799,14 @@
     function init() {
         registerList('settings', overviewEntries,
             [['OK', T('Change')], ['◀ ▶', T('Switch column')], ['Back', T('Home')]], true);
-        registerList('advanced', advancedEntries, [['OK', T('Run')], ['Back', T('Settings')]]);
+        renderAdvanced = registerList('advanced', advancedEntries, [['OK', T('Run')], ['Back', T('Settings')]]);
+        Updates.onChange(function () {
+            if (UI.isVisible('advanced')) {
+                renderAdvanced();
+                UI.refresh();
+            }
+        });
+        renderWeather = registerList('weather', weatherEntries, [['OK', T('Change')], ['Back', T('Settings')]]);
         renderConsoles = registerList('consoles', consoleEntries,
             [['OK', T('Options')], ['Back', T('Settings')]]);
 
@@ -801,5 +902,5 @@
         });
     }
 
-    window.Settings = { init: init };
+    window.Settings = { init: init, rename: rename };
 })();

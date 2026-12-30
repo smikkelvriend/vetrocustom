@@ -282,6 +282,24 @@ pre.small-mono{white-space:pre-wrap;overflow-wrap:anywhere;margin:var(--s2) 0 0}
 .quick-group>.quick-callout{margin:var(--s2) 0}
 .quick-group>.quick-callout:last-child{margin-bottom:0}
 .fw-steps{margin:var(--s2) 0 0;padding-left:1.4em;display:grid;gap:var(--s1);color:var(--muted);font-size:var(--fs-s);line-height:1.6;max-width:var(--vetro-prose-measure)}
+.ah-list{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;gap:var(--s2)}
+.ah-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0}
+.ah-row input{flex:1 1 180px;min-width:0;margin:0}
+.ah-hidden input{opacity:.55}
+.ah-tools{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.ah-port{display:inline-flex;align-items:center;gap:var(--s2);margin:0}
+.ah-port select{width:auto;margin:0}
+.ah-second{margin-top:var(--s4)}
+.ah-save{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s5,24px)}
+.ah-save p{margin:0}
+.tt-speed{list-style:none;margin:var(--s2) 0 0;padding:0}
+.tt-speed li{display:flex;justify-content:space-between;gap:var(--s3);margin:0;padding:var(--s1) 0}
+.tt-speed span:last-child{white-space:nowrap;align-self:center;flex:none}
+#tizentubeSpeed .quick-item{margin-top:var(--s4)}
+.ah-photos{list-style:none;margin:var(--s2) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s2)}
+.ah-photos li{position:relative;margin:0}
+.ah-photos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+.ah-photos button{position:absolute;top:4px;right:4px}
 .quick-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4);padding:var(--s4) 0}
 .quick-item+.quick-item{border-top:1px solid var(--border)}
 .quick-group>#quickControl+#quickSdb>.quick-item:first-child{margin-top:var(--s4);padding-top:var(--s4);border-top:1px solid var(--border)}
@@ -510,8 +528,10 @@ ${tunerPage.css}</style></head><body>
 <main class="main"><div class="page"><header class="page-head"><div><h1 id="pageHeading" tabindex="-1"><span id="pageTitle">Launcher &amp; Home</span><span id="pageTag" class="state-chip" hidden>Experimental · some parts may not work on your TV</span></h1><p id="pageSubtitle">What the Home key opens, and what the TV shows when it comes on.</p><details id="shardNotice" class="shard-notice" data-plugin-warning hidden><summary>Full notice</summary><p id="shardNoticeText"></p></details></div><div class="actions"><span id="shardLinks" class="shard-links" hidden><a href="https://github.com/andrearicci93/vetro-plugins" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/andrearicci93/vetro/blob/main/app/docs/plugins.md" target="_blank" rel="noopener noreferrer">Guide ↗</a></span><span id="sampleStatus" class="live" hidden>Live updates off</span><button id="liveToggle" hidden>Start live · 2 min</button></div></header>
 <section id="rootNote" class="panel root-note" aria-live="polite" hidden><h2 id="rootNoteTitle"></h2><p id="rootNoteText"></p><div id="rootNoteSteps"></div></section>
 <div id="factoryTestBanner" class="inline-confirm" role="status" hidden></div><div id="groupTabs" class="tabs" role="tablist" aria-label="Sections" hidden></div><div id="debloatModes" class="segmented" role="group" aria-label="Apps and processes views" hidden><button data-mode="apps" aria-pressed="true">Apps</button><button data-mode="processes" aria-pressed="false">Processes</button><button data-mode="startup" aria-pressed="false">Startup</button></div>
-<section id="q-system" class="stack" hidden><div class="panel"><h2 class="section-title">${sectionIcon('update')}Software update</h2><p id="updateVersion" class="notice">Reading…</p><p class="notice">Signed updates from GitHub. Vetro restores the previous version if an update fails to start.</p><p class="notice">If the new version is not there 2 minutes after <em>Updating…</em>, restart the whole TV: hold the remote's power button until it restarts, or unplug it for 30 seconds. Standby is not enough.</p><div class="row"><button id="checkUpdate" disabled>Check for update</button><button id="applyUpdate" class="primary" hidden>Update</button><button id="rollbackUpdate" hidden>Go back to the previous version</button></div><p id="updateStatus" class="notice" role="status" aria-live="polite"></p></div><section class="quick-group" aria-labelledby="arn0UpdateTitle"><h2 class="section-title" id="arn0UpdateTitle">${sectionIcon('update')}Arn0 Launcher update</h2><div id="arn0Update"><p class="section-note">Reading the TV…</p></div></section><section class="quick-group" aria-labelledby="ttUpdateTitle"><h2 class="section-title" id="ttUpdateTitle">${sectionIcon('update')}TizenTube update</h2><div id="tizentubeUpdate"><p class="section-note">Reading the TV…</p></div></section><section class="quick-group general-wide" aria-labelledby="quickBackupTitle"><h2 class="section-title" id="quickBackupTitle">${sectionIcon('storage')}Settings file</h2><div id="quickBackup"></div></section><section class="quick-group" aria-labelledby="quickNoticeTitle"><h2 class="section-title" id="quickNoticeTitle">${sectionIcon('update')}Update notices</h2><p class="notice">This browser checks GitHub for Vetro and Shard updates on opening and every six hours. You install updates manually.</p><label class="switch"><input type="checkbox" role="switch" id="autoUpdateCheck"><span>Look for updates when this page opens</span></label><p id="autoUpdateNote" class="notice" role="status" aria-live="polite"></p></section><section class="quick-group" aria-labelledby="quickDiagTitle"><h2 class="section-title" id="quickDiagTitle">${sectionIcon('update')}Diagnostic report</h2><div class="diag-body"><p class="notice">A JSON file with the TV model, firmware, packages, startup flags, processes and resource use.</p><p class="notice">No passwords, network addresses, device ids, MQTT messages, raw logs or viewing history. App names are in it: review it before sharing.</p><label class="switch"><input type="checkbox" role="switch" id="diagComponents"><span>Include unrecognised components</span></label><p class="notice">Adds their description, permissions and startup details, without paths, addresses or file contents. Up to a minute on a slow TV.</p><p class="notice">For private support only. These three options reset after each download attempt.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyHash"><span>Include firmware key hash</span></label><p class="notice">Reads the firmware key to add a fingerprint that can link reports. The fingerprint is visible in the standard JSON file.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyRaw"><span>Include the raw firmware key</span></label><p class="notice">Adds sensitive key data to a file encrypted on the TV for the developer. Keep this file private.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagFull"><span>Full report</span></label><p class="notice">May include raw logs, serial numbers and network addresses. Typed keys stay masked. The TV encrypts this file for the developer. Firmware key data requires a separate selection above.</p><div class="row"><button id="downloadDiagnostics" class="primary">Download report</button></div><p id="diagnosticStatus" class="notice" role="status" aria-live="polite">Nothing is uploaded.</p></div></section><section class="quick-group" aria-labelledby="quickPairingTitle"><h2 class="section-title" id="quickPairingTitle">${sectionIcon('access')}Pairing</h2><div id="quickPairing"></div></section></section>
+<section id="q-system" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="updateAllTitle"><h2 class="section-title" id="updateAllTitle">${sectionIcon('update')}Update everything</h2><div id="updateAll"></div></section><div class="panel"><h2 class="section-title">${sectionIcon('update')}Software update</h2><p id="updateVersion" class="notice">Reading…</p><p class="notice">Signed updates from GitHub. Vetro restores the previous version if an update fails to start.</p><p class="notice">If the new version is not there 2 minutes after <em>Updating…</em>, restart the whole TV: hold the remote's power button until it restarts, or unplug it for 30 seconds. Standby is not enough.</p><div class="row"><button id="checkUpdate" disabled>Check for update</button><button id="applyUpdate" class="primary" hidden>Update</button><button id="rollbackUpdate" hidden>Go back to the previous version</button></div><p id="updateStatus" class="notice" role="status" aria-live="polite"></p></div><section class="quick-group" aria-labelledby="arn0UpdateTitle"><h2 class="section-title" id="arn0UpdateTitle">${sectionIcon('update')}Arn0 Launcher update</h2><div id="arn0Update"><p class="section-note">Reading the TV…</p></div></section><section class="quick-group" aria-labelledby="ttUpdateTitle"><h2 class="section-title" id="ttUpdateTitle">${sectionIcon('update')}TizenTube update</h2><div id="tizentubeUpdate"><p class="section-note">Reading the TV…</p></div><div id="tizentubeSpeed"></div></section><section class="quick-group general-wide" aria-labelledby="selfCheckTitle"><h2 class="section-title" id="selfCheckTitle">${sectionIcon('update')}Check this TV</h2><div id="selfCheck"></div></section><section class="quick-group general-wide" aria-labelledby="quickBackupTitle"><h2 class="section-title" id="quickBackupTitle">${sectionIcon('storage')}Settings file</h2><div id="quickBackup"></div></section><section class="quick-group" aria-labelledby="quickNoticeTitle"><h2 class="section-title" id="quickNoticeTitle">${sectionIcon('update')}Update notices</h2><p class="notice">This browser checks GitHub for Vetro and Shard updates on opening and every six hours. You install updates manually.</p><label class="switch"><input type="checkbox" role="switch" id="autoUpdateCheck"><span>Look for updates when this page opens</span></label><p id="autoUpdateNote" class="notice" role="status" aria-live="polite"></p></section><section class="quick-group" aria-labelledby="quickDiagTitle"><h2 class="section-title" id="quickDiagTitle">${sectionIcon('update')}Diagnostic report</h2><div class="diag-body"><p class="notice">A JSON file with the TV model, firmware, packages, startup flags, processes and resource use.</p><p class="notice">No passwords, network addresses, device ids, MQTT messages, raw logs or viewing history. App names are in it: review it before sharing.</p><label class="switch"><input type="checkbox" role="switch" id="diagComponents"><span>Include unrecognised components</span></label><p class="notice">Adds their description, permissions and startup details, without paths, addresses or file contents. Up to a minute on a slow TV.</p><p class="notice">For private support only. These three options reset after each download attempt.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyHash"><span>Include firmware key hash</span></label><p class="notice">Reads the firmware key to add a fingerprint that can link reports. The fingerprint is visible in the standard JSON file.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagKeyRaw"><span>Include the raw firmware key</span></label><p class="notice">Adds sensitive key data to a file encrypted on the TV for the developer. Keep this file private.</p><label class="switch"><input type="checkbox" role="switch" autocomplete="off" id="diagFull"><span>Full report</span></label><p class="notice">May include raw logs, serial numbers and network addresses. Typed keys stay masked. The TV encrypts this file for the developer. Firmware key data requires a separate selection above.</p><div class="row"><button id="downloadDiagnostics" class="primary">Download report</button></div><p id="diagnosticStatus" class="notice" role="status" aria-live="polite">Nothing is uploaded.</p></div></section><section class="quick-group" aria-labelledby="quickPairingTitle"><h2 class="section-title" id="quickPairingTitle">${sectionIcon('access')}Pairing</h2><div id="quickPairing"></div></section></section>
 <section id="q-system-advanced" class="stack" hidden><p class="quick-callout">Changes here are hard to undo or stop Vetro from working. Each one asks before it changes anything.</p><section class="quick-group general-wide" aria-labelledby="quickControlTitle"><h2 class="section-title" id="quickControlTitle">${sectionIcon('firmware')}Samsung updates</h2><div id="quickControl"><p class="section-note">Reading the TV…</p></div><div id="quickReboot"></div></section><section class="quick-group general-wide" aria-labelledby="quickRestoreTitle"><h2 class="section-title" id="quickRestoreTitle">${sectionIcon('restore')}Restore the TV</h2><div id="quickRestore"></div></section><section class="quick-group general-wide" aria-labelledby="quickRemoveTitle"><h2 class="section-title" id="quickRemoveTitle">${sectionIcon('remove')}Remove Vetro</h2><div id="quickRemove"></div></section></section>
+<section id="q-youtube" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="playLinkTitle"><h2 class="section-title" id="playLinkTitle">${sectionIcon('home')}Open a YouTube link on the TV</h2><div class="quick-item"><div><p>Copy the link of a video on your phone (Share, Copy link) and paste it here. It opens in TizenTube.</p><form id="playForm"><label class="field"><span>Link</span><input id="playLink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…"></label><div class="quick-actions"><button class="primary" type="submit" id="playGo">Open on the TV</button></div><p class="section-note" role="status" id="playMsg"></p></form></div></div></section></section>
+<section id="q-arn0" class="stack" hidden><section class="quick-group general-wide" aria-labelledby="arn0HomeTitle"><h2 class="section-title" id="arn0HomeTitle">${sectionIcon('home')}Home screen of Arn0 Launcher</h2><div id="arn0Home"></div></section><section class="quick-group general-wide" aria-labelledby="arn0PhotosTitle"><h2 class="section-title" id="arn0PhotosTitle">${sectionIcon('home')}Your own photos</h2><div id="arn0Photos"></div></section></section>
 <section id="q-network" class="stack" hidden><section class="quick-group" aria-labelledby="quickSdbTitle"><h2 class="section-title" id="quickSdbTitle">${sectionIcon('access')}SDB access</h2><div id="quickSdb"></div></section></section>
 <section id="q-tracking" class="stack" hidden><section class="quick-group" aria-labelledby="quickTrackingTitle"><h2 class="section-title" id="quickTrackingTitle">${sectionIcon('privacy')}Advertising and tracking</h2><div id="quickTracking"></div></section></section>
 <section id="q-voice" class="stack" hidden><section class="quick-group" aria-labelledby="quickVoiceTitle"><h2 class="section-title" id="quickVoiceTitle">${sectionIcon('voice')}Voice assistants</h2><p class="quick-callout">Disabling one also turns off the remote’s microphone button and voice control.</p><div id="quickVoice"></div></section></section>
@@ -796,7 +816,7 @@ var categories={user:'User apps',media:'Media',ads:'Advertising / viewing recogn
 var origins={installed:'Installed',preinstalled:'Preinstalled',system:'System',unknown:'Unknown'};
 var areaLabels=${JSON.stringify(require('./app-catalog.js').AREAS)},roleLabels=${JSON.stringify(Object.assign({},require('./app-catalog.js').ROLES,{unused:''}))},roleFilter='all';
 var processesByApp=new Map(),processData=null,processAt=0,sampleFetching=false,sampleFailedAt=0;var inventoryNeedsRefresh=false;var currentPanel='vetroui',liveUntil=0,liveData=null,histCpu=[],histRam=[],monitorBusy=false,bootData=null,bootMode='apps';
-var titles={vetroui:['Vetro UI','The launcher, live TV and on-screen displays that Vetro draws on the TV.'],plugins:['Vetro Shards','Plugins written by other people. They run on your TV with Vetro’s own access.'],'q-tracking':['Tracking',''],'q-voice':['Voice assistants',''],'q-performance':['Background services',''],'q-apps':['Disable and keep removed',''],'q-uninstall':['Uninstall',''],'q-network':['Advanced',''],'q-system':['Updates and backup',''],'q-system-advanced':['Advanced',''],actions:['Session history','Changes made in this session.'],mqtt:['Home Assistant','The TV in Home Assistant, through an MQTT broker.'],tvsettings:['Settings and controls','Picture, sound, network and privacy values, device information and remote keys.'],dns:['DNS blocking','Blocks domains without changing DNS servers.'],dashboard:['Resource monitor','Resource usage. Live updates run for 2 minutes.'],processes:['Processes','Refreshed every 10 seconds during live updates.'],apps:['Apps and processes','Apps, running processes and what starts with the TV.'],startup:['Startup','Startup flags and system services.'],remote:['Remapper','Make a remote button open an app or press another key.']};
+var titles={vetroui:['Vetro UI','The launcher, live TV and on-screen displays that Vetro draws on the TV.'],plugins:['Vetro Shards','Plugins written by other people. They run on your TV with Vetro’s own access.'],'q-youtube':['YouTube link','Send a video from this phone or computer to TizenTube on the TV.'],'q-tracking':['Tracking',''],'q-voice':['Voice assistants',''],'q-performance':['Background services',''],'q-apps':['Disable and keep removed',''],'q-uninstall':['Uninstall',''],'q-network':['Advanced',''],'q-arn0':['Arn0 Home',''],'q-system':['Updates and backup',''],'q-system-advanced':['Advanced',''],actions:['Session history','Changes made in this session.'],mqtt:['Home Assistant','The TV in Home Assistant, through an MQTT broker.'],tvsettings:['Settings and controls','Picture, sound, network and privacy values, device information and remote keys.'],dns:['DNS blocking','Blocks domains without changing DNS servers.'],dashboard:['Resource monitor','Resource usage. Live updates run for 2 minutes.'],processes:['Processes','Refreshed every 10 seconds during live updates.'],apps:['Apps and processes','Apps, running processes and what starts with the TV.'],startup:['Startup','Startup flags and system services.'],remote:['Remapper','Make a remote button open an app or press another key.']};
 var numberFormats=[];
 function number(n,d){
  if(n==null||!isFinite(n))return '—';
@@ -1577,7 +1597,7 @@ function restartTv(){
 // of a good answer. Refresh buttons and the switches read again at once; force (after Restore) forgets every answer.
 var QUICK_FRESH_MS=30000,quickReadAt={},quickReading={};
 var QUICK_TAB_READS=QUICK_READS;
-var QUICK_READERS={factory:loadFactoryTest,leftovers:loadLeftovers,wins:loadWins,dns:loadQuickDns,hbbtv:loadQuickHbbtv,uninstall:loadUninstall,keep:loadKeep,pairing:loadPairingMode,sdb:loadSdbAccess,reboot:renderReboot,perf:loadPerf,arn0:loadArn0Update,tizentube:loadTizenTubeUpdate};
+var QUICK_READERS={factory:loadFactoryTest,leftovers:loadLeftovers,wins:loadWins,dns:loadQuickDns,hbbtv:loadQuickHbbtv,uninstall:loadUninstall,keep:loadKeep,pairing:loadPairingMode,sdb:loadSdbAccess,reboot:renderReboot,perf:loadPerf,arn0:loadArn0Update,tizentube:loadTizenTubeUpdate,arn0home:loadArn0Home,arn0photos:loadArn0Photos,speed:loadSpeed};
 function quickRead(k){
  if(quickReading[k]||quickReadAt[k]&&Date.now()-quickReadAt[k]<QUICK_FRESH_MS)return;
  quickReading[k]=true;Promise.resolve(QUICK_READERS[k]()).catch(function(){}).then(function(){quickReading[k]=false});
@@ -1715,6 +1735,20 @@ function renderTizenTubeUpdate(){
  html='<div class="quick-item" data-quick-item="tizentube-update"><div><h3>TizenTube (TizenTubeOld)</h3><p>This Vetro’s TizenTube for older Tizen TVs: whoisjayd’s maintained version (resume, Shorts on Home, channel blocking, long-press subscribe and more) with this repository’s fixes (the player bar keeps its buttons, it waits for the network after the TV starts). Signed with the same key as Vetro’s own updates.</p><div class="quick-state">'+state+'</div>'+missing+(ttMsg?'<p class="section-note" role="status">'+esc(ttMsg)+'</p>':'')+actions+'</div>'+confirm+'</div>';
  paint(box,html);
 }
+// TizenTube's own speed measurement, sent by TizenTube (service/app-settings.js, readSpeed).
+var speedData=null;
+function loadSpeed(){return api('/tizentube-speed').then(function(d){speedData=d}).catch(function(){speedData=null}).finally(renderSpeed)}
+function speedMean(l){return l.reduce(function(a,b){return a+b},0)/l.length}
+function renderSpeed(){
+ var box=$('tizentubeSpeed'),s=speedData&&speedData.speed;if(!box)return;
+ if(!s){paint(box,'');return}
+ var sec=function(v){return (v/1000).toFixed(1)+' s'},rows=[],last=s.starts[s.starts.length-1];
+ if(last){rows.push(['Last start',sec(last.total)]);[['service','Its service ready'],['network','Network checked and YouTube opened'],['script','YouTube’s page loaded'],['home','Start page on screen']].forEach(function(p){if(last[p[0]]!=null)rows.push(['– '+p[1],sec(last[p[0]])])});
+  rows.push([s.starts.length===1?'One start measured':'Average of '+s.starts.length+' starts',sec(speedMean(s.starts.map(function(x){return x.total})))])}
+ if(s.videos.length)rows.push(['Opening a video, average of '+s.videos.length,sec(speedMean(s.videos))]);
+ if(s.pages.length)rows.push(['Loading a page, average of '+s.pages.length,sec(speedMean(s.pages))]);
+ paint(box,'<div class="quick-item"><div><h3>Speed of TizenTube</h3><p>Measured on this TV while it was used'+(speedData.at?', up to '+esc(new Date(speedData.at).toLocaleString()):'')+'.</p><ul class="tt-speed">'+rows.map(function(r){return '<li><span>'+esc(r[0])+'</span> <span>'+esc(r[1])+'</span></li>'}).join('')+'</ul></div></div>');
+}
 function ttAction(a){
  if(a==='cancel'){ttAsk=null;renderTizenTubeUpdate();return}
  if(a==='ask-apply'||a==='ask-rollback'){ttAsk=a.slice(4);renderTizenTubeUpdate();var c=document.querySelector('[data-tt="'+ttAsk+'"]');if(c&&c.focus)c.focus();return}
@@ -1727,7 +1761,198 @@ function ttAction(a){
   ttMsg=message;mark(message,'Checked on the TV');return {resultLabel:'Checked on the TV',message:message};
  },function(e){ttMsg=e.message;throw e})}).finally(function(){ttBusy=false;renderTizenTubeUpdate()});
 }
+// Update everything: the three updates above in one go. Arn0 and TizenTube first, then Vetro, which restarts and ends this page;
+// what was done before that is kept for the page that comes back (sessionStorage). A part that fails does not stop the others.
+// A link opened in TizenTube (playLink in main.js).
+if($('playForm'))$('playForm').onsubmit=function(e){
+ e.preventDefault();var go=$('playGo'),msg=$('playMsg');if(go.disabled)return;
+ if(!$('playLink').value.trim()){msg.textContent='Paste a link first.';return}
+ go.disabled=true;msg.textContent='Opening TizenTube…';
+ api('/tizentube-play',{link:$('playLink').value}).then(function(){msg.textContent='Sent to the TV.';$('playLink').value=''}).catch(function(err){msg.textContent=err.message}).finally(function(){go.disabled=false});
+};
+// Check this TV (runSelfCheck in main.js): what works here, as a list and as text to send to someone. Only reads.
+var checkRows=null,checkBusy=false,checkMsg='';
+function checkText(){return checkRows.map(function(r){return (r.ok?'OK    ':'FAILED ')+r.name+': '+r.text+' ('+(r.ms/1000).toFixed(1)+' s)'}).join('\\n')}
+function renderSelfCheck(){
+ var box=$('selfCheck');if(!box)return;
+ var rows=(checkRows||[]).map(function(r){return '<li><span><strong>'+esc(r.name)+'</strong><br>'+esc(r.text)+'</span>'+chip(r.ok?'Works':'Does not work',r.ok?'on':'partial')+'</li>'}).join('');
+ paint(box,'<div class="quick-item" data-quick-item="self-check"><div><p>Tries the parts that work together on this TV: Vetro, Arn0 Launcher, TizenTube and the update address. Changes nothing.</p>'+(rows?'<ul class="tt-speed">'+rows+'</ul><label class="field"><span>The same as text</span><textarea id="checkOut" rows="6" readonly>'+esc(checkText())+'</textarea></label>':'')+(checkMsg?'<p class="section-note" role="status">'+esc(checkMsg)+'</p>':'')
+  +'<div class="quick-actions"><button data-check="run"'+(checkBusy?' disabled':'')+'>'+(checkRows?'Check again':'Check this TV')+'</button>'+(rows?'<button data-check="copy">Copy the text</button>':'')+'</div></div></div>');
+}
+function checkAction(a){
+ if(a==='copy'){var t=$('checkOut'),done=false;t.focus();t.select();try{done=document.execCommand('copy')}catch(e){}checkMsg=done?'Copied.':'Select the text and copy it yourself.';if(done)renderSelfCheck();else say(checkMsg);return}
+ if(checkBusy)return;checkBusy=true;checkMsg='Asking the TV…';renderSelfCheck();
+ return api('/self-check').then(function(d){checkRows=d.rows;var n=d.rows.filter(function(r){return !r.ok}).length;checkMsg=n?n+' of '+d.rows.length+' did not work.':'Everything works.'}).catch(function(e){checkMsg=e.message}).finally(function(){checkBusy=false;renderSelfCheck()});
+}
+var ALL_KEY='vetro.updateAll',ALL_NAMES={arn0:'Arn0 Launcher',tizentube:'TizenTube',vetro:'Vetro'},ALL_URLS={arn0:'/app-update',tizentube:'/tizentube-update'};
+var allRows=null,allBusy=false,allAsk=false,allMsg='',allRestart=false;
+try{var allKept=JSON.parse(sessionStorage.getItem(ALL_KEY)||'null');if(allKept&&Array.isArray(allKept.rows)){allRows=allKept.rows;allRestart=allKept.restart===true;allMsg='From before Vetro restarted.'}sessionStorage.removeItem(ALL_KEY)}catch(e){}
+function allNewer(){return (allRows||[]).filter(function(r){return r.state==='newer'})}
+function renderUpdateAll(){
+ var box=$('updateAll');if(!box)return;var todo=allNewer(),off=allBusy?' disabled':'';
+ var rows=(allRows||[]).map(function(r){return '<div class="quick-state"><span>'+esc(ALL_NAMES[r.id]||'')+'</span>'+chip(r.text,r.state==='failed'||r.state==='newer'?'partial':r.state==='done'?'on':'')+'</div>'}).join('');
+ var names=todo.map(function(r){return ALL_NAMES[r.id]+' '+r.version}).join(', ');
+ var confirm=allAsk==='update'?'<div class="inline-confirm" role="group" aria-label="Confirm updating everything"><p><strong>Update '+esc(names)+'?</strong> Vetro downloads the updates from GitHub and checks their signatures. '+(todo.some(function(r){return r.id!=='vetro'})?'An app that is updated closes once. ':'')+(todo.some(function(r){return r.id==='vetro'})?'Vetro goes last and restarts. ':'')+'Your settings stay.</p><div class="row"><button data-all="cancel">Cancel</button><button class="primary" data-all="update">Update</button></div></div>'
+  :allAsk==='restart'?'<div class="inline-confirm" role="group" aria-label="Confirm restarting the TV"><p><strong>Restart the TV?</strong> It goes off for about two minutes.</p><div class="row"><button data-all="cancel">Cancel</button><button class="primary" data-all="restart">Restart the TV</button></div></div>':'';
+ paint(box,'<div class="quick-item" data-quick-item="update-all"><div><p>Vetro, Arn0 Launcher and TizenTube in one go.</p>'+rows+(allMsg?'<p class="section-note" role="status">'+esc(allMsg)+'</p>':'')+(allRestart?'<p class="section-note">Restart the TV once to finish: TizenTube’s background service keeps its old files until then.</p>':'')+
+  '<div class="quick-actions"><button data-all="check"'+off+'>Check all</button>'+(todo.length?'<button class="primary" data-all="ask-update"'+off+'>Update '+(todo.length===1?ALL_NAMES[todo[0].id]:'all '+todo.length)+'</button>':'')+(allRestart?'<button data-all="ask-restart"'+off+'>Restart the TV</button>':'')+'</div></div>'+confirm+'</div>');
+}
+function allApp(id,d){
+ if(id==='arn0'){arn0Data=d;quickReadAt.arn0=Date.now();renderArn0Update()}else{ttData=d;quickReadAt.tizentube=Date.now();renderTizenTubeUpdate()}
+}
+function allCheckOne(id){
+ return (id==='vetro'?api('/update').then(function(s){
+   if(s.pending)throw Error('Vetro is still confirming its last update');
+   updateState=s;if(!s.configured)throw Error('No update address is set');
+   return updateFetch(s.source+'update-index.json','update list');
+  }).then(function(ix){
+   showUpdateIndex(ix,false);noticeDots();
+   return updateAvail==='apply'?{state:'newer',version:ix.version,text:ix.version+' is available'}:updateAvail==='reinstall'?{state:'failed',text:ix.version+' has to be installed with Apps2Samsung'}:{state:'same',text:'Up to date'};
+  }):api(ALL_URLS[id],{action:'check'}).then(function(d){
+   allApp(id,d);
+   if(d.installed===false)return {state:'none',text:'Not installed'};
+   if(d.installed!==true)throw Error('The TV could not be asked');
+   return d.available&&d.available.newer?{state:'newer',version:d.available.version,text:d.available.version+' is available'}:{state:'same',text:'Up to date'};
+  })).catch(function(e){return {state:'failed',text:e.message}}).then(function(r){r.id=id;return r});
+}
+function allSet(id,state,text){allRows.forEach(function(r){if(r.id===id){r.state=state;r.text=text}});renderUpdateAll()}
+function allAction(a){
+ if(a==='cancel'){allAsk=false;renderUpdateAll();return}
+ if(a==='ask-update'||a==='ask-restart'){allAsk=a.slice(4);renderUpdateAll();var c=document.querySelector('[data-all="'+allAsk+'"]');if(c&&c.focus)c.focus();return}
+ if(a==='restart'){allAsk=false;allRestart=false;allMsg='Restarting the TV…';renderUpdateAll();return restartTv()}
+ if(a!=='check'&&a!=='update')return;
+ if(allBusy||arn0Busy||ttBusy||updateBusy){allMsg='Another update is in progress.';renderUpdateAll();return}
+ var todo=allNewer();allBusy=true;allAsk=false;allMsg=a==='check'?'Asking GitHub…':'';
+ var hold=function(on){arn0Busy=ttBusy=updateBusy=on;renderArn0Update();renderTizenTubeUpdate();updateButtons()};
+ hold(true);renderUpdateAll();
+ if(a==='check')return Promise.all(['vetro','arn0','tizentube'].map(allCheckOne)).then(function(rows){allRows=rows;allMsg=allNewer().length||rows.some(function(r){return r.state==='failed'})?'':'Everything is up to date.'}).finally(function(){allBusy=false;hold(false);renderUpdateAll()});
+ var vetro=false,failed=0;
+ return ['arn0','tizentube'].reduce(function(before,id){return before.then(function(){
+  var row=todo.filter(function(r){return r.id===id})[0];if(!row)return;
+  allSet(id,'busy','Updating to '+row.version+'…');
+  return api(ALL_URLS[id],{action:'apply'}).then(function(d){allApp(id,d);if(id==='tizentube')allRestart=true;allSet(id,'done','Updated to '+row.version)},function(e){failed++;allSet(id,'failed',e.message)});
+ })},Promise.resolve()).then(function(){
+  hold(false);allBusy=false;vetro=todo.some(function(r){return r.id==='vetro'})&&updateAvail==='apply';
+  allMsg=failed?'Not everything was updated. Check all to try again.':vetro?'':'Done.';
+  if(!vetro)return;
+  allSet('vetro','busy','Restarting with the new version: see Software update below');
+  var kept=allRows.filter(function(r){return r.id!=='vetro'&&(r.state==='done'||r.state==='failed')});
+  if(kept.length)try{sessionStorage.setItem(ALL_KEY,JSON.stringify({rows:kept,restart:allRestart}))}catch(e){}
+  return applyVetroUpdate().then(function(){if(updateBusy)return;allSet('vetro','failed','Not updated: see Software update below');try{sessionStorage.removeItem(ALL_KEY)}catch(e){}});
+ }).then(renderUpdateAll);
+}
+// ---- Arn0's Home row and consoles (service/app-settings.js): Arn0 sends them to Vetro, the changes made here reach Arn0 the next time it
+// comes on screen. Nothing is sent before Save.
+var ahData=null,ahError=null,ahEdit=null,ahDirty=false,ahBusy=false,ahMsg='',ahAdd=false;
+var AH_APP_NAME=18,AH_INPUT_NAME=28;
+function ahTake(d){ahData=d;ahError=null;ahDirty=false;ahEdit=d.saved?{home:JSON.parse(JSON.stringify(d.prefs.home||d.shown.home||[])),inputs:JSON.parse(JSON.stringify(d.prefs.inputs||d.shown.inputs||[]))}:null}
+function loadArn0Home(){if(ahDirty)return Promise.resolve();return api('/arn0-settings').then(function(d){if(!ahDirty)ahTake(d)}).catch(function(e){ahError=e.message}).finally(renderArn0Home)}
+function ahName(list,r){return list==='home'?r.name||r.label||r.id:r.label}
+function ahRow(list,r,i,n){
+ var name=ahName(list,r),b=function(act,label,text,off){return '<button data-ah="'+act+'" data-ah-list="'+list+'" data-ah-i="'+i+'" aria-label="'+esc(label+' '+name)+'" title="'+esc(label)+'"'+(off||ahBusy?' disabled':'')+'>'+text+'</button>'};
+ var extra=list==='inputs'?'<label class="ah-port">HDMI <select data-ah-port="'+i+'"'+(ahBusy?' disabled':'')+'>'+[1,2,3,4].concat(r.hdmi>4?[r.hdmi]:[]).map(function(p){return '<option value="'+p+'"'+(p===r.hdmi?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label>'+b('hide',r.hidden?'Show':'Hide',r.hidden?'Show':'Hide'):'';
+ return '<li class="ah-row'+(r.hidden?' ah-hidden':'')+'"><input type="text" value="'+esc(name)+'" maxlength="'+(list==='home'?AH_APP_NAME:AH_INPUT_NAME)+'" data-ah-name="'+i+'" data-ah-list="'+list+'" aria-label="Name of '+esc(name)+'"'+(ahBusy?' disabled':'')+'><span class="ah-tools">'+extra+b('up','Move earlier','↑',i===0)+b('down','Move later','↓',i===n-1)+b('remove','Remove','×',list==='home'&&n<2)+'</span></li>';
+}
+function ahAddable(){var on={};ahEdit.home.forEach(function(r){on[r.id]=true});return (inventory||[]).filter(function(a){return a.show!==false&&!on[a.appId]&&a.appId!=='Arn0Lnchr0.Launcher'}).map(function(a){return {id:a.appId,name:a.name||a.appId}}).sort(function(a,b){return a.name.localeCompare(b.name)})}
+function renderArn0Home(){
+ var box=$('arn0Home');if(!box)return;
+ if(!ahEdit){paint(box,'<div class="quick-item"><div><p>'+(ahError?esc(ahError):!ahData?'Reading…':'Arn0 has not sent its settings yet. Open Arn0 Launcher on the TV once, then choose Read again. It needs Arn0 0.6.14 or newer.')+'</p><div class="quick-actions"><button data-ah="reload">Read again</button></div></div></div>');return}
+ var rows=function(list){return '<ul class="ah-list">'+ahEdit[list].map(function(r,i){return ahRow(list,r,i,ahEdit[list].length)}).join('')+'</ul>'};
+ var add='';
+ if(ahAdd){var can=ahAddable();add=can.length?'<div class="row"><select id="ahApp" aria-label="App to add">'+can.map(function(a){return '<option value="'+esc(a.id)+'">'+esc(a.name)+'</option>'}).join('')+'</select><button class="primary" data-ah="add-app">Add</button><button data-ah="add-cancel">Cancel</button></div>':'<p class="notice">'+(inventory.length?'Every app is on Home already.':'The app list is still being read.')+' <button data-ah="add-cancel">Close</button></p>'}
+ var waiting=ahData.by==='dashboard'&&!ahDirty;
+ paint(box,'<div class="quick-item"><div><h3>Apps on Home</h3><p>The order is the order on the TV. An empty name goes back to the app’s own.</p></div></div>'+rows('home')+(add||'<div class="quick-actions"><button data-ah="add"'+(ahBusy?' disabled':'')+'>Add an app</button></div>')
+  +'<div class="quick-item ah-second"><div><h3>Consoles</h3><p>The HDMI tiles under the apps.</p></div></div>'+(ahEdit.inputs.length?rows('inputs'):'<p class="notice">No consoles.</p>')+'<div class="quick-actions"><button data-ah="add-input"'+(ahBusy?' disabled':'')+'>Add a console</button></div>'
+  +'<div class="ah-save"><button class="primary" data-ah="save"'+(ahDirty&&!ahBusy?'':' disabled')+'>'+(ahBusy?'Saving…':'Save')+'</button><button data-ah="reload"'+(ahBusy?' disabled':'')+'>'+(ahDirty?'Discard changes':'Read again')+'</button><p class="section-note" role="status">'+esc(ahMsg||(waiting?'Saved. Arn0 shows it as soon as its Home is on screen.':''))+'</p></div>');
+}
+function ahChanged(){ahDirty=true;ahMsg='Not saved yet.';renderArn0Home()}
+function ahAction(b){
+ var a=b.dataset.ah,list=b.dataset.ahList,i=Number(b.dataset.ahI),rows=ahEdit&&ahEdit[list];
+ if(ahBusy)return;
+ if(a==='reload'){ahDirty=false;ahMsg='';ahAdd=false;return loadArn0Home()}
+ if(!ahEdit)return;
+ if(a==='add'){ahAdd=true;renderArn0Home();if(!inventory.length)loadApps().finally(renderArn0Home);var s=$('ahApp');if(s&&s.focus)s.focus();return}
+ if(a==='add-cancel'){ahAdd=false;renderArn0Home();return}
+ if(a==='add-app'){var pick=$('ahApp'),app=pick&&ahAddable().filter(function(x){return x.id===pick.value})[0];ahAdd=false;if(!app){renderArn0Home();return}ahEdit.home.push({id:app.id,label:app.name});return ahChanged()}
+ if(a==='add-input'){var used=ahEdit.inputs.map(function(r){return r.hdmi}),port=[1,2,3,4].filter(function(p){return used.indexOf(p)<0})[0]||1;ahEdit.inputs.push({hdmi:port,label:'HDMI '+port});return ahChanged()}
+ if(a==='save')return ahSave();
+ if(!rows||!rows[i])return;
+ if(a==='hide'){rows[i].hidden=!rows[i].hidden}
+ else if(a==='remove'){if(list==='home'&&rows.length<2)return;rows.splice(i,1)}
+ else if(a==='up'||a==='down'){var to=i+(a==='up'?-1:1);if(to<0||to>=rows.length)return;rows.splice(to,0,rows.splice(i,1)[0]);ahChanged();var f=document.querySelector('[data-ah="'+a+'"][data-ah-list="'+list+'"][data-ah-i="'+to+'"]');if(f&&!f.disabled&&f.focus)f.focus();return}
+ else return;
+ ahChanged();
+}
+// While typing, nothing is drawn again: that would take away the field, or the Save button in the middle of the press that leaves the field.
+function ahTyped(){
+ ahDirty=true;ahMsg='Not saved yet.';
+ var box=$('arn0Home'),save=box&&box.querySelector('[data-ah="save"]'),back=box&&box.querySelector('.ah-save [data-ah="reload"]'),note=box&&box.querySelector('.ah-save p');
+ if(box)box.vetroHtml=null;if(save)save.disabled=false;if(back)back.textContent='Discard changes';if(note)note.textContent=ahMsg;
+}
+function ahInput(n){
+ if(!ahEdit||ahBusy)return;
+ if(n.dataset.ahPort!=null){var p=ahEdit.inputs[Number(n.dataset.ahPort)];if(p){p.hdmi=Number(n.value);ahTyped()}return}
+ var list=n.dataset.ahList,r=ahEdit[list]&&ahEdit[list][Number(n.dataset.ahName)],v=String(n.value||'').trim();if(!r)return;
+ if(list==='home'){if(!v||v===r.label)delete r.name;else r.name=v}else if(v)r.label=v;
+ ahTyped();
+}
+function ahSave(){
+ ahBusy=true;ahMsg='';renderArn0Home();
+ return runUiOperation('arn0home','Change Arn0’s Home row','Launcher',null,function(mark){return api('/arn0-settings/edit',{at:ahData.at,home:ahEdit.home,inputs:ahEdit.inputs}).then(function(d){
+  ahTake(d);var message='Saved. Arn0 shows it as soon as its Home is on screen.';ahMsg=message;mark(message,'Saved on the TV');return {resultLabel:'Saved on the TV',message:message};
+ },function(e){ahMsg=e.message;throw e})}).finally(function(){ahBusy=false;renderArn0Home()});
+}
+// The owner's photos for Arn0's background and screen saver. This browser makes them the size of the TV screen first: a phone's photo is
+// many times larger than the TV can show, and the TV has little memory.
+var apData=null,apError=null,apBusy='',apMsg='',apAsk=null,AP_BYTES=1500*1024;
+function loadArn0Photos(){return api('/arn0-photos').then(function(d){apData=d;apError=null}).catch(function(e){apError=e.message}).finally(renderArn0Photos)}
+function renderArn0Photos(){
+ var box=$('arn0Photos');if(!box)return;
+ if(!apData){paint(box,'<p class="notice">'+esc(apError||'Reading…')+(apError?' <button data-ap="reload">Read again</button>':'')+'</p>');return}
+ var full=apData.photos.length>=apData.max,off=apBusy?' disabled':'';
+ paint(box,'<div class="quick-item"><div><p>For the background and the screen saver of Arn0. Choose them on the TV under Settings, Background. The photos stay on the TV.</p></div></div>'
+  +(apData.photos.length?'<ul class="ah-photos">'+apData.photos.map(function(id,i){return '<li><img src="/arn0-photos/'+esc(id)+'-s.jpg" alt="Photo '+(i+1)+'" loading="lazy">'+(apAsk===id?'<button data-ap="remove" data-ap-id="'+esc(id)+'"'+off+'>Remove?</button>':'<button data-ap="ask" data-ap-id="'+esc(id)+'" aria-label="Remove photo '+(i+1)+'" title="Remove"'+off+'>×</button>')+'</li>'}).join('')+'</ul>':'<p class="notice">No photos yet.</p>')
+  +'<div class="quick-actions"><label class="file-pick file-button"><input type="file" accept="image/jpeg,image/png,image/webp" multiple data-ap-file'+(apBusy||full?' disabled':'')+'><span>Add photos</span></label></div><p class="section-note" role="status">'+esc(apBusy||apMsg||(full?'There is room for '+apData.max+' photos. Remove one to add another.':apData.photos.length+' of '+apData.max))+'</p>');
+}
+function apCanvas(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.imageSmoothingQuality='high';return {c:c,x:x}}
+function apDraw(x,from,w,h,W,H,k){x.drawImage(from,(W-w*k)/2,(H-h*k)/2,w*k,h*k)}
+// Fills the screen. A photo that would lose more than a third of itself (an upright one) is shown whole, on a blurred copy of itself.
+function apFit(img){
+ var W=1920,H=1080,w=img.naturalWidth,h=img.naturalHeight,cover=Math.max(W/w,H/h),whole=Math.min(W/w,H/h),t=apCanvas(W,H);
+ if(whole/cover>=0.66)apDraw(t.x,img,w,h,W,H,cover);
+ else{var s=apCanvas(32,18);apDraw(s.x,img,w,h,32,18,Math.max(32/w,18/h));t.x.drawImage(s.c,0,0,W,H);t.x.fillStyle='rgba(0,0,0,.35)';t.x.fillRect(0,0,W,H);apDraw(t.x,img,w,h,W,H,whole)}
+ return t.c;
+}
+function apJpeg(c,max){var q=[0.86,0.75,0.6,0.45];for(var i=0;i<q.length;i++){var u=c.toDataURL('image/jpeg',q[i]),b=u.slice(u.indexOf(',')+1);if(b.length*3/4<=max)return b}throw Error('This photo is too large')}
+function apRead(file){return new Promise(function(ok,no){
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){try{var c=apFit(img),s=apCanvas(384,216);s.x.drawImage(c,0,0,384,216);ok({action:'add',photo:apJpeg(c,AP_BYTES),thumb:apJpeg(s.c,120*1024)})}catch(e){no(e)}URL.revokeObjectURL(url)};
+ img.onerror=function(){URL.revokeObjectURL(url);no(Error('This browser cannot open it'))};
+ img.src=url;
+})}
+function apAdd(files){
+ files=Array.prototype.slice.call(files||[]);if(!files.length||apBusy||!apData)return;
+ var room=apData.max-apData.photos.length,over=files.length-room,done=0,bad=[];files=files.slice(0,room);apMsg='';apAsk=null;
+ return files.reduce(function(before,f,i){return before.then(function(){
+  apBusy='Sending photo '+(i+1)+' of '+files.length+'…';renderArn0Photos();
+  return apRead(f).then(function(p){return api('/arn0-photos',p)}).then(function(d){apData=d;done++},function(e){bad.push(f.name+': '+e.message)});
+ })},Promise.resolve()).then(function(){
+  apBusy='';apMsg=(done?done+(done===1?' photo':' photos')+' added. Arn0 has '+(done===1?'it':'them')+' as soon as its Home is on screen.':'')+(bad.length?' Not added: '+bad.join('; ')+'.':'')+(over>0?' No room for '+over+' more.':'');renderArn0Photos();
+ });
+}
+function apAction(b){
+ var a=b.dataset.ap,id=b.dataset.apId;if(apBusy)return;
+ if(a==='reload')return loadArn0Photos();
+ if(a==='ask'){apAsk=id;renderArn0Photos();var r=document.querySelector('[data-ap="remove"]');if(r&&r.focus)r.focus();return}
+ if(a!=='remove')return;
+ apAsk=null;apBusy='Removing…';renderArn0Photos();
+ return api('/arn0-photos',{action:'remove',id:id}).then(function(d){apData=d;apMsg='Removed.'},function(e){apMsg=e.message}).then(function(){apBusy='';renderArn0Photos()});
+}
 var quickClick=function(e){
+ var p0=e.target.closest&&e.target.closest('[data-ap]');if(p0&&p0.dataset&&p0.dataset.ap!=null)return apAction(p0);
+ var h0=e.target.closest&&e.target.closest('[data-ah]');if(h0&&h0.dataset&&h0.dataset.ah!=null)return ahAction(h0);
+ var c0=e.target.closest&&e.target.closest('[data-check]');if(c0&&c0.dataset&&c0.dataset.check!=null)return checkAction(c0.dataset.check);
+ var u0=e.target.closest&&e.target.closest('[data-all]');if(u0&&u0.dataset&&u0.dataset.all!=null)return allAction(u0.dataset.all);
  var a0=e.target.closest&&e.target.closest('[data-arn0]');if(a0&&a0.dataset&&a0.dataset.arn0!=null)return arn0Action(a0.dataset.arn0);
  var t0=e.target.closest&&e.target.closest('[data-tt]');if(t0&&t0.dataset&&t0.dataset.tt!=null)return ttAction(t0.dataset.tt);
  if(e.target.dataset&&e.target.dataset.pairingRefresh!=null)return loadPairingMode();
@@ -1883,12 +2108,12 @@ function eraseVetroData(){
 // --- Save settings / Load settings (settings-backup.js): the service reads the file and says what would change; the page then
 // makes those requests itself, one at a time, the same ones its own switches make. Nothing changes until Apply is confirmed. ---
 var backupView={plan:null,name:'',error:null,note:'',confirm:false,result:null,busy:false};
-var BACKUP_LABELS={launcher:'Launcher',tuner:'Vetro TV Tuner',remapper:'Remapper',essentials:'Essential settings',performance:'Extra performance mode',keepRemoved:'Keep removed apps removed',quickSettings:'Quick settings',dns:'DNS blocking',mqtt:'MQTT',shards:'Shards'};
+var BACKUP_LABELS={launcher:'Launcher',tuner:'Vetro TV Tuner',remapper:'Remapper',essentials:'Essential settings',performance:'Extra performance mode',keepRemoved:'Keep removed apps removed',quickSettings:'Quick settings',dns:'DNS blocking',mqtt:'MQTT',shards:'Shards',arn0:'Arn0 Launcher',tizentube:'TizenTube'};
 function backupNames(list){return list.map(function(n){return BACKUP_LABELS[n]||n}).join(', ')}
 function renderBackup(){
  if(!$('quickBackup'))return;
  var v=backupView,p=v.plan,busy=v.busy||quickBusy,n=p?p.steps.length:0;
- var html='<p class="section-note">Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The file has your MQTT server and user name, Remapper rules and blocked domains, never passwords or pairing: keep it private.</p>'
+ var html='<p class="section-note">Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The settings of Arn0 and TizenTube are in it too. The file has your MQTT server and user name, Remapper rules, blocked domains and channels, and the place for the weather, never passwords or pairing: keep it private.</p>'
   +'<div class="quick-actions"><button data-backup-save '+(busy?'disabled':'')+'>Export settings file</button><label class="file-pick file-button"><input type="file" accept=".json,application/json" data-backup-file'+(busy?' disabled':'')+'><span>Import settings file</span></label></div>';
  if(v.note)html+='<p class="section-note" role="status">'+esc(v.note)+'</p>';
  if(v.error)html+='<p class="section-note" role="alert">'+esc(v.error)+'</p>';
@@ -2863,6 +3088,7 @@ $('plugins').onclick=function(e){var t=e.target,ds=t.dataset||{};
  if(e.target.dataset&&e.target.dataset.pluginResume!=null){if(pluginBusy)return;pluginBusy=true;renderPlugins();api('/plugins/resume',{}).then(function(){pluginBusy=false;return loadPlugins(true)}).catch(function(err){pluginBusy=false;pluginError=err.message;renderPlugins()})}};
 setInterval(function(){var a=document.activeElement;if(currentPanel==='plugins'&&!document.hidden&&!pluginBusy&&!(a&&a.dataset&&a.dataset.pluginFile!=null))loadPlugins()},5000);
 // The Quick settings cards sit in the q-* sections and the Remapper's key pop-ups card: one change and one click handler for all of them.
+if($('q-arn0')){$('q-arn0').onclick=quickClick;$('q-arn0').onchange=function(e){var n=e.target;if(n&&n.dataset&&n.dataset.apFile!=null){var fs=Array.prototype.slice.call(n.files||[]);n.value='';apAdd(fs)}};$('q-arn0').oninput=function(e){var n=e.target;if(n&&n.dataset&&(n.dataset.ahName!=null||n.dataset.ahPort!=null))ahInput(n)}}
 ['q-tracking','q-voice','q-performance','q-apps','q-uninstall','q-network','q-system','q-system-advanced','quickRemote'].forEach(function(id){var n=$(id);if(n){n.onchange=quickChange;n.onclick=quickClick}});
 $('dock').onchange=function(e){var x=e.target;if(!x.dataset)return;
  if(x.dataset.uiTasks!=null)return uiChange(e);
@@ -3227,7 +3453,8 @@ function waitForVersion(v,tries,initial){
  function poll(){if(updateWatch===watch)api('/update').then(read,retry)}
  if(initial)read(initial);else poll();
 }
-$('applyUpdate').onclick=function(){var ix=updateIndex;if(!ix||updateAvail!=='apply')return;if(!updateArmed){updateArmed=true;this.textContent='Confirm: update to '+ix.version+' and restart Vetro';return}updateArmed=false;updateBusy=true;$('applyUpdate').hidden=true;updateButtons();updateText('Downloading the update…');updateFetch(updateState.source+ix.file,'update').then(function(text){updateText('Sending it to the TV…');return fetch('/update/apply',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'text/plain','x-vetro-sha256':ix.sha256},body:text})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw Error(d.error||'The TV refused the update');return d})}).then(function(){updateText('Updating… Vetro restarts in a few seconds.');waitForVersion(ix.version,0)}).catch(function(e){updateBusy=false;updateButtons();updateText('Update failed: '+e.message)})};
+$('applyUpdate').onclick=function(){var ix=updateIndex;if(!ix||updateAvail!=='apply')return;if(!updateArmed){updateArmed=true;this.textContent='Confirm: update to '+ix.version+' and restart Vetro';return}return applyVetroUpdate()};
+function applyVetroUpdate(){var ix=updateIndex;updateArmed=false;updateBusy=true;$('applyUpdate').hidden=true;updateButtons();updateText('Downloading the update…');return updateFetch(updateState.source+ix.file,'update').then(function(text){updateText('Sending it to the TV…');return fetch('/update/apply',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'text/plain','x-vetro-sha256':ix.sha256},body:text})}).then(function(r){return r.json().then(function(d){if(!r.ok||!d.ok)throw Error(d.error||'The TV refused the update');return d})}).then(function(){updateText('Updating… Vetro restarts in a few seconds.');waitForVersion(ix.version,0)}).catch(function(e){updateBusy=false;updateButtons();updateText('Update failed: '+e.message)})}
 $('rollbackUpdate').onclick=function(){
  // Ignore late poll responses once a manual restore takes over.
  var interrupted=updateWatch&&updateState.pending;
@@ -3246,5 +3473,5 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)live
 // Listening ends after LIVE_MS even in a hidden tab (a forgotten tab is how it stays on); a stop that fails is tried again LIVE_MS later.
 function listenExpired(){if(!inputListening||!(listenSince>0)||Date.now()-listenSince<LIVE_MS||uiOperationBusy.rules)return;listenSince=Date.now();return Promise.resolve($('observe').onclick()).then(function(ok){if(ok)say('Listening stopped after 2 minutes. Start it again to capture another key.')})}
 if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('pagehide',function(){if(!inputListening)return;try{fetch('/input',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(listenStopBody()),keepalive:true}).catch(function(){})}catch(e){}});
-var bootUpdate=loadUpdate();loadApps();liveStatus();navigate(typeof location!=='undefined'&&location.hash?location.hash.slice(1):'launcher-home');loadQuick();Promise.all([bootUpdate,loadPlugins()]).then(autoNotices);setInterval(autoNotices,AUTO_EVERY);setInterval(function(){listenExpired();if(currentPanel==='remote'&&inputListening&&!document.hidden)pollInput()},1500);setInterval(function(){if(liveUntil){if(Date.now()>=liveUntil)liveUntil=0;if(!document.hidden)liveStatus();}if(currentPanel==='dashboard'||currentPanel==='processes'||currentPanel==='apps')pollMonitor()},1000);
+renderUpdateAll();renderSelfCheck();var bootUpdate=loadUpdate();loadApps();liveStatus();navigate(typeof location!=='undefined'&&location.hash?location.hash.slice(1):'launcher-home');loadQuick();Promise.all([bootUpdate,loadPlugins()]).then(autoNotices);setInterval(autoNotices,AUTO_EVERY);setInterval(function(){listenExpired();if(currentPanel==='remote'&&inputListening&&!document.hidden)pollInput()},1500);setInterval(function(){if(liveUntil){if(Date.now()>=liveUntil)liveUntil=0;if(!document.hidden)liveStatus();}if(currentPanel==='dashboard'||currentPanel==='processes'||currentPanel==='apps')pollMonitor()},1000);
 </script></body></html>`;};

@@ -1,7 +1,8 @@
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer } from './ytUI.js';
 import { t } from '../translations/t.js';
-import { getSpeedForCurrentChannel } from '../utils/channelSpeed.js';
+import { speedFor } from '../utils/channelSpeed.js';
+import { playingVideoId } from '../utils/Player.js';
 
 const interval = setInterval(() => {
     const videoElement = document.querySelector('video');
@@ -13,7 +14,7 @@ const interval = setInterval(() => {
 
 function execute_once_dom_loaded_speed() {
     document.querySelector('video').addEventListener('canplay', () => {
-        document.getElementsByTagName('video')[0].playbackRate = getSpeedForCurrentChannel();
+        document.getElementsByTagName('video')[0].playbackRate = speedFor(playingVideoId());
     });
 
     const eventHandler = (evt) => {
@@ -37,7 +38,8 @@ function execute_once_dom_loaded_speed() {
 }
 
 function speedSettings() {
-    const currentSpeed = configRead('videoSpeed');
+    // What plays now: a channel can have its own speed.
+    const currentSpeed = document.querySelector('video')?.playbackRate || configRead('videoSpeed');
     let selectedIndex = 0;
     const maxSpeed = 5;
     const increment = configRead('speedSettingsIncrement') || 0.25;
@@ -75,7 +77,7 @@ function speedSettings() {
                 ]
             )
         );
-        if (currentSpeed === fixedSpeed) {
+        if (Math.abs(currentSpeed - fixedSpeed) < 0.001) {
             selectedIndex = buttons.length - 1;
         }
     }

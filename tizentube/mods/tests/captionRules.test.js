@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { pickCaptionTrack } from '../utils/captionRules.js';
+import { userLanguagePlace } from '../utils/captionLanguages.js';
 
 const tr = (languageCode, kind) => ({ languageCode, kind });
 const tracks = [tr('en', 'asr'), tr('hu'), tr('de'), tr('en-GB'), tr('hu', 'asr')];
@@ -51,4 +52,13 @@ test('captions: the tracks passed in are never changed', () => {
     const copy = JSON.stringify(tracks);
     pickCaptionTrack(tracks, ['xx'], { translateFallback: true });
     assert.equal(JSON.stringify(tracks), copy);
+});
+
+test('captions: the own language comes first among the recommended ones, whatever the language of the menu', () => {
+    const title = (simpleText) => ({ overlayMessageRenderer: { subtitle: { simpleText } } });
+    const language = { compactLinkRenderer: {} };
+    assert.equal(userLanguagePlace([title('Aanbevolen talen'), language, title('Andere talen'), language]), 1);
+    assert.equal(userLanguagePlace([language, title('Andere talen'), language]), 1);
+    assert.equal(userLanguagePlace([title('Andere talen'), language]), 0);
+    assert.equal(userLanguagePlace([language]), 0);
 });

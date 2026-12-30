@@ -75,6 +75,20 @@ test('audio codec preference works per audio track and falls back when a track l
     assert.equal(result.filter((f) => f.mimeType.startsWith('video/')).length, 1);
 });
 
+test('a dubbed video starts in its original language when asked', () => {
+    const track = (id, audioIsDefault) => audio('opus', 128000, { audioTrack: { id, displayName: id, audioIsDefault } });
+    const defaults = (list) => list.filter((f) => f.audioTrack && f.audioTrack.audioIsDefault).map((f) => f.audioTrack.id);
+    const dubbed = [track('nl.10', true), track('nl.10', true), track('en.4', false), track('en.4', false), track('de.3', false), video('avc1', 720)];
+    const result = applyFormatPreferences(dubbed, { originalAudio: true });
+    assert.deepEqual(defaults(result), ['en.4', 'en.4']);
+    assert.equal(result.length, dubbed.length, 'the other languages can still be chosen');
+    assert.deepEqual(defaults(dubbed), ['nl.10', 'nl.10'], 'the input is left alone');
+    assert.deepEqual(defaults(applyFormatPreferences(dubbed, {})), ['nl.10', 'nl.10'], 'off');
+    for (const other of [[track('en.2', true), track('en.4', false)], [track('en.4', true), track('nl.10', false)], [track('nl.3', true), track('de.3', false)], [audio('opus', 128000), video('avc1', 720)]]) {
+        assert.deepEqual(defaults(applyFormatPreferences(other, { originalAudio: true })), defaults(other));
+    }
+});
+
 test('highest audio quality keeps one best-bitrate format per track', () => {
     const result = applyFormatPreferences(formats(), { audioQuality: 'highest' });
     const audios = result.filter((f) => f.mimeType.startsWith('audio/'));

@@ -34,6 +34,35 @@
     var broken = false;
     var lastPlay = 0;
 
+    /*
+     * A running context keeps sending silence to the TV, some twenty times a second, for as long as the app lives: measured on a
+     * QE43Q7F, behind another app. So it rests when no click has sounded for a while, and at once when Arn0 leaves the screen.
+     */
+    var REST_AFTER_MS = 10000;
+    var resting = false;    // asked for: ac.state only follows later
+    var restTimer = null;
+
+    function rest() {
+        clearTimeout(restTimer);
+        restTimer = null;
+        if (!ctx || !ctx.suspend) return;
+        resting = true;
+        var asked = ctx.suspend();
+        if (asked && asked.catch) asked.catch(function () { resting = false; });
+    }
+
+    function wake(ac) {
+        if ((resting || ac.state === 'suspended') && ac.resume) {
+            var asked = ac.resume();
+            if (asked && asked.catch) asked.catch(function () { /* silent, like every failure here */ });
+        }
+        resting = false;
+        clearTimeout(restTimer);
+        restTimer = setTimeout(rest, REST_AFTER_MS);
+    }
+
+    document.addEventListener('visibilitychange', function () { if (document.hidden) rest(); });
+
     function cfg() {
         var c = (window.LAUNCHER_CONFIG && window.LAUNCHER_CONFIG.sound) || {};
         var out = {};
@@ -98,7 +127,7 @@
 
         try {
             // Held keys can arrive while the context is suspended by the platform.
-            if (ac.state === 'suspended' && ac.resume) ac.resume();
+            wake(ac);
 
             var voice = name === 'move' ? selectedPreset() : (c[name] || c.move);
             var t = ac.currentTime;

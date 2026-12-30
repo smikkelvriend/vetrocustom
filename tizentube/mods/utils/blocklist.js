@@ -94,9 +94,10 @@ export function hideVideoLocally(videoId) {
   configWrite('hiddenVideos', [...hidden, videoId].slice(-MAX_HIDDEN_VIDEOS));
 }
 
+// Shorts too: YouTube mixes them with the videos in search results, with the same title and channel lines.
 function isVideoTile(item) {
-  return item?.tileRenderer?.style === 'TILE_STYLE_YTLR_DEFAULT'
-    || item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_VIDEO';
+  return /^TILE_STYLE_YTLR_(DEFAULT|SHORTS)$/.test(item?.tileRenderer?.style ?? '')
+    || /^LOCKUP_CONTENT_TYPE_(VIDEO|SHORT)$/.test(item?.lockupViewModel?.contentType ?? '');
 }
 
 // Library, history and playlist pages show items the user chose on purpose.

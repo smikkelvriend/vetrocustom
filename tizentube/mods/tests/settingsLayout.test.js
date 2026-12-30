@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import en from '../translations/en.js';
-import { MENUS, buildMenus, keyOf, layoutKeys, tag } from '../ui/settingsLayout.js';
+import { MENUS, buildMenus, chosenRow, keyOf, layoutKeys, tag } from '../ui/settingsLayout.js';
 import { SETTINGS_ORDER } from '../ui/settingsOrder.js';
 
 const source = readFileSync(new URL('../ui/settings.js', import.meta.url), 'utf8');
@@ -72,4 +72,12 @@ test('buildMenus keeps the listed order, drops empty menus and never loses an un
     );
     assert.ok(!Object.keys(pool[2]).includes('id'), 'the tag stays out of the JSON');
     assert.equal(JSON.stringify(pool[2]), '{"n":1}');
+});
+
+test('a menu with one choice opens on the choice in use', () => {
+    const read = (key) => ({ seconds: 5, on: true })[key];
+    assert.equal(chosenRow([{ key: 'seconds', value: 0 }, null, { key: 'seconds', value: 5 }], read), 1, 'rows that are not shown do not count');
+    assert.equal(chosenRow([{ key: 'seconds', value: 1 }], read), 0, 'a value that is not listed');
+    assert.equal(chosenRow([{ value: 'on' }, { value: 'on' }], read), 0, 'switches');
+    assert.equal(chosenRow({ title: 'x' }, read), 0);
 });

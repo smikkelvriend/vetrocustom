@@ -6,6 +6,7 @@
  *   rows()      focusable elements as rows: [[a, b, c], [d, e]] (generic arrow navigation)
  *   onShow(opts) called when the view appears (render here); opts.back when returning to it
  *   activate(item, el)   OK on an element whose `_item` is set
+ *   hold(item, el)       OK held on that element, e.g. to open a menu; return false when there is nothing to do
  *   onKey(code) handle a key first; return true if handled (for custom navigation),
  *               or 'pass' to leave it to the browser (e.g. typing in a text field)
  *   onBack()    return true if Back was handled inside the view
@@ -208,8 +209,56 @@
     var keyHook = null;   // e.g. HDMI shown inside the launcher swallows keys
     var colourKey = null; // global shortcuts
 
+    /*
+     * OK held down. A view with hold() opens an item when OK is released instead of when it is pressed. Only on a TV that
+     * has shown that it reports releases: until the first one, OK works on the press as everywhere else.
+     */
+    var HOLD_MS = 600;
+    var REPEAT_GAP_MS = 1000;
+    var releases = false;
+    var held = null;            // { item, el, view, timer }
+    var ignoreOkUntil = 0;      // the menu is open but OK is still down: its repeats must not choose from the menu
+
+    function dropHold() {
+        if (held) clearTimeout(held.timer);
+        held = null;
+    }
+
+    function pressOk(def, cur) {
+        if (held) return;       // the same press, repeated
+        if (!def.hold || !releases) {
+            if (def.activate) def.activate(cur._item, cur);
+            return;
+        }
+        held = { item: cur._item, el: cur, view: current };
+        held.timer = setTimeout(function () {
+            var h = held;
+            held = null;
+            if (current !== h.view || document.hidden) return;
+            ignoreOkUntil = Date.now() + REPEAT_GAP_MS;
+            if (def.hold(h.item, h.el) === false && def.activate) def.activate(h.item, h.el);
+        }, HOLD_MS);
+    }
+
+    function onKeyUp(e) {
+        releases = true;
+        if (e.keyCode !== KEY.ENTER) return;
+        ignoreOkUntil = 0;
+        var h = held;
+        dropHold();
+        if (h && current === h.view && views[current].activate) views[current].activate(h.item, h.el);
+    }
+
     function onKey(e) {
         var k = e.keyCode;
+        if (k !== KEY.ENTER) {
+            dropHold();
+            ignoreOkUntil = 0;
+        } else if (Date.now() < ignoreOkUntil) {
+            ignoreOkUntil = Date.now() + REPEAT_GAP_MS;
+            e.preventDefault();
+            return;
+        }
         if (keyHook && keyHook(k)) {
             e.preventDefault();
             return;
@@ -228,7 +277,7 @@
             case KEY.RIGHT: move(0, 1); break;
             case KEY.ENTER:
                 var cur = def.focusEl ? def.focusEl() : focusedEl();
-                if (cur && cur._item && def.activate) def.activate(cur._item, cur);
+                if (cur && cur._item) pressOk(def, cur);
                 break;
             case KEY.BACK: case KEY.ESC: case KEY.BACKSPACE: back(); break;
             default:
@@ -245,13 +294,14 @@
         toastTimer = setTimeout(function () { $('toast').classList.remove('visible'); }, 3500);
     }
 
-    // Small pop-up list over the current view. options: [{ label, run, checked }]
+    // Small pop-up list over the current view. options: [{ label, run, checked, note }]
     function menu(title, options) {
         $('menu-title').textContent = title;
         var list = $('menu-list');
         list.innerHTML = '';
         options.forEach(function (o) {
             var li = el('li', o.checked ? 'checked' : '', o.label);
+            if (o.note) li.appendChild(el('span', 'menu-note', o.note));
             li._item = o;
             list.appendChild(li);
         });
@@ -271,6 +321,8 @@
             }
         });
         document.addEventListener('keydown', onKey);
+        document.addEventListener('keyup', onKeyUp);
+        document.addEventListener('visibilitychange', dropHold);
     }
 
     window.UI = {

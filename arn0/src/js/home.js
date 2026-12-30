@@ -155,23 +155,31 @@
         return Apps.curated(state.apps, { apps: homeEntries() });
     }
 
+    function entryOf(i) {
+        // label is always the original name; your own name is a separate field, so it can be cleared again.
+        var entry = { id: i.id, label: i.originalLabel || i.label };
+        if (i.customName) entry.name = i.customName;
+        if (i.brand) entry.brand = i.brand.key;
+        return entry;
+    }
+
     function setHomeItems(items) {
-        Prefs.get().home = items.map(function (i) {
-            // label is always the original name; your own name is a separate field, so it can be cleared again.
-            var entry = { id: i.id, label: i.originalLabel || i.label };
-            if (i.customName) entry.name = i.customName;
-            if (i.brand) entry.brand = i.brand.key;
-            return entry;
-        });
+        Prefs.get().home = items.map(entryOf);
         Prefs.save();
         renderHome();
     }
 
+    // What the row shows: the owner's choice, or the first apps of the TV as long as none of those is there.
+    function rowItems() {
+        var items = homeItems();
+        return items.length ? items : Apps.allSorted(state.apps, false).slice(0, 8);
+    }
+
     function renderHome() {
         var row = $('apps-row');
+        setMoving(null);
         row.innerHTML = '';
-        var items = homeItems();
-        if (!items.length) items = Apps.allSorted(state.apps, false).slice(0, 8);
+        var items = rowItems();
         items.forEach(function (item) { row.appendChild(appTile(item)); });
         row.appendChild(allAppsTile());
 
@@ -183,6 +191,113 @@
         $('inputs-section').classList.toggle('hidden', !row2.children.length);
         applyInputStatus();
         if (UI.isVisible('home')) UI.refresh();
+    }
+
+    // ---------- OK held on an app: move, rename, take off or put on Home without going through Settings
+
+    var moving = null;      // the tile that Left and Right carry along the row
+
+    function setMoving(tile) {
+        if (moving) moving.classList.remove('moving');
+        moving = tile;
+        if (moving) moving.classList.add('moving');
+        if (UI.isVisible('home')) UI.refreshHints();
+    }
+
+    function tileOf(id) {
+        return UI.children($('apps-row')).find(function (t) { return t._item.id === id; });
+    }
+
+    function moveKey(k) {
+        if (!moving) return false;
+        var row = $('apps-row');
+        if (k === KEY.LEFT && moving.previousElementSibling) {
+            row.insertBefore(moving, moving.previousElementSibling);
+        } else if (k === KEY.RIGHT && moving.nextElementSibling && moving.nextElementSibling._item.kind === 'app') {
+            row.insertBefore(moving.nextElementSibling, moving);
+        } else if (k === KEY.BACK || k === KEY.ESC || k === KEY.BACKSPACE) {
+            return false;   // onBack
+        } else if (k === KEY.ENTER) {
+            var id = moving._item.id;
+            setHomeItems(UI.children(row).map(function (t) { return t._item; }).filter(function (i) { return i.kind === 'app'; }));
+            UI.focusOn(tileOf(id));
+            return true;
+        }
+        UI.focusOn(moving);
+        return true;        // also the keys that do nothing now
+    }
+
+    function cancelMove() {
+        var id = moving._item.id;
+        renderHome();
+        UI.focusOn(tileOf(id));
+    }
+
+    function renameApp(item, value) {
+        var named = Apps.renamed(item, value);
+        setHomeItems(rowItems().map(function (i) { return i.id === item.id ? named : i; }));
+        UI.toast(named.customName ? T('Renamed to {0}', named.label) : T('Back to {0}', named.label));
+    }
+
+    function removeApp(item) {
+        var left = rowItems().filter(function (i) { return i.id !== item.id; });
+        if (!left.length) return UI.toast(T('Home needs at least one app'));
+        setHomeItems(left);
+        UI.toast(T('{0} is no longer on Home', item.label));
+    }
+
+    // "Continue watching", for TizenTube only.
+    function videoOptions(item) {
+        if (item.id !== Apps.TIZENTUBE) return [];
+        return Backup.recent().slice(0, 3).map(function (v) {
+            var left = Math.round((v.duration - v.seconds) / 60);
+            return {
+                label: v.title,
+                note: left > 0 ? T('{0} min left', left) : '',
+                run: function () {
+                    runLogged('Video ' + v.id, Apps.launchVideo(v.id)).catch(function (err) {
+                        UI.toast(T('Could not open {0}: {1}', v.title, DevLog.errorText(err)));
+                    });
+                }
+            };
+        });
+    }
+
+    function homeHold(item) {
+        if (item.kind === 'settings') {
+            TvMenu.open();
+            return true;
+        }
+        if (item.kind === 'input') {
+            UI.menu(item.label, [
+                { label: T('Open'), run: function () { openInput(item); } },
+                { label: T('Change consoles'), run: function () { UI.show('consoles'); } }
+            ]);
+            return true;
+        }
+        if (item.kind !== 'app') return false;
+        var options = [{ label: T('Open'), run: function () { launchApp(item); } }].concat(videoOptions(item), [
+            { label: T('Move'), run: function () { setMoving(tileOf(item.id)); UI.focusOn(moving); } },
+            { label: T('Rename'), run: function () {
+                Settings.rename(item.label, function (name) { renameApp(item, name); }, { maxLength: Apps.MAX_NAME, allowEmpty: true });
+            } }
+        ]);
+        if (item.customName) options.push({ label: T('Original name') + ' · ' + item.originalLabel, run: function () { renameApp(item, ''); } });
+        options.push({ label: T('Remove from Home'), run: function () { removeApp(item); } });
+        UI.menu(item.label, options);
+        return true;
+    }
+
+    function allHold(item) {
+        var on = tileOf(item.id);
+        UI.menu(item.label, [{ label: T('Open'), run: function () { launchApp(item); } }].concat(videoOptions(item), [
+            on ? { label: T('Remove from Home'), run: function () { removeApp(on._item); } }
+                : { label: T('Add to Home'), run: function () {
+                    setHomeItems(rowItems().concat([item]));
+                    UI.toast(T('Added {0} to Home', item.label));
+                } }
+        ]));
+        return true;
     }
 
     function applyInputStatus() {
@@ -325,12 +440,33 @@
 
     // ---------- Clock, data, lifecycle
 
+    // Asked every ten seconds; writing the same text again would still make the TV lay out and paint it.
+    function setText(node, text) {
+        if (node.textContent !== text) node.textContent = text;
+    }
+
     function updateClock() {
         var d = new Date();
         var t = Appearance.time(d);
-        $('time-main').textContent = t.time;
-        $('time-suffix').textContent = t.suffix;
-        $('date').textContent = Appearance.date(d);
+        setText($('time-main'), t.time);
+        setText($('time-suffix'), t.suffix);
+        setText($('date'), Appearance.date(d));
+        if (!document.hidden && UI.isVisible('home')) Weather.refresh();    // asks once an hour at most
+        Backup.refresh();
+        renderWeather();
+    }
+
+    var weatherShown = '';
+
+    function renderWeather() {
+        var w = Prefs.get().weather.home ? Weather.current() : null;
+        var text = w ? w.temp + '  ' + w.name : '';
+        if (text === weatherShown) return;
+        weatherShown = text;
+        $('home-weather').classList.toggle('hidden', !w);
+        if (!w) return;
+        $('home-wx-icon').innerHTML = w.icon;
+        $('home-wx-text').textContent = text;
     }
 
     // The TV takes ~4 s to list its ~450 apps, so Home is drawn from the last list we saw
@@ -385,6 +521,8 @@
         listeners.forEach(function (fn) { fn(); });
     }
 
+    var listTries = 0;
+
     function loadApps() {
         state.lastFetch = Date.now();
         return Apps.getInstalledApps().then(function (apps) {
@@ -393,9 +531,16 @@
             });
             writeCache(list);
             setApps(list);
+            return true;
         }).catch(function (err) {
-            UI.toast(T('Could not list apps: {0}', DevLog.errorText(err)));
             log('App list failed: ' + DevLog.errorText(err));
+            // Right after the TV comes on it can be too busy to answer. Asked again on the next return to Home, and without
+            // any list (a first start) by itself, because Home is empty until then.
+            state.lastFetch = 0;
+            if (state.apps.length) return false;
+            if (listTries++ < 5) setTimeout(loadApps, 5000);
+            else UI.toast(T('Could not list apps: {0}', DevLog.errorText(err)));
+            return false;
         });
     }
 
@@ -411,7 +556,12 @@
         UI.register('home', {
             el: $('home'),
             startRow: 1,
-            hints: [['OK', T('Open')], ['▲', T('Settings')]],
+            hints: function () {
+                return moving ? [['◀ ▶', T('Reorder')], ['OK', T('Drop here')], ['Back', T('Cancel')]]
+                    : [['OK', T('Open')], ['Hold OK', T('Options')], ['▲', T('Settings')]];
+            },
+            hold: homeHold,
+            onKey: moveKey,
             rows: function () {
                 return [[$('gear')], UI.children($('apps-row')), UI.children($('inputs-row'))];
             },
@@ -421,8 +571,11 @@
                 else if (item.kind === 'input') openInput(item);
                 else if (item.kind === 'settings') UI.show('settings');
             },
-            // Home is the root: Back does nothing.
-            onBack: function () { return true; }
+            // Home is the root: Back does nothing, except to stop moving a tile.
+            onBack: function () {
+                if (moving) cancelMove();
+                return true;
+            }
         });
         $('gear')._item = { kind: 'settings' };
 
@@ -431,7 +584,8 @@
             rows: function () { return UI.chunk(UI.children($('all-grid')), GRID_COLS); },
             onShow: renderAll,
             activate: launchApp,
-            hints: [['OK', T('Open')], ['Back', T('Home')]]
+            hold: allHold,
+            hints: [['OK', T('Open')], ['Hold OK', T('Options')], ['Back', T('Home')]]
         });
 
         UI.register('lab', {
@@ -451,7 +605,7 @@
                 if (k === KEY.BACK || k === KEY.ESC || k === KEY.BACKSPACE) exitTvMode();
                 return true;
             }
-            if (!UI.isVisible('home')) { recentKeys.length = 0; return false; }
+            if (!UI.isVisible('home') || moving) { recentKeys.length = 0; return false; }
             if (gameCodeEntered(k)) {
                 if (window.RunnerGame) RunnerGame.open(true);
                 return true;
@@ -460,6 +614,8 @@
         });
         Appearance.apply();
         updateClock();
+        Weather.onUpdate(renderWeather);
+        Updates.onChange(function () { $('gear').classList.toggle('news', Updates.any()); });
         setInterval(updateClock, 10000);
         renderLab();
         var cached = readCache();
@@ -488,15 +644,30 @@
         init: init,
         apps: function () { return state.apps; },
         homeItems: homeItems,
+        // The apps of these ids that have a tile on Home or in All apps, under the names shown there.
+        namesOf: function (ids) {
+            var items = homeItems().concat(Apps.allSorted(state.apps, false));
+            return ids.map(function (id) { return items.find(function (i) { return i.id === id; }); }).filter(Boolean);
+        },
         setHomeItems: setHomeItems,
         inputs: inputs,
         setInputs: setInputs,
+        // What is on Home now, for the dashboard (backup.js): also while it is still the row of config.js.
+        shown: function () {
+            var items = homeItems();
+            return {
+                home: items.length ? items.map(entryOf) : homeEntries().filter(function (e) { return e.id; }),
+                inputs: inputs()
+            };
+        },
         hdmiStatus: function () { return state.hdmi; },
         // An HDMI input shown inside the launcher: no screen saver over it.
         tvMode: function () { return state.tvMode; },
         refreshInputStatus: refreshInputStatus,
         renderLab: renderLab,
         updateClock: updateClock,
+        renderWeather: renderWeather,
+        isMoving: function () { return !!moving; },
         reloadApps: loadApps,
         miniTile: miniTile,
         miniInputTile: miniInputTile,

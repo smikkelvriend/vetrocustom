@@ -1,6 +1,8 @@
 import { configRead, configWrite } from '../config.js';
 import { showToast } from '../ui/ytUI.js';
 import { t } from '../translations/t.js';
+import { pickSpeed } from '../utils/channelSpeed.js';
+import { playingVideoId } from '../utils/Player.js';
 import { nextSpeed } from '../utils/remoteKeys.js';
 
 const REWIND = 412; // Tizen MediaRewind
@@ -27,6 +29,7 @@ function onKey(evt) {
     const speed = nextSpeed(video.playbackRate);
     video.playbackRate = speed;
     configWrite('videoSpeed', speed);
+    pickSpeed(playingVideoId(), speed);
     showToast('TizenTube', t('toasts.speedChanged', { speed }));
     return;
   }

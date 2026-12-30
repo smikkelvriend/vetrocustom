@@ -1,8 +1,8 @@
 /*
  * Weather for the screen saver, from Open-Meteo. No API key, free for non-commercial use.
  *
- * Coordinates come from js/config.js and default to null, which disables the widget entirely.
- * They are not a Settings page: the TV does not move, and nobody types coordinates with a remote.
+ * The place is chosen by name in Settings → Weather (Open-Meteo looks up the coordinates); js/config.js can supply one
+ * as well. Without a place nothing is asked and nothing shows.
  *
  * There is no polling. A TV launcher spends most of its life in the background with JavaScript
  * paused, so a timer would be both useless and rude; instead the reading is refreshed when
@@ -14,6 +14,7 @@
     'use strict';
 
     var STORE_KEY = 'arn0.weather.v1';
+    var PLACES = 'https://geocoding-api.open-meteo.com/v1/search';
     var ENDPOINT = 'https://api.open-meteo.com/v1/forecast';
     var FRESH_MS = 60 * 60 * 1000;          // inside the hour, the cached reading will do
     var USABLE_MS = 3 * 60 * 60 * 1000;     // older than this counts as no reading at all
@@ -86,7 +87,10 @@
     // ---------- Configuration
 
     function cfg() {
-        return (window.LAUNCHER_CONFIG && window.LAUNCHER_CONFIG.weather) || {};
+        var own = Prefs.get().weather;
+        if (typeof own.latitude === 'number' && typeof own.longitude === 'number') return own;
+        var c = (window.LAUNCHER_CONFIG && window.LAUNCHER_CONFIG.weather) || {};
+        return { latitude: c.latitude, longitude: c.longitude, unit: own.unit };
     }
 
     function configured() {
@@ -98,6 +102,7 @@
 
     var reading = null;
     var fetching = false;
+    var asked = 0;
     var lastFailure = 0;
     var listeners = [];
 
@@ -132,6 +137,7 @@
         var name = group(reading.code);
         return {
             temp: Math.round(reading.temp) + '°',
+            name: labels[name],
             detail: labels[name] + ' · ' + Math.round(reading.max) + '° / ' + Math.round(reading.min) + '°',
             icon: icon(name)
         };
@@ -178,16 +184,67 @@
         DevLog.log('Weather: ' + why);
     }
 
+    // The place chosen in Settings, or null for none. The reading of the old place goes at once.
+    function setPlace(place) {
+        var p = Prefs.get().weather;
+        p.place = place ? place.name : null;
+        // Two decimals is about a kilometre: enough for the weather, and no more than that leaves the TV.
+        p.latitude = place ? Math.round(place.latitude * 100) / 100 : null;
+        p.longitude = place ? Math.round(place.longitude * 100) / 100 : null;
+        Prefs.save();
+        forget();
+    }
+
+    function setUnit(unit) {
+        Prefs.get().weather.unit = unit;
+        Prefs.save();
+        forget();
+    }
+
+    function forget() {
+        reading = null;
+        asked++;                // an answer still on its way is for the old place
+        fetching = false;
+        store();
+        listeners.forEach(function (fn) { fn(); });
+        refresh(true);
+    }
+
+    // done(places, failed): [{ name, detail, latitude, longitude }], best match first.
+    function search(text, done) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', PLACES + '?count=6&format=json&language=' + I18n.language() + '&name=' + encodeURIComponent(text), true);
+        xhr.timeout = TIMEOUT_MS;
+        xhr.onload = function () {
+            var found = null;
+            try {
+                found = xhr.status === 200 ? JSON.parse(xhr.responseText).results || [] : null;
+            } catch (e) {
+                found = null;
+            }
+            if (!Array.isArray(found)) return done([], true);
+            done(found.filter(function (r) {
+                return r && r.name && typeof r.latitude === 'number' && typeof r.longitude === 'number';
+            }).map(function (r) {
+                return { name: r.name, detail: [r.admin1, r.country].filter(Boolean).join(', '), latitude: r.latitude, longitude: r.longitude };
+            }));
+        };
+        xhr.onerror = xhr.ontimeout = function () { done([], true); };
+        xhr.send();
+    }
+
     // force: ignore both rules (the Lab entry, so a test does not wait an hour).
     function refresh(force) {
         if (!configured() || fetching) return;
         if (!force && age() < FRESH_MS) return;
         if (!force && Date.now() - lastFailure < RETRY_MS) return;
         fetching = true;
+        var mine = ++asked;
         var xhr = new XMLHttpRequest();
         xhr.open('GET', url(), true);
         xhr.timeout = TIMEOUT_MS;
         xhr.onload = function () {
+            if (mine !== asked) return;
             var ok = false;
             try {
                 ok = xhr.status >= 200 && xhr.status < 300 && accept(JSON.parse(xhr.responseText));
@@ -202,15 +259,15 @@
                 failed('unusable response (HTTP ' + xhr.status + ')');
             }
         };
-        xhr.onerror = function () { failed('request failed'); };
-        xhr.ontimeout = function () { failed('request timed out'); };
+        xhr.onerror = function () { if (mine === asked) failed('request failed'); };
+        xhr.ontimeout = function () { if (mine === asked) failed('request timed out'); };
         xhr.send();
     }
 
     function start() {
         load();
         if (!configured()) {
-            DevLog.log('Weather off: set weather.latitude and weather.longitude in js/config.js');
+            DevLog.log('Weather off: no place chosen (Settings, Weather)');
             return;
         }
         refresh();
@@ -221,7 +278,10 @@
         refresh: refresh,
         current: current,
         configured: configured,
-        // Exposed so Home can reuse the same marks if weather ever moves there too.
+        place: function () { return Prefs.get().weather.place || (configured() ? T('Set in config.js') : null); },
+        setPlace: setPlace,
+        setUnit: setUnit,
+        search: search,
         icon: icon,
         group: group,
         onUpdate: function (fn) { listeners.push(fn); },
@@ -230,7 +290,7 @@
                 label: 'Weather: fetch now and log the reading',
                 run: function () {
                     if (!configured()) {
-                        UI.toast('No coordinates in config.js');
+                        UI.toast('No place chosen');
                         return;
                     }
                     DevLog.log('Weather: requesting ' + url());

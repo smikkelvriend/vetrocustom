@@ -13,7 +13,10 @@
         <section id="home" class="view">
             <header class="clock">
                 <div id="time"><span id="time-main"></span><span id="time-suffix"></span></div>
-                <div id="date"></div>
+                <div class="under-clock">
+                    <div id="date"></div>
+                    <div id="home-weather" class="hidden"><span id="home-wx-icon"></span><span id="home-wx-text"></span></div>
+                </div>
             </header>
             <div id="gear" class="gear">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -55,9 +58,13 @@
                     <h2>Change every</h2>
                     <div id="bg-interval" class="chips"></div>
                 </div>
+                <div id="bg-source-block" class="setting-block">
+                    <h2>Photos</h2>
+                    <div id="bg-source" class="chips"></div>
+                </div>
                 <div id="bg-photos-block" class="setting-block">
                     <h2>Photo</h2>
-                    <div id="bg-photos" class="thumbs"></div>
+                    <div class="thumbs-viewport"><div id="bg-photos" class="thumbs vtrack"></div></div>
                 </div>
             </div>
         </section>
@@ -75,6 +82,11 @@
         <section id="sound-settings" class="view page hidden">
             <header class="page-head"><h1>Navigation sound</h1></header>
             <div id="sound-body" class="settings-body compact"></div>
+        </section>
+
+        <section id="weather" class="view page hidden">
+            <header class="page-head"><h1>Weather</h1></header>
+            <ul class="settings-list"></ul>
         </section>
 
         <section id="advanced" class="view page hidden">
@@ -140,7 +152,7 @@
 
         <div id="rename" class="view overlay hidden">
             <div class="menu-box">
-                <div class="dialog-title">Name</div>
+                <div id="rename-title" class="dialog-title">Name</div>
                 <input id="rename-input" type="text" maxlength="28" autocomplete="off" spellcheck="false">
             </div>
         </div>
@@ -179,6 +191,9 @@
     <script src="js/platform-probe.js"></script>
     <script src="js/screensaver.js"></script>
     <script src="js/home.js"></script>
+    <script src="js/backup.js"></script>
+    <script src="js/updates.js"></script>
+    <script src="js/tv.js"></script>
     <script src="js/settings.js"></script>
     <script src="js/runner-game.js"></script>
     <script src="js/boot.js"></script>

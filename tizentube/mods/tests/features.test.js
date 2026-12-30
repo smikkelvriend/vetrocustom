@@ -383,3 +383,24 @@ test('the old threshold and page-list settings are gone from the defaults', asyn
     assert.equal(/hideWatchedVideosThreshold|hideWatchedVideosPages/.test(src), false);
     assert.ok(src.includes('enableHideWatchedVideos: false'), 'the feature is off by default');
 });
+
+test('the queue under the player: a long press takes a video out, and the queue itself stays as it was', () => {
+    const queued = (id) => ({ lockupViewModel: {
+        contentId: id, contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+        contentImage: { thumbnailViewModel: { image: { sources: [{ url: 'u' }] } } },
+        metadata: { lockupMetadataViewModel: { title: { content: id }, metadata: { contentMetadataViewModel: { metadataRows: [{ metadataParts: [{ text: { content: 'Channel' } }] }] } } } },
+        rendererContext: { commandContext: { onTap: { innertubeCommand: { watchEndpoint: { videoId: id } } } } },
+    } });
+    const { context, errors } = page();
+    context.queuedVideos.videos = [queued('q1'), queued('q2')];
+    const before = JSON.stringify(context.queuedVideos.videos);
+    const r = parse(context, { contents: { singleColumnWatchNextResults: { pivot: { sectionListRenderer: { contents: [shelf([tile('related')])] } } } } });
+    const items = r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items;
+    assert.deepEqual(idsOf(items).slice(1), ['q1', 'q2'], 'after the tile that clears the queue');
+    const actions = items[2].lockupViewModel.rendererContext.commandContext.onLongPress.innertubeCommand.showMenuCommand.menu.menuRenderer.items
+        .map((entry) => entry.menuServiceItemRenderer?.serviceEndpoint.playlistEditEndpoint?.customAction).filter(Boolean);
+    assert.ok(!actions.some((a) => a.action === 'ADD_TO_QUEUE'));
+    assert.equal(actions.find((a) => a.action === 'REMOVE_FROM_QUEUE').parameters.videoId, 'q2');
+    assert.equal(JSON.stringify(context.queuedVideos.videos), before);
+    assert.deepEqual(errors, []);
+});
