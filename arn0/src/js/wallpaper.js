@@ -69,8 +69,8 @@
         };
         img.onerror = function () {
             DevLog.log('Wallpaper failed to load: ' + w.file);
-            // At power-on Arn0 can be up before Vetro, which has the owner's photos.
-            if (w.own && (tries || 0) < 12) setTimeout(function () { if (t === token) display(w, (tries || 0) + 1); }, 5000);
+            // After a cold start Vetro, which has the owner's photos, can be up 100 s later than Arn0 (measured on a QE43Q7F).
+            if (w.own && (tries || 0) < 48) setTimeout(function () { if (t === token) display(w, (tries || 0) + 1); }, 5000);
         };
         img.src = w.file;
     }

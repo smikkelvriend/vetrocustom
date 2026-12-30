@@ -31,7 +31,7 @@ function tell() {
   sent = text;
   // Also when the app is just leaving the screen: a normal request could be cut off then.
   if (navigator.sendBeacon && document.hidden) navigator.sendBeacon('/tizentube/recent', text);
-  else fetch('/tizentube/recent', { method: 'POST', body: text }).catch(() => { sent = null; });
+  else fetch('/tizentube/recent', { method: 'POST', body: text }).then((r) => { if (!r.ok) sent = null; }, () => { sent = null; }); // no Vetro yet: told again with the next change
 }
 
 function openVideo(videoId) {

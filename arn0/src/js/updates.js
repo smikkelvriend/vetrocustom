@@ -137,7 +137,7 @@
             follow(0);
         });
         document.addEventListener('visibilitychange', daily);
-        setTimeout(daily, 60000);           // not in the busy first minute after power-on
+        setTimeout(daily, 180000);          // after a cold start Vetro can be up 100 s later than Arn0
     }
 
     window.Updates = {

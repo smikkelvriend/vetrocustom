@@ -10,7 +10,7 @@
     var URL = 'http://127.0.0.1:8099/arn0-settings';
     var SEEN_KEY = 'arn0.backup.at';        // the last copy this launcher wrote or took over
     var NOTE_KEY = 'arn0.backup.note';      // a toast for after the reload
-    var RETRY_MS = [0, 4000, 15000, 60000]; // at power-on the launcher can be up before Vetro
+    var RETRY_MS = [0, 4000, 15000, 40000, 60000, 120000];   // after a cold start Vetro can be up 100 s later (measured on a QE43Q7F)
     var SEND_AFTER_MS = 3000;
 
     var state = 'unknown';                  // 'unknown' | 'none' | 'saved' | 'away'

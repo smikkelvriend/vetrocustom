@@ -3,7 +3,7 @@
 
 const NEW_KEY = 'tt.copy.new'; // a new installation that has not been able to ask for the copy yet
 const SEEN_KEY = 'tt.copy.at'; // the last copy from the dashboard this app took over
-const RETRY_MS = [0, 4000, 15000, 60000]; // at power-on this app can be up before Vetro
+const RETRY_MS = [0, 4000, 15000, 60000, 60000]; // after a cold start Vetro can be up 100 s after the first apps (a QE43Q7F)
 const SEND_AFTER_MS = 5000;
 
 /**

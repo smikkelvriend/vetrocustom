@@ -96,6 +96,13 @@ a.run(3000);
 v.up = true;
 a.run(10000);
 assert.equal(a.reloads, 1);
+// After a cold start a QE43Q7F has Vetro up some 100 seconds after the launcher.
+v.up = false;
+a = launcher(v, {});
+a.run(110000);
+v.up = true;
+a.run(15000);
+assert.equal(a.reloads, 1, 'still asked for by then');
 v.up = false;
 a = launcher(v, {});
 a.run(600000);
