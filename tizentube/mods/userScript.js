@@ -7,6 +7,7 @@ import "./translations/languageStartup.js";
 import "core-js/proposals/object-getownpropertydescriptors";
 
 import "./features/launchRestore.js";
+import "./features/settingsCopy.js";
 import "./features/pinLock.js";
 import "./features/speedLog.js";
 import "./domrect-polyfill";

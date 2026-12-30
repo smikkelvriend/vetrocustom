@@ -35,10 +35,11 @@ function hasDefaultShape(key, value, fallback) {
   return typeof value === typeof fallback;
 }
 
-export function exportSettings() {
+/** @param {string[]} [without] settings to leave out as well */
+export function exportSettings(without = []) {
   const changed = {};
   for (const key of Object.keys(defaultConfig)) {
-    if (EXCLUDED.has(key)) continue;
+    if (EXCLUDED.has(key) || without.includes(key)) continue;
     const value = configRead(key);
     if (!same(value, defaultConfig[key])) changed[key] = value;
   }

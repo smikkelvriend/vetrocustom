@@ -1798,6 +1798,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/update/apply' || url === '/update/check') return handleUpdate(req, res, url === '/update/apply');
         if (url === '/app-update') return handleAppUpdate(req, res);
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
+        if (url === '/tizentube-settings') return handleTizenTubeSettings(req, res);
         if (url === '/arn0-settings' || url === '/arn0-settings/edit') return handleArn0Settings(req, res, url !== '/arn0-settings');
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
         if (url === '/probe') return handleProbe(req, res);
@@ -1832,6 +1833,7 @@ var server = http.createServer(function (req, res) {
     if (url === '/app-update') return appUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/tizentube-update') return tizenTubeUpdater.status().then(function (d) { serveJson(res, d); });
     if (url === '/arn0-settings') return serveJson(res, arn0Settings.read());
+    if (url === '/tizentube-settings') return serveJson(res, tizenTubeSettings.read());
     if (url === '/screen/controls') return screenControls().read(auth.tvApp(req) && auth.hostOk(req)).then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/screen') return screenSummary().then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/exec') return handleExecStatus(res);
@@ -1990,6 +1992,14 @@ function handleArn0Settings(req, res, edit) {
         try { serveJson(res, edit ? arn0Settings.edit(p) : arn0Settings.write(p.prefs, 'arn0', p.shown)); }
         catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
     }, arn0Module.MAX_BYTES);
+}
+// TizenTube's settings, sent by its own service on this TV.
+var tizenTubeModule = require('./tizentube-settings.js'), tizenTubeSettings = new tizenTubeModule.TizenTubeSettings();
+function handleTizenTubeSettings(req, res) {
+    readJsonBody(req, res, function (p) {
+        try { serveJson(res, tizenTubeSettings.write(p.code)); }
+        catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+    }, tizenTubeModule.MAX_BYTES);
 }
 function handleAppUpdate(req, res, which) {
     var u = which || appUpdater;

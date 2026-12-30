@@ -12,6 +12,7 @@ const URL = require('url');
 const path = require('path');
 const targetOf = require('./utils/target.js');
 const injector = require('./utils/injector.js');
+const settingsCopy = require('./utils/settingsCopy.js');
 const userScriptSource = require('./utils/userScriptSource.js');
 const fs = require('fs');
 
@@ -146,6 +147,8 @@ app.get('/tizentube/ready', (req, res) => {
         .then(r => { if (r.body && r.body.resume) r.body.resume(); res.json({ online: true }); })
         .catch(e => res.json({ online: false, error: String(e && (e.code || e.message)) }));
 });
+
+app.all('/tizentube/settings-copy', settingsCopy(`http://localhost:${PORT}`));
 
 app.get('/tizentube/debugger', (req, res) => {
     const args = req.originalUrl.split('?')[1] || '';
