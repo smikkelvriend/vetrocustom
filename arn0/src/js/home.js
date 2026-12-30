@@ -169,11 +169,17 @@
         renderHome();
     }
 
+    // What the row shows: the owner's choice, or the first apps of the TV as long as none of those is there.
+    function rowItems() {
+        var items = homeItems();
+        return items.length ? items : Apps.allSorted(state.apps, false).slice(0, 8);
+    }
+
     function renderHome() {
         var row = $('apps-row');
+        setMoving(null);
         row.innerHTML = '';
-        var items = homeItems();
-        if (!items.length) items = Apps.allSorted(state.apps, false).slice(0, 8);
+        var items = rowItems();
         items.forEach(function (item) { row.appendChild(appTile(item)); });
         row.appendChild(allAppsTile());
 
@@ -185,6 +191,94 @@
         $('inputs-section').classList.toggle('hidden', !row2.children.length);
         applyInputStatus();
         if (UI.isVisible('home')) UI.refresh();
+    }
+
+    // ---------- OK held on an app: move, rename, take off or put on Home without going through Settings
+
+    var moving = null;      // the tile that Left and Right carry along the row
+
+    function setMoving(tile) {
+        if (moving) moving.classList.remove('moving');
+        moving = tile;
+        if (moving) moving.classList.add('moving');
+        if (UI.isVisible('home')) UI.refreshHints();
+    }
+
+    function tileOf(id) {
+        return UI.children($('apps-row')).find(function (t) { return t._item.id === id; });
+    }
+
+    function moveKey(k) {
+        if (!moving) return false;
+        var row = $('apps-row');
+        if (k === KEY.LEFT && moving.previousElementSibling) {
+            row.insertBefore(moving, moving.previousElementSibling);
+        } else if (k === KEY.RIGHT && moving.nextElementSibling && moving.nextElementSibling._item.kind === 'app') {
+            row.insertBefore(moving.nextElementSibling, moving);
+        } else if (k === KEY.BACK || k === KEY.ESC || k === KEY.BACKSPACE) {
+            return false;   // onBack
+        } else if (k === KEY.ENTER) {
+            var id = moving._item.id;
+            setHomeItems(UI.children(row).map(function (t) { return t._item; }).filter(function (i) { return i.kind === 'app'; }));
+            UI.focusOn(tileOf(id));
+            return true;
+        }
+        UI.focusOn(moving);
+        return true;        // also the keys that do nothing now
+    }
+
+    function cancelMove() {
+        var id = moving._item.id;
+        renderHome();
+        UI.focusOn(tileOf(id));
+    }
+
+    function renameApp(item, value) {
+        var named = Apps.renamed(item, value);
+        setHomeItems(rowItems().map(function (i) { return i.id === item.id ? named : i; }));
+        UI.toast(named.customName ? T('Renamed to {0}', named.label) : T('Back to {0}', named.label));
+    }
+
+    function removeApp(item) {
+        var left = rowItems().filter(function (i) { return i.id !== item.id; });
+        if (!left.length) return UI.toast(T('Home needs at least one app'));
+        setHomeItems(left);
+        UI.toast(T('{0} is no longer on Home', item.label));
+    }
+
+    function homeHold(item) {
+        if (item.kind === 'input') {
+            UI.menu(item.label, [
+                { label: T('Open'), run: function () { openInput(item); } },
+                { label: T('Change consoles'), run: function () { UI.show('consoles'); } }
+            ]);
+            return true;
+        }
+        if (item.kind !== 'app') return false;
+        var options = [
+            { label: T('Open'), run: function () { launchApp(item); } },
+            { label: T('Move'), run: function () { setMoving(tileOf(item.id)); UI.focusOn(moving); } },
+            { label: T('Rename'), run: function () {
+                Settings.rename(item.label, function (name) { renameApp(item, name); }, { maxLength: Apps.MAX_NAME, allowEmpty: true });
+            } }
+        ];
+        if (item.customName) options.push({ label: T('Original name') + ' · ' + item.originalLabel, run: function () { renameApp(item, ''); } });
+        options.push({ label: T('Remove from Home'), run: function () { removeApp(item); } });
+        UI.menu(item.label, options);
+        return true;
+    }
+
+    function allHold(item) {
+        var on = tileOf(item.id);
+        UI.menu(item.label, [
+            { label: T('Open'), run: function () { launchApp(item); } },
+            on ? { label: T('Remove from Home'), run: function () { removeApp(on._item); } }
+                : { label: T('Add to Home'), run: function () {
+                    setHomeItems(rowItems().concat([item]));
+                    UI.toast(T('Added {0} to Home', item.label));
+                } }
+        ]);
+        return true;
     }
 
     function applyInputStatus() {
@@ -442,7 +536,12 @@
         UI.register('home', {
             el: $('home'),
             startRow: 1,
-            hints: [['OK', T('Open')], ['▲', T('Settings')]],
+            hints: function () {
+                return moving ? [['◀ ▶', T('Reorder')], ['OK', T('Drop here')], ['Back', T('Cancel')]]
+                    : [['OK', T('Open')], ['Hold OK', T('Options')], ['▲', T('Settings')]];
+            },
+            hold: homeHold,
+            onKey: moveKey,
             rows: function () {
                 return [[$('gear')], UI.children($('apps-row')), UI.children($('inputs-row'))];
             },
@@ -452,8 +551,11 @@
                 else if (item.kind === 'input') openInput(item);
                 else if (item.kind === 'settings') UI.show('settings');
             },
-            // Home is the root: Back does nothing.
-            onBack: function () { return true; }
+            // Home is the root: Back does nothing, except to stop moving a tile.
+            onBack: function () {
+                if (moving) cancelMove();
+                return true;
+            }
         });
         $('gear')._item = { kind: 'settings' };
 
@@ -462,7 +564,8 @@
             rows: function () { return UI.chunk(UI.children($('all-grid')), GRID_COLS); },
             onShow: renderAll,
             activate: launchApp,
-            hints: [['OK', T('Open')], ['Back', T('Home')]]
+            hold: allHold,
+            hints: [['OK', T('Open')], ['Hold OK', T('Options')], ['Back', T('Home')]]
         });
 
         UI.register('lab', {
@@ -482,7 +585,7 @@
                 if (k === KEY.BACK || k === KEY.ESC || k === KEY.BACKSPACE) exitTvMode();
                 return true;
             }
-            if (!UI.isVisible('home')) { recentKeys.length = 0; return false; }
+            if (!UI.isVisible('home') || moving) { recentKeys.length = 0; return false; }
             if (gameCodeEntered(k)) {
                 if (window.RunnerGame) RunnerGame.open(true);
                 return true;

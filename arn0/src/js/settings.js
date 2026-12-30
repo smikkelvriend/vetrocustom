@@ -522,7 +522,7 @@
         if (!item) return;
         var name = Apps.cleanName(value);
         if (name === item.originalLabel) name = '';
-        ed.items[i] = Object.assign({}, item, { label: name || item.originalLabel, customName: name || null });
+        ed.items[i] = Apps.renamed(item, name);
         edSave();
         edRender();
         UI.refresh();
@@ -901,5 +901,5 @@
         });
     }
 
-    window.Settings = { init: init };
+    window.Settings = { init: init, rename: rename };
 })();

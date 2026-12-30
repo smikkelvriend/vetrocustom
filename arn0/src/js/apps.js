@@ -109,6 +109,13 @@
         return chars.slice(0, MAX_NAME).join('').trim();
     }
 
+    // The item under another name; no name (or the original one) goes back to the original.
+    function renamed(item, value) {
+        var name = cleanName(value);
+        if (name === item.originalLabel) name = '';
+        return Object.assign({}, item, { label: name || item.originalLabel, customName: name || null });
+    }
+
     function toItem(app, entry) {
         var original = entry.label || shortName(app.name);
         var custom = cleanName(entry.name);
@@ -139,6 +146,7 @@
         allSorted: allSorted,
         describe: describe,
         cleanName: cleanName,
+        renamed: renamed,
         MAX_NAME: MAX_NAME,
         launch: launch,
         withTimeout: withTimeout

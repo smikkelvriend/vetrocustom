@@ -228,6 +228,10 @@ h1, h2 {
     box-shadow: 0 0 0 5px var(--ring);
 }
 
+#apps-row .app.moving .tile {
+    box-shadow: 0 0 0 7px #3e8eff;
+}
+
 .app.focused .label {
     color: var(--fg);
 }

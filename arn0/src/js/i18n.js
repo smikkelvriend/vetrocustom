@@ -42,6 +42,7 @@
         'Weather': 'Weer', 'Place': 'Plaats', 'Not chosen': 'Niet gekozen', 'Looking for {0}…': '{0} wordt gezocht…', '{0} was not found': '{0} is niet gevonden',
         'The weather service does not answer': 'De weerdienst antwoordt niet', 'Which place?': 'Welke plaats?', 'Temperature': 'Temperatuur', 'Remove place': 'Plaats verwijderen', 'Set in config.js': 'Ingesteld in config.js',
         'Own photo {0}': 'Eigen foto {0}', 'Photos': 'Foto’s', 'All': 'Alle', 'Only your own': 'Alleen eigen foto’s',
+        'Hold OK': 'OK vasthouden', '{0} is no longer on Home': '{0} staat niet meer op Home', 'Change consoles': 'Consoles wijzigen',
         // Updates
         'Updates': 'Updates', 'Vetro, Arn0 and TizenTube': 'Vetro, Arn0 en TizenTube', 'Tell me about updates': 'Melding bij updates', 'On, looks once a day': 'Aan, kijkt één keer per dag',
         'Looking for updates…': 'Zoeken naar updates…', 'Could not check: {0}': 'Controleren lukte niet: {0}', 'Everything is up to date': 'Alles is bijgewerkt', 'Update: {0}': 'Bijwerken: {0}',
