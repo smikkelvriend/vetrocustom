@@ -178,7 +178,7 @@ function send(parsed, opts, body, agent) {
         }
         // vetrocustom: optional timeout (ms), so a request right after the TV comes on cannot hang forever.
         if (opts.timeout > 0) {
-const expired = function () { giveUp('Request timed out after ' + opts.timeout + ' ms', 'ETIMEDOUT'); };
+            const expired = function () { giveUp('Request timed out after ' + opts.timeout + ' ms', 'ETIMEDOUT'); };
             // Until the answer comes this service keeps the time itself: request.setTimeout only starts counting once there is a
             // connection, so with the Wi-Fi away a request waited minutes for the address or the connection.
             timer = setTimeout(expired, opts.timeout);
