@@ -40,6 +40,28 @@ test('a backup holds only changed settings and restores them, including non-ASCI
     });
 });
 
+test('settings without a default come back too: the start page and the subtitle style', async () => {
+    await withConfig({}, async ({ configWrite, configRead, defaultConfig }, { exportSettings, importSettings }) => {
+        const page = JSON.stringify({ browseEndpoint: { browseId: 'FEsubscriptions' } });
+        configWrite('launchToOnStartup', page);
+        configWrite('captionStyleSettings', { fontSizeIncrement: 2 });
+        const code = exportSettings();
+        configWrite('launchToOnStartup', null);
+        configWrite('captionStyleSettings', null);
+        assert.deepEqual(importSettings(code).skipped, []);
+        assert.equal(configRead('launchToOnStartup'), page);
+        assert.deepEqual(configRead('captionStyleSettings'), { fontSizeIncrement: 2 });
+        assert.deepEqual(importSettings(encode({ launchToOnStartup: { a: 1 }, captionStyleSettings: 'big' })).applied, []);
+        // A new setting with a null default has to say what it holds, or a backup would drop it without a word.
+        const samples = { launchToOnStartup: page, captionStyleSettings: {} };
+        for (const key of Object.keys(defaultConfig).filter((k) => defaultConfig[k] === null)) {
+            assert.deepEqual(importSettings(encode({ [key]: samples[key] })).applied, [key]);
+        }
+        configWrite('launchToOnStartup', null);
+        configWrite('captionStyleSettings', null);
+    });
+});
+
 test('importing ignores unknown keys, wrong types, per-device keys and prototype pollution, and never throws', async () => {
     await withConfig({}, async ({ configRead, configWrite }, { importSettings }) => {
         configWrite('enableAdBlock', true); // config is shared module state between tests

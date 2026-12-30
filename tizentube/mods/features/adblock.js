@@ -223,7 +223,7 @@ function processInnertube(r) {
       }
       processShelves(watchNext.contents, false);
       if (window.queuedVideos.videos.length > 0) {
-        const queuedVideosClone = window.queuedVideos.videos.slice();
+        const queuedVideosClone = queueTiles(window.queuedVideos.videos);
         queuedVideosClone.unshift(TileRenderer(
           t('player.queue.clear'),
           {
@@ -574,7 +574,7 @@ function hqify(items) {
 function addLongPress(items) {
   for (const item of items) {
     if (!item?.tileRenderer && !item?.lockupViewModel) continue;
-    if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
+    if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && !/^LOCKUP_CONTENT_TYPE_(VIDEO|SHORT)$/.test(item?.lockupViewModel?.contentType ?? '')) continue;
     if (item?.tileRenderer?.onLongPressCommand?.showMenuCommand?.menu?.menuRenderer?.items
       || item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress?.innertubeCommand?.showMenuCommand?.menu?.menuRenderer?.items) {
       const copiedItem = copyItem(item);
@@ -619,6 +619,24 @@ function addLongPress(items) {
       innertubeCommand: data
     };
   }
+}
+
+// The queue as shown under the player: its long-press menu takes a video out instead of adding it again.
+function queueTiles(videos) {
+  const tiles = videos.map((video) => copyItem(video));
+  addLongPress(tiles);
+  for (const tile of tiles) {
+    const command = originalLongPress(tile);
+    for (const entry of (command?.innertubeCommand ?? command)?.showMenuCommand?.menu?.menuRenderer?.items ?? []) {
+      const service = entry?.menuServiceItemRenderer;
+      if (service?.serviceEndpoint?.playlistEditEndpoint?.customAction?.action !== 'ADD_TO_QUEUE') continue;
+      entry.menuServiceItemRenderer = MenuServiceItemRenderer(t('videoMenu.removeFromQueue'), {
+        clickTrackingParams: null,
+        playlistEditEndpoint: { customAction: { action: 'REMOVE_FROM_QUEUE', parameters: { videoId: getVideoId(tile) } } }
+      }).menuServiceItemRenderer;
+    }
+  }
+  return tiles;
 }
 
 // YouTube moved the "Not interested" and "Don't recommend channel" items out of the

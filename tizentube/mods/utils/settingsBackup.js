@@ -20,8 +20,15 @@ function fromBase64Url(code) {
   return decodeURIComponent(escape(atob(padded + '='.repeat((4 - (padded.length % 4)) % 4))));
 }
 
+// Settings whose default is null say nothing about their own shape.
+const NULL_DEFAULTS = {
+  launchToOnStartup: (value) => typeof value === 'string',
+  captionStyleSettings: isPlainObject,
+};
+
 // A value is accepted only when it has the same shape as the key's default.
-function hasDefaultShape(value, fallback) {
+function hasDefaultShape(key, value, fallback) {
+  if (fallback === null) return value === null || Boolean(NULL_DEFAULTS[key] && NULL_DEFAULTS[key](value));
   if (Array.isArray(fallback)) return Array.isArray(value);
   if (isPlainObject(fallback)) return isPlainObject(value);
   if (typeof fallback === 'number') return typeof value === 'number' && isFinite(value);
@@ -56,7 +63,7 @@ export function importSettings(code) {
 
   for (const key of Object.keys(parsed)) {
     const known = Object.prototype.hasOwnProperty.call(defaultConfig, key) && !EXCLUDED.has(key);
-    if (known && hasDefaultShape(parsed[key], defaultConfig[key])) {
+    if (known && hasDefaultShape(key, parsed[key], defaultConfig[key])) {
       configWrite(key, parsed[key]);
       result.applied.push(key);
     } else {

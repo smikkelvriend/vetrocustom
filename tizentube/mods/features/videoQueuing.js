@@ -1,10 +1,8 @@
-window.queuedVideos = {
-    videos: [],
-    lastVideoId: null
-};
-
 import resolveCommand from '../resolveCommand.js';
 import { nextQueued } from '../utils/queueInsert.js';
+import { loadQueue, saveQueue } from '../utils/queueStore.js';
+
+window.queuedVideos = loadQueue();
 
 function addListener() {
     const videoPlayer = document.querySelector('.html5-video-player');
@@ -29,7 +27,9 @@ function addListener() {
             // Queued videos are whole {tileRenderer|lockupViewModel} items, so contentId is nested.
             if (window.queuedVideos.videos.find(v =>
                 (v.tileRenderer?.contentId || v.lockupViewModel?.contentId || v.contentId) === videoData.video_id)) {
+                if (window.queuedVideos.lastVideoId === videoData.video_id) return;
                 window.queuedVideos.lastVideoId = videoData.video_id;
+                saveQueue(window.queuedVideos);
             }
         }
     });

@@ -54,6 +54,17 @@ test('blocking by id removes only that channel', () => {
   assert.deepEqual(ids(out), ['x2', 'x3']);
 });
 
+test('Shorts between the search results follow the same rules as videos', () => {
+  const short = (id, channel) => {
+    const item = lockup(id, channel);
+    item.lockupViewModel.contentType = 'LOCKUP_CONTENT_TYPE_SHORT';
+    return item;
+  };
+  blockChannel({ id: null, name: 'Baz' });
+  hideVideoLocally('s2');
+  assert.deepEqual(ids(removeBlocked([short('s1', 'Baz'), short('s2', 'Other'), short('s3', 'Other')])), ['s3']);
+});
+
 test('blocking by name (no id) matches tiles and lockups, case-insensitively', () => {
   blockChannel({ id: null, name: 'Baz' });
   const out = removeBlocked([lockup('c', 'baz'), tile('d', 'Other')]);

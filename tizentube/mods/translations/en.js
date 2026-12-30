@@ -577,6 +577,7 @@ export default {
         "removeFromWatchLater": "Remove from Watch Later",
         "saveToPlaylist": "Save to Playlist",
         "addToQueue": "Add to Queue",
+        "removeFromQueue": "Remove from Queue",
         "goToChannel": "Go To Channel",
         "videoOptions": "Video options"
     },
@@ -586,6 +587,7 @@ export default {
         "languageRecacheFailed": "Could not download {{name}}. Check your connection. The saved copy is still in use.",
         "languageEnglish": "English is built in, so there is nothing to download.",
         "videoAddedToQueue": "Video added to queue.",
+        "videoRemovedFromQueue": "Video removed from queue.",
         "videoHidden": "Video hidden. It disappears after the page refreshes.",
         "channelNotRecommended": "Channel won't be recommended anymore.",
         "hiddenVideosCleared": "Hidden videos cleared. They reappear after the page refreshes.",

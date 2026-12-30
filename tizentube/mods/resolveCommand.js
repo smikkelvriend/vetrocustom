@@ -4,7 +4,8 @@ import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { playerMenuRows, showChapters, showSleepTimer, setSleepTimer, seekTo } from './ui/playerMenu.js';
-import { insertAfterCurrent } from './utils/queueInsert.js';
+import { addLast, insertAfterCurrent, removeQueued } from './utils/queueInsert.js';
+import { saveQueue } from './utils/queueStore.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, scrollPaneRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updates.js';
 import { startUpdate } from './features/updateDownload.js';
@@ -325,12 +326,14 @@ function customAction(action, parameters) {
             showToast('TizenTube', parameters);
             break;
         case 'ADD_TO_QUEUE':
-            window.queuedVideos.videos.push(parameters);
+            window.queuedVideos.videos = addLast(window.queuedVideos.videos, parameters, window.queuedVideos.lastVideoId);
+            saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.videoAddedToQueue'));
             break;
         case 'PLAY_NEXT': {
             const current = document.querySelector('.html5-video-player')?.getVideoData?.()?.video_id;
             window.queuedVideos.videos = insertAfterCurrent(window.queuedVideos.videos, current, parameters);
+            saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.playNextAdded'));
             break;
         }
@@ -356,8 +359,17 @@ function customAction(action, parameters) {
         case 'SHARE_VIDEO':
             showShareQr(parameters.videoId);
             break;
+        case 'REMOVE_FROM_QUEUE': {
+            const left = removeQueued(window.queuedVideos.videos, parameters.videoId, window.queuedVideos.lastVideoId);
+            window.queuedVideos.videos = left.videos;
+            window.queuedVideos.lastVideoId = left.lastId;
+            saveQueue(window.queuedVideos);
+            showToast('TizenTube', t('toasts.videoRemovedFromQueue'));
+            break;
+        }
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
+            saveQueue(window.queuedVideos);
             showToast('TizenTube', t('toasts.videoQueueCleared'));
             break;
         case 'CHECK_FOR_UPDATES':

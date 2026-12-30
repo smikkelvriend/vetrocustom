@@ -14,6 +14,7 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 ## Nieuw in 0.7.32
 
 - **TizenTube 2.9.6: je telefoon koppelen kan nu.** Dat werkte in deze versie nooit. Open de YouTube-app op je telefoon, tik op het cast-symbool en kies TizenTube. Met een nagebootste telefoon werkt het; met een echte telefoon en tv nog niet geprobeerd.
+- **TizenTube 2.9.6: betere wachtrij.** De wachtrij blijft 12 uur bewaard als je TizenTube sluit of de tv uitzet. Houd OK ingedrukt op een video in de wachtrij om hem eruit te halen.
 - **TizenTube 2.9.6: reparaties.**
   - Valt de wifi weg, dan blijft TizenTube niet meer minutenlang wachten. Na een stroomstoring blijft het proberen in plaats van te stoppen op "Proxy Connection Broken".
   - Sponsorstukken werden soms gemist: als er op hetzelfde moment ook een ander stuk begon, of als de video meteen met reclame begon.
@@ -24,6 +25,9 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - *Verder kijken* onthield soms de plek van de ene video bij de volgende.
   - Een snelheid die je tijdens een video kiest, blijft nu ook na het spoelen staan.
   - Een slaaptimer die door stand-by was onderbroken, stopte later een andere video.
+  - Zette je een video twee keer in de wachtrij, dan bleef de wachtrij eindeloos rondgaan.
+  - Geblokkeerde kanalen en verborgen video's kwamen toch terug als Shorts in de zoekresultaten.
+  - Een back-up van je instellingen zette de startpagina en de stijl van de ondertitels niet terug.
   - DeArrow kiest nu de beste titel en laat het teken ">" weg.
   - Een pagina die je al eens opende, gaat sneller open: TizenTube vraagt niet steeds opnieuw om titels die DeArrow niet heeft. Ligt de server van DeArrow eruit, dan wachten pagina's er niet meer op.
   - De instellingen gaan de eerste keer sneller open, en een keuzelijst begint bij je huidige keuze.

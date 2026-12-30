@@ -15,8 +15,8 @@ newDesign.evening.row|Gaat vanzelf naar het ontwerp Nacht
 newDesign.evening.subtitle|Tot 7:00 uur 's ochtends. Kies je zelf een ander ontwerp, dan blijft dat die avond staan.
 newDesign.evening.off|Uit
 newDesign.evening.from|Vanaf {{hour}}:00 uur
-newDesign.picker.locale|nl-NL
 newDesign.picker.title|Ontwerp kiezen
+newDesign.picker.locale|nl-NL
 newDesign.picker.row|Zes ontwerpen, elk met een voorbeeld
 newDesign.picker.subtitle|Loop door de lijst om elk ontwerp te zien. Druk op OK om het te gebruiken.
 newDesign.picker.home|Beginscherm
@@ -301,6 +301,18 @@ settings.supportTT.content.3|2. Vertel anderen over tube en meld problemen op Gi
 settings.supportTT.content.4|Wil je het onderhoud steunen, dan kun je het sponsoren:
 settings.supportTT.content.5|- GitHub Sponsors: https://github.com/sponsors/whoisjayd
 settings.supportTT.content.6|Bedankt. Het werk van de oorspronkelijke auteur wordt vermeld in het scherm Over.
+speed.title|Snelheidsmeting
+speed.subtitle|Hoe lang starten en laden duren op deze tv
+speed.note|Gemeten op deze tv en alleen hier bewaard
+speed.none|Nog niets gemeten. Start TizenTube opnieuw of open een video en kijk daarna hier.
+speed.lastStart|Laatste start: {{seconds}} s tot het beginscherm
+speed.service|TizenTube-service klaar: {{seconds}} s
+speed.network|Netwerk gecontroleerd en YouTube geopend: {{seconds}} s
+speed.script|Pagina van YouTube geladen: {{seconds}} s
+speed.home|Beginscherm in beeld: {{seconds}} s
+speed.starts|Gemiddelde start: {{seconds}} s (laatste {{count}})
+speed.videos|Een video openen: gemiddeld {{seconds}} s (laatste {{count}})
+speed.pages|Een pagina laden: gemiddeld {{seconds}} s (laatste {{count}})
 captionRules.title|Ondertitelregels
 captionRules.auto|Ondertitels automatisch inschakelen
 captionRules.languages|Ondertiteltalen (in volgorde van voorkeur)
@@ -372,6 +384,7 @@ videoMenu.saveToWatchLater|Opslaan in Later bekijken
 videoMenu.removeFromWatchLater|Verwijderen uit Later bekijken
 videoMenu.saveToPlaylist|Opslaan in afspeellijst
 videoMenu.addToQueue|Aan wachtrij toevoegen
+videoMenu.removeFromQueue|Uit wachtrij halen
 videoMenu.goToChannel|Naar kanaal
 videoMenu.videoOptions|Video-opties
 toasts.staleBuild|TizenTube {{latest}} is uit; deze tv draait nog {{current}}. Werk bij via het dashboard van Vetro en herstart daarna de tv.
@@ -379,6 +392,7 @@ toasts.languageRecached|Vertalingen voor {{name}} bijgewerkt ({{count}} teksten)
 toasts.languageRecacheFailed|Kon {{name}} niet downloaden. Controleer je verbinding. De opgeslagen kopie blijft in gebruik.
 toasts.languageEnglish|Engels is ingebouwd, dus er valt niets te downloaden.
 toasts.videoAddedToQueue|Video aan wachtrij toegevoegd.
+toasts.videoRemovedFromQueue|Video uit wachtrij gehaald.
 toasts.videoHidden|Video verborgen. Hij verdwijnt nadat de pagina is vernieuwd.
 toasts.channelNotRecommended|Het kanaal wordt niet meer aanbevolen.
 toasts.hiddenVideosCleared|Verborgen video's gewist. Ze verschijnen weer nadat de pagina is vernieuwd.
@@ -402,15 +416,3 @@ toasts.settingsRestored.title|Instellingen hersteld
 toasts.settingsRestored.subtitle|{{count}} instellingen toegepast. Start opnieuw op om ze overal te gebruiken.
 toasts.settingsRestoreFailed.title|Herstellen mislukt
 toasts.settingsRestoreFailed.subtitle|Die back-upcode of link kon niet worden gelezen.
-speed.title|Snelheidsmeting
-speed.subtitle|Hoe lang starten en laden duren op deze tv
-speed.note|Gemeten op deze tv en alleen hier bewaard
-speed.none|Nog niets gemeten. Start TizenTube opnieuw of open een video en kijk daarna hier.
-speed.lastStart|Laatste start: {{seconds}} s tot het beginscherm
-speed.service|TizenTube-service klaar: {{seconds}} s
-speed.network|Netwerk gecontroleerd en YouTube geopend: {{seconds}} s
-speed.script|Pagina van YouTube geladen: {{seconds}} s
-speed.home|Beginscherm in beeld: {{seconds}} s
-speed.starts|Gemiddelde start: {{seconds}} s (laatste {{count}})
-speed.videos|Een video openen: gemiddeld {{seconds}} s (laatste {{count}})
-speed.pages|Een pagina laden: gemiddeld {{seconds}} s (laatste {{count}})
