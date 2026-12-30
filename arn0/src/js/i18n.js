@@ -26,6 +26,7 @@
         // Sleep timer and picture mode of the TV
         'And picture mode': 'En beeldmodus', 'Sleep timer': 'Slaaptimer', 'Picture mode': 'Beeldmodus',
         '{0} min': '{0} min', 'TV off in {0} min': 'Tv uit over {0} min', 'Sleep timer off': 'Slaaptimer uit', 'Not available': 'Niet beschikbaar',
+        'Close apps': 'Apps afsluiten', 'Close which app?': 'Welke app afsluiten?', 'Closing {0}…': '{0} afsluiten…', '{0} is closed': '{0} is afgesloten',
         'Not available on this TV now': 'Nu niet beschikbaar op deze tv', 'Asking the TV…': 'Tv uitlezen…', 'The TV could not be asked': 'De tv is niet uit te lezen',
         'The TV did not accept this': 'De tv heeft dit niet overgenomen',
         'Dynamic': 'Dynamisch', 'Entertain': 'Entertainment', 'Standard': 'Standaard', 'Eco': 'Eco', 'Natural': 'Natuurlijk', 'Movie': 'Film', 'Calibrated Night': 'Gekalibreerd nacht',

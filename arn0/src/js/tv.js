@@ -1,5 +1,5 @@
 /*
- * The TV's own sleep timer and picture mode, without leaving Arn0: hold OK on the gear, or Settings. Vetro reads and sets them
+ * The TV's own sleep timer and picture mode, and closing apps, without leaving Arn0: hold OK on the gear, or Settings. Vetro reads and sets them
  * (app/service/app-settings.js, TvChoices); without Vetro there is only a message.
  */
 (function () {
@@ -58,6 +58,20 @@
         }));
     }
 
+    // The apps that are still open behind Arn0, with the names Arn0 shows.
+    function runningApps(tv) {
+        return Home.namesOf(tv.running || []);
+    }
+
+    function appsMenu(apps) {
+        UI.menu(T('Close which app?'), apps.map(function (a) {
+            return { label: a.label, run: function () {
+                UI.toast(T('Closing {0}…', a.label));
+                set({ close: a.id }, T('{0} is closed', a.label));
+            } };
+        }));
+    }
+
     function open() {
         var from = UI.current();
         UI.toast(T('Asking the TV…'));
@@ -67,6 +81,10 @@
             var options = [];
             if (tv.sleep) options.push({ label: T('Sleep timer'), note: sleepText(tv), run: function () { sleepMenu(tv); } });
             if (tv.picture.length) options.push({ label: T('Picture mode'), note: pictureText(tv), run: function () { pictureMenu(tv); } });
+            var apps = runningApps(tv);
+            if (apps.length) {
+                options.push({ label: T('Close apps'), note: apps.map(function (a) { return a.label; }).join(', '), run: function () { appsMenu(apps); } });
+            }
             if (!options.length) return UI.toast(T('Not available on this TV now'));
             UI.menu('TV', options);
         });

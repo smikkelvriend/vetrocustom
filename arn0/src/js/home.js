@@ -643,6 +643,11 @@
         init: init,
         apps: function () { return state.apps; },
         homeItems: homeItems,
+        // The apps of these ids that have a tile on Home or in All apps, under the names shown there.
+        namesOf: function (ids) {
+            var items = homeItems().concat(Apps.allSorted(state.apps, false));
+            return ids.map(function (id) { return items.find(function (i) { return i.id === id; }); }).filter(Boolean);
+        },
         setHomeItems: setHomeItems,
         inputs: inputs,
         setInputs: setInputs,

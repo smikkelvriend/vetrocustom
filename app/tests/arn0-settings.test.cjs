@@ -70,15 +70,17 @@ assert.throws(() => photos.add(jpg(200), jpg(200)), /room for/);
 const tvTest = (async () => {
     const {TvChoices, parseTv} = require('../service/app-settings.js');
     let index = 0, left = 0, mode = 65538, stuck = false; const sent = [];
+    let apps = ['Arn0Lnchr0.Launcher', 'vetrotvapp.app', 'xvvl3S1TT1.TizenTubeStandalone', 'org.tizen.netflix-app', 'org.tizen.menu', 'com.samsung.tv.csfs', '3201907018807', 'org.tizen.netflix-app'];
     const offered = [65536, 65537, 65538, 655360];
     const tv = new TvChoices(cmd => {
         sent.push(cmd);
         let m;
         if ((m = /savetime (\d) && .*time_t (\d+)$/.exec(cmd))) { if (!stuck) { index = +m[1]; left = +m[2]; } return Promise.resolve({stdout: ''}); }
         if ((m = /SetPictureMode ii (\d+) 1$/.exec(cmd))) { if (!stuck) mode = +m[1]; return Promise.resolve({stdout: 'i 0\n'}); }
+        if ((m = /^A=(\S+); .*\$L -t \$A; sleep 2; /.exec(cmd))) { if (!stuck) apps = apps.filter(a => a !== m[1]); return Promise.resolve({stdout: ''}); }
         const ids = [...cmd.matchAll(/CheckPictureModeByMode i (\d+)/g)].map(x => +x[1]);
         return Promise.resolve({stdout: `memory/menu/system/time/sleeptimer/savetime, value = ${index} (Int32)\ndb/menu/system/time/sleeptimer/time_t, value = ${left} (String)\n__PICTURE__\nii ${mode} 0\n__MODES__\n` +
-            ids.map(i => i === 65541 ? 'x' : 'i ' + (offered.includes(i) ? 1 : 0)).join('\n') + '\n'});
+            ids.map(i => i === 65541 ? 'x' : 'i ' + (offered.includes(i) ? 1 : 0)).join('\n') + '\n__APPS__\n\t applications status\n' + apps.map((a, i) => `\t ${a} (${i + 100})`).join('\n') + '\n'});
     });
     let now = await tv.read();
     assert.deepEqual(now.sleep, {minutes: 0, left: 0});
@@ -86,13 +88,15 @@ const tvTest = (async () => {
     now = await tv.set({sleep: 60}); assert.deepEqual(now.sleep, {minutes: 60, left: 60});
     now = await tv.set({picture: 655360}); assert.equal(now.picture.find(m => m.on).name, 'Filmmaker Mode');
     now = await tv.set({sleep: 0}); assert.deepEqual(now.sleep, {minutes: 0, left: 0});
+    assert.deepEqual(now.running, ['xvvl3S1TT1.TizenTubeStandalone', 'org.tizen.netflix-app', '3201907018807'], 'nothing of the TV, Vetro or Arn0');
+    now = await tv.set({close: 'org.tizen.netflix-app'}); assert.equal(now.running.length, 2);
     const before = sent.length;
-    for (const bad of [{sleep: 45}, {sleep: '60; reboot'}, {picture: 65541}, {picture: '65536'}, {}, null]) await assert.rejects(tv.set(bad), /does not offer/);
-    assert.ok(sent.slice(before).every(c => !/ set |SetPicture/.test(c)), 'nothing else reaches the TV');
-    stuck = true; await assert.rejects(tv.set({sleep: 30}), /did not keep/); await assert.rejects(tv.set({picture: 65536}), /did not keep/);
+    for (const bad of [{sleep: 45}, {sleep: '60; reboot'}, {picture: 65541}, {picture: '65536'}, {close: 'org.tizen.menu'}, {close: 'Arn0Lnchr0.Launcher'}, {close: 'x; reboot'}, {}, null]) await assert.rejects(tv.set(bad), /does not offer/);
+    assert.ok(sent.slice(before).every(c => !/ set |SetPicture|^A=/.test(c)), 'nothing else reaches the TV');
+    stuck = true; await assert.rejects(tv.set({sleep: 30}), /did not keep/); await assert.rejects(tv.set({picture: 65536}), /did not keep/); await assert.rejects(tv.set({close: '3201907018807'}), /did not keep/);
     mode = 65547; assert.deepEqual((await tv.read()).picture, [], 'game mode: nothing to choose');
     mode = 327705; assert.equal((await tv.read()).picture.length, 4, 'the picture of Samsung’s Home: any mode, none ticked');
-    assert.deepEqual(parseTv(''), {ok: true, sleep: null, sleepChoices: [0, 30, 60, 120, 180], picture: []});
+    assert.deepEqual(parseTv(''), {ok: true, sleep: null, sleepChoices: [0, 30, 60, 120, 180], picture: [], running: []});
 })();
 
 // ---- the routes

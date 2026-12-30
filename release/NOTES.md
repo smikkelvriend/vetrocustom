@@ -16,7 +16,7 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 - **TizenTube 2.9.6: je telefoon koppelen kan nu.** Dat werkte in deze versie nooit. Open de YouTube-app op je telefoon, tik op het cast-symbool en kies TizenTube. Met een nagebootste telefoon werkt het; met een echte telefoon en tv nog niet geprobeerd.
 - **Arn0 0.6.14: je eigen foto's als achtergrond en screensaver.** Voeg ze vanaf je telefoon toe in het Vetro-dashboard onder *Launcher & Home → Arn0 Home*, en kies ze op de tv bij *Instellingen → Achtergrond*. Je foto's blijven op je tv.
 - **Arn0 0.6.14: OK vasthouden.** Houd OK ingedrukt op een app om die te verplaatsen, een andere naam te geven of van Home te halen. Bij *Alle apps* zet je er een app mee op Home.
-- **Slaaptimer en beeldmodus in Arn0.** Houd OK ingedrukt op het tandwiel.
+- **Slaaptimer, beeldmodus en apps afsluiten in Arn0.** Houd OK ingedrukt op het tandwiel.
 - **Originele taal in TizenTube.** Een nieuwe instelling laat nagesynchroniseerde video's met de originele stem beginnen. Staat standaard uit.
 - **Verder kijken vanuit Arn0.** Houd OK ingedrukt op TizenTube en je ziet je laatste drie onafgekeken video's. Zet daarvoor in TizenTube *Video's hervatten waar ik gebleven was* aan.
 - **TizenTube 2.9.6: betere wachtrij.** De wachtrij blijft 12 uur bewaard als je TizenTube sluit of de tv uitzet. Houd OK ingedrukt op een video in de wachtrij om hem eruit te halen.
