@@ -377,12 +377,11 @@ function settingsSource() {
         rules: remapStore.rules, wins: safe(function () { return wins.load(); }), keyGuides: safe(function () { return keyGuides.chosen(); }),
         perf: safe(function () { return perfMode.load(); }), keepRemoved: safe(function () { return keepRemoved.state().enabled; }),
         mqtt: safe(function () { var m = require('./mqtt-bridge.js'); return m.publicConfig(m.readConfig()); }),
-        shards: safe(function () { return {developer: plugins._readState().developer === true, list: plugins.list()}; })};
+        shards: safe(function () { return {developer: plugins._readState().developer === true, list: plugins.list()}; }),
+        arn0: safe(function () { return arn0Settings.read().prefs; }), tizentube: safe(function () { return tizenTubeSettings.read().code; })};
 }
 function settingsNow(forPlan) {
     var src = settingsSource(), root = src.root;
-    // Here and not in settingsSource(): the diagnostic report has no use for them.
-    src.arn0 = arn0Settings.read().prefs; src.tizentube = tizenTubeSettings.read().code;
     var quick = {}, hbbtvValue = null;
     var reads = !root ? Promise.resolve() : inventory(false).then(function (inv) {
         return quickSettings.readMarkers(agentExecute).then(function (markers) {

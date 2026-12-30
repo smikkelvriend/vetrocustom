@@ -23,7 +23,8 @@ const src = {appVersion: '0.7.6', now: '2026-12-09T00:00:00.000Z', root: true,
     dns: {enabled: true, domains: [SECRET + '.example']},
     mqtt: {enabled: true, host: SECRET + '.lan', port: 1883, tls: true, ca: SECRET, username: SECRET, topicPrefix: SECRET, deviceName: SECRET,
         keyEvents: {mode: 'selected', keys: [1, 2]}, hasPassword: true},
-    shards: {developer: true, list: [{id: 'shard.' + SECRET, name: SECRET, version: '1.0.0', enabled: true}]}};
+    shards: {developer: true, list: [{id: 'shard.' + SECRET, name: SECRET, version: '1.0.0', enabled: true}]},
+    arn0: {sound: {enabled: true, preset: SECRET}, weather: {place: SECRET, latitude: 52.09}, home: [{id: SECRET, label: SECRET}]}, tizentube: 'tt1.' + SECRET};
 const saved = backup.build(src).sections;
 assert.deepEqual(Object.keys(saved).sort(), backup.SECTIONS.slice().sort(), 'the fixture fills every section of the Settings file');
 
