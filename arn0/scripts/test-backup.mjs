@@ -25,7 +25,9 @@ function launcher(v, storage) {
         setTimeout: (fn, ms) => { timers.push({ id: ++id, at: now + (ms || 0), fn }); return id; },
         clearTimeout: x => { timers = timers.filter(t => t.id !== x); },
         document: { hidden: false, addEventListener: (type, fn) => { listeners[type] = fn; } },
-        Home: { shown: () => ({ home: [{ id: 'a.A', label: 'A' }], inputs: [] }) },
+        moving: false, saver: false, view: 'home',
+        Screensaver: { isOpen: () => w.saver },
+        Home: { isMoving: () => w.moving, shown: () => ({ home: [{ id: 'a.A', label: 'A' }], inputs: [] }) },
         XMLHttpRequest: class {
             open(method) { this.method = method; }
             setRequestHeader() {}
@@ -42,7 +44,8 @@ function launcher(v, storage) {
     };
     w.window = w;
     w.location = { reload: () => { w.reloads++; } };
-    w.UI = { toast: t => w.toasts.push(t), isVisible: name => name === 'home' };
+    w.UI = { toast: t => w.toasts.push(t), isVisible: name => name === w.view };
+    w.Date = class extends Date { static now() { return now; } };
     const context = vm.createContext(w);
     for (const f of ['prefs.js', 'backup.js']) vm.runInContext(read(f), context, { filename: f });
     w.Backup.start();
@@ -67,7 +70,7 @@ assert.deepEqual(v.log, ['GET', 'POST'], 'the first copy');
 a.Prefs.get().home = [{ id: 'b.B', label: 'B', name: 'Mine' }];
 a.Prefs.save(); a.Prefs.save();
 a.run(10000);
-assert.equal(v.log.length, 3, 'changes close together are one copy');
+assert.deepEqual(v.log.slice(2), ['GET', 'POST'], 'changes close together are one copy, after a look at what the dashboard did');
 v.log.length = 0;
 a.Prefs.get().wallpaper.lastChange = 99;
 a.Prefs.save();
@@ -117,6 +120,38 @@ assert.equal(a.Prefs.replace(plain(v.copy.prefs)), true);
 a.show(); a.run(100);
 assert.equal(a.reloads, 1, 'once');
 
+// The dashboard changes the Home row while Arn0 is on screen: it shows by itself, not over a tile being moved or the screen saver.
+const live = {};
+a = launcher(v, live); a.run(10000);
+a = launcher(v, live); a.run(10000);
+v.save({ ...v.copy.prefs, home: [{ id: 'd.D', label: 'D' }] }, 'dashboard');
+for (const [k, on, off] of [['moving', true, false], ['saver', true, false], ['view', 'settings', 'home']]) {
+    a[k] = on; a.Backup.refresh(); a.run(100); a[k] = off;
+    assert.equal(a.reloads, 0, k);
+}
+// Something else changed on the TV meanwhile, in Settings: both changes stay.
+a.view = 'settings';
+a.Prefs.get().sound.preset = 'bright';
+a.Prefs.save();
+a.run(60000);
+assert.deepEqual([a.reloads, v.copy.by], [0, 'dashboard'], 'not sent over the change of the dashboard');
+a.view = 'home';
+a.run(20000);
+assert.equal(a.reloads, 1);
+a = launcher(v, live);
+a.run(10000);
+assert.deepEqual([a.Prefs.get().home[0].id, a.Prefs.get().sound.preset], ['d.D', 'bright']);
+assert.deepEqual([v.copy.by, v.copy.prefs.home[0].id, v.copy.prefs.sound.preset], ['arn0', 'd.D', 'bright']);
+
+// Vetro was away when a change was sent: sent again once it answers.
+v.up = false;
+a.Prefs.get().sound.preset = 'soft';
+a.Prefs.save();
+a.run(20000);
+v.up = true;
+a.Backup.refresh(); a.run(10000);
+assert.equal(v.copy.prefs.sound.preset, 'soft');
+
 // A reset stays a reset, and the copy stays until something is set again.
 const reset = {};
 a = launcher(v, reset);
@@ -128,7 +163,7 @@ v.log.length = 0;
 a = launcher(v, reset);
 a.run(120000);
 assert.deepEqual([a.reloads, a.Prefs.get().home, v.log.length], [0, null, 1]);
-assert.equal(v.copy.prefs.home[0].id, 'c.C');
+assert.equal(v.copy.prefs.home[0].id, 'd.D');
 a.Prefs.get().sound.preset = 'bright';
 a.Prefs.save();
 a.run(10000);

@@ -452,6 +452,7 @@
         setText($('time-suffix'), t.suffix);
         setText($('date'), Appearance.date(d));
         if (!document.hidden && UI.isVisible('home')) Weather.refresh();    // asks once an hour at most
+        Backup.refresh();
         renderWeather();
     }
 
@@ -666,6 +667,7 @@
         renderLab: renderLab,
         updateClock: updateClock,
         renderWeather: renderWeather,
+        isMoving: function () { return !!moving; },
         reloadApps: loadApps,
         miniTile: miniTile,
         miniInputTile: miniInputTile,

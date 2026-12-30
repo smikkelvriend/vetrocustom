@@ -1855,7 +1855,7 @@ function renderArn0Home(){
  var waiting=ahData.by==='dashboard'&&!ahDirty;
  paint(box,'<div class="quick-item"><div><h3>Apps on Home</h3><p>The order is the order on the TV. An empty name goes back to the app’s own.</p></div></div>'+rows('home')+(add||'<div class="quick-actions"><button data-ah="add"'+(ahBusy?' disabled':'')+'>Add an app</button></div>')
   +'<div class="quick-item ah-second"><div><h3>Consoles</h3><p>The HDMI tiles under the apps.</p></div></div>'+(ahEdit.inputs.length?rows('inputs'):'<p class="notice">No consoles.</p>')+'<div class="quick-actions"><button data-ah="add-input"'+(ahBusy?' disabled':'')+'>Add a console</button></div>'
-  +'<div class="ah-save"><button class="primary" data-ah="save"'+(ahDirty&&!ahBusy?'':' disabled')+'>'+(ahBusy?'Saving…':'Save')+'</button><button data-ah="reload"'+(ahBusy?' disabled':'')+'>'+(ahDirty?'Discard changes':'Read again')+'</button><p class="section-note" role="status">'+esc(ahMsg||(waiting?'Saved. Arn0 shows it the next time it comes on screen.':''))+'</p></div>');
+  +'<div class="ah-save"><button class="primary" data-ah="save"'+(ahDirty&&!ahBusy?'':' disabled')+'>'+(ahBusy?'Saving…':'Save')+'</button><button data-ah="reload"'+(ahBusy?' disabled':'')+'>'+(ahDirty?'Discard changes':'Read again')+'</button><p class="section-note" role="status">'+esc(ahMsg||(waiting?'Saved. Arn0 shows it as soon as its Home is on screen.':''))+'</p></div>');
 }
 function ahChanged(){ahDirty=true;ahMsg='Not saved yet.';renderArn0Home()}
 function ahAction(b){
@@ -1891,7 +1891,7 @@ function ahInput(n){
 function ahSave(){
  ahBusy=true;ahMsg='';renderArn0Home();
  return runUiOperation('arn0home','Change Arn0’s Home row','Launcher',null,function(mark){return api('/arn0-settings/edit',{at:ahData.at,home:ahEdit.home,inputs:ahEdit.inputs}).then(function(d){
-  ahTake(d);var message='Saved. Arn0 shows it the next time it comes on screen.';ahMsg=message;mark(message,'Saved on the TV');return {resultLabel:'Saved on the TV',message:message};
+  ahTake(d);var message='Saved. Arn0 shows it as soon as its Home is on screen.';ahMsg=message;mark(message,'Saved on the TV');return {resultLabel:'Saved on the TV',message:message};
  },function(e){ahMsg=e.message;throw e})}).finally(function(){ahBusy=false;renderArn0Home()});
 }
 // The owner's photos for Arn0's background and screen saver. This browser makes them the size of the TV screen first: a phone's photo is
@@ -1929,7 +1929,7 @@ function apAdd(files){
   apBusy='Sending photo '+(i+1)+' of '+files.length+'…';renderArn0Photos();
   return apRead(f).then(function(p){return api('/arn0-photos',p)}).then(function(d){apData=d;done++},function(e){bad.push(f.name+': '+e.message)});
  })},Promise.resolve()).then(function(){
-  apBusy='';apMsg=(done?done+(done===1?' photo':' photos')+' added. Arn0 has '+(done===1?'it':'them')+' the next time it comes on screen.':'')+(bad.length?' Not added: '+bad.join('; ')+'.':'')+(over>0?' No room for '+over+' more.':'');renderArn0Photos();
+  apBusy='';apMsg=(done?done+(done===1?' photo':' photos')+' added. Arn0 has '+(done===1?'it':'them')+' as soon as its Home is on screen.':'')+(bad.length?' Not added: '+bad.join('; ')+'.':'')+(over>0?' No room for '+over+' more.':'');renderArn0Photos();
  });
 }
 function apAction(b){

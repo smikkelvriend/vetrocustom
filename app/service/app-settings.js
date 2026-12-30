@@ -3,7 +3,7 @@
 // Arn0 Launcher's own settings (the apps on its Home row, their names, the consoles, the look), kept by Vetro. Arn0 keeps them in the
 // TV's web storage, which is gone when the app is removed or the TV clears it; the copy here brings them back by itself after a
 // new installation (arn0/src/js/backup.js). The dashboard can also change the Home row and the consoles here, and Arn0
-// takes that over the next time it comes on screen.
+// takes that over as soon as its Home is on screen.
 //
 // Only Arn0's own fields are kept, each checked: another app on the TV can call the route too, and Arn0 loads what is in here.
 var fs = require('fs');

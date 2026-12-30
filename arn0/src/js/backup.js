@@ -15,10 +15,15 @@
 
     var state = 'unknown';                  // 'unknown' | 'none' | 'saved' | 'away'
     var savedAt = 0;
+    var started = false;
     var sent = '';                          // what the copy holds, as text
     var last = '';                          // the settings at the last look, as text
     var touched = false;                    // the owner changed something since the start
     var timer = null;
+    var base = null;                        // the settings as Vetro and this launcher last agreed on them
+    var unsent = false;                     // Vetro did not answer when they were sent
+    var lookedAt = 0;
+    var LOOK_MS = 5000;                     // a look this recent is not repeated before sending
     var recent = [];                        // videos TizenTube was not finished with, newest first
 
     function get(key) {
@@ -65,6 +70,7 @@
     }
 
     function note(answer) {
+        if (answer) lookedAt = Date.now();
         if (answer && Array.isArray(answer.photos)) Wallpaper.setOwn(answer.photos);
         if (answer && Array.isArray(answer.recent)) recent = answer.recent;
         state = answer ? (answer.saved ? 'saved' : 'none') : 'away';
@@ -79,9 +85,30 @@
         var prefs = snapshot();
         var text = textOf(prefs);
         if (text === sent) return;
+        // Someone may have changed the Home row in the dashboard in the meantime: sending over it would throw that away.
+        if (!lookedAt || Math.abs(Date.now() - lookedAt) > LOOK_MS) {
+            request('GET', null, function (copy) {
+                note(copy);
+                if (!copy) unsent = true;
+                else if (!fromDashboard(copy)) post(snapshot());
+                else if (canReload()) takeOver(copy);
+                else {                      // in Settings: later, back on Home
+                    lookedAt = 0;
+                    sendSoon();
+                }
+            });
+            return;
+        }
+        post(prefs);
+    }
+
+    function post(prefs) {
+        var text = textOf(prefs);
         request('POST', { prefs: prefs, shown: Home.shown() }, function (answer) {
             note(answer);
+            unsent = !answer;
             if (!answer) return;
+            base = prefs;
             sent = text;                    // also when Vetro left something out: not again and again
             put(SEEN_KEY, String(answer.at));
             put(Prefs.RESET_KEY, null);
@@ -106,6 +133,21 @@
         return copy && copy.saved && copy.by === 'dashboard' && String(copy.at) !== get(SEEN_KEY);
     }
 
+    // The dashboard's settings, with what was changed here since the two last agreed on top.
+    function takeOver(copy) {
+        var mine = snapshot();
+        var prefs = JSON.parse(JSON.stringify(copy.prefs));
+        Object.keys(mine).forEach(function (group) {
+            if (textOf(mine[group]) !== textOf(base[group])) prefs[group] = mine[group];
+        });
+        restore({ prefs: prefs, at: copy.at }, 'Changed from the dashboard');
+    }
+
+    // Not while something is being edited or the screen saver is up: the reload would end that.
+    function canReload() {
+        return !document.hidden && UI.isVisible('home') && !Home.isMoving() && !Screensaver.isOpen();
+    }
+
     function check(attempt) {
         request('GET', null, function (copy) {
             note(copy);
@@ -121,13 +163,15 @@
         });
     }
 
-    // On screen again. Not while something is being edited: the reload would throw that away.
+    // Home is on screen, again or still (home.js asks every ten seconds): what the dashboard changed shows at once.
     function onShow() {
-        if (document.hidden || touched && timer || !UI.isVisible('home')) return;
+        if (timer || !canReload()) return;
         request('GET', null, function (copy) {
             if (!copy) return;
             note(copy);
-            if (fromDashboard(copy) && UI.isVisible('home') && !timer) restore(copy, 'Changed from the dashboard');
+            if (timer || !canReload()) return;
+            if (fromDashboard(copy)) takeOver(copy);
+            else if (unsent) sendSoon();
         });
     }
 
@@ -138,7 +182,9 @@
             put(NOTE_KEY, null);
             UI.toast(T(text));
         }
-        last = textOf(snapshot());
+        base = snapshot();
+        last = textOf(base);
+        started = true;
         Prefs.onSave(function () {
             var now = textOf(snapshot());
             if (now === last) return;
@@ -162,6 +208,7 @@
 
     window.Backup = {
         start: start,
+        refresh: function () { if (started) onShow(); },
         describe: describe,
         recent: function () { return recent; },
         look: function (done) {
