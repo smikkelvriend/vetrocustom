@@ -95,6 +95,7 @@ export const defaultConfig = {
   videoPreferredCodec: 'any',
   preferredAudioCodec: 'any',
   preferredAudioQuality: 'auto',
+  originalAudio: false,
   maxVideoResolution: 'auto',
   formatPriority: 'codec',
   preferHighFrameRate: false,

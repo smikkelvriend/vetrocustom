@@ -290,6 +290,7 @@ export default {
                     "hideWatchedVideos": "Hide Watched Videos",
                     "longPressExtras": "More Long-Press Options",
                     "hideShortsOnHome": "Hide Shorts On Home Page Only",
+                    "originalAudio": "Start Dubbed Videos In Their Original Language",
                     "resumeLocally": "Resume Videos Where I Left Off (On This TV)",
                     "speedCycleKey": "Yellow Button Cycles Playback Speed",
                     "seekButtons": {

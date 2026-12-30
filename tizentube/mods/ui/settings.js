@@ -840,6 +840,11 @@ export default function modernUI(update, parameters) {
                     value: 'hideShortsOnHome'
                 },
                 {
+                    name: t('settings.options.uiSettings.options.originalAudio'),
+                    icon: 'VIDEO_QUALITY',
+                    value: 'originalAudio'
+                },
+                {
                     name: t('settings.options.uiSettings.options.resumeLocally'),
                     icon: 'PLAY_CIRCLE',
                     value: 'resumeLocally'

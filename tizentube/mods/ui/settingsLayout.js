@@ -19,6 +19,7 @@ export const MENUS = [
             'tt-preferred-video-codec',
             'tt-preferred-audio-codec',
             'tt-preferred-audio-quality',
+            'originalAudio',
             'autoFrameRate',
             'tt-auto-frame-rate-pause-duration',
         ],

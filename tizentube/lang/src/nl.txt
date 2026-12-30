@@ -192,6 +192,7 @@ settings.options.uiSettings.options.hiddenVideos.clear|Alle verborgen video's we
 settings.options.uiSettings.options.hideWatchedVideos|Bekeken video's verbergen
 settings.options.uiSettings.options.longPressExtras|Meer opties bij lang indrukken
 settings.options.uiSettings.options.hideShortsOnHome|Shorts alleen op de startpagina verbergen
+settings.options.uiSettings.options.originalAudio|Nagesynchroniseerde video's in de originele taal starten
 settings.options.uiSettings.options.resumeLocally|Video's hervatten waar ik gebleven was (op deze tv)
 settings.options.uiSettings.options.speedCycleKey|Gele knop wisselt de afspeelsnelheid
 settings.options.uiSettings.options.seekButtons.title|Knoppen voor terug- en vooruitspoelen

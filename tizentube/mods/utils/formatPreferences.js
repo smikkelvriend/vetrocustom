@@ -101,11 +101,27 @@ function filterAudio(formats, codec, quality) {
   return formats.filter((f) => !isAudio(f) || keep.has(f));
 }
 
+// A dubbed video carries a track per language, "en.4" for example: 4 is the original, 3 and 10 are dubs, 2 is the audio description.
+// YouTube marks the one in the viewer's language as the default, and its player starts with whichever is marked.
+const trackKind = (format) => audioTrackKey(format).split('.')[1];
+
+function startWithOriginalAudio(formats) {
+  const current = formats.find((f) => f && f.audioTrack && f.audioTrack.audioIsDefault);
+  // The audio description is a choice of its own.
+  if (!current || trackKind(current) === '4' || trackKind(current) === '2') return formats;
+  const original = formats.find((f) => trackKind(f) === '4');
+  if (!original) return formats;
+  const id = audioTrackKey(original);
+  return formats.map((f) => (f && f.audioTrack
+    ? Object.assign({}, f, { audioTrack: Object.assign({}, f.audioTrack, { audioIsDefault: audioTrackKey(f) === id }) })
+    : f));
+}
+
 /**
  * @param {Array} formats streamingData.adaptiveFormats
  * @param {{videoCodec?: string, audioCodec?: string, audioQuality?: string,
  *          maxResolution?: string|number, preferHighFrameRate?: boolean,
- *          priority?: 'codec'|'resolution'}} prefs
+ *          priority?: 'codec'|'resolution', originalAudio?: boolean}} prefs
  * priority 'codec' (default) restricts video to the codec whenever any format has it;
  * 'resolution' keeps every resolution and only applies the codec where it is offered.
  */
@@ -117,5 +133,6 @@ export function applyFormatPreferences(formats, prefs) {
   result = filterMaxResolution(result, prefs.maxResolution);
   if (prefs.preferHighFrameRate) result = filterHighFrameRate(result);
   result = filterAudio(result, prefs.audioCodec, prefs.audioQuality);
+  if (prefs.originalAudio) result = startWithOriginalAudio(result);
   return result;
 }

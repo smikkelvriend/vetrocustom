@@ -1,5 +1,5 @@
 {
-  "__enHash": "945691d1",
+  "__enHash": "8b5c06ca",
   "common": {
     "back": "Terug"
   },
@@ -308,6 +308,7 @@
           "hideWatchedVideos": "Bekeken video's verbergen",
           "longPressExtras": "Meer opties bij lang indrukken",
           "hideShortsOnHome": "Shorts alleen op de startpagina verbergen",
+          "originalAudio": "Nagesynchroniseerde video's in de originele taal starten",
           "resumeLocally": "Video's hervatten waar ik gebleven was (op deze tv)",
           "speedCycleKey": "Gele knop wisselt de afspeelsnelheid",
           "seekButtons": {
