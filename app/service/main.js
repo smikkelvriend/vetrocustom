@@ -2058,6 +2058,7 @@ function runSelfCheck() {
     return m.selfCheck([
         {name: 'Root access', run: function () { if (!platform.status().agent.connected) throw new Error('Not connected'); return 'connected'; }},
         {name: 'Vetro', run: function () { return buildInfo.version + ', Node ' + process.version + ', running for ' + Math.round(process.uptime() / 60) + ' min'; }},
+        {name: 'Pairing code', run: function () { return auth.pairingMode().enabled ? 'on' : 'off: every device on your network can use this dashboard and change the TV'; }},
         {name: 'Home key', run: function () { var s = dock.readState(); return (s.customApp ? 'opens ' + s.customApp : s.enabled ? 'opens the Vetro launcher' : 'opens Samsung Home') + ', open at power-on ' + (s.openAtPowerOn ? 'on' : 'off'); }},
         {name: 'Arn0 Launcher', run: installed(appUpdater)},
         {name: 'Settings from Arn0', run: copy(arn0Settings, 'Arn0')},

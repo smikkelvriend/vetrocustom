@@ -151,7 +151,8 @@ const tvTest = (async () => {
         const loaded = await request('POST', '/arn0-settings/load', {prefs: {sound: {enabled: true}, exec: 1}});
         assert.equal(loaded.d.by, 'dashboard'); assert.deepEqual(loaded.d.prefs, {sound: {enabled: true}}, 'a loaded file replaces everything');
         const check = await request('GET', '/self-check');
-        assert.equal(check.status, 200); assert.equal(check.d.rows.length, 11);
+        assert.equal(check.status, 200); assert.equal(check.d.rows.length, 12);
+        assert.match(JSON.stringify(check), /Pairing code/);
         assert.equal(check.d.rows.find(r => r.name === 'Settings from Arn0').ok, true);
         assert.ok(check.d.rows.every(r => typeof r.ok === 'boolean' && r.text), 'every part says something');
         const added = await request('POST', '/arn0-photos', {action: 'add', photo: jpg(1400 * 1024), thumb: jpg(500)});
