@@ -1,4 +1,4 @@
-import { cloneJSON, configRead, configWrite, defaultConfig } from '../config.js';
+import { cloneJSON, configHas, configRead, configWrite, defaultConfig } from '../config.js';
 
 // A backup code is "tt1." plus the base64url of a JSON object holding only the settings that differ
 // from their defaults, so it stays short enough to scan as a QR code.
@@ -39,7 +39,8 @@ function hasDefaultShape(key, value, fallback) {
 export function exportSettings(without = []) {
   const changed = {};
   for (const key of Object.keys(defaultConfig)) {
-    if (EXCLUDED.has(key) || without.includes(key)) continue;
+    // Made at every start for the copy at Vetro: filling in each default first took a fifth of this script's own start.
+    if (!configHas(key) || EXCLUDED.has(key) || without.includes(key)) continue;
     const value = configRead(key);
     if (!same(value, defaultConfig[key])) changed[key] = value;
   }

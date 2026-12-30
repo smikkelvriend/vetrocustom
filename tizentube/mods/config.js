@@ -172,6 +172,11 @@ export function configRead(key) {
   return localConfig[key];
 }
 
+// False: never asked for or changed, so it has its default value.
+export function configHas(key) {
+  return localConfig[key] !== undefined;
+}
+
 export function configWrite(key, value) {
   console.info('Setting key', key);
   localConfig[key] = value;
