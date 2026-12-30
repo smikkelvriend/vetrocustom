@@ -2016,12 +2016,12 @@ function eraseVetroData(){
 // --- Save settings / Load settings (settings-backup.js): the service reads the file and says what would change; the page then
 // makes those requests itself, one at a time, the same ones its own switches make. Nothing changes until Apply is confirmed. ---
 var backupView={plan:null,name:'',error:null,note:'',confirm:false,result:null,busy:false};
-var BACKUP_LABELS={launcher:'Launcher',tuner:'Vetro TV Tuner',remapper:'Remapper',essentials:'Essential settings',performance:'Extra performance mode',keepRemoved:'Keep removed apps removed',quickSettings:'Quick settings',dns:'DNS blocking',mqtt:'MQTT',shards:'Shards'};
+var BACKUP_LABELS={launcher:'Launcher',tuner:'Vetro TV Tuner',remapper:'Remapper',essentials:'Essential settings',performance:'Extra performance mode',keepRemoved:'Keep removed apps removed',quickSettings:'Quick settings',dns:'DNS blocking',mqtt:'MQTT',shards:'Shards',arn0:'Arn0 Launcher',tizentube:'TizenTube'};
 function backupNames(list){return list.map(function(n){return BACKUP_LABELS[n]||n}).join(', ')}
 function renderBackup(){
  if(!$('quickBackup'))return;
  var v=backupView,p=v.plan,busy=v.busy||quickBusy,n=p?p.steps.length:0;
- var html='<p class="section-note">Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The file has your MQTT server and user name, Remapper rules and blocked domains, never passwords or pairing: keep it private.</p>'
+ var html='<p class="section-note">Exports your Vetro choices to a file, to import them after a firmware update, a reset or on another TV. Importing first lists what would change; nothing changes until you apply it. The settings of Arn0 and TizenTube are in it too. The file has your MQTT server and user name, Remapper rules, blocked domains and channels, and the place for the weather, never passwords or pairing: keep it private.</p>'
   +'<div class="quick-actions"><button data-backup-save '+(busy?'disabled':'')+'>Export settings file</button><label class="file-pick file-button"><input type="file" accept=".json,application/json" data-backup-file'+(busy?' disabled':'')+'><span>Import settings file</span></label></div>';
  if(v.note)html+='<p class="section-note" role="status">'+esc(v.note)+'</p>';
  if(v.error)html+='<p class="section-note" role="alert">'+esc(v.error)+'</p>';

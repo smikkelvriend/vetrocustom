@@ -19,13 +19,14 @@ TizenTubeSettings.prototype.read = function () {
     var raw;
     try { raw = JSON.parse(this.fs.readFileSync(this.file, 'utf8')); } catch (e) { return {ok: true, saved: false}; }
     if (!raw || !valid(raw.code)) return {ok: true, saved: false};
-    return {ok: true, saved: true, at: typeof raw.at === 'number' ? raw.at : 0, code: raw.code};
+    return {ok: true, saved: true, at: typeof raw.at === 'number' ? raw.at : 0, by: raw.by === 'dashboard' ? 'dashboard' : 'tizentube', code: raw.code};
 };
-TizenTubeSettings.prototype.write = function (code) {
+// by 'dashboard': a settings file was loaded there. TizenTube takes that over at its next start, and knows it by `at`.
+TizenTubeSettings.prototype.write = function (code, by) {
     if (!valid(code)) throw Error('No TizenTube settings in the request');
-    var at = this.now();
-    atomicFile.write(this.fs, this.file, JSON.stringify({at: at, code: code}), {mode: 384});
+    var at = Math.max(this.now(), (this.read().at || 0) + 1);
+    atomicFile.write(this.fs, this.file, JSON.stringify({at: at, by: by, code: code}), {mode: 384});
     return {ok: true, saved: true, at: at};
 };
 
-module.exports = {TizenTubeSettings: TizenTubeSettings, MAX_BYTES: MAX_CODE + 1024};
+module.exports = {valid: valid, TizenTubeSettings: TizenTubeSettings, MAX_BYTES: MAX_CODE + 1024};

@@ -92,4 +92,7 @@ Arn0Settings.prototype.edit = function (change) {
     return this.write(next, 'dashboard');
 };
 
+// A settings file loaded in the dashboard: all of it, also when Arn0 has not been opened on this TV yet.
+Arn0Settings.prototype.load = function (prefs) { return this.write(prefs, 'dashboard'); };
+
 module.exports = {Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES};

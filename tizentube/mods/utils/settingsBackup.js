@@ -1,4 +1,4 @@
-import { configRead, configWrite, defaultConfig } from '../config.js';
+import { cloneJSON, configRead, configWrite, defaultConfig } from '../config.js';
 
 // A backup code is "tt1." plus the base64url of a JSON object holding only the settings that differ
 // from their defaults, so it stays short enough to scan as a QR code.
@@ -73,6 +73,25 @@ export function importSettings(code) {
   }
   result.ok = true;
   return result;
+}
+
+/**
+ * Makes the settings what the code says: one it does not name goes back to its default, except those in `without`.
+ * Nothing changes when the code cannot be read or has nothing for this version.
+ * @returns {number} settings applied
+ */
+export function replaceSettings(code, without = []) {
+  const before = exportSettings(without);
+  const toDefaults = () => {
+    for (const key of Object.keys(defaultConfig)) {
+      if (EXCLUDED.has(key) || without.includes(key) || same(configRead(key), defaultConfig[key])) continue;
+      configWrite(key, cloneJSON(defaultConfig[key]));
+    }
+  };
+  toDefaults();
+  const count = importSettings(code).applied.length;
+  if (!count) importSettings(before);
+  return count;
 }
 
 // Finds a backup code passed as a launch parameter (?ttSettings=... or #ttSettings=...).

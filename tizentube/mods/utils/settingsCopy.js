@@ -2,12 +2,13 @@
 // after a new installation. Without Vetro every request fails quietly and nothing else changes.
 
 const NEW_KEY = 'tt.copy.new'; // a new installation that has not been able to ask for the copy yet
+const SEEN_KEY = 'tt.copy.at'; // the last copy from the dashboard this app took over
 const RETRY_MS = [0, 4000, 15000, 60000]; // at power-on this app can be up before Vetro
 const SEND_AFTER_MS = 5000;
 
 /**
  * @param {object} env
- * @param {(code?: string) => Promise<{saved: boolean, code?: string}>} env.request reads the copy, or writes it when given a code
+ * @param {(code?: string) => Promise<{saved: boolean, code?: string, by?: string, at?: number}>} env.request reads the copy, or writes it when given a code
  * @param {() => string} env.current the settings now, as a backup code
  * @param {(code: string) => boolean} env.restore puts a copy back; false when it cannot be read
  * @param {(changed: (byOwner?: boolean) => void) => void} env.onChange byOwner false: the app changed it itself
@@ -42,8 +43,11 @@ export function keepSettingsCopy({ isNew, storage, request, current, restore, on
   });
 
   const look = (attempt) => request().then((copy) => {
-    const wanted = fresh() && !touched;
+    // A settings file loaded in Vetro's dashboard counts on every installation, but once.
+    const loaded = copy.by === 'dashboard' && String(copy.at) !== storage.getItem(SEEN_KEY);
+    const wanted = (fresh() || loaded) && !touched;
     storage.removeItem(NEW_KEY);
+    if (loaded) storage.setItem(SEEN_KEY, String(copy.at));
     kept = (copy.saved && copy.code) || '';
     if (wanted && kept && kept !== current() && restore(kept)) return reload();
     sendSoon();

@@ -99,3 +99,19 @@ test('a launch parameter is found in the query or the hash and decoded', async (
         assert.equal(readLaunchCode(undefined), null);
     });
 });
+
+test('replacing the settings also brings back defaults, and an unreadable code changes nothing', async () => {
+    await withConfig({}, async ({ configWrite, configRead }, { exportSettings, replaceSettings }) => {
+        configWrite('enableAdBlock', false);
+        configWrite('enableClock', false);
+        const code = exportSettings();
+        configWrite('enableAdBlock', true);
+        configWrite('enableClock', true);
+        configWrite('resumePositions', { a: 1 });
+        const now = exportSettings();
+        assert.equal(replaceSettings('tt1.nonsense', ['resumePositions']), 0);
+        assert.equal(exportSettings(), now);
+        assert.ok(replaceSettings(code, ['resumePositions']) > 0);
+        assert.deepEqual([configRead('enableAdBlock'), configRead('enableClock'), configRead('resumePositions')], [false, false, { a: 1 }]);
+    });
+});

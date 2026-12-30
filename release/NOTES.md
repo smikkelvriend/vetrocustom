@@ -33,6 +33,7 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - De instellingen gaan de eerste keer sneller open, en een keuzelijst begint bij je huidige keuze.
   - Tijdens het kijken en opstarten doet TizenTube minder werk op de achtergrond.
 - **Startscherm van Arn0 indelen op je telefoon.** In het dashboard onder *Launcher & Home → Arn0 Home* zet je apps en consoles in volgorde, geef je ze een naam, en voeg je ze toe of haal je ze weg. Na *Save* laat Arn0 het zien zodra het weer in beeld komt.
+- **Eén back-up van alles.** *Export settings file* in het dashboard bewaart nu ook de instellingen van Arn0 en TizenTube. Handig vóór een fabrieksreset of voor een andere tv.
 - **Je TizenTube-instellingen blijven ook bewaard.** Verwijder je TizenTube en installeer je het opnieuw, dan komen ze vanzelf terug. De pincode moet je opnieuw instellen.
 - **Je Arn0-instellingen blijven bewaard.** Vetro houdt een kopie bij. Verwijder je Arn0 en installeer je het opnieuw, dan komen je instellingen vanzelf terug. Met de hand kan ook: *Instellingen → Geavanceerd → Instellingen terugzetten*.
 - **Het weer op je startscherm.** Kies in Arn0 bij *Instellingen → Weer* je plaats. De temperatuur staat dan naast de datum en op de screensaver. Zonder plaats vraagt Arn0 niets op.

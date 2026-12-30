@@ -15,7 +15,8 @@ const src = {appVersion: '0.7.1', now: '2026-11-23T10:00:00.000Z', root: true, d
     multiscreen: false, keyGuides: true, perf: {on: false, keepOpen: ['org.keep'], owned: {motion: true, idleHome: false, wins: ['ambient']}},
     keepRemoved: true, quickOff: ['alexa', 'tvplus'], dns: {enabled: true, domains: ['ads.example'], resolvers: ['192.0.2.1']},
     mqtt: {enabled: true, host: 'broker.lan', port: 1883, tls: false, ca: '', username: 'me', topicPrefix: 'vetro', deviceName: 'TV', hasPassword: true, password: 'hunter2', clientId: 'vetro-abc'},
-    shards: {developer: false, list: [{id: 'clock', name: 'Clock', version: '1.0', enabled: true, bundled: false}, {id: 'launcher', bundled: true, enabled: true}]}};
+    shards: {developer: false, list: [{id: 'clock', name: 'Clock', version: '1.0', enabled: true, bundled: false}, {id: 'launcher', bundled: true, enabled: true}]},
+    arn0: {sound: {enabled: false, preset: 'warm'}, home: [{id: 'org.example.app', label: 'Example'}]}, tizentube: 'tt1.eyJhIjoxfQ'};
 
 // 1. What goes into the file
 const file = b.build(src), text = JSON.stringify(file);
@@ -93,7 +94,7 @@ assert.match(reasons['MQTT password'], /type it again/);
 const mqtt = p.steps.find(s => s.path === '/mqtt'); assert.ok(!('password' in mqtt.body) && !('clientId' in mqtt.body), 'the TV keeps its own password and client id');
 assert.deepEqual(p.steps.find(s => s.path === '/hbbtv').body, {off: true, expected: 0}, 'HbbTV carries the value it expects to change');
 assert.deepEqual(p.steps.find(s => s.label === 'Disable Multi View autostart off').body, {id: 'multiscreen', on: false});
-assert.ok(p.steps.every(s => ['/plugins/clock/enable', '/mqtt', '/remap', '/dock', '/tuner', '/wins', '/hbbtv', '/quick', '/dns', '/keep-removed', '/performance'].indexOf(s.path) >= 0));
+assert.ok(p.steps.every(s => ['/plugins/clock/enable', '/mqtt', '/remap', '/dock', '/tuner', '/wins', '/hbbtv', '/quick', '/dns', '/keep-removed', '/performance', '/arn0-settings/load', '/tizentube-settings/load'].indexOf(s.path) >= 0));
 
 // The two launchers exclude each other: the one that is on is turned off first
 const toCustom = JSON.parse(text); Object.assign(toCustom.sections.launcher, {mode: 'custom', customApp: 'org.example.home'});
@@ -273,6 +274,20 @@ function call(method, url, body) {
     return new Promise(resolve => { const r = new EventEmitter(); r.method = method; r.url = url; r.headers = {}; let status;
         router(r, {setHeader() {}, writeHead(n) { status = n; }, end(data) { resolve({status, body: JSON.parse(data)}); }});
         if (body !== undefined) { r.emit('data', Buffer.from(typeof body === 'string' ? body : JSON.stringify(body))); r.emit('end'); } });
+}
+// The settings of Arn0 and TizenTube: in the file when they sent a copy, compared as a whole, and loaded on a TV without one too.
+{
+    const only = plan => plan.steps.filter(s => s.section === 'arn0' || s.section === 'tizentube').map(s => [s.path, s.body, s.root, s.confirm]);
+    const both = [['/arn0-settings/load', {prefs: src.arn0}, false, false], ['/tizentube-settings/load', {code: src.tizentube}, false, false]];
+    const without = Object.assign({}, src, {arn0: undefined, tizentube: undefined});
+    assert.deepEqual(only(b.plan(b.parse(text), curOf(without))), both, 'a new TV');
+    assert.deepEqual(only(b.plan(b.parse(text), curOf(Object.assign({}, src, {arn0: {sound: {enabled: true}}, tizentube: 'tt1.other'})))), both);
+    const older = b.parse(JSON.stringify(b.build(without)));
+    assert.deepEqual(only(b.plan(older, curOf(src))), [], 'a file without them changes nothing'); assert.deepEqual(older.notRead, []);
+    const bad = JSON.parse(text); bad.sections.arn0 = {prefs: {exec: 1}}; bad.sections.tizentube = {code: '<script>'};
+    assert.deepEqual(b.parse(bad).dropped, ['arn0', 'tizentube']);
+    const long = b.build(Object.assign({}, src, {tizentube: 'tt1.' + 'a'.repeat(b.MAX_BYTES)}));
+    assert.equal(long.notRead.tizentube, 'too-large'); assert.ok(JSON.stringify(long).length < b.MAX_BYTES);
 }
 (async () => {
     const saved = await call('GET', '/settings-file');

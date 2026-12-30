@@ -1,5 +1,5 @@
-import { appliedRecommendations, configChangeEmitter, configRead, configWrite, defaultConfig, cloneJSON, isNewInstall } from '../config.js';
-import { exportSettings, importSettings } from '../utils/settingsBackup.js';
+import { configChangeEmitter, isNewInstall } from '../config.js';
+import { exportSettings, replaceSettings } from '../utils/settingsBackup.js';
 import { keepSettingsCopy } from '../utils/settingsCopy.js';
 
 // Changes all the time while watching, and says little after a new installation.
@@ -25,17 +25,11 @@ async function request(code) {
 }
 
 function restore(code) {
-  // A backup says nothing about settings at their default, so what the first start chose for this TV has to go first.
-  const chosen = appliedRecommendations.map((key) => [key, configRead(key)]);
-  for (const [key] of chosen) configWrite(key, cloneJSON(defaultConfig[key]));
-  const count = importSettings(code).applied.length;
+  const count = replaceSettings(code, NOT_KEPT);
   // Nothing applied means nothing stored: the next start would look like a new installation again, and reload for ever.
-  if (count) {
-    window.sessionStorage.setItem(BACK_KEY, String(count));
-    return true;
-  }
-  for (const [key, value] of chosen) configWrite(key, value);
-  return false;
+  if (!count) return false;
+  window.sessionStorage.setItem(BACK_KEY, String(count));
+  return true;
 }
 
 // Only the standalone app has its own service to ask.

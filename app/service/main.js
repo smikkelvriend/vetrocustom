@@ -381,6 +381,8 @@ function settingsSource() {
 }
 function settingsNow(forPlan) {
     var src = settingsSource(), root = src.root;
+    // Here and not in settingsSource(): the diagnostic report has no use for them.
+    src.arn0 = arn0Settings.read().prefs; src.tizentube = tizenTubeSettings.read().code;
     var quick = {}, hbbtvValue = null;
     var reads = !root ? Promise.resolve() : inventory(false).then(function (inv) {
         return quickSettings.readMarkers(agentExecute).then(function (markers) {
@@ -1798,8 +1800,8 @@ var server = http.createServer(function (req, res) {
         if (url === '/update/apply' || url === '/update/check') return handleUpdate(req, res, url === '/update/apply');
         if (url === '/app-update') return handleAppUpdate(req, res);
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
-        if (url === '/tizentube-settings') return handleTizenTubeSettings(req, res);
-        if (url === '/arn0-settings' || url === '/arn0-settings/edit') return handleArn0Settings(req, res, url !== '/arn0-settings');
+        if (url === '/tizentube-settings' || url === '/tizentube-settings/load') return handleTizenTubeSettings(req, res, url !== '/tizentube-settings');
+        if (url === '/arn0-settings' || url === '/arn0-settings/edit' || url === '/arn0-settings/load') return handleArn0Settings(req, res, url.slice('/arn0-settings/'.length));
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
         if (url === '/probe') return handleProbe(req, res);
         if (url === '/screen/control') return handleScreenControl(req, res);
@@ -1987,17 +1989,17 @@ var tizenTubeUpdater = new (require('./app-update.js').AppUpdater)({publicKey: r
     source: process.env.VETRO_UPDATE_SOURCE || 'https://raw.githubusercontent.com/smikkelvriend/vetrocustom/updates/', fetchText: require('./screen-controls.js').fetchText});
 // Arn0's own settings: Arn0 sends them (POST /arn0-settings), the dashboard changes its Home row and consoles (/arn0-settings/edit).
 var arn0Module = require('./arn0-settings.js'), arn0Settings = new arn0Module.Arn0Settings();
-function handleArn0Settings(req, res, edit) {
+function handleArn0Settings(req, res, action) {
     readJsonBody(req, res, function (p) {
-        try { serveJson(res, edit ? arn0Settings.edit(p) : arn0Settings.write(p.prefs, 'arn0', p.shown)); }
+        try { serveJson(res, action === 'edit' ? arn0Settings.edit(p) : action === 'load' ? arn0Settings.load(p.prefs) : arn0Settings.write(p.prefs, 'arn0', p.shown)); }
         catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
     }, arn0Module.MAX_BYTES);
 }
 // TizenTube's settings, sent by its own service on this TV.
 var tizenTubeModule = require('./tizentube-settings.js'), tizenTubeSettings = new tizenTubeModule.TizenTubeSettings();
-function handleTizenTubeSettings(req, res) {
+function handleTizenTubeSettings(req, res, load) {
     readJsonBody(req, res, function (p) {
-        try { serveJson(res, tizenTubeSettings.write(p.code)); }
+        try { serveJson(res, tizenTubeSettings.write(p.code, load ? 'dashboard' : 'tizentube')); }
         catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
     }, tizenTubeModule.MAX_BYTES);
 }

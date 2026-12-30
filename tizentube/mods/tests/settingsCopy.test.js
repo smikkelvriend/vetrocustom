@@ -16,8 +16,9 @@ function tv({ vetro = '', settings = 'default' } = {}) {
       storage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; } },
       request: async (code) => {
         if (box.away) throw new Error('away');
-        if (code === undefined) return { saved: Boolean(box.vetro), code: box.vetro };
+        if (code === undefined) return { saved: Boolean(box.vetro), code: box.vetro, by: box.by, at: box.at };
         box.vetro = code;
+        box.by = 'tizentube';
         box.writes++;
         return { saved: true };
       },
@@ -87,4 +88,17 @@ test('someone who already chose settings keeps them, and an unreadable copy is r
   app = await broken.start(true);
   await app.wait();
   assert.deepEqual([broken.vetro, broken.reloads], ['default', 0]);
+});
+
+test('a settings file loaded in the dashboard is taken over once', async () => {
+  const box = tv({ vetro: 'from the file', settings: 'mine' });
+  Object.assign(box, { by: 'dashboard', at: 5 });
+  let app = await box.start(false);
+  assert.deepEqual([box.settings, box.reloads], ['from the file', 1]);
+  app = await box.start(false);
+  await app.set('changed later');
+  await app.wait();
+  app = await box.start(false);
+  await app.wait();
+  assert.deepEqual([box.settings, box.vetro, box.reloads], ['changed later', 'changed later', 1]);
 });

@@ -54,6 +54,8 @@ assert.deepEqual(store.read(), {ok: true, saved: false}, 'a broken file is no co
         assert.equal((await request('POST', '/arn0-settings', {prefs: {}}, 'null')).status, 400);
         assert.equal((await request('POST', '/arn0-settings', {prefs: {home: [{id: 'a.A', label: 'x'.repeat(70000)}]}}, 'null')).status, 413);
         assert.equal((await request('POST', '/arn0-settings/edit', {inputs: []}, 'http://127.0.0.1:' + server.address().port)).d.by, 'dashboard');
+        const loaded = await request('POST', '/arn0-settings/load', {prefs: {sound: {enabled: true}, exec: 1}});
+        assert.equal(loaded.d.by, 'dashboard'); assert.deepEqual(loaded.d.prefs, {sound: {enabled: true}}, 'a loaded file replaces everything');
         // The gate on a real TV (the harness above has none, so it lets everything through).
         const auth = require('../service/auth.js');
         const gate = (method, url, origin, ip) => { let code = 200; const res = {writeHead(c) { code = c; }, end() {}};
