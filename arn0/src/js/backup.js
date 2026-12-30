@@ -1,5 +1,5 @@
 /*
- * A copy of the launcher's settings at Vetro, on this TV (http://127.0.0.1:8099/arn0-settings, app/service/arn0-settings.js).
+ * A copy of the launcher's settings at Vetro, on this TV (http://127.0.0.1:8099/arn0-settings, app/service/app-settings.js).
  * The launcher's own storage is gone when the app is removed; after a new installation the copy comes back by itself.
  * The dashboard can change the Home row and the consoles in that copy: the launcher takes that over when it comes on screen.
  * Without Vetro nothing happens: every request just fails quietly.

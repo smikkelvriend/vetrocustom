@@ -1,10 +1,10 @@
 'use strict';
-// Arn0's own settings kept by Vetro (service/arn0-settings.js): what is kept, who may write it, and what the dashboard may change.
+// Arn0's own settings kept by Vetro (service/app-settings.js): what is kept, who may write it, and what the dashboard may change.
 const assert = require('assert').strict, fs = require('fs'), os = require('os'), path = require('path'), http = require('http');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-arn0s-'));
 process.env.VETRO_ARN0_SETTINGS = path.join(dir, 'arn0.json');
 process.env.VETRO_AUTH_PATH = path.join(dir, 'auth.json');
-const {Arn0Settings, clean} = require('../service/arn0-settings.js');
+const {Arn0Settings, clean} = require('../service/app-settings.js');
 
 // ---- the store
 let clock = 1000;

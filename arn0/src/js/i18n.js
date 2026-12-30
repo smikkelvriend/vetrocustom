@@ -41,6 +41,13 @@
         // Weather
         'Weather': 'Weer', 'Place': 'Plaats', 'Not chosen': 'Niet gekozen', 'Looking for {0}…': '{0} wordt gezocht…', '{0} was not found': '{0} is niet gevonden',
         'The weather service does not answer': 'De weerdienst antwoordt niet', 'Which place?': 'Welke plaats?', 'Temperature': 'Temperatuur', 'Remove place': 'Plaats verwijderen', 'Set in config.js': 'Ingesteld in config.js',
+        // Updates
+        'Updates': 'Updates', 'Vetro, Arn0 and TizenTube': 'Vetro, Arn0 en TizenTube', 'Tell me about updates': 'Melding bij updates', 'On, looks once a day': 'Aan, kijkt één keer per dag',
+        'Looking for updates…': 'Zoeken naar updates…', 'Could not check: {0}': 'Controleren lukte niet: {0}', 'Everything is up to date': 'Alles is bijgewerkt', 'Update: {0}': 'Bijwerken: {0}',
+        'Update now': 'Nu bijwerken', 'Updating…': 'Bezig met bijwerken…', 'Updating {0}…': '{0} wordt bijgewerkt…', 'Updating… Arn0 may close and open again': 'Bezig met bijwerken… Arn0 kan even sluiten en weer openen',
+        'Not updated: {0}': 'Niet bijgewerkt: {0}', 'Vetro is still {0}': 'Vetro is nog steeds {0}',
+        'The update did not work: {0}': 'Het bijwerken lukte niet: {0}', 'Updated. Restart the TV when it suits you': 'Bijgewerkt. Herstart de tv wanneer het uitkomt',
+        'Update ready: {0}. See Settings, Advanced': 'Update klaar: {0}. Zie Instellingen, Geavanceerd', 'Ready: {0}': 'Klaar: {0}',
         // Consoles
         'None': 'Geen', 'TV input': 'Tv-ingang', 'Game Mode works': 'spelmodus werkt', 'Inside the launcher': 'In de launcher', 'Back returns here': 'Terug brengt je hier',
         'Hidden': 'Verborgen', '+ Add a console': '+ Console toevoegen', 'HDMI port': 'HDMI-poort', 'connected': 'aangesloten', 'Logo': 'Logo', 'Opens': 'Opent via',

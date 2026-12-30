@@ -44,6 +44,7 @@
                 unit: cfg.weather && cfg.weather.unit || 'celsius',
                 home: true              // also next to the date on Home
             },
+            updates: { notify: false },  // look for updates once a day
             home: null,                 // [{ id, label, brand }] once edited; null = config.js apps
             inputs: null                // [{ hdmi, label, brand, method, hidden }] once edited; null = config.js
         };
@@ -66,6 +67,7 @@
                 merge(prefs.screensaver, saved.screensaver);
                 merge(prefs.appearance, saved.appearance);
                 merge(prefs.weather, saved.weather);
+                merge(prefs.updates, saved.updates);
                 if (Array.isArray(saved.home) && saved.home.length) prefs.home = saved.home;
                 if (Array.isArray(saved.inputs)) prefs.inputs = saved.inputs;
             } else {

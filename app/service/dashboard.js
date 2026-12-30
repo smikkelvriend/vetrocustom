@@ -1797,7 +1797,7 @@ function allAction(a){
   return applyVetroUpdate().then(function(){if(updateBusy)return;allSet('vetro','failed','Not updated: see Software update below');try{sessionStorage.removeItem(ALL_KEY)}catch(e){}});
  }).then(renderUpdateAll);
 }
-// ---- Arn0's Home row and consoles (service/arn0-settings.js): Arn0 sends them to Vetro, the changes made here reach Arn0 the next time it
+// ---- Arn0's Home row and consoles (service/app-settings.js): Arn0 sends them to Vetro, the changes made here reach Arn0 the next time it
 // comes on screen. Nothing is sent before Save.
 var ahData=null,ahError=null,ahEdit=null,ahDirty=false,ahBusy=false,ahMsg='',ahAdd=false;
 var AH_APP_NAME=18,AH_INPUT_NAME=28;

@@ -1,4 +1,5 @@
 'use strict';
+// The settings of Arn0 and TizenTube, kept by Vetro. One file for both: every file more makes the update script longer (update-size.test.cjs).
 // Arn0 Launcher's own settings (the apps on its Home row, their names, the consoles, the look), kept by Vetro. Arn0 keeps them in the
 // TV's web storage, which is gone when the app is removed or the TV clears it; the copy here brings them back by itself after a
 // new installation (arn0/src/js/backup.js). The dashboard can also change the Home row and the consoles here, and Arn0
@@ -17,7 +18,8 @@ var GROUPS = {
     wallpaper: {mode: 'word', photo: 'word', interval: 'word', lastChange: 'number'},
     screensaver: {enabled: 'boolean', delay: 'word', photoEvery: 'word', dark: 'word'},
     appearance: {clock: 'word', showDate: 'boolean', language: 'word', locale: 'word', font: 'word', names: 'word'},
-    weather: {place: 'name', latitude: 'number', longitude: 'number', unit: 'word', home: 'boolean'}
+    weather: {place: 'name', latitude: 'number', longitude: 'number', unit: 'word', home: 'boolean'},
+    updates: {notify: 'boolean'}
 };
 
 function isObject(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
@@ -95,4 +97,33 @@ Arn0Settings.prototype.edit = function (change) {
 // A settings file loaded in the dashboard: all of it, also when Arn0 has not been opened on this TV yet.
 Arn0Settings.prototype.load = function (prefs) { return this.write(prefs, 'dashboard'); };
 
-module.exports = {Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES};
+// --- TizenTube ---
+// TizenTube's settings, kept by Vetro as the backup code TizenTube makes itself ("tt1." and base64url). Its own storage goes when the app
+// is removed; after a new installation TizenTube asks for this copy (tizentube/mods/utils/settingsCopy.js) and checks every value in it.
+var TT_FILE = process.env.VETRO_TIZENTUBE_SETTINGS || '/opt/usr/home/owner/share/vetro-tizentube-settings.json';
+var MAX_CODE = 256 * 1024, CODE_RE = /^tt1\.[A-Za-z0-9_-]+$/;
+
+function validCode(code) { return typeof code === 'string' && code.length <= MAX_CODE && CODE_RE.test(code); }
+
+function TizenTubeSettings(options) {
+    options = options || {};
+    this.fs = options.fs || fs;
+    this.file = options.file || TT_FILE;
+    this.now = options.now || Date.now;
+}
+TizenTubeSettings.prototype.read = function () {
+    var raw;
+    try { raw = JSON.parse(this.fs.readFileSync(this.file, 'utf8')); } catch (e) { return {ok: true, saved: false}; }
+    if (!raw || !validCode(raw.code)) return {ok: true, saved: false};
+    return {ok: true, saved: true, at: typeof raw.at === 'number' ? raw.at : 0, by: raw.by === 'dashboard' ? 'dashboard' : 'tizentube', code: raw.code};
+};
+// by 'dashboard': a settings file was loaded there. TizenTube takes that over at its next start, and knows it by `at`.
+TizenTubeSettings.prototype.write = function (code, by) {
+    if (!validCode(code)) throw Error('No TizenTube settings in the request');
+    var at = Math.max(this.now(), (this.read().at || 0) + 1);
+    atomicFile.write(this.fs, this.file, JSON.stringify({at: at, by: by, code: code}), {mode: 384});
+    return {ok: true, saved: true, at: at};
+};
+
+module.exports = {Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
+    TizenTubeSettings: TizenTubeSettings, validCode: validCode, MAX_CODE_BYTES: MAX_CODE + 1024};

@@ -1,6 +1,6 @@
 "use strict";
 
-// vetrocustom: passes the copy of TizenTube's settings on to Vetro on this TV (app/service/tizentube-settings.js). The page cannot
+// vetrocustom: passes the copy of TizenTube's settings on to Vetro on this TV (app/service/app-settings.js). The page cannot
 // ask Vetro itself: Vetro refuses requests of web pages. Only TizenTube's own page may use this route.
 const http = require('http');
 const MAX_BYTES = 256 * 1024;

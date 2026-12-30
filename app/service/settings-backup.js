@@ -10,7 +10,7 @@
 //   still applies. A step that needs root is listed as blocked while the root agent is not connected; nothing waits.
 // - Loading switches off what the file has off; it never switches a Quick settings group back on.
 var volumeArgs = require('./dock.js').Dock.volumeArgs;
-var arn0Clean = require('./arn0-settings.js').clean, tizenTubeCode = require('./tizentube-settings.js').valid;
+var arn0Clean = require('./app-settings.js').clean, tizenTubeCode = require('./app-settings.js').validCode;
 var FORMAT = 'vetro-settings', SCHEMA = 1, MAX_BYTES = 256 * 1024;
 var WIN_IDS = ['firmware', 'quickboot', 'multiscreen', 'ambient', 'telemetry', 'airplay', 'remotesupport', 'delivery', 'wifipresence'];
 // Launcher switches, in the order they are applied (before the launcher itself is switched on, which then starts with them).
@@ -76,7 +76,7 @@ function build(src) {
     if (src.shards) s.shards = {developer: bool(src.shards.developer), list: (src.shards.list || []).filter(function (p) { return p && !p.bundled && ID_RE.test(p.id || ''); })
         .map(function (p) { return {id: p.id, name: str(p.name, 80) || p.id, version: str(p.version, 40), enabled: p.enabled === true}; })};
     else notRead.shards = 'unreadable';
-    // The copies of the two apps' own settings, when they sent one (arn0-settings.js, tizentube-settings.js). A long list of hidden
+    // The copies of the two apps' own settings, when they sent one (app-settings.js). A long list of hidden
     // videos could make the file too large to load again: that copy then stays out, and the file says so.
     if (src.arn0) s.arn0 = {prefs: src.arn0};
     if (src.tizentube) { if (src.tizentube.length <= MAX_BYTES / 2) s.tizentube = {code: src.tizentube}; else notRead.tizentube = 'too-large'; }

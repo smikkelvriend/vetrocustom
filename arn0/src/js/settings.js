@@ -734,6 +734,8 @@
         });
     }
 
+    var renderAdvanced = null;
+
     function advancedEntries() {
         var entries = [
             {
@@ -745,6 +747,16 @@
                 }
             }
         ];
+        entries.push({ label: T('Updates'), value: Updates.describe(), run: Updates.look });
+        entries.push({
+            label: T('Tell me about updates'), value: Prefs.get().updates.notify ? T('On, looks once a day') : T('Off'), run: function () {
+                Prefs.get().updates.notify = !Prefs.get().updates.notify;
+                Prefs.save();
+                renderAdvanced();
+                UI.refresh();
+                Updates.daily();
+            }
+        });
         if (window.LAUNCHER_CONFIG.devLogUrl) {
             entries.push({
                 label: T('Export settings'), value: T('Sends them to the Mac log'), run: function () {
@@ -776,7 +788,13 @@
     function init() {
         registerList('settings', overviewEntries,
             [['OK', T('Change')], ['◀ ▶', T('Switch column')], ['Back', T('Home')]], true);
-        registerList('advanced', advancedEntries, [['OK', T('Run')], ['Back', T('Settings')]]);
+        renderAdvanced = registerList('advanced', advancedEntries, [['OK', T('Run')], ['Back', T('Settings')]]);
+        Updates.onChange(function () {
+            if (UI.isVisible('advanced')) {
+                renderAdvanced();
+                UI.refresh();
+            }
+        });
         renderWeather = registerList('weather', weatherEntries, [['OK', T('Change')], ['Back', T('Settings')]]);
         renderConsoles = registerList('consoles', consoleEntries,
             [['OK', T('Options')], ['Back', T('Settings')]]);

@@ -1,9 +1,9 @@
 'use strict';
-// TizenTube's settings kept by Vetro (service/tizentube-settings.js): only a backup code is kept, and web pages cannot reach it.
+// TizenTube's settings kept by Vetro (service/app-settings.js): only a backup code is kept, and web pages cannot reach it.
 const assert = require('assert').strict, fs = require('fs'), os = require('os'), path = require('path');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-tts-'));
 process.env.VETRO_AUTH_PATH = path.join(dir, 'auth.json');
-const {TizenTubeSettings, MAX_BYTES} = require('../service/tizentube-settings.js');
+const {TizenTubeSettings, MAX_CODE_BYTES: MAX_BYTES} = require('../service/app-settings.js');
 const file = path.join(dir, 'tt.json'), store = new TizenTubeSettings({file, now: () => 7});
 assert.deepEqual(store.read(), {ok: true, saved: false});
 assert.deepEqual(store.write('tt1.eyJhIjoxfQ', 'tizentube'), {ok: true, saved: true, at: 7});

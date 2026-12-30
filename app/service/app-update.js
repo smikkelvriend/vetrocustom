@@ -290,4 +290,64 @@ AppUpdater.prototype.rollback = function () {
     }).then(function (res) { self.busy = false; return res; }, function (e) { self.busy = false; throw e; });
 };
 
-module.exports = {AppUpdater: AppUpdater, verifyBundle: verifyBundle, buildBundle: buildBundle, okPath: okPath, FORMAT: FORMAT, SPECS: SPECS, CONFIG_VERSION_RE: CONFIG_VERSION_RE};
+// --- All three at once ---
+// Checks and updates Vetro, Arn0 and TizenTube in one go for Arn0's own Settings (arn0/src/js/updates.js), with the remote. The dashboard
+// does the same from the browser (Update everything); here the service runs it, because Arn0 is closed when its own files are replaced.
+// Nothing new is trusted: each part is the updater that already exists, which only takes bundles signed with the update key.
+// Nothing is asked of GitHub until someone asks for a check.
+var KEEP_MS = 10 * 60000;   // a check this recent is answered again without asking GitHub
+
+// parts, in the order they are updated (Vetro last: it restarts this service):
+//   {id, name, check() -> Promise of {state: 'newer'|'same'|'none', version}, apply() -> Promise}
+function UpdateAll(options) {
+    this.parts = options.parts;
+    this.version = options.version || null;   // the Vetro that runs now: after its own update, how Arn0 knows that it stayed
+    this.now = options.now || Date.now;
+    this.rows = [];
+    this.checkedAt = 0;
+    this.running = false;
+    this.pending = null;
+}
+UpdateAll.prototype.status = function () {
+    return {ok: true, version: this.version, running: this.running, checkedAt: this.checkedAt, parts: this.rows.map(function (r) { return Object.assign({}, r); })};
+};
+function message(e) { return String(e && e.message || e).slice(0, 200); }
+UpdateAll.prototype.check = function (fresh) {
+    var self = this;
+    if (this.running) return Promise.resolve(this.status());
+    if (this.pending) return this.pending;
+    var age = this.now() - this.checkedAt;
+    if (!fresh && this.checkedAt && age >= 0 && age < KEEP_MS) return Promise.resolve(this.status());
+    this.pending = Promise.all(this.parts.map(function (p) {
+        return Promise.resolve().then(p.check).then(function (r) { return {id: p.id, name: p.name, state: r.state, version: r.version || null}; },
+            function (e) { return {id: p.id, name: p.name, state: 'failed', version: null, error: message(e)}; });
+    })).then(function (rows) {
+        self.rows = rows; self.pending = null;
+        self.checkedAt = rows.some(function (r) { return r.state === 'failed'; }) ? 0 : self.now();
+        return self.status();
+    });
+    return this.pending;
+};
+// Starts the updates that the last check found and answers at once; status() says how far it is.
+UpdateAll.prototype.apply = function () {
+    var self = this;
+    if (this.running) return Promise.resolve(this.status());
+    this.running = true;
+    var ready = (this.pending || Promise.resolve()).then(function () {
+        if (!self.rows.some(function (r) { return r.state === 'newer'; })) throw new Error('There is no update to install');
+    });
+    return ready.then(function () {
+        self.done = self.parts.reduce(function (before, p) {
+            return before.then(function () {
+                var row = self.rows.filter(function (r) { return r.id === p.id; })[0];
+                if (!row || row.state !== 'newer') return;
+                row.state = 'busy';
+                return Promise.resolve().then(p.apply).then(function () { row.state = 'updated'; },
+                    function (e) { row.state = 'failed'; row.error = message(e); });
+            });
+        }, Promise.resolve()).then(function () { self.running = false; self.checkedAt = 0; });
+        return self.status();
+    }, function (e) { self.running = false; throw e; });
+};
+
+module.exports = {UpdateAll: UpdateAll, AppUpdater: AppUpdater, verifyBundle: verifyBundle, buildBundle: buildBundle, okPath: okPath, FORMAT: FORMAT, SPECS: SPECS, CONFIG_VERSION_RE: CONFIG_VERSION_RE};

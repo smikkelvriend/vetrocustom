@@ -492,6 +492,7 @@
         Appearance.apply();
         updateClock();
         Weather.onUpdate(renderWeather);
+        Updates.onChange(function () { $('gear').classList.toggle('news', Updates.any()); });
         setInterval(updateClock, 10000);
         renderLab();
         var cached = readCache();
