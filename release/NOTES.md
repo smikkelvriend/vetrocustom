@@ -49,6 +49,7 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
 - **Alles bijwerken met één knop.** In het dashboard onder *System & maintenance* staat nu *Update everything*: *Check all*, dan *Update all*. Arn0 en TizenTube gaan eerst en Vetro als laatste. Daarna kun je er de tv herstarten. Deze knop is er pas als 0.7.32 op je tv staat, dus de eerste keer werk je nog los bij.
 - **Updates van Arn0 en TizenTube:** installeer je een app opnieuw, dan ziet Vetro voortaan welke versie er echt op staat.
 - **Openen bij aanzetten:** na een stroomstoring opent Arn0 niet meer onverwacht een tweede keer.
+- **Arn0 0.6.14:** het geluidje bij het navigeren hield de geluidsuitgang van de tv altijd open, ook terwijl je iets anders keek. Nu gaat die dicht zodra je Arn0 verlaat.
 - **Arn0 0.6.14:** is de tv net aan en nog te druk, dan haalt Arn0 de lijst met apps vanzelf opnieuw op. Het weer op de screensaver wordt nu elk uur bijgewerkt, en de screensaver springt na een stroomstoring niet meer meteen aan.
 - Werk eerst Vetro bij, dan Arn0 en TizenTube, en herstart daarna de tv. **Nog niet op een tv geprobeerd.**
 

@@ -116,6 +116,11 @@ const tvTest = (async () => {
     assert.deepEqual([ran, offers], [[`/usr/bin/app_launcher -s a.B module '{"args":"v=dQw4w9WgXcQ"}'`], ['never']], 'handed over until its service is there');
     await assert.rejects(playOnTv("x'; reboot", 'a.B', () => assert.fail('must not run')), /not a link/);
     await assert.rejects(playOnTv('dQw4w9WgXcQ', 'a.B', () => Promise.resolve({exit_code: 1}), () => assert.fail('not opened')), /could not be opened/);
+    // As a QE43Q7F (Tizen 9) answered on 2026-12-30: 1 for a mode it offers, 2 for one it does not.
+    const real = parseTv('memory/menu/system/time/sleeptimer/savetime, value = 0 (Int32)\ndb/menu/system/time/sleeptimer/time_t, value = 0 (String)\n__PICTURE__\nii 65536 0\n__MODES__\n   array [\n' +
+        [1, 2, 2, 1, 2, 2, 2, 1, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 1, 2].map(n => '      int32 ' + n).join('\n') + '\n   ]\n   int32 0\n__APPS__\n\t appId (PID)\n\t  org.tizen.volume-app (473)\n\t  org.tizen.netflix-app (5014)\n\t  Arn0Lnchr0.Launcher (472)\n');
+    assert.deepEqual(real.picture.map(x => x.name + (x.on ? '*' : '')), ['Dynamic*', 'Standard', 'Eco', 'Movie', 'Filmmaker Mode']);
+    assert.deepEqual(real.sleep, {minutes: 0, left: 0}); assert.deepEqual(real.running, ['org.tizen.netflix-app']);
     assert.deepEqual(parseTv(''), {ok: true, sleep: null, sleepChoices: [0, 30, 60, 120, 180], picture: [], running: []});
 })();
 

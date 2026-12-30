@@ -4,7 +4,7 @@
   "private": true,
   "description": "Minimal remote-friendly launcher for a Samsung Tizen TV",
   "scripts": {
-    "test": "node scripts/test-names.mjs && node scripts/test-i18n.mjs && node scripts/test-backup.mjs && node scripts/test-weather.mjs && node scripts/test-hold.mjs && node scripts/test-date.mjs",
+    "test": "node scripts/test-names.mjs && node scripts/test-i18n.mjs && node scripts/test-backup.mjs && node scripts/test-weather.mjs && node scripts/test-hold.mjs && node scripts/test-date.mjs && node scripts/test-sound.mjs",
     "preview": "node scripts/serve.mjs",
     "build": "sh scripts/build.sh",
     "devlog": "node scripts/devlog-server.mjs",
