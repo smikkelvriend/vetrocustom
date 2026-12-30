@@ -19,6 +19,7 @@
     var last = '';                          // the settings at the last look, as text
     var touched = false;                    // the owner changed something since the start
     var timer = null;
+    var recent = [];                        // videos TizenTube was not finished with, newest first
 
     function get(key) {
         try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -65,6 +66,7 @@
 
     function note(answer) {
         if (answer && Array.isArray(answer.photos)) Wallpaper.setOwn(answer.photos);
+        if (answer && Array.isArray(answer.recent)) recent = answer.recent;
         state = answer ? (answer.saved ? 'saved' : 'none') : 'away';
         if (answer && answer.saved) {
             savedAt = answer.at;
@@ -161,6 +163,7 @@
     window.Backup = {
         start: start,
         describe: describe,
+        recent: function () { return recent; },
         look: function (done) {
             request('GET', null, function (copy) {
                 note(copy);

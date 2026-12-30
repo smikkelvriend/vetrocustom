@@ -4,6 +4,7 @@ const assert = require('assert').strict, fs = require('fs'), os = require('os'),
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vetro-arn0s-'));
 process.env.VETRO_ARN0_SETTINGS = path.join(dir, 'arn0.json');
 process.env.VETRO_ARN0_PHOTOS = path.join(dir, 'photos');
+process.env.VETRO_TIZENTUBE_RECENT = path.join(dir, 'recent-videos.json');
 process.env.VETRO_AUTH_PATH = path.join(dir, 'auth.json');
 const {Arn0Settings, Arn0Photos, PHOTO_MAX, clean} = require('../service/app-settings.js');
 
@@ -52,13 +53,17 @@ photos.remove(first); assert.deepEqual(photos.list(), [second]); photos.remove(f
 while (photos.list().length < PHOTO_MAX) photos.add(jpg(200), jpg(200));
 assert.throws(() => photos.add(jpg(200), jpg(200)), /room for/);
 
-// ---- TizenTube's speed measurement
+// ---- what TizenTube reports: its speed, and the videos that were not finished
 {
-    const {writeSpeed, readSpeed} = require('../service/app-settings.js'), file = path.join(dir, 'speed.json');
-    assert.equal(readSpeed(file).speed, null);
-    writeSpeed(JSON.stringify({starts: [{total: 9000, service: 1000.4, x: 1}, {service: 5}, null], videos: [1200, 'a', -1], pages: Array(50).fill(300), title: 'x'}), file);
-    assert.deepEqual(readSpeed(file).speed, {videos: [1200], pages: Array(20).fill(300), starts: [{total: 9000, service: 1000}]}, 'times only');
-    for (const bad of ['', '{', 'null', '{}', undefined]) assert.throws(() => writeSpeed(bad, file), /No measurements/);
+    const {speed, recent} = require('../service/app-settings.js'), file = path.join(dir, 'speed.json'), file2 = path.join(dir, 'recent.json');
+    assert.equal(speed.read(file).value, null);
+    speed.write(JSON.stringify({starts: [{total: 9000, service: 1000.4, x: 1}, {service: 5}, null], videos: [1200, 'a', -1], pages: Array(50).fill(300), title: 'x'}), file);
+    assert.deepEqual(speed.read(file).value, {videos: [1200], pages: Array(20).fill(300), starts: [{total: 9000, service: 1000}]}, 'times only');
+    for (const bad of ['', '{', 'null', '{}', undefined]) assert.throws(() => speed.write(bad, file), /Nothing usable/);
+    recent.write(JSON.stringify([{id: 'dQw4w9WgXcQ', title: 'A \u0007title', author: 'B', seconds: 61.5, duration: 600, extra: 1}, {id: '../../x', title: 'x'}, {id: 'dQw4w9WgXcQ'}, null]), file2);
+    assert.deepEqual(recent.read(file2).value, [{id: 'dQw4w9WgXcQ', title: 'A title', author: 'B', seconds: 62, duration: 600}]);
+    recent.write('[]', file2); assert.deepEqual(recent.read(file2).value, [], 'nothing left is an answer too');
+    assert.throws(() => recent.write('{}', file2), /Nothing usable/);
 }
 
 // ---- the routes

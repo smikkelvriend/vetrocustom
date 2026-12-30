@@ -246,6 +246,23 @@
         UI.toast(T('{0} is no longer on Home', item.label));
     }
 
+    // "Continue watching", for TizenTube only.
+    function videoOptions(item) {
+        if (item.id !== Apps.TIZENTUBE) return [];
+        return Backup.recent().slice(0, 3).map(function (v) {
+            var left = Math.round((v.duration - v.seconds) / 60);
+            return {
+                label: v.title,
+                note: left > 0 ? T('{0} min left', left) : '',
+                run: function () {
+                    runLogged('Video ' + v.id, Apps.launchVideo(v.id)).catch(function (err) {
+                        UI.toast(T('Could not open {0}: {1}', v.title, DevLog.errorText(err)));
+                    });
+                }
+            };
+        });
+    }
+
     function homeHold(item) {
         if (item.kind === 'input') {
             UI.menu(item.label, [
@@ -255,13 +272,12 @@
             return true;
         }
         if (item.kind !== 'app') return false;
-        var options = [
-            { label: T('Open'), run: function () { launchApp(item); } },
+        var options = [{ label: T('Open'), run: function () { launchApp(item); } }].concat(videoOptions(item), [
             { label: T('Move'), run: function () { setMoving(tileOf(item.id)); UI.focusOn(moving); } },
             { label: T('Rename'), run: function () {
                 Settings.rename(item.label, function (name) { renameApp(item, name); }, { maxLength: Apps.MAX_NAME, allowEmpty: true });
             } }
-        ];
+        ]);
         if (item.customName) options.push({ label: T('Original name') + ' · ' + item.originalLabel, run: function () { renameApp(item, ''); } });
         options.push({ label: T('Remove from Home'), run: function () { removeApp(item); } });
         UI.menu(item.label, options);
@@ -270,14 +286,13 @@
 
     function allHold(item) {
         var on = tileOf(item.id);
-        UI.menu(item.label, [
-            { label: T('Open'), run: function () { launchApp(item); } },
+        UI.menu(item.label, [{ label: T('Open'), run: function () { launchApp(item); } }].concat(videoOptions(item), [
             on ? { label: T('Remove from Home'), run: function () { removeApp(on._item); } }
                 : { label: T('Add to Home'), run: function () {
                     setHomeItems(rowItems().concat([item]));
                     UI.toast(T('Added {0} to Home', item.label));
                 } }
-        ]);
+        ]));
         return true;
     }
 

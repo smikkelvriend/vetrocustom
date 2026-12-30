@@ -139,16 +139,30 @@ function cleanSpeed(raw) {
     });
     return out.videos.length || out.pages.length || out.starts.length ? out : null;
 }
-function readSpeed(file) {
-    try { var raw = JSON.parse(fs.readFileSync(file || SPEED_FILE, 'utf8')); return {ok: true, at: typeof raw.at === 'number' ? raw.at : 0, speed: cleanSpeed(raw.speed)}; } catch (e) { return {ok: true, at: 0, speed: null}; }
+// The videos TizenTube was not finished with (tizentube/mods/features/recentVideos.js), for "Continue watching" in Arn0. Only Arn0 on this TV
+// and a signed-in dashboard can read them, like the rest of the answer of /arn0-settings.
+var RECENT_FILE = process.env.VETRO_TIZENTUBE_RECENT || '/opt/usr/home/owner/share/vetro-tizentube-recent.json';
+var VIDEO_RE = /^[A-Za-z0-9_-]{11}$/;
+function cleanRecent(raw) {
+    if (!Array.isArray(raw)) return null;
+    return raw.filter(function (v) { return v && VIDEO_RE.test(v.id) && text(v.title, 100); }).slice(0, 5).map(function (v) {
+        var number = function (n) { return typeof n === 'number' && n >= 0 && n < 1e6 ? Math.round(n) : 0; };
+        return {id: v.id, title: text(v.title, 100), author: text(v.author, 60) || '', seconds: number(v.seconds), duration: number(v.duration)};
+    });
 }
-function writeSpeed(text, file) {
-    var raw = null;
-    try { raw = cleanSpeed(JSON.parse(text)); } catch (e) { raw = null; }
-    if (!raw) throw Error('No measurements in the request');
-    atomicFile.write(fs, file || SPEED_FILE, JSON.stringify({at: Date.now(), speed: raw}), {mode: 384});
+// What TizenTube reports and Vetro only passes on: {at, value} in a file.
+function Report(file, clean) { this.file = file; this.clean = clean; }
+Report.prototype.read = function (file) {
+    try { var raw = JSON.parse(fs.readFileSync(file || this.file, 'utf8')); return {at: typeof raw.at === 'number' ? raw.at : 0, value: this.clean(raw.value)}; } catch (e) { return {at: 0, value: null}; }
+};
+Report.prototype.write = function (json, file) {
+    var value = null;
+    try { value = this.clean(JSON.parse(json)); } catch (e) { value = null; }
+    if (!value) throw Error('Nothing usable in the request');
+    atomicFile.write(fs, file || this.file, JSON.stringify({at: Date.now(), value: value}), {mode: 384});
     return {ok: true};
-}
+};
+var speed = new Report(SPEED_FILE, cleanSpeed), recent = new Report(RECENT_FILE, cleanRecent);
 
 // --- The owner's own photos for Arn0's wallpaper and screen saver ---
 // The dashboard makes them the size of the screen before sending (dashboard.js), each with a small one for Arn0's Settings. The folder's
@@ -199,5 +213,5 @@ Arn0Photos.prototype.file = function (name) {
     try { return this.fs.readFileSync(this.dir + '/' + name); } catch (e) { return null; }
 };
 
-module.exports = {cleanSpeed: cleanSpeed, readSpeed: readSpeed, writeSpeed: writeSpeed, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
+module.exports = {speed: speed, recent: recent, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
     TizenTubeSettings: TizenTubeSettings, validCode: validCode, MAX_CODE_BYTES: MAX_CODE + 1024};

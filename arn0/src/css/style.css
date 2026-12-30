@@ -734,6 +734,19 @@ h1, h2 {
     color: var(--muted);
 }
 
+#menu-list li {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.menu-note {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    opacity: 0.7;
+}
+
 #menu-list li.focused {
     background: var(--fg);
     color: var(--bg);

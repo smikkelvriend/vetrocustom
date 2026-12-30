@@ -13,6 +13,7 @@ const path = require('path');
 const targetOf = require('./utils/target.js');
 const injector = require('./utils/injector.js');
 const settingsCopy = require('./utils/settingsCopy.js');
+const openVideo = require('./utils/openVideo.js');
 const userScriptSource = require('./utils/userScriptSource.js');
 const fs = require('fs');
 
@@ -150,6 +151,9 @@ app.get('/tizentube/ready', (req, res) => {
 
 app.all('/tizentube/settings-copy', settingsCopy(`http://localhost:${PORT}`));
 app.all('/tizentube/speed', settingsCopy(`http://localhost:${PORT}`, null, '/tizentube-speed', 'speed'));
+
+app.all('/tizentube/recent', settingsCopy(`http://localhost:${PORT}`, null, '/tizentube-recent', 'recent'));
+app.all('/tizentube/open', openVideo(`http://localhost:${PORT}`));
 
 app.get('/tizentube/debugger', (req, res) => {
     const args = req.originalUrl.split('?')[1] || '';

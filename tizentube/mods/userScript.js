@@ -37,4 +37,5 @@ import "./features/newDesign.js";
 import "./features/designPicker.js";
 import "./features/pauseWhenHidden.js";
 import "./features/localResume.js";
+import "./features/recentVideos.js";
 import "./features/remoteKeys.js";

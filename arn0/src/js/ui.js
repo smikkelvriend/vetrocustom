@@ -294,13 +294,14 @@
         toastTimer = setTimeout(function () { $('toast').classList.remove('visible'); }, 3500);
     }
 
-    // Small pop-up list over the current view. options: [{ label, run, checked }]
+    // Small pop-up list over the current view. options: [{ label, run, checked, note }]
     function menu(title, options) {
         $('menu-title').textContent = title;
         var list = $('menu-list');
         list.innerHTML = '';
         options.forEach(function (o) {
             var li = el('li', o.checked ? 'checked' : '', o.label);
+            if (o.note) li.appendChild(el('span', 'menu-note', o.note));
             li._item = o;
             list.appendChild(li);
         });
