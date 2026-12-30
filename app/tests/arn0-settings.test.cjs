@@ -52,6 +52,15 @@ photos.remove(first); assert.deepEqual(photos.list(), [second]); photos.remove(f
 while (photos.list().length < PHOTO_MAX) photos.add(jpg(200), jpg(200));
 assert.throws(() => photos.add(jpg(200), jpg(200)), /room for/);
 
+// ---- TizenTube's speed measurement
+{
+    const {writeSpeed, readSpeed} = require('../service/app-settings.js'), file = path.join(dir, 'speed.json');
+    assert.equal(readSpeed(file).speed, null);
+    writeSpeed(JSON.stringify({starts: [{total: 9000, service: 1000.4, x: 1}, {service: 5}, null], videos: [1200, 'a', -1], pages: Array(50).fill(300), title: 'x'}), file);
+    assert.deepEqual(readSpeed(file).speed, {videos: [1200], pages: Array(20).fill(300), starts: [{total: 9000, service: 1000}]}, 'times only');
+    for (const bad of ['', '{', 'null', '{}', undefined]) assert.throws(() => writeSpeed(bad, file), /No measurements/);
+}
+
 // ---- the routes
 (async () => {
     const service = require('./service-harness.cjs')(path.resolve(__dirname, '..'));

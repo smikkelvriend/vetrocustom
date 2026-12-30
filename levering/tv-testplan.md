@@ -19,7 +19,7 @@ Bijgewerkt voor Vetro 0.7.32, TizenTube 2.9.6 en Arn0 0.6.14. Je hoeft niet alle
 | N5 | Zet tijdens een video de wifi van de tv (of de router) een minuut uit en weer aan. | TizenTube komt vanzelf terug, of na één keer opnieuw openen van de video. |
 | N6 | Haal de stroom van de tv, wacht 30 seconden en zet hem aan. Ga na het openen van Arn0 naar Live TV en wacht vijf minuten. | Arn0 komt niet uit zichzelf terug. |
 | N7 | Houd OK ingedrukt op twee video's en kies *Aan wachtrij toevoegen*. Open een andere video en ga omlaag naar de wachtrij. | Beide video's staan er. Lang op OK bij een ervan geeft *Uit wachtrij halen*. Na de video start de wachtrij, en na de laatste stopt hij. |
-| N8 | Start TizenTube een paar keer, open wat video's en kijk bij *Instellingen → Deze tv → Snelheidsmeting*. | Je ziet per onderdeel hoe lang het duurde. |
+| N8 | Start TizenTube een paar keer, open wat video's en kijk bij *Instellingen → Deze tv → Snelheidsmeting*, of in het Vetro-dashboard bij *System & maintenance* onder TizenTube. Die tekst kun je kopiëren en naar me sturen. | Je ziet per onderdeel hoe lang het duurde. |
 
 ## Voorbereiding
 1. Vetro: controleer in het dashboard bij *Launcher* dat **"Arn0 Launcher"** als custom launcher gekozen is.

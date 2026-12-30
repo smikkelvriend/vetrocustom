@@ -1,12 +1,12 @@
 "use strict";
 
-// vetrocustom: passes the copy of TizenTube's settings on to Vetro on this TV (app/service/app-settings.js). The page cannot
+// vetrocustom: passes the copy of TizenTube's settings, and its speed measurement, on to Vetro on this TV (app/service/app-settings.js). The page cannot
 // ask Vetro itself: Vetro refuses requests of web pages. Only TizenTube's own page may use this route.
 const http = require('http');
 const MAX_BYTES = 256 * 1024;
 const TIMEOUT_MS = 4000;
 
-module.exports = function settingsCopy(ownOrigin, port) {
+module.exports = function settingsCopy(ownOrigin, port, path, field) {
     return function (req, res) {
         const origin = req.headers.origin;
         if (origin !== undefined && origin !== ownOrigin) return res.status(403).json({ ok: false });
@@ -22,7 +22,7 @@ module.exports = function settingsCopy(ownOrigin, port) {
         const away = () => answer(502, '{"ok":false}');
         const pass = (body) => {
             const headers = body === null ? {} : { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) };
-            const out = http.request({ host: '127.0.0.1', port: port || 8099, path: '/tizentube-settings', method: req.method, headers: headers }, (vetro) => {
+            const out = http.request({ host: '127.0.0.1', port: port || 8099, path: path || '/tizentube-settings', method: req.method, headers: headers }, (vetro) => {
                 let text = '';
                 vetro.setEncoding('utf8');
                 vetro.on('data', (chunk) => { text += chunk; });
@@ -40,6 +40,6 @@ module.exports = function settingsCopy(ownOrigin, port) {
             if (code.length + chunk.length > MAX_BYTES) return answer(413, '{"ok":false}');
             code += chunk;
         });
-        req.on('end', () => { if (!answered) pass(JSON.stringify({ code: code })); });
+        req.on('end', () => { if (!answered) pass(JSON.stringify({ [field || 'code']: code })); });
     };
 };

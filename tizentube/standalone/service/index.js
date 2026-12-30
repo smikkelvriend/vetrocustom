@@ -149,6 +149,7 @@ app.get('/tizentube/ready', (req, res) => {
 });
 
 app.all('/tizentube/settings-copy', settingsCopy(`http://localhost:${PORT}`));
+app.all('/tizentube/speed', settingsCopy(`http://localhost:${PORT}`, null, '/tizentube-speed', 'speed'));
 
 app.get('/tizentube/debugger', (req, res) => {
     const args = req.originalUrl.split('?')[1] || '';

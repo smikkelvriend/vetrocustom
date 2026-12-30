@@ -1801,6 +1801,9 @@ var server = http.createServer(function (req, res) {
         if (url === '/tizentube-update') return handleAppUpdate(req, res, tizenTubeUpdater);
         if (url === '/updates') return handleUpdates(req, res);
         if (url === '/arn0-photos') return handleArn0Photos(req, res);
+        if (url === '/tizentube-speed') return readJsonBody(req, res, function (p) {
+            try { serveJson(res, arn0Module.writeSpeed(p.speed)); } catch (e) { serveJson(res, {ok: false, error: e.message}, 400); }
+        });
         if (url === '/tizentube-settings' || url === '/tizentube-settings/load') return handleTizenTubeSettings(req, res, url !== '/tizentube-settings');
         if (url === '/arn0-settings' || url === '/arn0-settings/edit' || url === '/arn0-settings/load') return handleArn0Settings(req, res, url.slice('/arn0-settings/'.length));
         if (url === '/update/rollback') return updater.rollback().then(function (d) { serveJson(res, d); }, function (e) { serveJson(res, {ok: false, error: e.message}, 409); });
@@ -1840,6 +1843,7 @@ var server = http.createServer(function (req, res) {
     if (url.indexOf('/arn0-photos/') === 0) return serveArn0Photo(res, url.slice(13));
     if (url === '/updates') return serveJson(res, updateAll.status());
     if (url === '/tizentube-settings') return serveJson(res, tizenTubeSettings.read());
+    if (url === '/tizentube-speed') return serveJson(res, arn0Module.readSpeed());
     if (url === '/screen/controls') return screenControls().read(auth.tvApp(req) && auth.hostOk(req)).then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/screen') return screenSummary().then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});
     if (url === '/exec') return handleExecStatus(res);

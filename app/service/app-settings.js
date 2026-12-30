@@ -125,6 +125,31 @@ TizenTubeSettings.prototype.write = function (code, by) {
     return {ok: true, saved: true, at: at};
 };
 
+// The speed measurement of TizenTube (tizentube/mods/utils/speedStats.js), for the dashboard: times in ms, nothing about what was watched.
+var SPEED_FILE = process.env.VETRO_TIZENTUBE_SPEED || '/opt/usr/home/owner/share/vetro-tizentube-speed.json';
+function ms(v) { return typeof v === 'number' && v >= 0 && v < 600000 ? Math.round(v) : null; }
+function cleanSpeed(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    function times(list) { return (Array.isArray(list) ? list : []).slice(-20).map(ms).filter(function (v) { return v !== null; }); }
+    var out = {videos: times(raw.videos), pages: times(raw.pages), starts: []};
+    (Array.isArray(raw.starts) ? raw.starts : []).slice(-10).forEach(function (s) {
+        var row = {};
+        ['total', 'service', 'network', 'script', 'home'].forEach(function (k) { var v = s && ms(s[k]); if (typeof v === 'number') row[k] = v; });
+        if (row.total !== undefined) out.starts.push(row);
+    });
+    return out.videos.length || out.pages.length || out.starts.length ? out : null;
+}
+function readSpeed(file) {
+    try { var raw = JSON.parse(fs.readFileSync(file || SPEED_FILE, 'utf8')); return {ok: true, at: typeof raw.at === 'number' ? raw.at : 0, speed: cleanSpeed(raw.speed)}; } catch (e) { return {ok: true, at: 0, speed: null}; }
+}
+function writeSpeed(text, file) {
+    var raw = null;
+    try { raw = cleanSpeed(JSON.parse(text)); } catch (e) { raw = null; }
+    if (!raw) throw Error('No measurements in the request');
+    atomicFile.write(fs, file || SPEED_FILE, JSON.stringify({at: Date.now(), speed: raw}), {mode: 384});
+    return {ok: true};
+}
+
 // --- The owner's own photos for Arn0's wallpaper and screen saver ---
 // The dashboard makes them the size of the screen before sending (dashboard.js), each with a small one for Arn0's Settings. The folder's
 // name starts with vetro-, so "Remove saved data" (restore.js) takes it along.
@@ -174,5 +199,5 @@ Arn0Photos.prototype.file = function (name) {
     try { return this.fs.readFileSync(this.dir + '/' + name); } catch (e) { return null; }
 };
 
-module.exports = {Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
+module.exports = {cleanSpeed: cleanSpeed, readSpeed: readSpeed, writeSpeed: writeSpeed, Arn0Photos: Arn0Photos, PHOTO_MAX: PHOTO_MAX, PHOTO_BODY_BYTES: Math.ceil((PHOTO_BYTES + THUMB_BYTES) * 4 / 3) + 1024, Arn0Settings: Arn0Settings, clean: clean, MAX_BYTES: MAX_BYTES,
     TizenTubeSettings: TizenTubeSettings, validCode: validCode, MAX_CODE_BYTES: MAX_CODE + 1024};

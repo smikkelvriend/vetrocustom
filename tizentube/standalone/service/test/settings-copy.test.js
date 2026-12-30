@@ -32,6 +32,12 @@ test('the copy goes to Vetro without an origin, for TizenTube\'s own page only',
         assert.deepEqual(await ask(port, 'GET'), { status: 200, text: '{"ok":true}' });
         assert.equal((await ask(port, 'POST', 'tt1.é', own)).status, 200);
         assert.deepEqual(seen, [['GET', '/tizentube-settings', undefined, ''], ['POST', '/tizentube-settings', undefined, '{"code":"tt1.é"}']]);
+        const speed = require('express')();
+        speed.all('*', settingsCopy('http://localhost:8100', vetroPort, '/tizentube-speed', 'speed'));
+        const other = http.createServer(speed);
+        assert.equal((await ask(await listen(other), 'POST', '{}', own)).status, 200);
+        other.close();
+        assert.deepEqual(seen.pop(), ['POST', '/tizentube-speed', undefined, '{"speed":"{}"}']);
         assert.equal((await ask(port, 'POST', 'tt1.x', { origin: 'https://example.com' })).status, 403);
         assert.equal((await ask(port, 'GET', null, { origin: 'null' })).status, 403);
         assert.equal((await ask(port, 'DELETE', null, own)).status, 405);

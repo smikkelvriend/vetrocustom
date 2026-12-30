@@ -55,7 +55,7 @@ var SETTINGS_VIEWS = {'picture-sound': ['picture', 'audio', 'advanced'], inputs:
 
 // What each Quick settings panel reads from the TV when it is shown (the readers of the dashboard's QUICK_READERS).
 var QUICK_READS = {'q-tracking': ['wins', 'dns', 'hbbtv'], 'q-voice': [], 'q-performance': ['leftovers', 'wins', 'perf'], 'q-apps': ['wins', 'keep'],
-    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-arn0': ['arn0home', 'arn0photos'], 'q-system': ['pairing', 'arn0', 'tizentube'], 'q-system-advanced': ['wins'], remote: ['wins']};
+    'q-uninstall': ['uninstall', 'keep'], 'q-network': ['sdb'], 'q-arn0': ['arn0home', 'arn0photos'], 'q-system': ['pairing', 'arn0', 'tizentube', 'speed'], 'q-system-advanced': ['wins'], remote: ['wins']};
 
 // Old addresses (the side menu's tabs, their sub-tabs and the names the page used internally) and where they lead now.
 var REDIRECTS = {
