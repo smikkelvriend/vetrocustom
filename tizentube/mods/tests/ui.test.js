@@ -160,7 +160,8 @@ test('held sidebar commands (Shorts, Refresh) wait for OK and are dropped by any
         context.dispatch('keydown', { keyCode: 13 });
         flush();
         assert.equal(ran.length, 1, 'OK runs it once');
-        assert.equal(ran[0], command);
+        // YouTube's own handler fails on a command of TizenTube, so what reaches it is the reload itself.
+        assert.deepEqual(JSON.parse(JSON.stringify(ran[0])), command === refresh ? { signalAction: { signal: 'RELOAD_PAGE' } } : shorts);
     }
 });
 

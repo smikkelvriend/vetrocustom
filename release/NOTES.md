@@ -29,6 +29,7 @@ Vetro 0.7.32 (eigen versie, op basis van de officiële Vetro 0.7.9), Arn0 Launch
   - Een slaaptimer die door stand-by was onderbroken, stopte later een andere video.
   - Zette je een video twee keer in de wachtrij, dan bleef de wachtrij eindeloos rondgaan.
   - Geblokkeerde kanalen en verborgen video's kwamen toch terug als Shorts in de zoekresultaten.
+  - *Vernieuwen* in de zijbalk deed niets.
   - Een back-up van je instellingen zette de startpagina en de stijl van de ondertitels niet terug.
   - DeArrow kiest nu de beste titel en laat het teken ">" weg.
   - Een pagina die je al eens opende, gaat sneller open: TizenTube vraagt niet steeds opnieuw om titels die DeArrow niet heeft. Ligt de server van DeArrow eruit, dan wachten pagina's er niet meer op.

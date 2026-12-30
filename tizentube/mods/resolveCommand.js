@@ -90,7 +90,10 @@ export function patchResolveCommand() {
             patched = true;
             window._yttv[key].instance.resolveCommand = function (cmd, _) {
                 if (isHeldCommand(cmd) && Date.now() > replayUntil) {
-                    pendingHeldCommand = () => ogResolve.call(this, cmd, _);
+                    // YouTube's own handler does not know the commands of TizenTube: it fails on them.
+                    pendingHeldCommand = () => (cmd.customAction
+                        ? customAction(cmd.customAction.action, cmd.customAction.parameters)
+                        : ogResolve.call(this, cmd, _));
                     return true;
                 }
                 if (!cmd) return ogResolve.call(this, cmd, _);
